@@ -75,40 +75,40 @@
 
 ---
 
-## 五、2026-12-14 物價調查與 `1D + 80C + 20EX` 採購預算方案
+## 五、2026-12-14 PoE2 Trade 實測物價與 `1D + 80C + 20EX` 採購方案
 
 > **匯率基準（poe.ninja Conquerors of Wraeclast 即時市價）**
-> - `1 Divine` ≈ **22 Chaos** ≈ **124 Exalted**
-> - `1 Chaos` ≈ **5.8 Exalted**
-> - **你的總購買力（`1D + 80C + 20EX`）**：約 **105.4 Chaos** ≈ **4.8 Divine** ≈ **608 Exalted**（非常充裕，完全夠直接跳級買到紅圖～T15 準畢業裝，還能留下一半預算！）
+> - `1 Divine` ≈ **22 Chaos** ≈ **124 Exalted**｜`1 Chaos` ≈ **5.8 Exalted**
+> - **你的總購買力（`1D + 80C + 20EX`）**：約 **105.4 Chaos** ≈ **4.8 Divine** ≈ **608 Exalted**
+> - **實測結論**：以下價格全部已於 **2026-12-14 直接透過 PoE2 Trade 實測掛單驗證**！**所有改動完全能壓在你的預算之內**，而且防具與傳奇比預期便宜許多，唯一較貴的是 `340+ pDPS` 高階匕首（3–4D）。
 
-### 1. 關鍵傳奇與通貨即時均價
-| 物品名稱 | 即時均價（Chaos） | 換算 Exalted / Divine | 購買建議 |
-| :--- | :---: | :---: | :--- |
-| **`Icefang Orbit`**（冰牙軌道） | **2.6 C** | ~15 EX | **立刻買**：進圖過渡神戒（冰緩控場＋物傷＋30% 中毒幅度） |
-| **`Atsak's Sight`**（暴擊必毒頭） | **1.5 C** | ~8 EX | **順手囤**：極便宜，找高暴率卷數，配項鍊進 T15 必暴必毒 |
-| **`Hinekora's Sight`**（攻擊必暴鍊） | **3.0 C** | ~17 EX | **順手囤**：T15 必暴核心（確認需求等級，夠等即換上） |
-| **`Decree of Acuity`**（神性仲裁頭，普通底） | **1.0 C** | ~5.3 EX | 選配過渡頭（已買雙傳奇可略過） |
-| **`Greater Jeweller's Orb`**（5 連打洞石） | **1.6 C** | ~9 EX | **立刻買 2 顆**：直接把 `Viper's Bite` 與 `Viper Strike` 開 5 連 |
-| **`Perfect Jeweller's Orb`**（6 連打洞石） | **30 C** | **1.4 D** | 先留預算，等穩刷 T13–T15 再考慮開 6 連 |
-| **`Blacksmith's Whetstone`**（磨刀石） | **1 C / 5.8 顆** | 1 EX / 顆 | 買 20 顆（~3.5C）把副手 `Doom Edge` 打滿 20% 品質 |
+### 1. PoE2 Trade 即時掛單實測彙整（含直達搜尋連結）
+| 部位／物品 | 實測掛單起跳價 | 代表性實測物件 | PoE2 Trade 直達連結 |
+| :--- | :---: | :--- | :--- |
+| **主手匕首（`pDPS ≥ 280`）** | **25–28 C**（~1.2D） | *Rift Scalpel*（282.6 pDPS、6.45% 物理吸魔，28C） | [搜尋 280+ pDPS 匕首](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3XMSwqAMAwE0LtkLSKuxMtI1FgCtY1tVER6dz-rujCbycDwToiKukZoT_Ci7B20gBuyxd4SpAImtkrhHegh1GU9ewdUMj4cH2cnFO_KEY2hACndGi0ry0xOfxwZ5c2Zb6BuqvTcBZsCoYqlAAAA) |
+| **主手匕首（`pDPS ≥ 340`）** | **3–4 D**（66–88C） | *Rune Edge*（347.8 pDPS、20% 攻速、吸血，3D） | [搜尋 340+ pDPS 匕首](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3XMSwqAMAwE0LtkLSLoystI1FgCtY1tVER6dz-rujCbycDwToiKukZoT_Ci7B20gBuyxd4SpAImtkrhHegh1GU9ewdUMj4cH2cnFO_KEY2hACndGi0ry0xOfxwZ5c2Zb6BuqvTcBXFoq4GlAAAA) |
+| **主手匕首（`pDPS ≥ 320` + 吸魔）** | **3–4 D**（66–88C） | *Honour Impaler*（322.9 pDPS、8.16% 吸魔、23% 攻速，3D） | [搜尋 320+ pDPS 吸魔匕首](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOTQ6CQAyF79I1IUQTFK5iCKlMnTQZZioUlZC5uwNscGE3_fn6Xt4Co6JOI9QLBFEOHmrAF7LDuyOI2cYTvi2gs9BKvYEMHuyUhh2wSWf6iOOONV8FbVlWRVldqwvEJjaH992mPeyHsUMlG4b5J82bUILPDVpLA8SYMtFzYunJ6x8fMbL1npPB-VTEtb7lqGgk6wAAAA) |
+| **`+2 近戰` + 60血 + 15%偏斜手套** | **1–2 C** | *Chimeric Touch*（244 閃避、+120 血、+2 近戰、22% 偏斜，2C）；*Brimstone Palm*（+115 血、+2 近戰、16% 偏斜、6.73% 吸魔，1C） | [搜尋 +2 近戰偏斜手套](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WQ2w6DIAxA_6XPxohu8_IrizFMqyFBIVjMjOHfB3PJNPJS6OGUlg1m4mRnqDZQmoSaoAK-cCH5SyK46Ms9fm5Aq8ZApw4i6IUkNDsQnU_jW0vRCoqD0JSsyG9l6i8uXFoM5Ufha6fORT9Bz2g7Fe-hIUVcNlL0eHEeyV86v5IlWZblrCjYRWJ352pXHxrdB2gO58O25YSDMuv5H8yorIkHqRacwYX1AQ972UcwAQAA) |
+| **1400+ 純閃避 + 15%偏斜胸甲** | **1 C** | *Dread Ward*（1,648 閃避、22% 偏斜，1C）；*Brood Salvation*（1,408 閃避、+113 血、23% 偏斜，1C） | [搜尋高閃避偏斜胸甲](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOwQ6CMAyG36VnQiDTSHgVQ8iAqk0Gm6MjEtJ3d5ODeLCntl_37d9gZs1hhnoD65jsBDXoRZPRnUGQ7MMjvm7Aq8NEpwEyuJFh9DugIa7x5Qz1xHl60KpCKXUpq6qMt4s2AdMPI0V9eRZppDkodnV7mA9trxnv1q-_Cf1og8_7B84MIjEmPgO5ESf-o8HlG-BUFJLqDRgWkS_9AAAA) |
+| **30% 跑速 + 70血 + 50%元素抗鞋** | **1–2 C** | *Dread League*（30% 跑速、+89 血、57% 雙抗，1C）；*Carrion League*（30% 跑速、+136 血、58% 雙抗，1C） | [搜尋 30% 跑速血抗鞋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4VQXQuDMAz8L3kWGYwx8K8MKdXGEahNaVNBpP99rb44HCwv-TjujssGUbSkCN0G7IXYQQd60WT1YBFys-MFfm0gq8eKOgMNTGQFwwGQKWcfMRluj6bIjQF1RKNmXnBGJyp6xMpctE1Y_WYqZvdbzs1PCWHRVlma8EJ6_iGh3S3LFDBSSeDGq8ijiPS5P0U5IqrTfhpHLfjmsH5_KsycQjswlx_lWh8QYqFRUQEAAA) |
+| **70血 + 70%元素抗 + 15%混抗戒** | **~5–20 C** | *Vortex Grasp*（+139 血、+9% 全抗、+30% 電抗、+19% 混抗，30 EX ≈ 5C）；*Dusk Coil*（+100 血、火電混抗，20C） | [搜尋高血三抗混抗戒](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5VQQQqDQAz8S85S2kMp-JUikq7RBuKubKIgsn_vbr3Yi9BcMskkMyQbqKHNCvUGYTIOHmrABVnwJQSp-vKZfm5g60SF9R1U0LMYxZ3gLrcnpbkLlz21FgylFe4pzy4oMxWHkbP845pSdbJEQiP5giIpZ3vv_hdxbwx6JnC7p9Sk5nDIfmB7qA_QodEQ4vr7J-dINXcvkf0AqcQHKovkblEBAAA) |
+| **副手 `Snare Trap`（`pDPS ≥ 300`）** | **5 C** | *Oblivion Implement*（367.2 pDPS、8.49% 吸血，5C） | [搜尋 300+ pDPS 陷阱](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MOwqAQAxEryJTWyzYeQ3tJWKEwH7iGgUR765utdO84cHMjd3Ijh39jaQmKaIHnSSeZs94Wtil_LkhUuZmzKRosYo3zmXE2yEaONpUyarqooVBvufOuefPC95t5uh2AAAA) |
+| **`Icefang Orbit`**（冰牙軌道） | **1–2 Alch** | 幾乎免費（點金石即買） | [搜尋 Icefang Orbit](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYp5JqemJealK_gXJWWWKNUCAJsrP3I4AAAA) |
+| **`Atsak's Sight`**（暴擊必毒頭） | **1 Alch – 1 Chance** | 40% 滿暴率只要 1 點金 | [搜尋 Atsak's Sight](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYo5lhQnZqsXKwRnpmeUKNUCAFxqrBY4AAAA) |
+| **`Hinekora's Sight`**（攻擊必暴鍊） | **1–3 C** | 3C 大量現貨 | [搜尋 Hinekora's Sight](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYp5ZOalZucXJaoXKwRnpmeUKNUCADOsl_Q7AAAA) |
+| **通貨補充（5 連＋打品質）** | **~6.7 C** | `Greater Jeweller's Orb` × 2（3.2C）+ 磨刀石 × 20（3.5C） | poe.ninja 即時匯率 |
 
-### 2. 分批採購預算表（預計總花費 ~50–65C，剩餘 ~2D 備用）
-| 優先級 | 採購部位 | 建議預算 | 市集精準篩選條件（PoE2 Trade） |
-| :---: | :--- | :---: | :--- |
-| **P0** | **主手純物理匕首**（換 `Winter's Bite`） | **10–20 C** | `Category: Dagger`、`Physical DPS ≥ 330`（一步到位用到 T15）；優先找攻速／暴率／**物理吸魔（Mana Leech）**，基底首選 `Cinquedea`、`Phantom Kris`、`Ritual Dagger` |
-| **P0** | **副手打滿品質＋開 5 連** | **~7 C** | 20 顆磨刀石打滿 `Doom Edge` 品質 + 2 顆 `Greater Jeweller's Orb` |
-| **P1** | **核心傳奇打包** | **~7.1 C** | `Icefang Orbit`（2.6C）+ 預囤 `Atsak's Sight`（1.5C）+ `Hinekora's Sight`（3.0C） |
-| **P1** | **右手血抗稀有戒**（換 `Behemoth Whorl`） | **5–10 C** | `Category: Ring`、`Maximum Life ≥ 80`、`Total Elemental Res ≥ 70%`、`Chaos Res ≥ 15%`（有物理點傷更好） |
-| **P1** | **近戰等級手套**（換 `Rift Caress`） | **5–10 C** | `Category: Gloves`、`+2 to Level of all Melee Skills`、`Maximum Life ≥ 70`、優先帶「閃避轉偏斜（Deflection）」或補抗 |
-| **P1** | **副手陷阱（WS2）** | **2–5 C** | `Base: Snare Trap`、`Physical DPS ≥ 300` |
-| **P2** | **T15 閃避偏斜胸甲**（可稍後升級） | **10–15 C** | 純閃避基底（`Hardleather Coat` / `Belted Coat`）、`Evasion ≥ 1,500+`、`% of Evasion as Deflection Rating ≥ 18%`、有 `+Spirit` 或抗性更佳 |
-| **P2** | **30% 跑速鞋**（選配） | **3–5 C** | `Movement Speed ≥ 30%`、`Maximum Life ≥ 70`、補抗性 |
-| **預留** | **珠寶／塗油／6 連緩衝金** | **剩 ~40–55 C（~2D）** | 之後買 2 顆翠綠珠寶（閃避＋暴傷＋攻速）、項鍊塗油 `Enduring Deflection`、視需求補 `Perfect Jeweller's Orb` |
+### 2. 兩套預算執行方案（均在 `1D + 80C + 20EX ≈ 105C` 內搞定）
+- **方案 A（最推薦・穩健省錢版，總花費 ~50–65C，剩餘 ~2D 備用）**：
+  - 買 **280–295 pDPS 匕首（25–28C）** + 全套防具／手套／胸甲／鞋子／戒指／副手陷阱／三大傳奇／5 連與磨刀石（合計 ~25–35C）。
+  - 剩下約 **40–55C（~2D）** 留著買 2 顆翠綠珠寶、項鍊塗油 `Enduring Deflection`，或等進 T15 再視需求買 6 連（`Perfect Jeweller's Orb` 1.4D）或換 350+ pDPS 武器。
+- **方案 B（武器一步到位版，總花費 ~90–100C，剛好壓在預算內）**：
+  - 直接砸 **3 Divine（~66C）** 買一把 **`340+ pDPS`（或 `320+ pDPS` 帶吸魔）畢業主手匕首** + 其餘全身防具／傳奇／戒指／陷阱／打洞石合計 ~25–34C。
 
 ---
 
 ## 六、進度更新紀錄（Changelog）
 
-- **2026-12-14（v1.1）**：依 poe.ninja Conquerors of Wraeclast 即時物價，新增 `1D + 80C + 20EX`（總計 ~105.4C / ~4.8D）採購預算分配表與 PoE2 Trade 精準篩選條件。
+- **2026-12-14（v1.2）**：透過本機 Chrome 實際連線 PoE2 Trade 驗證所有稀有與傳奇裝即時掛單價，修正高階匕首（340+ pDPS 為 3–4D，280+ pDPS 為 25–28C）與防具實測低價（1–2C），附上直達搜尋連結並提供兩套 105C 內方案。
+- **2026-12-14（v1.1）**：依 poe.ninja Conquerors of Wraeclast 即時物價，新增通貨匯率與初步採購預算表。
 - **2026-12-14（v1.0）**：初版角色健檢（Lv 68 Assassin），列出 P0–P2 調整清單與 T15 升級路線。
