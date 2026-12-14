@@ -17,7 +17,8 @@ Solved Exile is a web-native PoE2 build planner and optimizer with a built-in **
      - **`均衡`（Balanced）**: combined DPS + EHP weighting
    - Wait for `正在測量第 X 項，共 145 項` to complete for each candidate slot; extract the top-weighted mods and relative % gains.
    - Configure `搜尋選項` (League, 一口價 / Instant Buyout, 價格上限, 需求等級) and click **`搜尋交易`** (or pass the top weighted mods into the `poe2-trade` skill for batched live queries + direct URLs).
-   - Use **`檢查掛賣物品` / `貼上要比較的物品`** to paste any candidate item text from PoE2 Trade and verify exact `% DPS` and `% EHP` change before buying.
+   - Use **`檢查掛賣物品` / `貼上要比較的物品`** to paste any candidate item text from PoE2 Trade and read Solved Exile's exact **`% DPS`** and **`% EHP`** change (never hand-calculate formulas).
+   - Compute **`CP Score = Δ% (DPS / EHP / Balanced) ÷ Live Chaos Cost`** for each candidate slot and sort recommendations strictly from **highest CP value to lowest** so the user always buys the biggest gain per Chaos first.
 4. **Rank Passive Tree Respecs (`天賦樹 → 節點評分`):**
    - Switch to **`天賦樹`** and toggle **`節點評分`（Node Power）** to identify which unallocated notables give the highest DPS/EHP per point and which allocated points can be refunded first.
 5. **Clean Up:** Close the temporary Solved Exile tab (`close_page`) when finished unless the user wants to keep it open for manual browsing.

@@ -136,10 +136,28 @@
 - [搜尋高閃避＋偏斜＋血量＋雙抗胸甲（10–18C）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31QbQvCIBD-L_d5jA2JRn8lYth21YGbpucohv-9swUtovzi6ePz5gyBNccAuxmsY7Ij7EBPmow-GoRUPHGB9zPw3WFGxx4KOJFh9AtAvVzjzRnqiMtMaFWllNrWTVPL20mbiNlhIJGvNykVL5ILGHtbLlvLlrVpDZ3wi9RU_0locMAxTx4DSYSx-xbZiPMhHVbhl1Lt6rwaO814tv7--Td-sNGX3QUDQ5JQgNdILpv_kMHpXV1V0kPWAz6So813AQAA)
 - [搜尋 30% 跑速＋80血＋65%元素抗鞋（10C 起）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4VQXQuDMAz8L3mWMRgbw78ypEQbR6FtShsFkf73tfricLC85OO4Oy4rJEGZErQrcBDDHlrAGY3F3hLkZsML_FpBlkAV9RoaGI0VijtgdDmHRJPmy96U8UMkTKSV45kceVEpEFXmjHai6udMMbtdc25-SggLWmXNSCfS8w-J7GZZpkjJlAR-OIs87jl3uTtE2SOqw34YBxR6c1y-PxUdT_HSM5cf5VofXW82wlEBAAA)
 
+### 3. 依 CP 值（每花 1C 的 DPS / EHP 提升）由高到低採購排序
+
+> **底層原則**：所有傷害／EHP 試算委派給 **Solved Exile**，再依「**提升幅度 ÷ 即時市價（Chaos）**」從高到低排序，確保每一顆 Chaos 都花在刀口上，且全程維持 **火／冰／電 75% 滿抗＋EHP 持續上升**：
+
+| CP 排名 | 改動項目 | 實測成本（含打洞／符文） | 核心提升維度 | 排序理由（CP 值解析） |
+| :---: | :--- | :---: | :--- | :--- |
+| **#1** | **補拿 6 點章節漏掉天賦 ＋ 洗昇華（`Lethal Venom` + `Prospero's Blade`）＋ 切換 `Viper's Bite` / `Viper Strike`** | **0 C** | 傷害倍增＋機制啟動 | 零通貨成本直接白拿 6 等天賦＋20% 感電增傷＋打擊擴散，**無限 CP 值**。 |
+| **#2** | **左手戒換 `Icefang Orbit` ＋ 預囤 `Atsak's Sight`** | **~0.5 C**（1–2 點金） | 中毒必冰緩控場＋物理點傷＋30% 中毒幅度 | 幾乎免費就換掉被 `Brutality II` 歸零的元素點傷戒，安全感翻倍。 |
+| **#3** | **手套換 `+2 近戰`＋115 血＋16% 偏斜＋6.73% 吸魔（`Brimstone Palm` 同級）＋ 1 洞冰抗符文** | **~2.5 C** | 技能 +2 等＋+115 血＋16% 偏斜＋解決吸魔 | 花不到 3C 一次解決輸出、血量、偏斜、回魔四個痛點，**裝備 CP 王**。 |
+| **#4** | **副手 `Doom Edge` 打滿 20% 品質 ＋ 雙主力開 5 連** | **~6.7 C** | 副手 212→240+ DPS＋多一顆大倍率輔助寶石 | 零運氣成分、最穩定的純倍率放大。 |
+| **#5** | **胸甲換 1,375 閃避＋243 血＋雙抗＋24% 偏斜（`Chimeric Skin` 同級）＋ 2 洞火/冰符文** | **~17.5 C** | +90 血＋基礎閃避翻倍＋24% 偏斜＋三抗正成長 | 單件把 EHP 拉高一個檔次且不破壞原本胸甲的抗性結構，**生存 CP 王**。 |
+| **#6** | **主手 `Winter's Bite`（0 物傷）換 `280–295 pDPS` 純物理匕首** | **25–28 C** | 主手物理 DPS 從 `0 → 285+` | 雖然單價最高，但因為原本主手無物傷，**單件總傷害增幅全裝備第一**。 |
+| **#7** | **右手戒換高血三抗混抗戒（`Vortex Grasp` 同級）** | **5–15 C** | +122 血＋補滿火電 75%＋混抗 +19% | 補齊抗性最後缺口與渾沌抗，讓整體 EHP 面板正式達標。 |
+| **#8** | **鞋子換 30% 跑速＋112 血＋59% 冰抗＋17% 混抗（`Kraken Spark` 同級）＋ 1 洞火抗符文** | **~11.5 C** | +10% 跑速＋+112 血＋混抗推上 ~48% | 大幅改善刷圖手感並把冰抗壓滿 75%。 |
+| **#9** | **武器組 II 補 `367 pDPS Snare Trap` ＋ 預囤 `Hinekora's Sight`** | **~8 C** | 遠距誘捕保險＋T15 必暴門票 | 不影響主力循環，花 8C 買齊功能保險與 T15 畢業入場券。 |
+| **#10（暫緩）** | **`340+ pDPS` 頂級匕首（3–4D）或 6 連打洞石（1.4D）** | **30–88 C** | 邊際提升 ~20% DPS / 第 6 連 | 單價暴漲 2.5–3 倍、每 1C 效益遞減，留到穩刷 T13–T15 再換。 |
+
 ---
 
 ## 六、進度更新紀錄（Changelog）
 
+- **2026-12-14（v1.4）**：將「委派 Solved Exile 計算＋依 CP 值（提升幅度 ÷ Chaos 成本）由高到低排序」內化為總體指南與 Skill 底層設計，並新增 `SIgismund_OWO` 的 `#1 → #10` CP 值採購排序表。
 - **2026-12-14（v1.3）**：補完改動後「三抗 75% ＋ 渾沌抗 48% ＋ 1,840 血 ＋ 40% 偏斜」精算表（含裝備打洞＋4 顆高階符文配法），並實測補上帶血帶抗高閃避偏斜胸甲（10–15C）與高抗 30% 跑速鞋（10C）的 PoE2 Trade 連結。
 - **2026-12-14（v1.2）**：透過本機 Chrome 實際連線 PoE2 Trade 驗證所有稀有與傳奇裝即時掛單價，修正高階匕首（340+ pDPS 為 3–4D，280+ pDPS 為 25–28C）與防具實測低價（1–2C），附上直達搜尋連結並提供兩套 105C 內方案。
 - **2026-12-14（v1.1）**：依 poe.ninja Conquerors of Wraeclast 即時物價，新增通貨匯率與初步採購預算表。

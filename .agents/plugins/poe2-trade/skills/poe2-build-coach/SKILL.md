@@ -5,7 +5,14 @@ description: Turn any poe.ninja character URL into a stage-by-stage PoE2 build p
 
 # PoE2 Build Coach (poe.ninja + Solved Exile + PoE2 Trade)
 
-End-to-end pipeline that turns a reference `poe.ninja` character into a milestone build guide, ranks upgrades from highest to lowest DPS/EHP gain using Solved Exile, and verifies real buyout prices and resistance caps.
+End-to-end pipeline that turns a reference `poe.ninja` character into a milestone build guide, delegates all DPS/EHP math to Solved Exile, and ranks every recommended upgrade strictly by **CP Value (Gain per Chaos)** within budget.
+
+## Core Design Invariant: Oracle-Driven CP Ranking
+
+- **Delegate all damage & EHP math to Solved Exile.** Never hand-derive PoE2 damage or EHP formulas. Treat `app.solvedexile.com/poe2` as the authoritative Rust/PoB calculation oracle for exact `% DPS` and `% EHP` deltas.
+- **Rank every upgrade by CP Value (High → Low):**
+  $$\text{CP Score} = \frac{\text{Solved Exile } \Delta\% \text{ (DPS / EHP / Balanced)}}{\text{Live PoE2 Trade Cost in Chaos}}$$
+- **Hard Guardrails (must hold after each swap):** Fire / Cold / Lightning resistances stay `≥ 75%` (accounting for `Artificer's Orb` sockets + `Greater` `+18%` runes), Chaos resistance trends upward, and total EHP stays healthy.
 
 ## Inputs
 
@@ -30,11 +37,12 @@ Use `chrome-devtools` MCP on `https://app.solvedexile.com/poe2` following [`refe
 - Measure all 145 mod weights under `傷害` / `存活` / `均衡` to rank every gear slot (Main Hand, Offhand, Helm, Body, Gloves, Boots, Amulet, Rings, Belt) from **highest % DPS/EHP improvement to lowest**, and check **`天賦樹 → 節點評分`** for highest-value passive respecs.
 - **Done when:** you have an ordered upgrade priority list backed by Solved Exile's DPS/EHP delta and top weighted mods per slot.
 
-### 4. Price-Check & Verify 75% Res / EHP within Budget
-Invoke the sibling `poe2-trade` skill to verify live buyouts for the top-ranked slots on `pathofexile.com/trade2` (plus `poe.ninja` Economy for currency rates and uniques):
-- Build a per-slot Resistance & Life delta table (accounting for `Artificer's Orb` sockets and `Greater` resistance runes `+18%`).
-- Confirm the final recommended shopping list stays within the user's exact budget, keeps Fire/Cold/Lightning capped at 75%, raises Chaos resistance, and improves EHP.
-- **Done when:** every recommended purchase has a verified live price, direct PoE2 Trade search link, and passing Resistance/EHP math.
+### 4. Price-Check, Compute CP Score & Verify 75% Res / EHP
+Invoke the sibling `poe2-trade` skill to verify live buyouts for candidate slots on `pathofexile.com/trade2` (plus `poe.ninja` Economy for currency rates and uniques):
+- Paste top candidate listings back into Solved Exile (`交易 → 檢查掛賣物品 / 貼上要比較的物品`) to read exact `% DPS` and `% EHP` changes without guessing formulas.
+- Score each upgrade by **Gain per Chaos** (`Δ% ÷ Chaos Cost`), putting `0C` fixes (missing campaign points, respecs) at `#1`, then sorting strictly from highest CP value to lowest; defer low-CP marginal upgrades (e.g., 3–4D weapons or 6-link orbs) until budget allows.
+- Build a per-slot Resistance & Life delta table (including `Artificer's Orb` sockets and `Greater` resistance runes `+18%`) confirming 75% ele-res cap and healthy EHP within budget.
+- **Done when:** the output contains a CP-ranked shopping list (High → Low) with verified live prices, direct PoE2 Trade links, and passing Resistance/EHP math.
 
 ### 5. Persist & Sync
 Write/update the stage-by-stage guide and personalized upgrade roadmap (with Changelog) in the repository, then commit and push to the remote GitHub repo when configured.
