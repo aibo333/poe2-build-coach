@@ -75,6 +75,40 @@
 
 ---
 
-## 五、進度更新紀錄（Changelog）
+## 五、2026-12-14 物價調查與 `1D + 80C + 20EX` 採購預算方案
 
-- **2026-12-14**：初版角色健檢（Lv 68 Assassin），列出 P0–P2 調整清單與 T15 升級路線。
+> **匯率基準（poe.ninja Conquerors of Wraeclast 即時市價）**
+> - `1 Divine` ≈ **22 Chaos** ≈ **124 Exalted**
+> - `1 Chaos` ≈ **5.8 Exalted**
+> - **你的總購買力（`1D + 80C + 20EX`）**：約 **105.4 Chaos** ≈ **4.8 Divine** ≈ **608 Exalted**（非常充裕，完全夠直接跳級買到紅圖～T15 準畢業裝，還能留下一半預算！）
+
+### 1. 關鍵傳奇與通貨即時均價
+| 物品名稱 | 即時均價（Chaos） | 換算 Exalted / Divine | 購買建議 |
+| :--- | :---: | :---: | :--- |
+| **`Icefang Orbit`**（冰牙軌道） | **2.6 C** | ~15 EX | **立刻買**：進圖過渡神戒（冰緩控場＋物傷＋30% 中毒幅度） |
+| **`Atsak's Sight`**（暴擊必毒頭） | **1.5 C** | ~8 EX | **順手囤**：極便宜，找高暴率卷數，配項鍊進 T15 必暴必毒 |
+| **`Hinekora's Sight`**（攻擊必暴鍊） | **3.0 C** | ~17 EX | **順手囤**：T15 必暴核心（確認需求等級，夠等即換上） |
+| **`Decree of Acuity`**（神性仲裁頭，普通底） | **1.0 C** | ~5.3 EX | 選配過渡頭（已買雙傳奇可略過） |
+| **`Greater Jeweller's Orb`**（5 連打洞石） | **1.6 C** | ~9 EX | **立刻買 2 顆**：直接把 `Viper's Bite` 與 `Viper Strike` 開 5 連 |
+| **`Perfect Jeweller's Orb`**（6 連打洞石） | **30 C** | **1.4 D** | 先留預算，等穩刷 T13–T15 再考慮開 6 連 |
+| **`Blacksmith's Whetstone`**（磨刀石） | **1 C / 5.8 顆** | 1 EX / 顆 | 買 20 顆（~3.5C）把副手 `Doom Edge` 打滿 20% 品質 |
+
+### 2. 分批採購預算表（預計總花費 ~50–65C，剩餘 ~2D 備用）
+| 優先級 | 採購部位 | 建議預算 | 市集精準篩選條件（PoE2 Trade） |
+| :---: | :--- | :---: | :--- |
+| **P0** | **主手純物理匕首**（換 `Winter's Bite`） | **10–20 C** | `Category: Dagger`、`Physical DPS ≥ 330`（一步到位用到 T15）；優先找攻速／暴率／**物理吸魔（Mana Leech）**，基底首選 `Cinquedea`、`Phantom Kris`、`Ritual Dagger` |
+| **P0** | **副手打滿品質＋開 5 連** | **~7 C** | 20 顆磨刀石打滿 `Doom Edge` 品質 + 2 顆 `Greater Jeweller's Orb` |
+| **P1** | **核心傳奇打包** | **~7.1 C** | `Icefang Orbit`（2.6C）+ 預囤 `Atsak's Sight`（1.5C）+ `Hinekora's Sight`（3.0C） |
+| **P1** | **右手血抗稀有戒**（換 `Behemoth Whorl`） | **5–10 C** | `Category: Ring`、`Maximum Life ≥ 80`、`Total Elemental Res ≥ 70%`、`Chaos Res ≥ 15%`（有物理點傷更好） |
+| **P1** | **近戰等級手套**（換 `Rift Caress`） | **5–10 C** | `Category: Gloves`、`+2 to Level of all Melee Skills`、`Maximum Life ≥ 70`、優先帶「閃避轉偏斜（Deflection）」或補抗 |
+| **P1** | **副手陷阱（WS2）** | **2–5 C** | `Base: Snare Trap`、`Physical DPS ≥ 300` |
+| **P2** | **T15 閃避偏斜胸甲**（可稍後升級） | **10–15 C** | 純閃避基底（`Hardleather Coat` / `Belted Coat`）、`Evasion ≥ 1,500+`、`% of Evasion as Deflection Rating ≥ 18%`、有 `+Spirit` 或抗性更佳 |
+| **P2** | **30% 跑速鞋**（選配） | **3–5 C** | `Movement Speed ≥ 30%`、`Maximum Life ≥ 70`、補抗性 |
+| **預留** | **珠寶／塗油／6 連緩衝金** | **剩 ~40–55 C（~2D）** | 之後買 2 顆翠綠珠寶（閃避＋暴傷＋攻速）、項鍊塗油 `Enduring Deflection`、視需求補 `Perfect Jeweller's Orb` |
+
+---
+
+## 六、進度更新紀錄（Changelog）
+
+- **2026-12-14（v1.1）**：依 poe.ninja Conquerors of Wraeclast 即時物價，新增 `1D + 80C + 20EX`（總計 ~105.4C / ~4.8D）採購預算分配表與 PoE2 Trade 精準篩選條件。
+- **2026-12-14（v1.0）**：初版角色健檢（Lv 68 Assassin），列出 P0–P2 調整清單與 T15 升級路線。
