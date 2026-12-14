@@ -1,0 +1,11 @@
+{
+  "name": "poe2-trade",
+  "displayName": "PoE2 Trade Price Checker",
+  "version": "1.0.0",
+  "description": "Query live Path of Exile 2 Trade listings, verify rare/unique item prices, and generate direct trade search links via the user's logged-in Chrome tab using chrome-devtools-mcp.",
+  "suggestedPrompts": [
+    "Check live PoE2 Trade prices for a 280+ pDPS dagger and +2 Melee gloves",
+    "Price-check resistance-capped upgrades within my current Chaos/Divine budget",
+    "Verify Greater Rune and Artificer's Orb prices on PoE2 Trade"
+  ]
+}

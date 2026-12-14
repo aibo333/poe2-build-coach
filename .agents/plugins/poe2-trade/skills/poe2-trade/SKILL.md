@@ -1,0 +1,32 @@
+---
+name: poe2-trade
+description: Query live Path of Exile 2 Trade listings, check rare/unique/rune prices, and generate direct PoE2 Trade URLs via chrome-devtools MCP inside the user's logged-in Chrome tab. Use when price-checking PoE2 gear, planning upgrade budgets, or verifying live buyouts.
+---
+
+# PoE2 Trade Live Price-Checking
+
+Query `pathofexile.com/api/trade2` same-origin inside the user's already-logged-in Chrome tab via `chrome-devtools` MCP (`--autoConnect`). This preserves the user's session without stealing window focus or triggering Cloudflare challenges.
+
+## Workflow
+
+1. **Locate the PoE2 Trade tab.** Call `list_pages` on the `chrome-devtools` MCP server and find a tab whose URL starts with `https://www.pathofexile.com/trade2/`.
+   - If no PoE2 Trade tab is open, ask the user to open and log in to `https://www.pathofexile.com/trade2/search/poe2/<League>` in Chrome (never bypass login or Cloudflare challenges).
+   - **Done when:** you have the target `pageId` and exact URL-encoded `<League>` segment (e.g., `Conquerors%20of%20Wraeclast`).
+
+2. **Resolve exact stat & category IDs.** Consult [`references/stat_ids.md`](references/stat_ids.md) for common IDs. For any unlisted mod or category, query `/api/trade2/data/stats` or `/api/trade2/data/filters` via `evaluate_script` (`waitForStableDom: false`) on `pageId`.
+   - **Done when:** every filter in your planned queries uses an exact verified `stat` or `category` ID.
+
+3. **Run batched searches with polite rate-limit spacing.** Use the reusable helper in [`references/query_template.js`](references/query_template.js) inside `evaluate_script` (`waitForStableDom: false`) to:
+   - `POST /api/trade2/search/poe2/<League>` with `status: { option: "available" }` and `sort: { price: "asc" }`.
+   - Wait `600ms`, then `GET /api/trade2/fetch/<first-5-ids>?query=<searchId>&realm=poe2`.
+   - Wait `1200ms–1300ms` between consecutive searches to respect PoE2 Trade rate limits.
+   - Keep batches to 4–7 searches per `evaluate_script` call.
+   - **Done when:** every requested item returns its live lowest buyout prices, key rolls, and direct `https://www.pathofexile.com/trade2/search/poe2/<League>/<searchId>` link.
+
+4. **Verify EHP & resistance math (when planning upgrades).** Before recommending gear swaps, diff every replaced slot's Life, Fire/Cold/Lightning/Chaos resistances, and available Rune sockets (`Greater` resistance rune = `+18%`, `Artificer's Orb` adds sockets) against the character's current panel so the final setup remains 75% ele-res capped with healthy EHP.
+
+## API Gotchas (Verified Live)
+
+- **`explicitMods` / `implicitMods` are objects in PoE2 Trade API**, not plain strings. Extract text via `typeof m === 'string' ? m : (m?.description || '')` and strip `[Tag|Label]` markup before displaying.
+- **Instant buyout + online filter:** Use `status: { option: "available" }` so results reflect realistic purchasable listings.
+- **Currency & Runes:** PoE2 Trade single-item buyouts for runes/orbs often start at `1 chance`–`1 chaos`; cross-check bulk rates on `poe.ninja` Economy (in-game Currency Exchange is usually cheaper and faster for consumables like `Artificer's Orb` and `Whetstone`).

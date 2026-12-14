@@ -10,5 +10,10 @@
   - T1–T6 / T7–T12 / T13–T15 分階段天賦、裝備、技能寶石、戰鬥手法與採購清單
 - [SIgismund_OWO 角色健檢與專屬調整建議](./SIgismund_OWO_advice.md)
   - 當前角色面板、裝備、昇華與天賦診斷
-  - P0 → P2 優先修改清單與後續成長里程碑
+  - P0 → P2 優先修改清單、PoE2 Trade 實測物價、三抗 75%＋EHP 精算表與直達搜尋連結
   - 歷次進度更新紀錄（Changelog）
+- [PoE2 Trade 查價工具封裝（Skill + MCP Plugin）](./.agents/plugins/poe2-trade/README.md)
+  - `plugin.json` + `mcp_config.json`（透過 `chrome-devtools-mcp --autoConnect` 連線本機已登入 Chrome）
+  - `skills/poe2-trade/SKILL.md`（同源查價流程、Rate Limit 節奏、EHP／抗性驗算規範）
+  - `skills/poe2-trade/references/stat_ids.md`（已驗證的 PoE2 Trade 詞綴與分類 ID）
+  - `skills/poe2-trade/references/query_template.js`（可重用的批次查價與連結產生腳本）
