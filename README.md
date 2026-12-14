@@ -12,8 +12,9 @@
   - 當前角色面板、裝備、昇華與天賦診斷
   - P0 → P2 優先修改清單、PoE2 Trade 實測物價、三抗 75%＋EHP 精算表與直達搜尋連結
   - 歷次進度更新紀錄（Changelog）
-- [PoE2 Trade 查價工具封裝（Skill + MCP Plugin）](./.agents/plugins/poe2-trade/README.md)
+- [PoE2 Build Coach & Trade 封裝（Skill + MCP Plugin）](./.agents/plugins/poe2-trade/README.md)
   - `plugin.json` + `mcp_config.json`（透過 `chrome-devtools-mcp --autoConnect` 連線本機已登入 Chrome）
-  - `skills/poe2-trade/SKILL.md`（同源查價流程、Rate Limit 節奏、EHP／抗性驗算規範）
-  - `skills/poe2-trade/references/stat_ids.md`（已驗證的 PoE2 Trade 詞綴與分類 ID）
-  - `skills/poe2-trade/references/query_template.js`（可重用的批次查價與連結產生腳本）
+  - `skills/poe2-build-coach/SKILL.md`（指定 `poe.ninja` 快照產出階段性 Build Planner → 健檢角色 → 串接 **Solved Exile** 排出提升由高到低的裝備／天賦改動順序）
+  - `skills/poe2-build-coach/references/solvedexile_workflow.md`（Solved Exile 匯入、145 項詞綴測量、交易加權搜尋與節點評分操作流程）
+  - `skills/poe2-trade/SKILL.md`（PoE2 Trade 同源查價流程、Rate Limit 節奏、EHP／三抗 75% 驗算規範）
+  - `skills/poe2-trade/references/stat_ids.md` & `query_template.js`（已驗證詞綴 ID 與可重用批次查價腳本）
