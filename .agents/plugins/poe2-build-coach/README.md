@@ -19,4 +19,4 @@
    - **macOS `nvm` 使用者注意**：若 GUI 應用程式抓不到 `nvm` 路徑，請將全域 `~/.gemini/config/mcp_config.json` 中的 `command` 改為 `which npx` 的絕對路徑，並在 `env.PATH` 補上 Node bin 目錄。
    - 若本機已全域安裝 `chrome-devtools` MCP，直接沿用即可（避免重複開啟兩個相同的 server）。
 3. **全域安裝（選用）**：
-   - 本目錄位於 `.agents/plugins/poe2-trade/`，在目前工作區會自動探索。若想跨專案使用，可將此資料夾複製到 `~/.gemini/config/plugins/poe2-trade`。
+   - 本目錄位於 `.agents/plugins/poe2-build-coach/`，在目前工作區會自動探索。若想跨專案使用，可將此資料夾複製到 `~/.gemini/config/plugins/poe2-build-coach`。

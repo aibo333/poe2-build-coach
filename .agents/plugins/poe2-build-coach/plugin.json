@@ -1,6 +1,6 @@
 {
-  "name": "poe2-trade",
-  "displayName": "PoE2 Build Coach & Trade Checker",
+  "name": "poe2-build-coach",
+  "displayName": "PoE2 Build Coach",
   "version": "1.1.0",
   "description": "Generate stage-by-stage PoE2 build planners from poe.ninja Time Machine snapshots, rank gear/tree upgrades via Solved Exile, and verify live PoE2 Trade prices with 75% res & EHP math using chrome-devtools-mcp.",
   "suggestedPrompts": [

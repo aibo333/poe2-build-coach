@@ -45,4 +45,7 @@ Invoke the sibling `poe2-trade` skill to verify live buyouts for candidate slots
 - **Done when:** the output contains a CP-ranked shopping list (High → Low) with verified live prices, direct PoE2 Trade links, and passing Resistance/EHP math.
 
 ### 5. Persist & Sync
-Write/update the stage-by-stage guide and personalized upgrade roadmap (with Changelog) in the repository, then commit and push to the remote GitHub repo when configured.
+Save each coaching run into its own folder under `runs/<YYYY-MM>-<league>-<build>/`:
+- `guide.md` — stage-by-stage build planner derived from the reference `poe.ninja` snapshots.
+- `<character>.md` — personalized character audit, CP-ranked upgrade list, 75% resistance & EHP delta table, direct PoE2 Trade links, and Changelog.
+Update the `Runs` index table in root `README.md`, then commit and push to the remote GitHub repo.

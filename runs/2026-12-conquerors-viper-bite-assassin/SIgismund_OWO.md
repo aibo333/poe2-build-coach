@@ -2,7 +2,7 @@
 
 > **健檢時間**：2026-12-14  
 > **角色連結**：[SIgismund_OWO（fredakashimon#5716）](https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/SIgismund_OWO)  
-> **對照基準**：[毒蛇噬咬（Viper's Bite）毒刺客總體指南](./poe2_viper_bite_assassin_guide.md)（`hour-12` Lv 75 剛進輿圖基準）
+> **對照基準**：[毒蛇噬咬（Viper's Bite）毒刺客總體指南](./guide.md)（`hour-12` Lv 75 剛進輿圖基準）
 
 ---
 
