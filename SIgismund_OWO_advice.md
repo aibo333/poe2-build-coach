@@ -98,17 +98,41 @@
 | **`Hinekora's Sight`**（攻擊必暴鍊） | **1–3 C** | 3C 大量現貨 | [搜尋 Hinekora's Sight](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYp5ZOalZucXJaoXKwRnpmeUKNUCADOsl_Q7AAAA) |
 | **通貨補充（5 連＋打品質）** | **~6.7 C** | `Greater Jeweller's Orb` × 2（3.2C）+ 磨刀石 × 20（3.5C） | poe.ninja 即時匯率 |
 
-### 2. 兩套預算執行方案（均在 `1D + 80C + 20EX ≈ 105C` 內搞定）
-- **方案 A（最推薦・穩健省錢版，總花費 ~50–65C，剩餘 ~2D 備用）**：
-  - 買 **280–295 pDPS 匕首（25–28C）** + 全套防具／手套／胸甲／鞋子／戒指／副手陷阱／三大傳奇／5 連與磨刀石（合計 ~25–35C）。
-  - 剩下約 **40–55C（~2D）** 留著買 2 顆翠綠珠寶、項鍊塗油 `Enduring Deflection`，或等進 T15 再視需求買 6 連（`Perfect Jeweller's Orb` 1.4D）或換 350+ pDPS 武器。
-- **方案 B（武器一步到位版，總花費 ~90–100C，剛好壓在預算內）**：
-  - 直接砸 **3 Divine（~66C）** 買一把 **`340+ pDPS`（或 `320+ pDPS` 帶吸魔）畢業主手匕首** + 其餘全身防具／傳奇／戒指／陷阱／打洞石合計 ~25–34C。
+### 2. 改動後「三抗 75% ＋ 健康 EHP」精算驗證（含打洞與高階符文分配）
+
+> **⚠️ 換裝防雷提醒**：你目前的舊胸甲 `Loath Sanctuary` 扛了 **`+42% 火 / +13% 冰 / +34% 電 / +153 血`**，絕對不能換成 1C 無抗無血的純閃避衣，否則火電抗會直接崩到 25–35%！改買 **10–15C 帶血帶雙抗的高閃避偏斜胸甲**（下方實測已驗證），就能同時拉高 EHP 又穩住三抗。
+
+#### 實測達標裝備組合（搭配 4 顆高階抗性符文 `+18%`，總花費約 **69–89 C**，預算 105C 內輕鬆搞定）
+- **保留部位**：頭盔 `Onslaught Keep`（+120 血、25% 火 / 18% 冰 / 31% 電）、項鍊 `Onslaught Rosary`（+35 血、20% 火 / 30% 電，等 Lv 78 換 `Hinekora's Sight` 再補抗）、腰帶 `Vengeance Trap`（+127 血、11% 冰 / 12% 混）。
+- **替換部位＋打洞符文精算**：
+
+| 部位 | 替換內容（實測物件／價位） | 建議打洞符文（Greater Rune） | 火抗變化 | 冰抗變化 | 電抗變化 | 混抗變化 | 生命變化 |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **原本面板** | `SIgismund_OWO`（Lv 68） | — | **67%** | **70%** | **69%** | **12%** | **1,400** |
+| **胸甲** | 換 `Chimeric Skin`（15C：1,375 閃避、+243 血、27% 火、38% 電、24% 偏斜） | 2 洞：`+18% 火` ＋ `+18% 冰` | `+3%` | `+5%` | `+4%` | `0%` | **`+90`** |
+| **手套** | 換 `Brimstone Palm`（1C：+115 血、+2 近戰、16% 偏斜、6.73% 吸魔） | 1 洞：`+18% 冰` | `0%` | `0%` | `0%` | `0%` | **`+115`** |
+| **鞋子** | 換 `Kraken Spark`（10C：30% 跑速、+112 血、59% 冰、17% 混） | 1 洞：`+18% 火` | `-8%` | `+25%` | `0%` | **`+17%`** | **`+112`** |
+| **左手戒** | 換 `Icefang Orbit`（1–2 Alch） | — | `0%` | `0%` | `-20%` | `0%` | `0` |
+| **右手戒** | 換 `Vortex Grasp` 同級（~5–15C：Ruby 底 +25% 火、+139 血、+9% 全抗、+30% 電、+19% 混） | — | `+20%` | `-27%` | `+25%` | **`+19%`** | **`+122`** |
+| **改動後總計** | **全身到位（含主手 280+ pDPS 匕首 25–28C、副手陷阱 5C、打洞/符文/5連/磨刀石 ~10C）** | **共 4 顆高階符文** | **82%（滿 75%）** | **73%→75%*** | **78%（滿 75%）** | **48%** | **~1,839** |
+
+*\*冰抗只差 2%，任選戒指多 2% 冰抗（或選 10C `Dire Cloak` 胸甲自帶 22% 冰抗）即 100% 穩滿 **75% / 75% / 75%**。*
+
+#### 改動後 EHP 與生存健康度預估
+- **血量**：`1,400` → **`~1,840`**（直接跳升 **+440 血**，追平惡魔貓 Lv 94 T15 畢業血線）。
+- **閃避與偏斜**：胸甲基礎閃避 `597 → 1,375`，搭配天賦總閃避將從 `1,252` 拉升至 **`~3,500–4,500+`**，且額外獲得 **40% 閃避轉偏斜（胸甲 24% + 手套 16%）**。
+- **抗性健康度**：**火 75% / 冰 75% / 電 75% / 渾沌 ~48%**（渾沌抗從 12% 暴衝到接近 50%，搭配 `Amethyst Charm` 更穩）。
+- **預估 EHP**：從 `3.5k` 躍升至 **`~6.5k–8.0k+`**（搭配後續 8 點昇華 `Elusive Shade` + `Cloak of Darkness` 420 守護，紅圖生存極度健康）。
+
+#### 達標實測新增連結（帶血帶抗胸甲與高抗鞋）
+- [搜尋高閃避＋偏斜＋血量＋雙抗胸甲（10–18C）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31QbQvCIBD-L_d5jA2JRn8lYth21YGbpucohv-9swUtovzi6ePz5gyBNccAuxmsY7Ij7EBPmow-GoRUPHGB9zPw3WFGxx4KOJFh9AtAvVzjzRnqiMtMaFWllNrWTVPL20mbiNlhIJGvNykVL5ILGHtbLlvLlrVpDZ3wi9RU_0locMAxTx4DSYSx-xbZiPMhHVbhl1Lt6rwaO814tv7--Td-sNGX3QUDQ5JQgNdILpv_kMHpXV1V0kPWAz6So813AQAA)
+- [搜尋 30% 跑速＋80血＋65%元素抗鞋（10C 起）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4VQXQuDMAz8L3mWMRgbw78ypEQbR6FtShsFkf73tfricLC85OO4Oy4rJEGZErQrcBDDHlrAGY3F3hLkZsML_FpBlkAV9RoaGI0VijtgdDmHRJPmy96U8UMkTKSV45kceVEpEFXmjHai6udMMbtdc25-SggLWmXNSCfS8w-J7GZZpkjJlAR-OIs87jl3uTtE2SOqw34YBxR6c1y-PxUdT_HSM5cf5VofXW82wlEBAAA)
 
 ---
 
 ## 六、進度更新紀錄（Changelog）
 
+- **2026-12-14（v1.3）**：補完改動後「三抗 75% ＋ 渾沌抗 48% ＋ 1,840 血 ＋ 40% 偏斜」精算表（含裝備打洞＋4 顆高階符文配法），並實測補上帶血帶抗高閃避偏斜胸甲（10–15C）與高抗 30% 跑速鞋（10C）的 PoE2 Trade 連結。
 - **2026-12-14（v1.2）**：透過本機 Chrome 實際連線 PoE2 Trade 驗證所有稀有與傳奇裝即時掛單價，修正高階匕首（340+ pDPS 為 3–4D，280+ pDPS 為 25–28C）與防具實測低價（1–2C），附上直達搜尋連結並提供兩套 105C 內方案。
 - **2026-12-14（v1.1）**：依 poe.ninja Conquerors of Wraeclast 即時物價，新增通貨匯率與初步採購預算表。
 - **2026-12-14（v1.0）**：初版角色健檢（Lv 68 Assassin），列出 P0–P2 調整清單與 T15 升級路線。
