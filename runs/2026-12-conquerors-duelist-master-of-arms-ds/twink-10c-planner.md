@@ -1,0 +1,134 @@
+# PoE 2 1.0 決鬥者（Duelist）萬兵之主（Master at Arms）10 混沌石（Chaos Orb）加速拓荒 Build Planner（DS 延伸版）
+
+> **延伸基準**：本文件以 [DS 低欸死萬兵之主兩鍵過劇情指南](./guide.md) 與原作者 [DS Google Sheet（POE2 1.0正式版決鬥開）](https://docs.google.com/spreadsheets/d/1ew9VE9QtWm98roFO7nry2d7YUWcsZ2pNegFd0NbIut8/htmlview?gid=1528414390#gid=2080701970) 為核心架構，結合 `poe.ninja` 2026-12-14 匯率基準（`1 神聖石（Divine Orb） ≈ 22 混沌石（Chaos Orb） ≈ 124 崇高石（Exalted Orb）`、`1 混沌石（Chaos Orb） ≈ 5.8 崇高石（Exalted Orb）`）、`poe2db.tw/tw/` 官方繁中譯名，以及 **PoE2 Trade（`Conquerors of Wraeclast`）即時掛單實價**，規劃一套 **總成本嚴格 ≤ 10 混沌石（Chaos Orb）** 的 Lv 1 → Lv 65 完整拓荒裝備、分階段天賦盤與技能串法。
+
+---
+
+## 一、10 混沌石（Chaos Orb）加速裝備採購清單（Strictly ≤ 10C）
+
+> **實測結論**：目前開季第 2 天，多數拓荒傳奇與 4–5 連打洞通貨在 PoE2 Trade 的即時最低直購價已降至 **`1 點金石（Orb of Alchemy）`～`3 機會石（Orb of Chance）`**。整套裝備＋打洞通貨實測總花費約 **`8 點金石（Orb of Alchemy）` ＋ `10–11 機會石（Orb of Chance）`（折合約 `5–7 混沌石（Chaos Orb）`）**，**嚴格壓在 10 混沌石（Chaos Orb）上限內**，並加入 **賓登之角（Horns of Brynden）** 讓 Lv 1 起步就能常駐滿層 **盛怒（Rage）**。
+
+### 1. 雙手劍接力表（Lv 5 → Lv 65）
+| 裝備部位 | 等級區間 | 武器名稱（繁中／英文） | 基底（繁中／英文） | 即時最低直購價 | 核心作用與接棒節奏 | PoE2 Trade 直達搜尋 |
+| :--- | :---: | :--- | :--- | :---: | :--- | :---: |
+| **雙手武器（前期）** | **Lv 5–26** | **寒光劍（Shiversting）** | 半手劍（Bastard Sword） | **1 點金石（Orb of Alchemy）** | `pDPS ~48`＋大量冰冷點傷＋`9.8%` 物傷偷魔＋無法被冰凍，5 等進村直接起飛 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYoFZ2SWpRYVl2TmpSvVAgBkM-NpNgAAAA) |
+| **雙手武器（中期）** | **Lv 27–44** | **長卷（Hiltless）** *或* **匯流之刃（Edge of Confluence）** | 弧形彎刀（Arced Blade） | **1 點金石（Orb of Alchemy）** | **長卷（Hiltless）** 最高 `pDPS ~161`＋額外物傷；若不想承受攻擊自損 8% 生命失血，改買同價 **匯流之刃（Edge of Confluence）**（`pDPS ~156`） | [長卷](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYp5ZOaU5KQWFyvVAgA0Omi8MwAAAA) / [匯流之刃](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYq5pqSnKuSnKTjn56XllKbmJQMlAUDukoU9AAAA) |
+| **雙手武器（後期）** | **Lv 45–65** | **高物理秒傷（`pDPS ≥ 220`）稀有雙手劍** | 武裝長劍（Arming Longsword）或 雙手大劍（Claymore） | **1 機會石（Orb of Chance）** | 第四～五章直接撿 `233–246 pDPS` 稀有雙手劍（優先挑物理／閃電附加點傷、物理偷血、擊殺回魔），一路砍進異界 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WNSwrDMAxE76J1KcXQTS5T1EYtAsfyR44bgu8ex6tkkdloBG9mVkiKmhMMK4hXFgcD4Ixs8W0J6g2-bJViB3Tx9Dr8B_tBpZ_E5dRTCL24uxZJReK4t0WMrGfKicuOQ25rtREUMvuJnF4s-dH3O3ELG_PooUjhArez7TT-YXiaumsDYkdaZvQAAAA) |
+
+### 2. 全身傳奇防具、飾品與打洞通貨
+| 裝備部位 | 裝備名稱（繁中／英文） | 基底（繁中／英文） | 需求等級 | 即時最低直購價 | DS 萬兵之主核心價值 | PoE2 Trade 直達搜尋 |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| **頭盔（Lv 1–26）** | **賓登之角（Horns of Brynden）** | 鏽蝕巨盔（Rusted Greathelm） | **Lv 1** | **1 點金石（Orb of Alchemy）** | +28 力量、近戰擊中獲得 1 層 **盛怒（Rage）**、每層盛怒 +1% 護甲值；Lv 1 出門即滿層盛怒碾壓前兩章 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYp55BflFSvkpyk4FVXmpaTmKdUCAFQm7qY7AAAA) |
+| **頭盔（抗性保命）** | **金縷帽（Goldrim）** | 毛氈便帽（Felt Cap） | **Lv 10** | **3 機會石（Orb of Chance）** | **+26–40% 全元素抗性**，打第五章閃電雷射尾王必備保命帽 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYq55-ekFGXmKtUCAHaiGcAyAAAA) |
+| **頭盔（Lv 27+ 競速）** | **顫慄之鋼（Thrillsteel）** *(選配)* | 尖頂巨盔（Spired Greathelm） | **Lv 27** | **2 機會石（Orb of Chance）** *(多數 1 混沌石)* | 常駐 **猛攻（Onslaught：+20% 攻速／跑速）**，第二～四章跑圖手感質變；進五章王房再暫換回 **金縷帽（Goldrim）** | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYqFZBRl5uQUl6Sm5ijVAgB1vNSUNgAAAA) |
+| **胸甲（核心）** | **埃狄恩的曲牙（Edyrn's Tusks）** | 鍛鐵胸甲（Iron Cuirass） | **Lv 11** | **1 點金石（Orb of Alchemy）** | **DS 欽點神裝**：野豬之魂附體（+20% 額外物理傷害、+50% 流血幅度、減少 8% 承受傷害）＋衝刺無法被沉重暈眩，完美連動一轉「競技場之血」流血＋**鮮血之捷（Herald of Blood）** | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYq5plQW5akXK4SUFmcXK9UCAHyyxfk4AAAA) |
+| **鞋子** | **苦行之履（Wanderlust）** | 裹腳便鞋（Wrapped Sandals） | **Lv 11** | **1 機會石（Orb of Chance）** | **+20% 移動速度**＋移動速度不受緩速影響，穿到第四章再換 25–30% 跑速＋抗性黃鞋 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYqFJ-alpBbllBaXKNUCADphFWU1AAAA) |
+| **手套** | **意識之緣（Lochtonial Caress）** | 淬鍊長手套（Tempered Mitts） | **Lv 16** | **1 點金石（Orb of Alchemy）** | **+11–15% 技能速度**＋最高 **+56 最大生命**，加快 **浴血之刃（Bloodied Blade）→ 充能斬（Charged Slash）** 出手節奏 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYr55CdnlOTnZSbmKDgnFqUWFyvVAgAubSRGPAAAAA) |
+| **腰帶** | **梅吉諾德的力量泉源（Meginord's Girdle）** | 生皮腰帶（Rawhide Belt） | **Lv 40** | **2 點金石（Orb of Alchemy）** | **+40–43 力量**、**+32–45% 冰冷抗性**、200 力量時生命藥劑結束獲得 **盛怒（Rage）**（Lv 1–39 先穿隨手撿的生命／抗性黃腰帶） | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYr5pqZn5uUXpagXK7hnFqWA5ADemhC_PAAAAA) |
+| **戒指（前期）** | **幽暗之語（Blackheart）** | 鍛鐵戒指（Iron Ring） | **Lv 1** | **1 點金石（Orb of Alchemy）** | 附加渾沌點傷＋**25% 機率擊中威嚇（Intimidate）**＋部分護甲套用至渾沌傷（Lv 26 換 **竊罪（Thief's Torment）** 時拆下） | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYo55SQmZ2ekJhaVKNUCAMhWp3M1AAAA) |
+| **戒指（中後期）** | **竊罪（Thief's Torment）** | 綠寶石戒指（Emerald Ring） | **Lv 26** | **1 機會石（Orb of Chance）** | **+11–12% 全元素抗性**＋攻擊擊中回 25 生命／15 魔力＋減半詛咒時間（徹底解決缺魔；注意會鎖住另一格戒指欄） | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYqFZGSmpqkXK4TkF-Wm5pUo1QIA22QX6DoAAAA) |
+| **項鍊** | **屠戮之心（Carnage Heart）** | 琥珀護身符（Amber Amulet） | **Lv 8** | **1 機會石（Orb of Chance）** | **+10–18 全能力值**、**+12–13% 全抗**、**25% 物理攻擊吸血＋吸血時 +50% 傷害**（註：有 `-20% 最大生命` 副作用，五章血線吃緊可換生命＋抗性黃項鍊） | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VHKS8xNBYo5JxblJaanKnikJhaVKNUCAPPhCfI4AAAA) |
+| **4 連打洞通貨** | **低階工匠石（Lesser Jeweller's Orb）× 3** | 通貨 | — | **1 點金石（Orb of Alchemy）／顆** | 依序給 **充能斬（Charged Slash）**、**浴血之刃（Bloodied Blade）**、**裂地斬（Earthrend）** 開 4 連 | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VEqqSxIBYr5pBYXpxYpeKWWp-bkpBapFyv4FyUp1QIALQbCmEAAAAA) |
+| **5 連打洞通貨** | **高階工匠石（Greater Jeweller's Orb）× 1** | 通貨 | — | **1–2 機會石（Orb of Chance）** *(poe.ninja ~1.6 C)* | 直接給核心輸出 **充能斬（Charged Slash）** 開 5 連（4 個輔助孔） | [Trade 搜尋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUkosS8zMSUzKSVWq1VEqqSxIBYq5F6UmlqQWKXillqfm5KQWqRcr-BclKdUCACIvgbFBAAAA) |
+
+### 3. 預算總結與抗性／生存檢核
+- **總花費試算**：以上全套合計 **`8 點金石（Orb of Alchemy）` ＋ `10–11 機會石（Orb of Chance）`**（折合市價約 **`5–7 混沌石（Chaos Orb）`**），**嚴格在 10 混沌石（Chaos Orb）預算內**。
+- **剩餘 `3–5 混沌石（Chaos Orb）` 建議用途**：
+  1. 在遊戲內通貨交易所換少量 **巧匠石（Artificer's Orb）** ＋ 高階抗性／物理傷害符文（武器塞物理點傷符文，防具補閃電／火焰抗性）。
+  2. 第四～五章視情況花 `1–2 混沌石（Chaos Orb）` 買一雙 **25–30% 移動速度＋最大生命＋雙抗性稀有鞋** 替換 **苦行之履（Wanderlust）**。
+- **抗性與生存檢核（第一章 → 第五章）**：
+  - **Lv 26 起基礎全抗加成**：**金縷帽（Goldrim）**（+29%）＋ **竊罪（Thief's Torment）**（+12%）＋ **屠戮之心（Carnage Heart）**（+13%）＝ **自帶 +54% 全元素抗性**，加上劇情刺青永久抗性獎勵與 **梅吉諾德的力量泉源（Meginord's Girdle）**（+39% 冰冷抗性），只需在飾品或符文補少量火電抗即可逼近 75%。
+  - **第五章尾王（閃電雷射）對策**：進場前務必換回 **金縷帽（Goldrim）**（不要戴 **顫慄之鋼（Thrillsteel）**），電抗不足就用 **巧匠石（Artificer's Orb）** 打洞塞閃電抗性符文，雷射前搖時翻滾躲避。
+
+---
+
+## 二、分階段天賦盤規劃（Passive Tree Planner）
+
+> **原則**：DS 版不走 **斷罪驍騎（Convict Knight）** 的 **埋藏之刃（Buried Blade）** 路線，而是圍繞 **雙手劍點傷／物傷、流血觸發鮮血之捷（Herald of Blood）、盛怒上限與強化攻擊（Empowered Attacks）** 構築，屬性以 **主力量、副敏捷** 為主（補少量智慧滿足輔助寶石需求）。
+
+### Stage 1：第一章（Lv 1–16，未昇華）— 雙手傷害與盛怒啟動
+- **DS 原表截圖**：[初期天賦截圖](https://docs.google.com/sheets-images-rt/ADdU-awHoOJvAGMtxGk-0GrKBsZ_lReboyWjnSJNPFcyH46tpzBn9R_blO4oz6-Tz6N8u04JsCHYFECS64YP7Cw81XY8TU2Ehkxoyb0UfFLwsFFqgPx9Mn5tJ4SEG4ZJk5FMrruom1_y3dxLVvmqFA=s2048) ｜ [「維持定點攻擊」設定圖](https://docs.google.com/sheets-images-rt/ADdU-axtCd1v5sbfL9UgBL8_ADiNcFduIrCOU3WKuLgqJamX2nxyOrbqwmjiblL4OFLoLwVpy5zKOUxuTUczfbC4R1rmuyLruaN5S2og4d8cTzkVYcYeuomY10ypMIHKDUC_gIcAAD2pw0y4BoVaUg=s2048)
+- **路徑順序**：
+  1. **決鬥者（Duelist）** 起點出發，先拿初期 **近戰／雙手武器傷害** 與 **範圍效果** 小點，放大 **充能斬（Charged Slash）** 清圖半徑。
+  2. 往左下方切入，優先點出 **1 點「擊中時獲得盛怒（Gain Rage on Hit）」**，讓 **浴血之刃（Bloodied Blade）→ 充能斬（Charged Slash）** 穩定疊 **盛怒（Rage）** 增傷。
+
+### Stage 2：第二章（Lv 17–32，一轉「萬兵之主」）— 搶劍圈＋流血爆炸
+- **DS 原表截圖**：[第二章結束天賦截圖（之後補出劍圈）](https://docs.google.com/sheets-images-rt/ADdU-az4OO4VRzf4cNaSg4MlXNeW-V0y8TgB_TGE8MtpZr5WycQtw17S7dWAD-0CjEpllYFfI5ORbM8MZZKG0l2VOKJ0EdS5n-7d5GSv7VUQ8LKwjmxyNRz7jx0CxjMvjjJ-M_DW8Ob9RfmNc0I6Zw=s2048) ｜ [一轉昇華截圖](https://docs.google.com/sheets-images-rt/ADdU-aw6ka3BPXUGANHWNo-AnDAtTf12lbFWj37FQBdWZde4AZpxgBARY3N5hFxHGvhmij0Uefnd7RqOMA67ksqyfpJeXSAOycYEagu6EYDbHNc882hrgEeyw-YWdJeZo37nmgPWfLFelblCg7o8Hw=s2048) ｜ [好用初期裝備截圖](https://docs.google.com/sheets-images-rt/ADdU-ayqPNJvABHT0b8fpcr3WhOlQQAxWNeLIJLMfOS5MfnsWDDXnogyIUgmi2GJXGBRfbMlt_dreNXY1tZfhlCRiJGZ3e3X2dBmVaI3as1NR3-MnsVGb5lvDrVVu2-IBt9UDUc-52yYOjVww0I=s2048)
+- **一轉昇華（第 1 次昇華）**：走中間點 **巨坑鬥士（Pit Fighter）→ 競技場之血（Blood of the Arena）**
+  - **效果**：所有攻擊必定造成失血狀態＋提供生命偷取，並直接啟動 **鮮血之捷（Herald of Blood）** 連鎖爆怪。
+- **天賦路徑**：
+  1. 從盛怒點繼續往正下方直衝 **劍類專精大圈（劍圈）**，拿取劍類物理傷害、攻擊速度與流血／擊中收益（**沉重之刃（Heavy Blade）**、**撕裂之刃（Rending Blades）**、**德瑞索之靈（Spirit of Daresso）**）。
+  2. 途中順手補齊附近 **最大生命／護甲值** 過路節點，配合 **埃狄恩的曲牙（Edyrn's Tusks）** 的 8% 減傷與 20% 額外物理傷害拉開機體差距。
+
+### Stage 3：第三章（Lv 33–45，二轉「武器專精」）— 盛怒上限＋強化攻擊
+- **DS 原表截圖**：[第三章結束天賦（上）](https://docs.google.com/sheets-images-rt/ADdU-awShYDd1zX4l4-jQnjIYNSVi5k6S8GrIHKJa4L3bI_7196MgPWbHbLVry8GBFQLSVyQjAIoHu0mDYKog_NUp0iiHJ42e2AO6bzJrmyHCyF3T0LOpUkGdMOl4gpREhSdab5iSOqdh7AGBswDIQ=s2048) ｜ [第三章結束天賦（下）](https://docs.google.com/sheets-images-rt/ADdU-ayM7PKCFZTLlQLBVY4mZ70UYCOeEhSbvpcFqTd9gFRwDJUlmS6T6ws31JFVbdo2TvPNGKyrIvELVoqrDZ_7BWVZxqT4GclvktwnRHmH8UKjX4_n98nl_vUJAVdnFCigMcIRdLDvCJ7LoNo=s2048) ｜ [第三章結束右側配置](https://docs.google.com/sheets-images-rt/ADdU-ayHwqJTfJlZm8Aap63Kany76bfTB1oAORk_OiJJK-AfsDbyOKxYpqrhwkoWIQDRXpK7yYJ7NXU4chZT2t4o2lEn30NlolnupJQgpuDJhWNMvbRzJYWKe2N6WicVyNdADB6WlLzAhlLFk1E=s2048)
+- **二轉昇華（第 2 次昇華）**：走右側點 **多重大師（Master of Multiplicity）→ 武器專精：堅定（Weapon Mastery: Steadfast）**
+  - **效果**：提供打擊額外生命偷取與強化系統加成，放大 **浴血之刃（Bloodied Blade）** 準備姿態後的 **充能斬（Charged Slash）**／**裂地斬（Earthrend）** 爆發。
+- **天賦路徑**：
+  1. 吃滿劍圈核心大點後，開始往左側延伸。
+  2. 依序點出 **嚴苛（Relentless，+4 盛怒上限）**、**死懼碎擊（Dread Smash，+35% 強化攻擊傷害）**、**目標明確（Focused，+40% 雙手武器傷害）** 與 **震波（Shockwave，+25% 範圍效果）**。
+
+### Stage 4：第四～五章 → 進異界（Lv 46–65+）— 補齊防禦與後期轉型準備
+- **DS 原表截圖（昇華沒改）**：[過完第五章天賦（1）](https://docs.google.com/sheets-images-rt/ADdU-axA0dc3pBz0jWWiei6CdocwH_tIXLHKleFfBhtyHfZdO4XRJogTk7KuME2WfCvlxf8n1OovRmr5D81vQx9G35IkNsZmKd6iXqzCrWdWVBUjRGo_HDx8arMUv8jMkz5bJAjaODN0C5dkafw=s2048) ｜ [過完第五章天賦（2）](https://docs.google.com/sheets-images-rt/ADdU-awNbE9B1grdTRq-RuoXlP93gOYuK468tG6J-itkL6sP0hzo_4UtfNIy3ruLDV61ePbq8v2sSHqELS7hl4yR7fGqrFl8kNKn07usPrlGqhBf0fHnCoMIXKBMTcuNz1YeoinOCqkAdVrXKSA66g=s2048)
+- **天賦路徑**：
+  1. 補完左側 **壯膽咆哮（Emboldening Roar）**、**備戰恢復（Prepared Recovery）**、**拋光之鋼（Polished Steel）** 與 **引領之手（Guiding Hand）／引導傳承（Channeled Legacy）**（先祖強化），確保進入第五章與 T1 異界時生存線健康。
+  2. **選配（進階雙武器組分流）**：若覺得 **浴血之刃（Bloodied Blade）** 前搖稍慢，可將 **浴血之刃（Bloodied Blade）** 綁在武器組 II（拿高攻速單手劍），武器組 II 天賦專點攻擊速度；懶人玩家維持單把雙手劍一把砍到底即可。
+  3. **三轉／四轉延伸方向（進異界後）**：可補 **防禦架式（Defensive Stance）** ＋ **鮮血狂怒（Blood Rage）** 拿狂怒球，轉向強化蓄力大劍技能 **滅世天切（Worldcleaver）**。
+
+---
+
+## 三、分階段技能寶石串法與精魂分配（Skill Gems & Spirit）
+
+### 精魂（Spirit）配置表
+| 階段 | 開啟光環／增益 | 需求與來源 |
+| :--- | :--- | :--- |
+| **第一～二章前期** | **灰燼之捷（Herald of Ash）**（30 精魂） | 第一章迷霧之王／劇情取得精魂即可開啟 |
+| **第二章一轉後** | **灰燼之捷（Herald of Ash）** ＋ **鮮血之捷（Herald of Blood）**（共 60 精魂） | 一轉點出 **競技場之血（Blood of the Arena）** 必流血後立即補上 **鮮血之捷（Herald of Blood）**，清圖效率質變 |
+| **第三章取得 100 精魂後** | **灰燼之捷（Herald of Ash）** ＋ **鮮血之捷（Herald of Blood）** ＋ **戰爭之旗（War Banner）** | 推完第三章精魂獎勵達到 100 精魂後，額外開啟 **戰爭之旗（War Banner）** 打王插旗增傷 |
+
+### 分階段技能串法
+
+#### 階段 1：第一章開局（未昇華）
+- **浴血之刃（Bloodied Blade）**（2 連）：**疾速攻擊 I（Rapid Attacks I）**
+- **充能斬（Charged Slash）**（3 連）：**元素武裝 I（Elemental Armament I）** ＋ **盛怒 I（Rage I）**
+- **裂地斬（Earthrend）**（3 連）：**雷導利刃 I（Galvanising Blades I）** ＋ **動盪（Upheaval）**
+- **灰燼之捷（Herald of Ash）**（1 連）：單開
+
+#### 階段 2：第二～三章（對齊 DS 原表「第三章結束」配置，低階工匠石 4 連）
+- **充能斬（Charged Slash）**（4 連 → 有 **高階工匠石（Greater Jeweller's Orb）** 可提早開 5 連補 **先祖怒嚎 I（Ancestral Call I）**）：**元素武裝 I（Elemental Armament I）** ＋ **盛怒 I（Rage I）** ＋ **閃電同調（Lightning Attunement）**
+- **浴血之刃（Bloodied Blade）**（3 連）：**疾速攻擊 I（Rapid Attacks I）** ＋ **開放性傷口（Open Wound）**
+- **裂地斬（Earthrend）**（4 連）：**雷導利刃 I（Galvanising Blades I）** ＋ **動盪（Upheaval）** ＋ **疾速攻擊 I（Rapid Attacks I）**
+- **風切突刺（Rending Dash）**（2 連）：**冷卻時間恢復 I（Cooldown Recovery I）**（純位移；**對著怪放**才會有長距離跳板效果）
+- **灰燼之捷（Herald of Ash）**（1 連）＋ **鮮血之捷（Herald of Blood）**（1 連）
+- **戰爭之旗（War Banner）**（2 連，滿 100 精魂後開）：**延長持續時間 I（Prolonged Duration I）**
+
+#### 階段 3：過完第五章節至進異界完整版（5 連核心，DS 備註：昇華沒改）
+- **充能斬（Charged Slash，5 連核心）**：**元素武裝 II（Elemental Armament II）** ＋ **閃電同調（Lightning Attunement）** ＋ **先祖怒嚎 II（Ancestral Call II）** ＋ **盛怒鍛造 II（Rageforged II）**
+- **浴血之刃（Bloodied Blade，4 連）**：**近身戰 II（Close Combat II）** ＋ **疾速攻擊 II（Rapid Attacks II）** ＋ **盛怒 II（Rage II）**
+- **裂地斬（Earthrend，4 連）**：**雷導利刃 II（Galvanising Blades II）** ＋ **增幅光環 II（Magnified Area II）** ＋ **沉重揮擊（Heavy Swing）**
+- **鮮血之捷（Herald of Blood，4 連）**：**物理專精（Physical Mastery）** ＋ **增幅光環 II（Magnified Area II）** ＋ **生命偷取 II（Life Leech II）**
+- **灰燼之捷（Herald of Ash）**：單開（或視精魂與孔位調整）
+- **戰爭之旗（War Banner）**：**延長持續時間 II（Prolonged Duration II）**
+- **威嚇（Intimidate，戰吼，4 連）**：**孜孜不倦（Tireless）** ＋ **憤怒戰吼（Raging Cry）** ＋ **煉獄強化（Infernal Empowerment）**
+
+### 實戰輸出循環
+- **平推清小怪（兩鍵輪椅）**：**浴血之刃（Bloodied Blade）**（輕按一下進準備姿態）→ **充能斬（Charged Slash）**
+- **Lv 1–5 初期單體打王**：**浴血之刃（Bloodied Blade）** → 劍刃斬（普攻，PoE 2 普攻倍率極高）
+- **中後期打王爆發循環**：
+  ```text
+  插「戰爭之旗（War Banner）」＋吼「威嚇（Intimidate）」 → 浴血之刃（Bloodied Blade） → 裂地斬（Earthrend） → (浴血之刃（Bloodied Blade） → 充能斬（Charged Slash）) × 3
+  ```
+
+---
+
+## 四、Lv 1 → Lv 65 換裝與進度檢核表（Leveling Checklist）
+
+- [ ] **Lv 1（剛進獅眼守望）**：倉庫拿 **賓登之角（Horns of Brynden）** 頭盔 ＋ **幽暗之語（Blackheart）** 戒指、**浴血之刃（Bloodied Blade）** 進村買 **充能斬（Charged Slash）**，把技能頁面右下角 **「維持定點攻擊」打勾**，開始兩鍵滿盛怒連招。
+- [ ] **Lv 5**：換上 **寒光劍（Shiversting）**（解決前期傷害＋魔力問題）。
+- [ ] **Lv 8–11（第一章中後段）**：一口氣穿上 **屠戮之心（Carnage Heart）**（Lv 8）、**埃狄恩的曲牙（Edyrn's Tusks）**（Lv 11）、**苦行之履（Wanderlust）**（Lv 11）；**金縷帽（Goldrim）**（Lv 10）可先放背包或視抗性需求戴上，機體進入碾壓狀態。
+- [ ] **第二章開局**：優先完成第一關 **「強盜商隊」** 取得攻城器具（避免卡住新機制任務）；初期部落衝突拿到的 **猩紅通貨（詞綴無痛升一階）僅適用於物品等級 35 等之前**（[DS 說明截圖](https://docs.google.com/sheets-images-rt/ADdU-az98TP4-ogB4T210WTjA3cppSKXbxcVktBtv_2iogp6qFVJ6fppLVjbIdfkry7hVB3gmeJe8rH_SHEH-cUby2ojEjVJMM1L5pJgAM8wf-VRBoHG5wDNNypXSbVch3Wkhrt1x4EWt5NvIPKW-A=s2048)）。
+- [ ] **Lv 16**：換上 **意識之緣（Lochtonial Caress）** 手套（+11–15% 技能速度）。
+- [ ] **第二章昇華後**：點出 **競技場之血（Blood of the Arena）**，立刻開啟 **鮮血之捷（Herald of Blood）**。
+- [ ] **Lv 26–27**：換上 **竊罪（Thief's Torment）**（拆下 **幽暗之語（Blackheart）**，告別缺魔）＋ **長卷（Hiltless）**（或 **匯流之刃（Edge of Confluence）**）＋ **顫慄之鋼（Thrillsteel）**（常駐猛攻）。
+- [ ] **Lv 40**：換上 **梅吉諾德的力量泉源（Meginord's Girdle）** 腰帶（補大量力量與冰冷抗性）。
+- [ ] **Lv 45+（第四～五章）**：換上 **`pDPS ≥ 220` 稀有雙手劍** 並給 **充能斬（Charged Slash）** 打上 5 連；進第五章尾王前把 **顫慄之鋼（Thrillsteel）** 換回 **金縷帽（Goldrim）** 確保電抗達標，過五章後即可順推進異界。

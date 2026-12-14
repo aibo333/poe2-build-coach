@@ -56,4 +56,4 @@
 | :--- | :--- | :--- |
 | **2026-12 Conquerors of Wraeclast — 毒蛇噬咬毒刺客** | [guide.md](./runs/2026-12-conquerors-viper-bite-assassin/guide.md) | [SIgismund_OWO.md](./runs/2026-12-conquerors-viper-bite-assassin/SIgismund_OWO.md) |
 | **2026-12 Conquerors of Wraeclast — 決鬥者斷罪驍騎（治倫・有資金加速重練）** | [guide.md](./runs/2026-12-conquerors-duelist-convict-knight-twink/guide.md) | *(待建立角色後補充)* |
-| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（DS 低欸死・兩鍵過劇情＋首日系統整理）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-ds/guide.md) | *(獨立參考紀錄)* |
+| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（DS 低欸死・兩鍵過劇情＋首日系統整理）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-ds/guide.md) | [twink-10c-planner.md](./runs/2026-12-conquerors-duelist-master-of-arms-ds/twink-10c-planner.md)（≤10C 拓荒配裝＋天賦／技能 Planner） |
