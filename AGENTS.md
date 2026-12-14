@@ -14,3 +14,8 @@
 - Every in-game term **must** include its official Traditional Chinese translation (e.g., `中文名稱（English Name）` or `English Name（中文名稱）`).
 - Use **`https://poe2db.tw/tw/`** (流亡2編年史繁中站) as the authoritative source for Traditional Chinese translations; verify any unfamiliar term against `poe2db.tw/tw/` instead of guessing or machine-translating.
 - When exact English strings are required by technical syntax (e.g., PoE2 Trade API queries or `.build` JSON `id` fields), keep the technical field exact while still providing the Traditional Chinese translation in the surrounding prose, table, or labels.
+
+## 3. Only Use Instant Buyout (`securable`) for All PoE2 Trade Queries & Links
+
+- Every PoE2 Trade API query and generated PoE2 Trade search link **must** set `status: { option: "securable" }` (`Instant Buyout` / 僅限即時直購).
+- **Never** use `"available"` (`Instant Buyout and In Person`), `"online"`, `"onlineleague"`, or `"any"`.

@@ -40,7 +40,7 @@ async () => {
   // Example batch (keep 1200-1300ms spacing between searches):
   const out = [];
   out.push(await search('Dagger pDPS >= 280', {
-    status: { option: 'available' },
+    status: { option: 'securable' },
     filters: {
       type_filters: { filters: { category: { option: 'weapon.dagger' } } },
       equipment_filters: { filters: { pdps: { min: 280 } } }
@@ -49,7 +49,7 @@ async () => {
   await sleep(1300);
 
   out.push(await search('Icefang Orbit', {
-    status: { option: 'available' },
+    status: { option: 'securable' },
     name: 'Icefang Orbit'
   }));
   return out;

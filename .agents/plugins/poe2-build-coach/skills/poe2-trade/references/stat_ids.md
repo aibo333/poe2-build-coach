@@ -38,5 +38,5 @@ Reference IDs verified against `/api/trade2/data/stats` and `/api/trade2/data/fi
 
 ## Searching Uniques or Base Types
 
-- Unique by exact name: `{ status: { option: "available" }, name: "Icefang Orbit" }`
-- Base type / Rune / Currency by exact type: `{ status: { option: "available" }, type: "Greater Desert Rune" }`
+- Unique by exact name: `{ status: { option: "securable" }, name: "Icefang Orbit" }`
+- Base type / Rune / Currency by exact type: `{ status: { option: "securable" }, type: "Greater Desert Rune" }`

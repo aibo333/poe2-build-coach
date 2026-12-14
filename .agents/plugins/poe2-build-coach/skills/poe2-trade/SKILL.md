@@ -17,7 +17,7 @@ Query `pathofexile.com/api/trade2` same-origin inside the user's already-logged-
    - **Done when:** every filter in your planned queries uses an exact verified `stat` or `category` ID.
 
 3. **Run batched searches with polite rate-limit spacing.** Use the reusable helper in [`references/query_template.js`](references/query_template.js) inside `evaluate_script` (`waitForStableDom: false`) to:
-   - `POST /api/trade2/search/poe2/<League>` with `status: { option: "available" }` and `sort: { price: "asc" }`.
+   - `POST /api/trade2/search/poe2/<League>` with `status: { option: "securable" }` (Instant Buyout only) and `sort: { price: "asc" }`.
    - Wait `600ms`, then `GET /api/trade2/fetch/<first-5-ids>?query=<searchId>&realm=poe2`.
    - Wait `1200ms–1300ms` between consecutive searches to respect PoE2 Trade rate limits.
    - Keep batches to 4–7 searches per `evaluate_script` call.
@@ -28,5 +28,5 @@ Query `pathofexile.com/api/trade2` same-origin inside the user's already-logged-
 ## API Gotchas (Verified Live)
 
 - **`explicitMods` / `implicitMods` are objects in PoE2 Trade API**, not plain strings. Extract text via `typeof m === 'string' ? m : (m?.description || '')` and strip `[Tag|Label]` markup before displaying.
-- **Instant buyout + online filter:** Use `status: { option: "available" }` so results reflect realistic purchasable listings.
+- **Instant Buyout only filter:** Always use `status: { option: "securable" }` (`Instant Buyout` only; never `"available"` or `"online"`) so results reflect direct instant-buyout listings without in-person whispering.
 - **Currency & Runes:** PoE2 Trade single-item buyouts for runes/orbs often start at `1 chance`–`1 chaos`; cross-check bulk rates on `poe.ninja` Economy (in-game Currency Exchange is usually cheaper and faster for consumables like `Artificer's Orb` and `Whetstone`).
