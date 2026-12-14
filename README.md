@@ -17,6 +17,7 @@
 ```text
 .
 ├── README.md
+├── ROADMAP.md                                 # 演進路線圖（多幣別匯率校準、三層客觀生存防線等）
 ├── .agents/
 │   └── plugins/
 │       └── poe2-build-coach/              # 核心產品：Antigravity Plugin（Skill + MCP）
