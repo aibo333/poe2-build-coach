@@ -560,7 +560,7 @@
         <div>
           <div class="badges">
             <span class="badge-primary">PoE 2 1.0 萬兵之主 Master at Arms</span>
-            <span class="badge-muted">Sigismund_OmO・單檔離線靜態版（v2.7：方案 A・Lv 65 符鍛破浪者 → Lv 73 一步轉剔骨）</span>
+            <span class="badge-muted">Sigismund_OmO・單檔離線靜態版（v2.8：含等級／三圍限制欄位）</span>
           </div>
           <h1>決鬥者四線等級甘特圖：Lv 38 大劍 → Lv 45/65 破浪者大錘 → Lv 73+ 剔骨</h1>
           <p class="subtitle">拖動滑桿、點 <code>-1/+1</code> 或直接點時間軸等級刻度跳轉；點擊任一甘特條檢視遊戲內技能串連或 Solved Exile 直達連結。</p>
@@ -681,11 +681,12 @@
         <span class="detail-range">綠獠牙實測僅 4–5 C！</span>
       </div>
       <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 12px; min-width: 700px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; min-width: 820px;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); text-align: left; color: var(--muted);">
               <th style="padding: 8px 6px;">階段</th>
               <th style="padding: 8px 6px;">部位／物品（繁中／英文）</th>
+              <th style="padding: 8px 6px;">等級／三圍需求</th>
               <th style="padding: 8px 6px;">實測直購起價</th>
               <th style="padding: 8px 6px;">代表性掛單／說明</th>
               <th style="padding: 8px 6px; text-align: right;">直達搜尋</th>
@@ -1173,24 +1174,25 @@
 
     // Render Live PoE2 Trade Table (securable only)
     const TRADE_ROWS = [
-      { stage: '1–2', item: '心靈符文（Mind Rune）＋ 高階沙漠／風暴符文', price: '通貨交易所', note: '破浪者插心靈符文；曲牙／鞋／手用自備巧匠石打洞插 +18% 抗性符文', url: null },
-      { stage: '2 (選)', item: '辛格拉的凝視 星輝項鍊（Hinekora\'s Sight）', price: '2 C', note: '1,848 件現貨（Lv 24，日後退給刺客大號）', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYp5ZOalZucXJaoXKwRnpmeUKNUCAGeodUQ7AAAA' },
-      { stage: '3 (必)', item: '綠獠牙 聖域之劍（Greentusk Sanctuary Sword）×1–2', price: '4–5 C', note: '10,000 件現貨；4C 即有 15% 滿攻速（雙綠獠牙僅 8–10 C）', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYq5F6Wm5gEVZivVAgBjr_wuNAAAAA' },
-      { stage: '3', item: '純護甲頭盔（AR ≥ 350 ＋ 120 血 ＋ 50% 抗）', price: '1 C', note: '2,274 件現貨；1C 即有 562 護甲、+160 血、52% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31P7QrCMAx8l_wW8QP_7FVERuwyV-jWmqZDkb276QbSIUqhTdK7y90LoqCkCNULfBDrB6ggkkmMV0cwbaC1TohngDwD1UVflAaFbp6fKx3k3ifeduR6EpgmVaN7sqGnQX7oIOe7t0o_nnaZMM4DfEA1t7Fos6AwNr9MBbaGVo5Mhz5mJ8rMwRV2XnJlu0MDRV79sI2OQ6TU-O3y1OIFXe1sS4od0SX6GN4f1NLmD4sc5ehaMUWr-wfzraKpp4ueNzhFITCaAQAA' },
-      { stage: '3', item: '2 護符槽寬大腰帶（Wide Belt，110 血 ＋ 40% 抗）', price: '1 C', note: '430 件現貨；1C 即有 +169 血、46% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32NwQrCMAyGX0VyHuLA046-hAeREdsMA1lb2lQYY-9unAgTweSQ8Cf_989QFLUW6GaISTkG6KCQqxlvQrA0oFMi087saXciUWhgYFHKq0czeuo3wmZNmR19gd0dY4HFqllz7e0yfxIw-C3bDuxNToWqj_v36DUqSi88kP0-UOoaMLLR2_Zg3D8uEhopvLZMhS0_uF_K0SBX6ydpjetaGQEAAA' },
-      { stage: '3', item: '雙用高血高抗敏捷戒指（70 血 ＋ 55% 抗 ＋ 20 敏）×2', price: '1–2 C', note: '399 件現貨；1C 即有 +74 血、+22 敏、57% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32OwQqDMBBE_2XPRUpBCv5KKZImq12ISUg2pSL-ezd6UaSSQzabmTczQWLFOUEzgQ9M3kEDCXWO6mUR5gt0ZBnjIuAxYLt5b0atGHsfxx1HaY0pybaK5HqYZ8FxVOYfJETSuCPot_KpGMVZiorssfYoeGdg008-yMg6JMzGV-vVsmdlW0sdivajbF4CBhL6_SrYExNaHNCVKWIiiXf6CKnrc4jBr9QjHg_Om8Q_5fwAOjq0OIMBAAA' },
-      { stage: '3', item: '純護甲 +2 近戰＋60 血手套', price: '2–10 C', note: '2C 即有 +2 近戰/+48 血/+15 力；9C 有 +138 血', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VP7QrCMAx8l_yWoSJ-7FVERuyyGejW2qZDkb276RSZiBTaXHp33D0gCkqKUD7AeWHXQwmRTAp4tgTjAhq2QmEiyN1TNcOz0aBQ68L9ywdD51IoWusGijCO6kbXxL6jXv74YMh3xypfLZdZMEwLvEE5wTiD2VAC1v9C-cCGvhKZC7opiSpzcaUdX71y3L6GWV_94FrXdPOWDUuRBdVhtd9tDmslDmgTfdKu1fIt8JFS7YrXU4kTtJXlhn40W61w0vMEG1rLn4UBAAA' },
-      { stage: '3', item: '純護甲長靴（25%+ 跑速 ＋ 100 血 ＋ 50% 抗）', price: '4–9 C', note: '4–5C 即有 25% 跑速、+150 血、52% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31QQWoDMQz8i84lbAu97FdKWRRbaQ1ey5XlJSHs3ys7F4c0xSBLsmY04ysURa0F5itw1sAJZijkquAxEuwvcApRSfqAXjItQz2kDpW-WC53PCgrVzkcmbXAvhsZ_dSQV0r6hAalxTUY-u19aoCtN_AMcy_LUDZCFfTPNGUJju4EuW_krsSQzbeNfdxsNbXJw2DXHoK3di5UPR9u1xKSE8JCfll5o-6kZKKG3DBWGuTbkj8plBXjEsOJHkCv0_Q_imLfaZlQCWYhuUcW-7j9084v4jZQcdwBAAA' },
-      { stage: '3 (選)', item: '日耀項鍊（Solar Amulet，+2 近戰 ＋ 60 血）', price: '18–25 C', note: '18C 起；劇情 100 精魂已夠開無盡怒火，預算緊可用一般底省錢', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WN3QrCMAyFX0VyPYYO8Wd3PoOXIqW2GRaytbSpKKPvbpwKE5OLhJOc74yQWHNO0I7gAzs_QAsJTY76QgilAn4EFO3oScfFoc-EDBV0jhjjZOOoLaqZMFtDdAZ_2OaqfYIiVU3R8nYavyF6sHO2HJwVGe-BnHFcvwxqv9pt1_tGHm-a8kTvnaAbQX4MIWG2vn4PxZ41KXId_nk2y1LO0k-pdJdLBwEAAA' },
-      { stage: '2 (Lv65)', item: '符鍛破浪者（Runeforged Tidebreaker，~500 pDPS）', price: '探險礦自升', note: '建議用探險礦升級身上這把（市集現買 15–48 C）；退役還能轉賣回血', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MvQ6AIBCD36Uzqw48h7sBPZOL_OgBLoR3F53o0n5N2oqUTS4JuiJemWOARqKtiLGO0BSC8dS7hXeyQuYkgcLBLpP8K6F7HXCI7nGfee6f89Q-vXBZRflvAAAA' },
-      { stage: '3 (備選)', item: 'Lv 66 過渡雙手劍（需求 ≤ 66，pDPS ≥ 300）×2', price: '1–3 C / 把', note: '方案 A 可直接跳過；僅若想提早 Lv 66 轉剔骨時備用', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOsQ6DMAxE_8VzVSFVYuBnKjdxS6QQG8eUIpR_L2SCgenO0t3zrZANbcrQrcBigRN0kMlNiq9IUG7wDtFIa8AWoefhPliHRh_W5cSZCYXT3WbOM6uHUjae0njBiN-4y4A_6Nq2hmmcggyU7KIiXqoOYfv3aJpaMkV_tVM0ODqNdD1y3qeV8gcPP0TCDQEAAA' },
-      { stage: '3 (Lv73)', item: '宏偉巨劍（Greatsword，Lv 73，pDPS ≥ 450）×2', price: '2 D / 把', note: '587 件現貨；2D 即有 476 pDPS / 12% 攻速 / +21 力', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MQQqAIBRE7zJrFy1q4wU6Rlj-QEj96ZeI8O6VK2fzhgczD7IYKRn6QWRxMUAj01aSWQ9CVZCb6XNzIiP5islCYXeHUGojOotjT0GWTnaVLTd69z2P01D_vL7pNnt2AAAA' }
+      { stage: '1–2', item: '心靈符文（Mind Rune）＋ 高階沙漠／風暴符文', req: '依鑲嵌裝備（無屬性限制）', price: '通貨交易所', note: '破浪者插心靈符文；曲牙／鞋／手用自備巧匠石打洞插 +18% 抗性符文', url: null },
+      { stage: '2 (選)', item: '辛格拉的凝視 星輝項鍊（Hinekora\'s Sight）', req: 'Lv 24｜無三圍需求', price: '2 C', note: '1,848 件現貨（日後退給刺客大號）', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYp5ZOalZucXJaoXKwRnpmeUKNUCAGeodUQ7AAAA' },
+      { stage: '2 (Lv65)', item: '符鍛破浪者（Runeforged Tidebreaker，~500 pDPS）', req: 'Lv 65｜114 力（萬兵 -20% 僅 91 力）', price: '探險礦自升', note: '建議用探險礦升級身上這把（市集現買 15–48 C）；退役還能轉賣回血', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MvQ6AIBCD36Uzqw48h7sBPZOL_OgBLoR3F53o0n5N2oqUTS4JuiJemWOARqKtiLGO0BSC8dS7hXeyQuYkgcLBLpP8K6F7HXCI7nGfee6f89Q-vXBZRflvAAAA' },
+      { stage: '3 (必)', item: '綠獠牙 聖域之劍（Greentusk Sanctuary Sword）×1–2', req: 'Lv 10｜11 力 / 15 敏（×2.4 僅 26/36）', price: '4–5 C', note: '10,000 件現貨；4C 即有 15% 滿攻速（雙綠獠牙僅 8–10 C）', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYq5F6Wm5gEVZivVAgBjr_wuNAAAAA' },
+      { stage: '3', item: '純護甲頭盔（AR ≥ 350 ＋ 120 血 ＋ 50% 抗）', req: 'Lv 65–75｜~110–145 力', price: '1 C', note: '2,274 件現貨；1C 即有 562 護甲、+160 血、52% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31P7QrCMAx8l_wW8QP_7FVERuwyV-jWmqZDkb276QbSIUqhTdK7y90LoqCkCNULfBDrB6ggkkmMV0cwbaC1TohngDwD1UVflAaFbp6fKx3k3ifeduR6EpgmVaN7sqGnQX7oIOe7t0o_nnaZMM4DfEA1t7Fos6AwNr9MBbaGVo5Mhz5mJ8rMwRV2XnJlu0MDRV79sI2OQ6TU-O3y1OIFXe1sS4od0SX6GN4f1NLmD4sc5ehaMUWr-wfzraKpp4ueNzhFITCaAQAA' },
+      { stage: '3', item: '2 護符槽寬大腰帶（Wide Belt，110 血 ＋ 40% 抗）', req: 'Lv 60–75｜無三圍需求', price: '1 C', note: '430 件現貨；1C 即有 +169 血、46% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32NwQrCMAyGX0VyHuLA046-hAeREdsMA1lb2lQYY-9unAgTweSQ8Cf_989QFLUW6GaISTkG6KCQqxlvQrA0oFMi087saXciUWhgYFHKq0czeuo3wmZNmR19gd0dY4HFqllz7e0yfxIw-C3bDuxNToWqj_v36DUqSi88kP0-UOoaMLLR2_Zg3D8uEhopvLZMhS0_uF_K0SBX6ydpjetaGQEAAA' },
+      { stage: '3', item: '雙用高血高抗敏捷戒指（70 血 ＋ 55% 抗 ＋ 20 敏）×2', req: 'Lv 60–75｜無三圍需求', price: '1–2 C', note: '399 件現貨；1C 即有 +74 血、+22 敏、57% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32OwQqDMBBE_2XPRUpBCv5KKZImq12ISUg2pSL-ezd6UaSSQzabmTczQWLFOUEzgQ9M3kEDCXWO6mUR5gt0ZBnjIuAxYLt5b0atGHsfxx1HaY0pybaK5HqYZ8FxVOYfJETSuCPot_KpGMVZiorssfYoeGdg008-yMg6JMzGV-vVsmdlW0sdivajbF4CBhL6_SrYExNaHNCVKWIiiXf6CKnrc4jBr9QjHg_Om8Q_5fwAOjq0OIMBAAA' },
+      { stage: '3', item: '純護甲 +2 近戰＋60 血手套', req: 'Lv 32–70｜~60–115 力', price: '2–10 C', note: '2C 即有 +2 近戰/+48 血/+15 力；9C 有 +138 血', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VP7QrCMAx8l_yWoSJ-7FVERuyyGejW2qZDkb276RSZiBTaXHp33D0gCkqKUD7AeWHXQwmRTAp4tgTjAhq2QmEiyN1TNcOz0aBQ68L9ywdD51IoWusGijCO6kbXxL6jXv74YMh3xypfLZdZMEwLvEE5wTiD2VAC1v9C-cCGvhKZC7opiSpzcaUdX71y3L6GWV_94FrXdPOWDUuRBdVhtd9tDmslDmgTfdKu1fIt8JFS7YrXU4kTtJXlhn40W61w0vMEG1rLn4UBAAA' },
+      { stage: '3', item: '純護甲長靴（25%+ 跑速 ＋ 100 血 ＋ 50% 抗）', req: 'Lv 61–75｜~95–125 力', price: '4–9 C', note: '4–5C 即有 25% 跑速、+150 血、52% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31QQWoDMQz8i84lbAu97FdKWRRbaQ1ey5XlJSHs3ys7F4c0xSBLsmY04ysURa0F5itw1sAJZijkquAxEuwvcApRSfqAXjItQz2kDpW-WC53PCgrVzkcmbXAvhsZ_dSQV0r6hAalxTUY-u19aoCtN_AMcy_LUDZCFfTPNGUJju4EuW_krsSQzbeNfdxsNbXJw2DXHoK3di5UPR9u1xKSE8JCfll5o-6kZKKG3DBWGuTbkj8plBXjEsOJHkCv0_Q_imLfaZlQCWYhuUcW-7j9084v4jZQcdwBAAA' },
+      { stage: '3 (選)', item: '日耀項鍊（Solar Amulet，+2 近戰 ＋ 60 血）', req: 'Lv 52–75｜無三圍需求', price: '18–25 C', note: '18C 起；劇情 100 精魂已夠開無盡怒火，預算緊可用一般底省錢', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WN3QrCMAyFX0VyPYYO8Wd3PoOXIqW2GRaytbSpKKPvbpwKE5OLhJOc74yQWHNO0I7gAzs_QAsJTY76QgilAn4EFO3oScfFoc-EDBV0jhjjZOOoLaqZMFtDdAZ_2OaqfYIiVU3R8nYavyF6sHO2HJwVGe-BnHFcvwxqv9pt1_tGHm-a8kTvnaAbQX4MIWG2vn4PxZ41KXId_nk2y1LO0k-pdJdLBwEAAA' },
+      { stage: '3 (備選)', item: 'Lv 66 過渡雙手劍（需求 ≤ 66，pDPS ≥ 300）×2', req: 'Lv 56–65｜瓦爾 ×1.5：~100–126 力 / 70–88 敏', price: '1–3 C / 把', note: '方案 A 可直接跳過；僅若想提早 Lv 66 轉剔骨時備用', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOsQ6DMAxE_8VzVSFVYuBnKjdxS6QQG8eUIpR_L2SCgenO0t3zrZANbcrQrcBigRN0kMlNiq9IUG7wDtFIa8AWoefhPliHRh_W5cSZCYXT3WbOM6uHUjae0njBiN-4y4A_6Nq2hmmcggyU7KIiXqoOYfv3aJpaMkV_tVM0ODqNdD1y3qeV8gcPP0TCDQEAAA' },
+      { stage: '3 (Lv73)', item: '宏偉巨劍（Greatsword，Lv 73，pDPS ≥ 450）×2', req: 'Lv 73｜瓦爾 ×1.5：171/61｜卡魯 ×2.4：273/98', price: '2 D / 把', note: '587 件現貨；2D 即有 476 pDPS / 12% 攻速 / +21 力', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MQQqAIBRE7zJrFy1q4wU6Rlj-QEj96ZeI8O6VK2fzhgczD7IYKRn6QWRxMUAj01aSWQ9CVZCb6XNzIiP5islCYXeHUGojOotjT0GWTnaVLTd69z2P01D_vL7pNnt2AAAA' }
     ];
     const tradeTbody = document.getElementById('tradeTableBody');
     tradeTbody.innerHTML = TRADE_ROWS.map((r) => `
       <tr style="border-bottom: 1px solid var(--border-soft);">
         <td style="padding: 8px 6px; font-family: monospace; font-weight: 700; white-space: nowrap;">${r.stage}</td>
         <td style="padding: 8px 6px; font-weight: 700;">${r.item}</td>
+        <td style="padding: 8px 6px; font-family: monospace; font-size: 12px; color: var(--fg); white-space: nowrap;">${r.req}</td>
         <td style="padding: 8px 6px; font-family: monospace; font-weight: 800; color: var(--primary); white-space: nowrap;">${r.price}</td>
         <td style="padding: 8px 6px; color: var(--muted);">${r.note}</td>
         <td style="padding: 8px 6px; text-align: right; white-space: nowrap;">
