@@ -19,3 +19,12 @@
 
 - Every PoE2 Trade API query and generated PoE2 Trade search link **must** set `status: { option: "securable" }` (`Instant Buyout` / 僅限即時直購).
 - **Never** use `"available"` (`Instant Buyout and In Person`), `"online"`, `"onlineleague"`, or `"any"`.
+
+## 4. Strict PoE2 Trade Rate-Limit & Anti-Ban Discipline
+
+- **Concurrency = 1（嚴禁並發）**：所有 `POST /api/trade2/search` 與 `GET /api/trade2/fetch` 請求**必須嚴格循序執行（Sequential `await`）**，絕不使用 `Promise.all` 並發送出。
+- **強制請求間隔**：
+  - 每次 `POST /search` 與對應 `GET /fetch` 之間至少間隔 **`1,000ms`**。
+  - 相鄰兩次 `POST /search` 之間至少間隔 **`3,000ms`**（壓在官方帳號限額 `3:5:60` 的安全線以下）。
+- **單批上限與冷卻**：單次腳本批次最多 **`4` 次搜尋**，且每分鐘總搜尋數不超過 **`10` 次**（遠低於 IP 限額 `15:60:120`）；連續兩批之間至少冷卻 **`15` 秒**。
+- **遇 `429` 立即中止（Zero-Retry）**：只要任何一次回應為 `HTTP 429`，**必須立刻 `break` 中止整批後續請求**，讀取 `Retry-After` 並至少多等 `5` 秒後才可恢復，絕不連續撞牆。

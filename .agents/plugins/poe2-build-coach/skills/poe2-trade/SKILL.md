@@ -16,11 +16,13 @@ Query `pathofexile.com/api/trade2` same-origin inside the user's already-logged-
 2. **Resolve exact stat & category IDs.** Consult [`references/stat_ids.md`](references/stat_ids.md) for common IDs. For any unlisted mod or category, query `/api/trade2/data/stats` or `/api/trade2/data/filters` via `evaluate_script` (`waitForStableDom: false`) on `pageId`.
    - **Done when:** every filter in your planned queries uses an exact verified `stat` or `category` ID.
 
-3. **Run batched searches with polite rate-limit spacing.** Use the reusable helper in [`references/query_template.js`](references/query_template.js) inside `evaluate_script` (`waitForStableDom: false`) to:
+3. **Run batched searches with strict anti-ban rate-limit spacing.** Use the reusable helper in [`references/query_template.js`](references/query_template.js) inside `evaluate_script` (`waitForStableDom: false`) to:
+   - Strictly **Concurrency = 1** (sequential `await` only; NEVER `Promise.all` on search/fetch endpoints).
    - `POST /api/trade2/search/poe2/<League>` with `status: { option: "securable" }` (Instant Buyout only) and `sort: { price: "asc" }`.
-   - Wait `600ms`, then `GET /api/trade2/fetch/<first-5-ids>?query=<searchId>&realm=poe2`.
-   - Wait `1200ms–1300ms` between consecutive searches to respect PoE2 Trade rate limits.
-   - Keep batches to 4–7 searches per `evaluate_script` call.
+   - Wait **`≥ 1000ms`**, then `GET /api/trade2/fetch/<first-4-ids>?query=<searchId>&realm=poe2`.
+   - Wait **`≥ 3000ms`** between consecutive searches (safely under official `3:5:60` account limit).
+   - Cap each batch to **at most 4 searches**, keep total searches **`≤ 10 / 60s`** (safely under `15:60:120` IP limit), and wait **≥ 15s** between batches.
+   - **Immediate abort on `429`**: if any call returns HTTP `429`, stop the batch immediately (`break`), read `Retry-After`, and wait `Retry-After + 5s` before resuming.
    - **Done when:** every requested item returns its live lowest buyout prices, key rolls, and direct `https://www.pathofexile.com/trade2/search/poe2/<League>/<searchId>` link.
 
 4. **Verify EHP & resistance math (when planning upgrades).** Before recommending gear swaps, diff every replaced slot's Life, Fire/Cold/Lightning/Chaos resistances, and available Rune sockets (`Greater` resistance rune = `+18%`, `Artificer's Orb` adds sockets) against the character's current panel so the final setup remains 75% ele-res capped with healthy EHP.
