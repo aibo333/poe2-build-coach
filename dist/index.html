@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 2 Build Coach — 公開發佈指南</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1117;
+      --card: #171a23;
+      --surface: #12151d;
+      --border: #2a3040;
+      --border-soft: #222736;
+      --fg: #eef1f7;
+      --muted: #98a2b8;
+      --primary: #e09f3e;
+      --primary-fg: #14110b;
+      --accent: #242a3a;
+      --link: #6cb4ff;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --surface: #f8f9fc;
+      --border: #d5dce8;
+      --border-soft: #e6ebf3;
+      --fg: #161b26;
+      --muted: #5a657a;
+      --primary: #c07814;
+      --primary-fg: #ffffff;
+      --accent: #edf1f8;
+      --link: #1d64c2;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .container { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 4px 0; font-size: 22px; font-weight: 800; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .item-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 130ms ease, border-color 130ms ease, background 130ms ease;
+    }
+    .item-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .item-title { font-size: 16px; font-weight: 800; color: var(--link); }
+    .item-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); }
+    .item-desc { font-size: 13px; color: var(--muted); margin: 0 0 10px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="badge">Path of Exile 2 · Conquerors of Wraeclast (1.0)</span>
+        <h1>PoE 2 Build Coach 公開發佈區</h1>
+        <p class="sub">僅收錄已確認對外釋出的互動流派甘特圖與實測採購清單。</p>
+      </div>
+      <button id="themeToggle" type="button" class="btn">☀ 淺色</button>
+    </header>
+
+    <main class="grid">
+      <a class="item-card" href="./sigismund-omo-duelist.html">
+        <div class="item-head">
+          <span class="item-title">決鬥者・萬兵之主（Master at Arms）四線等級甘特圖 ↗</span>
+          <span class="item-date">2026-12-15 · v2.7</span>
+        </div>
+        <p class="item-desc">
+          Lv 38 現況大劍止血 → Lv 45 自備破浪者（Tidebreaker）轉大錘 → Lv 65 探險礦升級符鍛破浪者爽刷異界 → Lv 73+ 一步到位轉剔骨（Eviscerate）。內含互動等級滑桿、遊戲內技能＋輔助寶石串連清單、Solved Exile 三階段快照與 2026-12-15 即時直購表。
+        </p>
+        <div class="tags">
+          <span class="tag">裝備 / 技能 / 天賦 / 昇華 四線甘特圖</span>
+          <span class="tag">Solved Exile 直連</span>
+          <span class="tag">PoE2 Trade 僅限即時直購</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      Published from <code>dist/</code> via GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? '☀ 淺色' : '☾ 深色';
+    });
+  </script>
+</body>
+</html>

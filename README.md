@@ -18,6 +18,13 @@
 .
 ├── README.md
 ├── ROADMAP.md                                 # 演進路線圖（多幣別匯率校準、三層客觀生存防線等）
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml                   # GitHub Actions：僅發佈 ./dist 到 GitHub Pages
+├── dist/                                      # 公開發佈區（只放決議對外釋出的靜態 HTML；其餘目錄不發佈）
+│   ├── .nojekyll
+│   ├── index.html                             # 公開入口頁
+│   └── sigismund-omo-duelist.html             # 已發佈：決鬥者萬兵之主四線等級甘特圖
 ├── .agents/
 │   └── plugins/
 │       └── poe2-build-coach/              # 核心產品：Antigravity Plugin（Skill + MCP）
