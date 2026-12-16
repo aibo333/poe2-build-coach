@@ -44,16 +44,18 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
      1. Exact currencies used (including `預兆（Omens）` and reset currencies).
      2. Expected / gambled outcomes and stop/retry conditions.
      3. Expected cost and confidence-cap cost.
-     4. **In-Game Tooltip-Style Target Item Panel（遊戲面板風階段目標詞綴對照）**: Every stage must render a compact tooltip-style affix block (like the in-game item card) showing:
+     4. **In-Game Tooltip-Style Target Item Panel（遊戲面板風階段目標詞綴對照）**: Every stage must render a compact tooltip-style affix block (see [`references/formulaic_guide_template.md`](references/formulaic_guide_template.md)) showing:
         - Base name + core stats (`物理傷害`, `APS`, `暴擊率`, `pDPS` / `品質`).
         - **Upper section — 前綴（Prefixes 1–3）**: each slot explicitly listed with its source/status tag (`[既有]`, `[目標/新出]`, `[褻瀆]`, `[隨機]`, `[空前綴]`).
         - **Divider line** (`────────────────────`).
         - **Lower section — 後綴（Suffixes 1–3）**: each slot explicitly listed with its source/status tag (`[既有]`, `[精髓]`, `[破裂]`, `[隨機]`, `[空後綴]`).
 
-8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與三色結果分支決策樹）**:
-   - Every random or risky crafting stage **must** explicitly output **three color-coded outcome branches** (never present blind 1-shot slams without recovery or brick warnings):
+8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與五色結果分支決策樹）**:
+   - Every random or risky crafting stage **must** explicitly output **color-coded outcome branches** following [`references/formulaic_guide_template.md`](references/formulaic_guide_template.md) (never present blind 1-shot slams without recovery or brick warnings):
+     - **⬛ 操作步驟（Action Step）**: exact currencies, omens, and unit costs.
      - **🟩 中獎（Hit / Good Outcome）**: exact affix/tier hit condition → advance to next stage (with Tooltip-Style Target Panel).
      - **🟧 可挽救／過渡（Salvageable / Reroll）**: exact miss condition that can still be saved or accepted as transitional → exact recovery currencies, retry cap, and stop-loss trigger.
+     - **🟦 賭狗步驟（Gamble Step）**: optional/risky high-variance step with explicit win probability and failure recovery line.
      - **🟥 變廢件／致命陷阱（Fatal / Brick）**: exact outcome or misplay that bricks the item, destroys a core mod permanently, or blows past the `120%` market cost cap → explicit hard stop warning.
    - **Preserve Cheap Reroll Channels（保留低價重骰通道）**: Check `詞綴等級（Modifier Level）` stratification before locking in low-level essences (e.g., `lvl 48` `高階迅捷精髓（Greater Essence of Haste）`) so `削切之兆（Omen of Whittling）` + `完美混沌石（Perfect Chaos Orb）` remains available to surgically reroll `lvl 50–74` misses without touching `lvl 75+` core mods.
    - **Reserve Desecration for the Final Open Slot（預留深淵褻瀆作為最後兜底）**: Fill the opposite affix side first (e.g., fill 3 suffixes before desecrating the final prefix, saving `左旋／右旋死靈術之兆（Omen of Sinistral / Dextral Necromancy）`) so `深淵褻瀆（Desecrate）` + `光明之兆（Omen of Light）` serves as a 0%-brick recovery loop.

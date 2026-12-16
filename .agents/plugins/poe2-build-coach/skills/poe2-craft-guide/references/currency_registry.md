@@ -2,6 +2,7 @@
 
 - **Current League / Patch**: `Conquerors of Wraeclast (1.0)`
 - **Last Verified Date**: `2026-12-16`
+- **Last Verified Currency Count (`poe2db.tw/tw/Stackable_Currency`)**: `278` total links (`167` crafting-related)
 - **Verification Sources**: `poe2db.tw/tw/` × `Craft of Exile 2 (poec_data.json)`
 
 > **更新協議（Update Protocol・每日最多一次）**：每次執行 `poe2-craft-guide` 做裝試算前，先檢查上方 `Last Verified Date`。**若已為今日日期，當日後續模擬直接跳過 `poe2db.tw` 通貨數量求證**；若非今日日期，才向 `poe2db.tw` 求證當前版本有多少做裝通貨可用，並與本表比對（數量、名稱、效果、最小詞綴等級、停掉狀態）後更新本文件與日期。每日最多檢查一次。
