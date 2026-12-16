@@ -1,14 +1,13 @@
-# PoE 2 1.0 決鬥者・萬兵之主（Master at Arms）雙手錘形態開荒與 T15 進階指南
+# PoE 2 1.0 決鬥者・萬兵之主（Master at Arms）大錘開荒 → 碎地重擊（Earthshatter）雙攻略整合指南
 
-> **資料來源（騰訊文檔原稿完整摘錄與繁中化整理）**
-> - **原文檔**：[决斗者超爽锤形态开荒！乱杀剧情秒杀](https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1)
-> - **過渡參考文檔（1–31 級）**：[老孤獨文檔（轉載自 B 站「受寵的孤獨」）](https://docs.qq.com/doc/DUnZLbmtNYm5yQnJR)
+> **資料來源（雙 B 站影片逐字稿 ＋ 騰訊文檔最新完整版摘錄與繁中化整理）**
+> - **原文檔（持續更新）**：[决斗者超爽锤形态开荒！乱杀剧情秒杀（已更新尖刺战吼）](https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1)（作者：摸魚冠軍旭旭）
 > - **Bilibili 影片講解**：
->   - 啟動講解：[BV1cvCCznEoS](https://www.bilibili.com/video/BV1cvCCznEoS)
->   - 劇情進階：[BV1B2C1zDEKt](https://www.bilibili.com/video/BV1B2C1zDEKt)
->   - T15 進階：[BV1ffC9zCEzJ](https://www.bilibili.com/video/BV1ffC9zCEzJ)
-> - **國服 WeGame BD 連結**：原文畫布截斷為 `https://www.wegame.com.cn/helper/poe2/#/share/m6Any6zIFjbINGWmMGEsX...`（作者註記其天賦顯示有 Bug 為錯誤內容，請以本文內容與實際天賦配置為準）
-> - **術語對照**：原文為國服簡體中文，本文已依 [流亡 2 編年史繁中站（poe2db.tw/tw）](https://poe2db.tw/tw/) 統一轉換為繁體中文並附上英文原名。
+>   - **舊版大地震擊＋鍛造之錘 T15 攻略（影片 1）**：[BV1ffC9zCEzJ](https://www.bilibili.com/video/BV1ffC9zCEzJ)（奶奶來了都能兩錘打穿 T15！決鬥者一鍵刷圖超低造價輪椅推圖，武器大師保姆級異界攻略）
+>   - **新版鍛造之錘削弱後 → 碎地重擊（陸版：尖刺戰吼）絲滑轉型攻略（影片 2）**：[BV1vJUNzyEZm](https://www.bilibili.com/video/BV1vJUNzyEZm)（絲滑轉型依舊三錘一個 Boss，甚至一鍵自走了！鍛造之錘削弱，但是尖刺戰吼更強！）
+>   - 早期開荒參考：[BV1cvCCznEoS](https://www.bilibili.com/video/BV1cvCCznEoS)（啟動）／[BV1B2C1zDEKt](https://www.bilibili.com/video/BV1B2C1zDEKt)（劇情進階）
+> - **術語對照**：原文為國服簡體中文，本文已依 [流亡 2 編年史繁中站（poe2db.tw/tw）](https://poe2db.tw/tw/) 統一轉換為繁體中文並附上英文原名（例：陸版「尖刺戰吼」＝ 繁中 **碎地重擊（Earthshatter）**、陸版「局勢逆轉者」＝ 繁中 **破浪者（Tidebreaker）**、陸版「包圍頭」＝ 繁中 **限制之令（Constricting Command）**、陸版「神龕錘」＝ 繁中 **信仰之錘（The Hammer of Faith）**）。
+> - **重要版本變動（1.0 熱修）**：GGG 削弱了 **鍛造之錘（Forge Hammer）** 的傷害，導致舊版純大地震擊＋鍛造之錘打王速度下降；但**裝備與天賦高度互通**，改以 **大地震擊（Sunder）刷圖 ＋ 碎地重擊（Earthshatter）單體秒王／全能一鍵自走**後反而更強、按鍵更少（連錘子都不用丟）！
 
 ---
 
@@ -183,28 +182,60 @@ Lv 1–31 採用「老孤獨」的決鬥者左右鍵劍系過渡，推進至第�
 
 ---
 
-## 九、進階變體：`poe.ninja` 高等「碎地重擊（Earthshatter）」尖刺戰吼流
+## 九、重點轉型（BV1vJUNzyEZm）：鍛造之錘削弱後 → 碎地重擊（Earthshatter，陸版：尖刺戰吼）完全攻略
 
-作者補充 `poe.ninja` 後期速刷也有許多玩家從 **大地震擊（Sunder）** 轉成 **碎地重擊（Earthshatter）**（插滿地尖刺後用多戰吼引爆），整體天賦幾乎通用，只需多補**攻擊速度**、**餘震機率（Aftershock Chance）**與**裂隙範圍**（不少高端玩家甚至改拿單手錘配盾求極致攻速與速刷手感）；前期開荒依然推薦大地震擊較順手。
+> **為什麼要轉？**  
+> GGG 熱修削弱了 **鍛造之錘（Forge Hammer）** 傷害，導致舊版靠鍛造之錘打王速度大幅下降。改用 **碎地重擊（Earthshatter）** 後，不僅**無須再丟鍛造之錘、也不用刻意靠戰吼引爆石柱（純靠高餘震機率自動引爆，按住 1 鍵到底）**，三錘照樣秒殺 T15 金圖頭目，且**可與大地震擊（Sunder）完全共存**——刷圖按大地震擊全屏清怪、遇菁英與頭目按住碎地重擊直接秒殺！
 
-### `poe.ninja` 碎地重擊版本技能配置（繁中／英文）
-- **碎地重擊（Earthshatter）** *(27/20)*：`盛怒鍛造 II（Rageforged II）` ＋ `分量（Heft）` ＋ `增幅光環 II（Magnified Effect II）` ＋ `疾速攻擊 II（Rapid Attacks II）` ＋ `餘震 II（Aftershock II）`
-- **鍛造之錘（Forge Hammer）** *(27/20)*：`拳霸 II（Fist of War II）` ＋ `盛怒鍛造 I（Rageforged I）` ＋ `元素穿透（Elemental Penetration）` ＋ `增幅光環 II（Magnified Effect II）` ＋ `元素武裝 II（Elemental Armament II）`
-- **煉獄戰吼（Infernal Cry，觸發）** *(18/20)*：`憤怒戰吼（Enraged Warcry）` ＋ `冷卻時間恢復 II（Cooldown Recovery II）` ＋ `孜孜不倦（Tireless）`
-- **裂地戰吼（Seismic Cry）** *(18/20)*：`冷卻時間恢復 II（Cooldown Recovery II）` ＋ `憤怒戰吼（Enraged Warcry）` ＋ `孜孜不倦（Tireless）`
-- **威嚇（Intimidating Cry，觸發）** *(17/20)*：`憤怒戰吼（Enraged Warcry）` ＋ `冷卻時間恢復 II（Cooldown Recovery II）` ＋ `孜孜不倦（Tireless）`
-- **拾荒者護板（Scavenged Plating）** *(15/15)*：`延長持續時間 II（Persistence II）`
-- **灰燼之捷（Herald of Ash）** *(10)*：`增幅光環 I（Magnified Effect I）`
-- **競技場之血（Blood of the Arena）** *(20)*
-- **舉盾（Raise Shield）** *(1)*
-- **無盡怒火（Endless Rage / Eternal Rage）** *(19/20)*
-- **猛撲（Pounce，觸發）** *(7)*
+### 1. 轉型時機與核心啟動門檻（沒達標會「沒傷害」！）
+- **切忌 Lv 31 過早轉碎地重擊**：**碎地重擊（Earthshatter）** 的核心傷害來自**餘震（Aftershock）**與**攻擊速度（Attack Speed）**；若天賦的餘震機率還沒點到 **`80–90%+`**，打起來會完全沒傷害。
+- **最佳過渡與轉型路線**：
+  1. **Lv 31–54（或無包圍頭前期）**：繼續用 **大地震擊（Sunder）**（搭配 **破浪者 Tidebreaker** 的 **錨落 Anchor Drop**）順順推劇情與初期異界。
+  2. **Lv 55+（天賦點出左側餘震輪盤後）**：可搭配 **雷姆諾的奪命樂具（Hrimnor's Hymn）**（重擊技能造成額外震波）或持續拿高傷 **破浪者／符鍛破浪者（Tidebreaker / Runeforged Tidebreaker）** 啟動 **碎地重擊（Earthshatter）**；若已進異界 Lv 70–80 則直接一步到位換裝洗點。
+- **碎地重擊寶石品質「必砸 20%」**：
+  - **20% 品質效果**：每根石柱使傷害**總增（More）6%**；實戰常駐 10 根石柱＝直接白賺 **`+60% More` 傷害**！（優先把 **寶石匠的稜鏡（Gemcutter's Prism, GCP）** 砸在碎地重擊上！）
+
+### 2. 與舊版（BV1ffC9zCEzJ）的裝備＆天賦差異對照
+
+| 項目 | 舊版：大地震擊＋鍛造之錘（BV1ffC9zCEzJ） | 新版：碎地重擊＋大地震擊（BV1vJUNzyEZm） |
+| :--- | :--- | :--- |
+| **核心頭盔** | **光榮死者 緊閉之盔（Devotion Helm）**（暴擊碎甲） | **限制之令 毒蛇便帽（Constricting Command / Viper Cap，陸版：包圍頭）**<br>⚠️ **至少買 `-3` 敵人需求，最好買 `-4`**（`-2` 太差不建議）；若暫無包圍頭，先不點「被包圍」天賦，改走左上方拿裂隙與餘震過渡即可。 |
+| **核心項鍊** | **辛格拉的凝視（Hinekora's Sight）**（命定暴擊配碎甲頭） | **稀有高階項鍊**：找 **`+近戰技能等級（+ to Level of all Melee Skills）` ＋ 最大生命 ＋ 抗性**（若想多開光環可選帶 **精魂 Spirit** 的基底）。 |
+| **核心手套** | 生命＋抗性＋（選配）近戰等級／暴擊 | **剛需「攻擊速度（Attack Speed）」後綴** ＋ **`+近戰技能等級`** ＋ 生命／護甲／點傷／力量（攻速不夠時碎地重擊手感極差！）。 |
+| **主手武器** | **符鍛破浪者（Runeforged Tidebreaker）** 或高 pDPS 稀有雙手錘 | **破浪者／符鍛破浪者** 可直接沿用打穿 T15！<br>後期進階二選一：<br>① **雙持「信仰之錘（The Hammer of Faith，陸版：神龕錘）」**（常駐聖壇 Buff，⚠️ 兩把不能重複插同款靈核；**改雙持信仰之錘後禁止切換武器組 II，否則聖壇效果會直接失效！**）<br>② **高攻速＋高點傷稀有雙手錘**（需預留力量至 260–275）。 |
+| **副手盾牌** | 高抗稀有盾 → **斯瓦林（Svalinn）** | 同左：要極致生存拿 **斯瓦林 熔鑄塔盾（Svalinn）**（高格擋＋常駐 4,000+ 溢流血池）；要極致爽刷可雙持雙手錘。 |
+| **天賦微調** | 點出先祖打擊、降低攻速換傷害的點 | **洗掉「先祖打擊」與所有「降低攻速換傷害」節點**！<br>• 有包圍頭：往下點滿 **「被包圍（Surrounded）」攻速、增傷、減傷** 輪盤。<br>• 往左上方點出 **分裂大地（Splitting Ground）**（剛需優先點出）與 **破土**、補齊 **餘震機率（目標 80–90%+）**。<br>• 多餘點數投向 **護甲套用至元素傷害** 與護甲減傷。<br>• ⚠️ 戴 **限制之令（毒蛇便帽）** 記得在天賦或裝備補少量 **敏捷（Dexterity）** 才能穿上。 |
+| **昇華與祭血術** | **競技場之血** ＋ **萬兵之主** ＋ **防禦架勢（溢流偷血）** ＋ **瓦爾神器（-30% 武器需求）** | **前 3 點完全不變！**<br>• 力量未達 **`275`** 之前，4 昇華**繼續保留「瓦爾神器（Vaal Artefacts，-30% 武器需求）」** 才能輕鬆單手拿破浪者；只有力量達標 275+ 才考慮改點左側 +200 血（**卡魯神器 Karui Artefacts**，可衝到 2,800 基礎血／4,000+ 溢流血）。<br>• **前期不要點「祭血術（Blood Magic）」**：技能魔耗還沒拉高前（例僅 59 魔力）收益極低又自扣血，靠戒指一條 **物理攻擊傷害偷取魔力（Mana Leech）** 就完全夠用。 |
+
+### 3. 新版碎地重擊＋大地震擊完整技能串連（繁中／英文）
+
+| 技能名稱（繁中／英文） | 用途／武器組 | 輔助寶石串連（繁中／英文） | 備註 |
+| :--- | :---: | :--- | :--- |
+| **碎地重擊（Earthshatter）** *(20% 品質必滿！)* | 單體／菁英／全能主力（組 I） | `疾速攻擊 II（Rapid Attacks II）` ＋ `餘震 II（Aftershock II）` ＋ `分量（Heft）` ＋ `盛怒 III（Rage III）` ＋ `拳霸 II（Fist of War II）` | ⚠️ **不要串「沉重揮擊（Heavy Swing）」**（會降攻速嚴重拖累刷圖手感）；後期有血脈輔助可改串 `梅德偉的殞落（Medved's Felling）` ＋ `沃拉娜的圍攻（Vorana's Siege）` 替換盛怒 III／拳霸 II。 |
+| **大地震擊（Sunder）** *(可選保留)* | 全屏刷圖（組 I） | `疾速攻擊 II（Rapid Attacks II）` ＋ `沉重揮擊（Heavy Swing）` ＋ `分量（Heft）` ＋ `盛怒 III（Rage III）` ＋ `拳霸 II（Fist of War II）` | 刷圖用大地震擊、遇菁英／王按碎地重擊；後期可將疾速攻擊換成血脈輔助 `卡歐姆的瘋狂（Kaom's Madness）`（5–6 道裂隙全屏覆蓋）。 |
+| **錨落（Anchor Drop，陸版：天降巨錨）** | 破浪者內建觸發（組 I） | `盛怒鍛造 II（Rageforged II）` ＋ `縮短持續時間 II（Compressed Duration II）` ＋ `沉重揮擊（Heavy Swing）` ＋ `分量（Heft）` | 重度暈眩菁英／頭目自動觸發，補海量爆發。 |
+| **煉獄戰吼（Infernal Cry）** | 偶爾按／可省略（組 II） | `憤怒戰吼（Enraged Warcry）` ＋ `冷卻時間恢復 II（Cooldown Recovery II）` ＋ `孜孜不倦（Tireless）` | 改碎地重擊後**不強求按戰吼**；若改雙持 **信仰之錘（The Hammer of Faith）** 則**完全拔掉組 II 切換**。 |
+| **裂地戰吼（Seismic Cry）** | 選配（組 II） | `冷卻時間恢復 II（Cooldown Recovery II）` ＋ `憤怒戰吼（Enraged Warcry）` ＋ `孜孜不倦（Tireless）` | 同上，非必需。 |
+| **猛撲（Pounce）** | 位移（組 III 帶魔符） | *(可選)* | 亦可用組 I **躍擊（Leap Slam）** 替代。 |
+| **灰燼之捷（Herald of Ash）** | 精魂光環 | `增幅光環 I（Magnified Effect I）` ＋ *(精魂足可補 `元素武裝` ＋ `火焰同調`)* | 刷圖連鎖爆屍。 |
+| **狂戰（Berserk，陸版：盛怒）** | 精魂光環 | `食人（Cannibalism）` ＋ *(選配 `活力 I/II Vitality`)* | ⚠️ **繁中玩家必看防呆**：不要同時開啟 **無盡怒火（Eternal Rage）＋ 狂戰（Berserk）**，否則會狂掉血！ |
+| **緊急時刻（Time of Need）** | 精魂光環 | `冷卻時間恢復 II（Cooldown Recovery II）` | 自動回血解異常。 |
+| **競技場之血（Blood of the Arena）** | 昇華自帶 | *(無須特別串)* | 提供失血與巨量生命偷取。 |
+
+### 4. 作者實戰 FAQ（常見踩坑解答）
+1. **Q：為什麼我換碎地重擊後完全沒傷害？**  
+   - **A**：檢查三個硬指標：① 天賦**餘震機率**有沒有到 **`80–90%+`**；② 碎地重擊有沒有砸滿 **20% 品質**（+60% More）；③ 手套與天賦有沒有補**攻擊速度**（且沒誤串降攻速的沉重揮擊）。
+2. **Q：碎地重擊需不需要自己按戰吼去引爆石柱？**  
+   - **A**：**完全不用！** 靠高餘震機率自動震爆石柱，遇頭目直接按住碎地重擊 3 錘結束戰鬥。
+3. **Q：為什麼我站在原地一直在掉血？**  
+   - **A**：最常見原因是看簡中攻略對照繁中介面時，把 **無盡怒火（Eternal Rage）** 跟 **狂戰（Berserk）** 同時開啟（或滿盛怒時狂戰本身扣血、或是串了血脈輔助 **梅德偉的殞落 Medved's Felling**）；有大量偷血時刷圖不會死，但站街或無怪時要注意。
+4. **Q：魔力不夠用怎麼辦？**  
+   - **A**：武器插 **心靈符文（Mind Rune，6% 物傷偷魔）**，進異界後在戒指補一條 **物理攻擊傷害偷取魔力（Mana Leech）**（不必 T1）即可徹底解放。
+5. **Q：雙持信仰之錘（神龕錘）為什麼聖壇效果突然消失？**  
+   - **A**：**切換武器組會直接清除聖壇效果！** 用信仰之錘時務必把武器組 II 戰吼停用或全綁組 I，絕不切武器。
 
 ---
 
-## 十、劍類後續轉型參考（有預算後）
+## 十、後續轉型備忘（暫時封存／有錢再說）
 
-如果後期想從大錘轉回劍系，作者認為目前真正兼具強度與爽度的劍類流派是 **「翠綠獠牙（Greentusk）流血閃打」**：
-- **核心傳奇武器**：**翠綠獠牙 庇護之劍（Greentusk）**（市集起價約 `1 神聖石（Divine Orb）`）
-  - 關鍵詞綴：`被招架額外持續 +1–2 秒`、`副手裝備時，迅猛突刺擊中會施加被招架`、`主手裝備時，擊中不會移除被招架減益`、`主手裝備時，所有擊中均視作消耗了被招架減益`。
-- **總結建議**：0 神聖石（Divine Orb）開荒、31 級啟動一路殺進 T15，**錘形態萬兵之主（Master at Arms）** 在數值與成型難度上都是目前最省心的選擇；等存夠資金再依興趣轉劍系即可。
+- **剔骨（Eviscerate）雙持巨劍／翠綠獠牙（Greentusk）**：1.0 斷線 Bug 已修復，但整體啟動造價較高且按鍵較多；**目前策略為暫時忽略剔骨路線**，專心把 **大錘（破浪者）→ 碎地重擊（Earthshatter）** 推到穩定速刷 T15 累積通貨，等日後資金充裕再決定是否轉劍系。

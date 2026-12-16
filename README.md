@@ -63,6 +63,11 @@
 | :--- | :--- | :--- |
 | **2026-12 Conquerors of Wraeclast — 毒蛇噬咬毒刺客** | [guide.md](./runs/2026-12-conquerors-viper-bite-assassin/guide.md) | [SIgismund_OWO.md](./runs/2026-12-conquerors-viper-bite-assassin/SIgismund_OWO.md) |
 | **2026-12 Conquerors of Wraeclast — 決鬥者斷罪驍騎（治倫・有資金加速重練）** | [guide.md](./runs/2026-12-conquerors-duelist-convict-knight-twink/guide.md) | *(待建立角色後補充)* |
-| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（DS 低欸死・兩鍵過劇情＋首日系統整理）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-ds/guide.md) | [twink-10c-planner.md](./runs/2026-12-conquerors-duelist-master-of-arms-ds/twink-10c-planner.md)（≤10C 拓荒配裝＋天賦／技能 Planner） |
-| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（雙手錘形態・大地震擊＋鍛造之錘開荒至 T15）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/guide.md) | *(騰訊文檔摘錄指南，待建立角色後補充健檢)* |
-| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（Master at Arms）・剔骨（Eviscerate）全螢幕清圖（CyclonDefinitiv）** | [guide.md](./runs/2026-12-conquerors-duelist-eviscerate-master-at-arms/guide.md) | [Sigismund_OmO.md](./runs/2026-12-conquerors-duelist-eviscerate-master-at-arms/Sigismund_OmO.md)（Lv 38 大錘穩推過渡 → Lv 66+ 標準時機無縫轉型剔骨一條龍手冊） |
+| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（雙手錘大地震擊 → 碎地重擊 Earthshatter，雙 B 站攻略整合）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/guide.md) | [Sigismund_OmO.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/Sigismund_OmO.md)（Lv 55 破浪者大錘現況健檢 → 碎地重擊絲滑轉型指南） |
+| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主・剔骨（Eviscerate）** *(暫緩，待存夠資金再啟)* | [guide.md](./runs/2026-12-conquerors-duelist-eviscerate-master-at-arms/guide.md) | [Sigismund_OmO.md](./runs/2026-12-conquerors-duelist-eviscerate-master-at-arms/Sigismund_OmO.md) |
+
+### 已封存（Archived）
+
+| 賽季／流派 | 封存路徑 | 說明 |
+| :--- | :--- | :--- |
+| **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（DS 低欸死・充能斬過劇情）** | [runs/_archive/2026-12-conquerors-duelist-master-of-arms-ds/](./runs/_archive/2026-12-conquerors-duelist-master-of-arms-ds/) | 角色已推進至換上船錨大錘 **破浪者（Tidebreaker）**，充能斬開荒期內容已封存 |
