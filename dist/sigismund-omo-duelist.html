@@ -354,13 +354,13 @@
     <!-- COMPACT TOP BAR -->
     <header class="topbar">
       <div class="topbar-title-row">
-        <span class="badge-primary">v3.5 · Lv 55 Sync</span>
+        <span class="badge-primary">v3.6 · Stage Trees</span>
         <h1>Sigismund_OmO（萬兵之主）破浪者大錘 → 碎地重擊（Earthshatter）</h1>
         <span class="badge-muted">已封存充能斬 · 暫緩剔骨</span>
       </div>
       <div class="topbar-links">
         <a class="pill-link" href="./index.html">← 首頁</a>
-        <a class="pill-link tree-link" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener">🌿 Solved Exile 天賦盤 ↗</a>
+        <a class="pill-link tree-link" href="https://app.solvedexile.com/b/r5a3frw" target="_blank" rel="noopener">🌿 Solved Exile 天賦盤 ↗</a>
         <button id="themeToggle" type="button" class="btn">☀ 淺色</button>
       </div>
     </header>
@@ -569,46 +569,43 @@
             </div>
           </section>
 
-          <!-- TAB 4: PASSIVE TREE ACTIONS & SOLVED EXILE LINKS ONLY -->
+          <!-- TAB 4: STAGE PASSIVE TREE SOLVED EXILE LINKS (NO PROSE WALL) -->
           <section class="tab-panel" id="tab-tree">
-            <div class="cards-grid" id="tree-links">
+            <div class="alert-banner warn" style="margin-bottom:10px;">
+              <strong>🌿 分階段 Solved Exile 天賦盤（含武器組分流與一鍵匯出）：</strong>
+              點開各階段連結即可直接對照天賦樹；右上角 <strong>分享 → 下載 <code>.build</code> / 複製檔案內容</strong> 可直接匯入遊戲內 Build Planner。
+            </div>
+
+            <div class="cards-grid" id="tree-respec">
               <a class="tree-link-card" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener">
-                <span class="tree-link-title">🌿 Solved Exile — 破浪者大錘基準天賦盤 ↗</span>
-                <span class="tree-link-desc">直接開 Solved Exile 對照大錘主樹、組 I / 組 II 分流與防禦配置。</span>
+                <span class="tree-link-title">基準：Lv 45 破浪者大錘過渡（Tidebreaker）↗</span>
+                <span class="tree-link-desc">47/68 點 · 2/8 昇華 · 大地震擊（Sunder）＋ 錨落（Anchor Drop）起手</span>
               </a>
-              <a class="tree-link-card" href="https://app.solvedexile.com/poe2" target="_blank" rel="noopener">
-                <span class="tree-link-title">🌿 Solved Exile — 開啟模擬器改天賦／測節點評分 ↗</span>
-                <span class="tree-link-desc">用「天賦樹 → 節點評分」直接比對洗點後的 DPS 與 EHP 增幅。</span>
+              <a class="tree-link-card" href="https://app.solvedexile.com/b/r5a3frw" target="_blank" rel="noopener" style="border-color:var(--chart-1);">
+                <span class="tree-link-title">階段 1（Lv 55–64 止血轉型期）— 碎地重擊啟動 ↗</span>
+                <span class="tree-link-desc">84/87 點 · 4/8 昇華 · 碎地重擊（Earthshatter）＋ 分裂大地（Splitting Ground）＋ 餘震機率（Aftershock Chance）</span>
+              </a>
+              <a class="tree-link-card" href="https://app.solvedexile.com/b/gj5bv95" target="_blank" rel="noopener" style="border-color:var(--chart-2);">
+                <span class="tree-link-title">階段 2（Lv 65–74 符鍛破浪者異界期）— 雙吃成型 ↗</span>
+                <span class="tree-link-desc">90/90 點 · 4/8 昇華 · 破浪者（Tidebreaker）＋ 碎地重擊（Earthshatter）＋ 大地震擊（Sunder）</span>
+              </a>
+              <a class="tree-link-card" href="https://app.solvedexile.com/b/87pjg3k" target="_blank" rel="noopener" style="border-color:var(--chart-3);">
+                <span class="tree-link-title">階段 3（Lv 75–85+ T15 終局完全體）— 8 昇華畢業 ↗</span>
+                <span class="tree-link-desc">105/105 點 · 8/8 昇華 · 碎地重擊（Earthshatter）＋ 眾神之錘（Hammer of the Gods）＋ 巨人之血（Giant's Blood）</span>
               </a>
             </div>
 
-            <div class="cards-grid">
-              <div class="info-card" id="tree-respec">
-                <div class="info-head">
-                  <span class="info-title">🔧 我要做什麼：天賦洗點與路線（預留 20w 金幣）</span>
-                  <span class="tag warn">目前 70 / 78 點</span>
-                </div>
-                <ul style="margin:4px 0 0 0;padding-left:16px;font-size:12.5px;">
-                  <li><strong>Lv 55 立刻洗掉</strong>：所有「先祖打擊」與「降低攻速換傷害」節點（碎地重擊極吃攻速）。</li>
-                  <li><strong>Lv 55–65 往左上補齊</strong>：優先點出 <strong>分裂大地（Splitting Ground）</strong>、<strong>破土</strong>，並把左側 <strong>餘震機率（Aftershock Chance）</strong> 拉到 <strong>80–90%+</strong>。</li>
-                  <li><strong>Lv 65–74 點核心大點</strong>：配 4 昇華瓦爾神器點出 <strong>巨人之血（Giant's Blood）</strong> 實現單手破浪者＋塔盾；多餘點數補 <strong>護甲套用至元素傷害</strong>。</li>
-                  <li><strong>Lv 75+ 戴限制之令（包圍頭）後</strong>：補少量敏捷穿毒蛇便帽，往下點滿 <strong>被包圍（Surrounded）攻速／增傷／減傷</strong> 輪盤；<strong>不點祭血術（Blood Magic）</strong>。</li>
-                  <li><strong>若改雙持信仰之錘</strong>：把武器組 II 的戰吼天賦全洗回主樹增傷／護甲。</li>
-                </ul>
+            <div class="info-card" id="tree-ascendancy" style="margin-top:10px;">
+              <div class="info-head">
+                <span class="info-title">👑 1–4 昇華里程碑（萬兵之主 Master at Arms）</span>
+                <span class="tag danger">目前僅 2 / 8 點！</span>
               </div>
-
-              <div class="info-card" id="tree-ascendancy">
-                <div class="info-head">
-                  <span class="info-title">👑 我要做什麼：1–4 昇華與武器專精</span>
-                  <span class="tag danger">目前僅 2 / 8 點！</span>
-                </div>
-                <ul style="margin:4px 0 0 0;padding-left:16px;font-size:12.5px;">
-                  <li><strong>1 昇華（已完成）</strong>：<strong>競技場之血（Blood of the Arena）</strong> — 失血＋巨量生命偷取。</li>
-                  <li><strong>2 昇華（Lv 55 立刻打！）</strong>：<strong>萬兵之主（Manifold Master）</strong> — 組 I 專精選 <strong>審慎（裂隙 +1）</strong>、組 II 選 <strong>毀滅（戰吼強化 +1）</strong>，並拿 <code>-20%</code> 武器需求。</li>
-                  <li><strong>3 昇華（Lv 58–65）</strong>：<strong>防禦架勢（Defensive Styles）→ 生命偷取可溢流最大生命</strong> — 常駐 1.5× 溢流血池（3,000–4,000+ 血）。</li>
-                  <li><strong>4 昇華（Lv 70–75）</strong>：<strong>瓦爾神器（Vaal Artefacts，-30% 武器需求）</strong> — 合計 <code>-50%</code> 輕鬆開巨人之血；僅當力量 ≥ 275 才改點卡魯神器（+200 血）。</li>
-                </ul>
-              </div>
+              <ul style="margin:4px 0 0 0;padding-left:16px;font-size:12.5px;">
+                <li><strong>1 昇華（已完成）</strong>：<strong>競技場之血（Blood of the Arena）</strong></li>
+                <li><strong>2 昇華（Lv 55 立刻打）</strong>：<strong>萬兵之主（Manifold Master）</strong>（組 I <strong>審慎</strong>・裂隙 +1 ／ 組 II <strong>毀滅</strong>・戰吼強化 +1，<code>-20%</code> 武器需求）</li>
+                <li><strong>3 昇華（Lv 58–65）</strong>：<strong>防禦架勢（Defensive Styles）</strong>（生命偷取可溢流最大生命）</li>
+                <li><strong>4 昇華（Lv 70–75）</strong>：<strong>瓦爾神器（Vaal Artefacts）</strong>（<code>-30%</code> 武器需求；僅力量 ≥ 275 才改 <strong>卡魯神器 Karui Artefacts</strong>）</li>
+              </ul>
             </div>
           </section>
 
@@ -684,6 +681,18 @@
               <a class="tree-link-card" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Master+at+Arms&skills=Earthshatter" target="_blank" rel="noopener">
                 <span class="tree-link-title">poe.ninja — 碎地重擊（Earthshatter）天梯熱力圖 ↗</span>
                 <span class="tree-link-desc">天梯高階萬兵之主碎地重擊主流配裝與天賦參考。</span>
+              </a>
+              <a class="tree-link-card" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/alcatel321-6463/CycloneManWhatCanUsay?timemachine=day-1" target="_blank" rel="noopener">
+                <span class="tree-link-title">poe.ninja 階段 1 來源：CycloneManWhatCanUsay（Lv 63）↗</span>
+                <span class="tree-link-desc">Day 1 快照 · 對應 Solved Exile <code>r5a3frw</code>。</span>
+              </a>
+              <a class="tree-link-card" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/h2noda-2487/N_CON_D?timemachine=day-2" target="_blank" rel="noopener">
+                <span class="tree-link-title">poe.ninja 階段 2 來源：N_CON_D（Lv 66 破浪者）↗</span>
+                <span class="tree-link-desc">Day 2 快照 · 對應 Solved Exile <code>gj5bv95</code>。</span>
+              </a>
+              <a class="tree-link-card" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/Sartama-3188/StillbornLeague?timemachine=day-1" target="_blank" rel="noopener">
+                <span class="tree-link-title">poe.ninja 階段 3 來源：StillbornLeague（Lv 81 8 昇華）↗</span>
+                <span class="tree-link-desc">Day 1 快照 · 對應 Solved Exile <code>87pjg3k</code>。</span>
               </a>
               <a class="tree-link-card" href="https://www.bilibili.com/video/BV1vJUNzyEZm" target="_blank" rel="noopener">
                 <span class="tree-link-title">B 站新版攻略：BV1vJUNzyEZm（碎地重擊轉型）↗</span>
