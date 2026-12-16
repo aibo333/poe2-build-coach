@@ -50,8 +50,11 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
         - **Divider line** (`────────────────────`).
         - **Lower section — 後綴（Suffixes 1–3）**: each slot explicitly listed with its source/status tag (`[既有]`, `[精髓]`, `[破裂]`, `[隨機]`, `[空後綴]`).
 
-8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與補救決策樹）**:
-   - Every random crafting step **must** explicitly specify both its **Hit Branch（命中分支）** and **Miss / Reroll / Stop-Loss Branch（出歪重骰與停損分支）** — never present blind 1-shot slams without recovery logic.
+8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與三色結果分支決策樹）**:
+   - Every random or risky crafting stage **must** explicitly output **three color-coded outcome branches** (never present blind 1-shot slams without recovery or brick warnings):
+     - **🟩 中獎（Hit / Good Outcome）**: exact affix/tier hit condition → advance to next stage (with Tooltip-Style Target Panel).
+     - **🟧 可挽救／過渡（Salvageable / Reroll）**: exact miss condition that can still be saved or accepted as transitional → exact recovery currencies, retry cap, and stop-loss trigger.
+     - **🟥 變廢件／致命陷阱（Fatal / Brick）**: exact outcome or misplay that bricks the item, destroys a core mod permanently, or blows past the `120%` market cost cap → explicit hard stop warning.
    - **Preserve Cheap Reroll Channels（保留低價重骰通道）**: Check `詞綴等級（Modifier Level）` stratification before locking in low-level essences (e.g., `lvl 48` `高階迅捷精髓（Greater Essence of Haste）`) so `削切之兆（Omen of Whittling）` + `完美混沌石（Perfect Chaos Orb）` remains available to surgically reroll `lvl 50–74` misses without touching `lvl 75+` core mods.
    - **Reserve Desecration for the Final Open Slot（預留深淵褻瀆作為最後兜底）**: Fill the opposite affix side first (e.g., fill 3 suffixes before desecrating the final prefix, saving `左旋／右旋死靈術之兆（Omen of Sinistral / Dextral Necromancy）`) so `深淵褻瀆（Desecrate）` + `光明之兆（Omen of Light）` serves as a 0%-brick recovery loop.
    - **6-Mod Full Perfect Essence Same-Side Targeting（滿 6 詞完美精髓必定只頂同側）**: When all 6 affix slots are full, applying a `完美精髓（Perfect Essence）` only replaces a modifier on the **same side** (prefix or suffix) as the essence mod, saving `左旋／右旋結晶之兆（Omen of Sinistral / Dextral Crystallisation）`. Always document the recovery branch if a core mod on that side is replaced (e.g., `右旋無效之兆（Omen of Dextral Annulment）` + `無效石（Orb of Annulment）` vs. `阿斯垂德的創造（Astrid's Creativity）` slot-lock trade-off).
@@ -95,8 +98,8 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **Done when**: all probabilities, Hit/Miss/Reroll branches, costs, and stage panels are script-verified within budget.
 
 7. **Deliver Concise Crafting Guide**:
-   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, Target Outcome/Stop Rule, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
-   - **Done when**: all 4 per-stage elements (including tooltip-style prefix/suffix target panels), verification/exemption tags, and budget compliance are present.
+   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, **🟩 中獎 / 🟧 可挽救 / 🟥 變廢件** Outcome Branches, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
+   - **Done when**: all 4 per-stage elements (including 3-way outcome branches and tooltip-style prefix/suffix target panels), verification/exemption tags, and budget compliance are present.
 
 ---
 
