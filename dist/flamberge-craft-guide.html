@@ -125,6 +125,17 @@
     }
     .curr-chip img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); }
     .curr-price { color: var(--gold); font-weight: 700; font-size: 11.5px; }
+    .curr-inline {
+      display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px;
+      margin: 0 2px; border-radius: 6px; vertical-align: -4px;
+      background: #0d111a; border: 1px solid #354059; color: #f1e6cc;
+      font-size: 12.5px; font-weight: 700; line-height: 1.4; cursor: help;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+    .curr-inline:hover, .curr-inline:focus-visible {
+      border-color: var(--gold); background: #1a2030; outline: none;
+    }
+    .curr-inline img { width: 18px; height: 18px; object-fit: contain; }
 
     /* poe2db.tw Currency Hover Popup */
     .poe-curr-popup {
@@ -327,7 +338,7 @@
           <div class="branches">
             <div class="branch b-act">
               <span class="b-title">⬛ 底材條件確認</span>
-              前綴已帶 <code>T1 迸出的（附加 34–68 物理傷害，lvl 75）</code>、後綴已帶 <code>T1 戰爭之（全部近戰技能的等級 +5，lvl 81）</code>。因後綴已佔，跳過 <code>科馬凱的血瓶（Bloodvial of Komaki）</code>，直接以 <code>lvl 75+</code> 雙核心詞起手。
+              前綴已帶 <code>T1 迸出的（附加 34–68 物理傷害，lvl 75）</code>、後綴已帶 <code>T1 戰爭之（全部近戰技能的等級 +5，lvl 81）</code>。因後綴已佔，跳過 <span class="curr-inline" data-curr="Bloodvial_of_Komaki" tabindex="0"></span>，直接以 <code>lvl 75+</code> 雙核心詞起手。
             </div>
           </div>
         </div>
@@ -387,7 +398,7 @@
           <div class="branches">
             <div class="branch b-act">
               <span class="b-title">⬛ 操作步驟</span>
-              先丟 <code>完美富豪石（Perfect Regal Orb）</code> 藍轉黃（2P/1S 或 1P/2S），按住 <code>Alt</code> 核對新詞的 <code>詞綴等級（Modifier Level）</code>。
+              先丟 <span class="curr-inline" data-curr="Perfect_Regal_Orb" tabindex="0"></span> 藍轉黃（2P/1S 或 1P/2S），按住 <code>Alt</code> 核對新詞的 <code>詞綴等級（Modifier Level）</code>。
             </div>
             <div class="branch b-hit">
               <span class="b-title">🟩 中獎（直接進階段 2 Case B）</span>
@@ -395,7 +406,7 @@
             </div>
             <div class="branch b-salv">
               <span class="b-title">🟧 可挽救（出歪洗掉重來｜最多 8 次）</span>
-              新詞為 <code>lvl 50–74</code> 垃圾詞（佔前綴歪詞 59.3%、後綴 85.3%）→ 開 <code>削切之兆（Omen of Whittling）</code> ＋ <code>完美混沌石（Perfect Chaos Orb）</code>（<code>3.35 D/次</code>），<b>0% 風險傷到 lvl 75 附加物理與 lvl 81 +5 近戰</b>。
+              新詞為 <code>lvl 50–74</code> 垃圾詞（佔前綴歪詞 59.3%、後綴 85.3%）→ 開 <span class="curr-inline" data-curr="Omen_of_Whittling" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Perfect_Chaos_Orb" tabindex="0"></span>（<code>3.35 D/次</code>），<b>0% 風險傷到 lvl 75 附加物理與 lvl 81 +5 近戰</b>。
             </div>
             <div class="branch b-salv">
               <span class="b-title">🟧 可過渡（止損轉階段 2 Case A）</span>
@@ -403,7 +414,7 @@
             </div>
             <div class="branch b-brick">
               <span class="b-title">🟥 變廢件（致命陷阱）</span>
-              場上已有 <code>lvl ≥ 75</code> 歪詞時還硬丟 <code>削切之兆（Omen of Whittling）</code> → <b>50%–100% 直接刪掉 lvl 75 T1 附加物理傷害，底材直接報廢！</b>
+              場上已有 <code>lvl ≥ 75</code> 歪詞時還硬丟 <span class="curr-inline" data-curr="Omen_of_Whittling" tabindex="0"></span> → <b>50%–100% 直接刪掉 lvl 75 T1 附加物理傷害，底材直接報廢！</b>
             </div>
           </div>
         </div>
@@ -501,7 +512,7 @@
           <div class="branches">
             <div class="branch b-act">
               <span class="b-title">⬛ 操作步驟</span>
-              先開 <code>右旋提升之兆</code> ＋ <code>大幅提升之兆</code> 丟 <code>高階崇高石</code> 一次補滿 3 後綴（省下 <code>左旋死靈術之兆</code>），再對最後 1 個空前綴開 <code>深淵迴響之兆</code> ＋ <code>古老的顎骨</code> 揭露（每輪 <code>4.93 D</code>）。
+              先開 <span class="curr-inline" data-curr="Omen_of_Dextral_Exaltation" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Omen_of_Greater_Exaltation" tabindex="0"></span> 丟 <span class="curr-inline" data-curr="Greater_Exalted_Orb" tabindex="0"></span> 一次補滿 3 後綴（省下 <span class="curr-inline" data-curr="Omen_of_Sinistral_Necromancy" tabindex="0"></span>），再對最後 1 個空前綴開 <span class="curr-inline" data-curr="Omen_of_Abyssal_Echoes" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Ancient_Jawbone" tabindex="0"></span> 揭露（每輪 <code>4.93 D</code>）。
             </div>
             <div class="branch b-hit">
               <span class="b-title">🟩 中獎（6 詞滿成型）</span>
@@ -510,11 +521,11 @@
             </div>
             <div class="branch b-salv">
               <span class="b-title">🟧 可挽救（0 風險重骰）</span>
-              6 選 1 全歪 → 必須開 <code>光明之兆（Omen of Light）</code> ＋ <code>無效石（Orb of Annulment）</code> 安全洗掉褻瀆詞重揭（0% 傷既有詞）。超過 95% 輪數見 <code>T3 殘酷的（135–154%）</code> 或 <code>T4 征服者複合</code> 可提早止血。
+              6 選 1 全歪 → 必須開 <span class="curr-inline" data-curr="Omen_of_Light" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Orb_of_Annulment" tabindex="0"></span> 安全洗掉褻瀆詞重揭（0% 傷既有詞）。超過 95% 輪數見 <code>T3 殘酷的（135–154%）</code> 或 <code>T4 征服者複合</code> 可提早止血。
             </div>
             <div class="branch b-brick">
               <span class="b-title">🟥 變廢件（致命陷阱）</span>
-              1. <b>忘開 <code>光明之兆</code> 裸丟 <code>無效石</code></b> → <b>83.3% 炸掉既有核心詞報廢！</b><br />
+              1. <b>忘開 <span class="curr-inline" data-curr="Omen_of_Light" tabindex="0"></span> 裸丟 <span class="curr-inline" data-curr="Orb_of_Annulment" tabindex="0"></span></b> → <b>83.3% 炸掉既有核心詞報廢！</b><br />
               2. <b>超過停損上限硬洗</b> → 突破市場成品 <code>120%</code> 紅線（<code>201.6 D</code>）變虧錢廢件。
             </div>
           </div>
@@ -601,7 +612,7 @@
           <div class="branches">
             <div class="branch b-gamb">
               <span class="b-title">🟦 賭狗步驟（可跳過，保守直接進階段 4）</span>
-              確認 <b>6 詞全滿</b> 後直接丟 <code>完美迅捷精髓</code>（省 <code>右旋結晶之兆</code>，100% 只頂後綴，<b>66.7% 機率不傷 +5 近戰</b>）。
+              確認 <b>6 詞全滿</b> 後直接丟 <span class="curr-inline" data-curr="Perfect_Essence_of_Haste" tabindex="0"></span>（省 <span class="curr-inline" data-curr="Omen_of_Dextral_Crystallisation" tabindex="0"></span>，100% 只頂後綴，<b>66.7% 機率不傷 +5 近戰</b>）。
             </div>
             <div class="branch b-hit">
               <span class="b-title">🟩 中獎（66.7%）</span>
@@ -609,11 +620,11 @@
             </div>
             <div class="branch b-salv">
               <span class="b-title">🟧 殘血挽救（33.3% 頂掉 +5 近戰）</span>
-              開 <code>右旋廢止之兆（Omen of Dextral Annulment）</code> ＋ <code>無效石（Orb of Annulment）</code> 洗掉精髓詞 → 補滿 6 詞 → 改丟 <code>完美戰鬥精髓</code> 拿回 <code>+3 全部攻擊技能等級</code> 降級止血。
+              開 <span class="curr-inline" data-curr="Omen_of_Dextral_Annulment" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Orb_of_Annulment" tabindex="0"></span> 洗掉精髓詞 → 補滿 6 詞 → 改丟 <span class="curr-inline" data-curr="Perfect_Essence_of_Battle" tabindex="0"></span> 拿回 <code>+3 全部攻擊技能等級</code> 降級止血。
             </div>
             <div class="branch b-brick">
               <span class="b-title">🟥 變廢件（致命陷阱）</span>
-              頂掉 <code>+5 近戰</code> 後硬插 <code>阿斯垂德的創造</code> 拼雙精髓 → <b>永久綁死 1 個符文槽（少 20% 物理）且雙精髓來回互頂燒乾預算！</b>
+              頂掉 <code>+5 近戰</code> 後硬插 <span class="curr-inline" data-curr="Astrids_Creativity" tabindex="0"></span> 拼雙精髓 → <b>永久綁死 1 個符文槽（少 20% 物理）且雙精髓來回互頂燒乾預算！</b>
             </div>
           </div>
         </div>
@@ -685,7 +696,7 @@
           <div class="branches">
             <div class="branch b-act">
               <span class="b-title">⬛ 操作步驟</span>
-              打滿 20% 品質（物理基礎點傷總增 +20%）→ 打滿 2 洞 → 用 <code>匠鍛符文（Masterwork Rune）</code> 升級 2 顆 <code>高階鍛鐵符文（Greater Iron Rune）</code> 成 <code>完美鍛鐵符文（Perfect Iron Rune）</code>（比直購省 <code>0.93 D</code>）→ 丟 2 顆 <code>神聖石（Divine Orb）</code> 洗高數值。
+              <span class="curr-inline" data-curr="Blacksmiths_Whetstone" tabindex="0"></span> ×20 打滿 20% 品質 → <span class="curr-inline" data-curr="Artificers_Orb" tabindex="0"></span> ×2 打滿 2 洞 → 用 <span class="curr-inline" data-curr="Masterwork_Rune" tabindex="0"></span> 升級 2 顆 <span class="curr-inline" data-curr="Greater_Iron_Rune" tabindex="0"></span> 成 <span class="curr-inline" data-curr="Perfect_Iron_Rune" tabindex="0"></span>（比直購省 <code>0.93 D</code>）→ 丟 2 顆 <span class="curr-inline" data-curr="Divine_Orb" tabindex="0"></span> 洗高數值。
             </div>
             <div class="branch b-hit">
               <span class="b-title">🟩 中獎（未汙染畢業成品）</span>
@@ -694,11 +705,11 @@
             </div>
             <div class="branch b-gamb">
               <span class="b-title">🟦 選配終局衝刺（瓦爾鐵匠的灌注器）</span>
-              <code>poe2db.tw ✅ / CoE2 未支援豁免</code>：成品全定型後可用 <code>瓦爾鐵匠的灌注器</code> 衝 21–30% 品質（未汙染最佳；觸發汙染🟧可接受但鎖死無法再神聖）。
+              <code>poe2db.tw ✅ / CoE2 未支援豁免</code>：成品全定型後可用 <span class="curr-inline" data-curr="Vaal_Blacksmiths_Infuser" tabindex="0"></span> 衝 21–30% 品質（未汙染最佳；觸發汙染🟧可接受但鎖死無法再神聖）。
             </div>
             <div class="branch b-brick">
               <span class="b-title">🟥 變廢件（致命陷阱）</span>
-              <b>尚未打滿 2 洞、尚未鑲雙 <code>完美鍛鐵符文</code>、尚未洗好 <code>神聖石</code> 就提前丟 <code>瓦爾鐵匠的灌注器</code></b> → 一旦觸發汙染永久鎖死無洞／低傷成廢件！
+              <b>尚未打滿 2 洞、尚未鑲雙 <span class="curr-inline" data-curr="Perfect_Iron_Rune" tabindex="0"></span>、尚未洗好 <span class="curr-inline" data-curr="Divine_Orb" tabindex="0"></span> 就提前丟 <span class="curr-inline" data-curr="Vaal_Blacksmiths_Infuser" tabindex="0"></span></b> → 一旦觸發汙染永久鎖死無洞／低傷成廢件！
             </div>
           </div>
         </div>
@@ -798,127 +809,169 @@
 
   <script>
     const CURR_DATA = {
+      Bloodvial_of_Komaki: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/KaruiBossBloodVial.webp",
+        name: "科馬凱的血瓶", en: "Bloodvial of Komaki", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "65",
+        eff: ["為一件魔法物品賦予 1 條柯馬凱鮮血詞綴（雙手劍全為後綴）"],
+        use: "右鍵點擊此物品，再左鍵點擊一件空後綴的魔法物品來使用（本底材後綴已佔，故跳過）。",
+        price: "雙手劍 4 種鮮血後綴"
+      },
       Perfect_Regal_Orb: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
         name: "完美富豪石", en: "Perfect Regal Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "50",
         eff: ["將一件魔法物品升級成稀有物品，並新增 1 條詞綴"],
         use: "右鍵點擊此物品，再左鍵點擊一件魔法物品使用。此物品上原有的屬性會保留並額外再增加一個屬性。",
         price: "poe.ninja：0.12 D"
       },
       Omen_of_Whittling: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens1Dark.webp",
         name: "削切之兆", en: "Omen of Whittling", cat: "預兆", stack: "1 / 10", ilvl: null,
         eff: ["此物品在你的背包裡啟動時，你的下一個混沌石會移除最低等級的詞綴"],
         use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
         price: "poe.ninja：2.27 D"
       },
       Perfect_Chaos_Orb: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
         name: "完美混沌石", en: "Perfect Chaos Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "50",
         eff: ["移除一條隨機詞綴，並為一件稀有物品新增一項隨機詞綴"],
         use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
         price: "poe.ninja：1.08 D"
       },
       Omen_of_Dextral_Exaltation: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Yellow.webp",
         name: "右旋提升之兆", en: "Omen of Dextral Exaltation", cat: "預兆", stack: "1 / 10", ilvl: null,
         eff: ["此物品在你的背包內啟動時，你的下一個崇高石只會附加後綴"],
         use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
         price: "poe.ninja：0.05 D"
       },
       Omen_of_Greater_Exaltation: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens1Yellow.webp",
         name: "大幅提升之兆", en: "Omen of Greater Exaltation", cat: "預兆", stack: "1 / 10", ilvl: null,
         eff: ["此物品在你的背包內啟動時，你的下一個崇高石會附加兩個隨機詞綴"],
         use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
         price: "poe.ninja：0.04 D"
       },
       Greater_Exalted_Orb: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp",
         name: "高階崇高石", en: "Greater Exalted Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "35",
         eff: ["為一件稀有物品新增一項隨機詞綴"],
         use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。稀有物品最多可以擁有六個屬性。",
         price: "poe.ninja：0.06 D"
       },
+      Omen_of_Sinistral_Necromancy: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAbyssAddPrefixes.webp",
+        name: "左旋死靈術之兆", en: "Omen of Sinistral Necromancy", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包中生效時，你下一次深淵褻瀆只會賦予前綴"],
+        use: "若已先填滿 3 後綴，即可省下此預兆。",
+        price: "poe.ninja：0.34 D（已省下）"
+      },
       Ancient_Jawbone: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/AncientJawbone.webp",
         name: "古老的顎骨", en: "Ancient Jawbone", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "40",
         eff: ["褻瀆一件稀有武器或箭袋"],
         use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
         price: "poe.ninja：2.26 D"
       },
       Omen_of_Abyssal_Echoes: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAbyssRerollOptions.webp",
         name: "深淵迴響之兆", en: "Omen of Abyssal Echoes", cat: "預兆", stack: "1 / 10", ilvl: null,
         eff: ["此物品在你的背包中生效時，你下一次揭露褻瀆詞綴可重骰一次"],
         use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
         price: "poe.ninja：2.67 D"
       },
       Omen_of_Light: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAnnulRemoveAbyssMod.webp",
         name: "光明之兆", en: "Omen of Light", cat: "預兆", stack: "1 / 10", ilvl: null,
         eff: ["此物品在你的背包中生效時，你的下一個無效石只會移除褻瀆詞綴"],
         use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
         price: "poe.ninja：7.92 D"
       },
       Orb_of_Annulment: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/AnnullOrb.webp",
         name: "無效石", en: "Orb of Annulment", cat: "可堆疊通貨", stack: "1 / 20", ilvl: null,
         eff: ["從物品中隨機移除一個屬性"],
         use: "右鍵點擊此物品，再左鍵點擊一件魔法或稀有物品來使用。",
         price: "poe.ninja：0.22 D"
       },
       Perfect_Essence_of_Haste: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssencePerfect.webp",
         name: "完美迅捷精髓", en: "Perfect Essence of Haste", cat: "可堆疊通貨", stack: "1 / 10", ilvl: null,
         eff: ["移除一條隨機詞綴，且必定為一件稀有物品新增一條詞綴", "軍用武器：以此武器擊中且為最後一擊時，有 (20—25)% 機率獲得猛攻"],
         use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
         price: "poe.ninja：0.024 D"
       },
+      Omen_of_Dextral_Crystallisation: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnPerfectEssenceSuffix.webp",
+        name: "右旋結晶之兆", en: "Omen of Dextral Crystallisation", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包中生效時，你的下一個完美精髓只會移除後綴"],
+        use: "6 詞全滿時上後綴精髓必定只頂後綴，故可省下此預兆。",
+        price: "poe.ninja：0.33 D（已省下）"
+      },
       Omen_of_Dextral_Annulment: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Purple.webp",
         name: "右旋廢止之兆", en: "Omen of Dextral Annulment", cat: "預兆", stack: "1 / 10", ilvl: null,
         eff: ["此物品在你的背包內啟動時，你的下一個無效石只會移除後綴。"],
         use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
         price: "poe.ninja：2.45 D"
       },
       Perfect_Essence_of_Battle: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssencePerfect.webp",
         name: "完美戰鬥精髓", en: "Perfect Essence of Battle", cat: "可堆疊通貨", stack: "1 / 10", ilvl: null,
         eff: ["移除一條隨機詞綴，且必定為一件稀有物品新增一條詞綴", "雙手近戰武器、陷阱或十字弓：+3 全部攻擊技能等級"],
         use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
         price: "poe.ninja：0.35 D"
       },
       Astrids_Creativity: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune1.webp",
         name: "阿斯垂德的創造", en: "Astrid's Creativity", cat: "符文（僅限: 1｜插槽綁定）", stack: "1 / 10", ilvl: null,
         eff: ["所有裝備：可以有 1 個額外工藝詞綴"],
         use: "放置於任意裝備上的空增幅插槽。一旦鑲嵌便無法取回（可被替換），不建議在本底材強拼雙精髓。",
         price: "poe.ninja：0.80 D"
       },
       Blacksmiths_Whetstone: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyWeaponQuality.webp",
         name: "磨刀石", en: "Blacksmith's Whetstone", cat: "可堆疊通貨", stack: "1 / 20", ilvl: null,
         eff: ["提升軍用武器的品質（每 1% 品質為物理基礎點傷總增 +1%）"],
         use: "右鍵點擊此物品，再左鍵點擊一把軍用武器來使用。",
         price: "poe.ninja：0.0065 D / 顆（20 顆 0.13 D）"
       },
       Artificers_Orb: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddEquipmentSocket.webp",
         name: "巧匠石", en: "Artificer's Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: null,
         eff: ["在一個軍用武器、法杖、長杖或護甲上增加一個符文插槽"],
         use: "右鍵點擊此物品，再左鍵點擊一個軍用武器、法杖、長杖或護甲來套用。",
         price: "poe.ninja：0.0059 D / 顆（2 顆 0.01 D）"
       },
       Greater_Iron_Rune: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/EnhanceRuneTier2.webp",
         name: "高階鍛鐵符文", en: "Greater Iron Rune", cat: "符文（需求等級 30）", stack: "1 / 10", ilvl: null,
         eff: ["軍用武器：增加 18% 物理傷害", "（搭配匠鍛符文可直接升階為完美鍛鐵符文）"],
         use: "放入武器空白符文插槽；放入後無法取出，但可用其他可鑲嵌物品取代或以匠鍛符文升階。",
         price: "poe.ninja：0.045 D / 顆"
       },
       Masterwork_Rune: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/UpgradeRune.webp",
         name: "匠鍛符文", en: "Masterwork Rune", cat: "符文", stack: "1 / 10", ilvl: null,
         eff: ["所有裝備：升級插槽中的符文"],
         use: "放置於一個含有任意階級符文的增幅插槽以升級該符文（比直購完美鍛鐵符文 2 顆省 0.93 D）。",
         price: "poe.ninja：0.335 D / 顆"
       },
       Perfect_Iron_Rune: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp",
         name: "完美鍛鐵符文", en: "Perfect Iron Rune", cat: "符文（需求等級 50）", stack: "1 / 10", ilvl: null,
         eff: ["軍用武器：增加 20% 物理傷害"],
         use: "放入武器空白符文插槽套用效果；雙孔合計增加 40% 物理傷害。",
         price: "poe.ninja：0.84 D / 顆（建議以高階＋匠鍛自合僅 0.38 D）"
       },
       Divine_Orb: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyModValues.webp",
         name: "神聖石", en: "Divine Orb", cat: "可堆疊通貨", stack: "1 / 10", ilvl: null,
         eff: ["重置一件物品上詞綴的數值"],
         use: "右鍵點擊此物品，再左鍵點擊一件物品來使用。",
         price: "poe.ninja：1.00 D / 顆"
       },
       Vaal_Blacksmiths_Infuser: {
+        icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaalBlacksmithsWhetstone.webp",
         name: "瓦爾鐵匠的灌注器", en: "Vaal Blacksmith's Infuser", cat: "可堆疊通貨（poe2db ✅ / CoE2 豁免）", stack: "1 / 10", ilvl: null,
         eff: ["提高一件軍用武器的品質", "允許物品的品質超過最大品質 10%，但有機率汙染該物品"],
         use: "右鍵點擊此物品，再左鍵點擊一件軍用武器來使用。僅能用於品質達到上限或以上的物品。",
@@ -959,7 +1012,13 @@
       popup.style.top = `${top}px`;
     }
 
-    document.querySelectorAll('.curr-chip[data-curr]').forEach(chip => {
+    document.querySelectorAll('.curr-inline[data-curr]').forEach(el => {
+      const d = CURR_DATA[el.getAttribute('data-curr')];
+      if (!d) return;
+      el.innerHTML = `<img src="${d.icon}" alt="${d.name}" loading="lazy" /><span>${d.name}</span>`;
+    });
+
+    document.querySelectorAll('.curr-chip[data-curr], .curr-inline[data-curr]').forEach(chip => {
       const key = chip.getAttribute('data-curr');
       chip.addEventListener('mouseenter', () => showCurrPopup(key, chip.getBoundingClientRect()));
       chip.addEventListener('focus', () => showCurrPopup(key, chip.getBoundingClientRect()));
