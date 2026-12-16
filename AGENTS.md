@@ -28,3 +28,10 @@
   - 相鄰兩次 `POST /search` 之間至少間隔 **`3,000ms`**（壓在官方帳號限額 `3:5:60` 的安全線以下）。
 - **單批上限與冷卻**：單次腳本批次最多 **`4` 次搜尋**，且每分鐘總搜尋數不超過 **`10` 次**（遠低於 IP 限額 `15:60:120`）；連續兩批之間至少冷卻 **`15` 秒**。
 - **遇 `429` 立即中止（Zero-Retry）**：只要任何一次回應為 `HTTP 429`，**必須立刻 `break` 中止整批後續請求**，讀取 `Retry-After` 並至少多等 `5` 秒後才可恢復，絕不連續撞牆。
+
+## 5. Stage Passive Trees Use Solved Exile Links (Build Planner Ready) — Never Prose Walls or Duplicate Local `.build` Files
+
+- **Solved Exile 連結即為單一真實來源（Build Planner Ready）**：Solved Exile 每個分享連結（`https://app.solvedexile.com/b/...`）皆內建「**分享 → 下載 `.build` / 複製檔案內容**」，隨時可一鍵匯出官方相容的遊戲內 Build Planner 檔案（含武器組分流、昇華、裝備與技能 ID）。
+- **禁止用大段敘述取代天賦盤**：指南與網頁的「天賦樹」區塊應直接按各階段／小節提供對應的 **Solved Exile 連結**讓使用者照抄，只保留極簡關鍵動作，不要寫成冗長文字說明。
+- **不另行生成或維護本機 `.build` 靜態檔**：除非使用者明確要求，否則不額外產出或堆積本機 `.build` 檔案；所有核准產出直接同步提交並推送至 remote repo（及 `dist/` 公開發佈區）。
+- **原始參考文件集中收納於附錄**：原始外部連結（如 `poe.ninja` 熱力圖、B 站影片、騰訊文檔原稿）一律收進「附錄／參考文件」區，不混入提煉後的實戰指引頁面。
