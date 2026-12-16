@@ -24,6 +24,7 @@
 ├── dist/                                      # 公開發佈區（只放決議對外釋出的靜態 HTML；其餘目錄不發佈）
 │   ├── .nojekyll
 │   ├── index.html                             # 公開入口頁
+│   ├── flamberge-craft-guide.html             # 已發佈：焰形巨劍（Flamberge）公式化做裝可視化指南
 │   └── sigismund-omo-duelist.html             # 已發佈：決鬥者萬兵之主四線等級甘特圖
 ├── .agents/
 │   └── plugins/

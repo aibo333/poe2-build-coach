@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>焰形巨劍（Flamberge）公式化做裝可視化指南｜PoE 2 Conquerors of Wraeclast (1.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #121620;
+      --surface: #0e1118;
+      --border: #283044;
+      --fg: #edf1f7;
+      --muted: #9aa4ba;
+      --gold: #e0af5a;
+      --poe-magic: #8888ff;
+      --poe-rare: #ffff77;
+      --poe-label: #7f7f7f;
+      --poe-desec: #74e08a;
+      --poe-essence: #e5c07b;
+      --poe-corrupt: #d20000;
+      --c-act: #1c2230;
+      --c-hit: #143624;
+      --c-hit-b: #288554;
+      --c-salv: #3b2610;
+      --c-salv-b: #c77b24;
+      --c-gamb: #13284d;
+      --c-gamb-b: #3b7de8;
+      --c-brick: #3e1418;
+      --c-brick-b: #d63b45;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 26px 18px 48px;
+      background: radial-gradient(circle at 20% 0%, #171c2b 0%, var(--bg) 55%);
+      color: var(--fg);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Top bar & Header */
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .back-link {
+      color: #8bbdff; text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+    }
+    .back-link:hover { border-color: var(--gold); color: var(--gold); }
+    .hero {
+      background: linear-gradient(135deg, #161b28 0%, #10131c 100%);
+      border: 1px solid #3c3222;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: #2b2213; color: var(--gold); border: 1px solid #594423;
+    }
+    .badge-sub { background: #172133; color: #8ec1ff; border-color: #2b446e; }
+    h1 {
+      margin: 0 0 6px; font-size: 24px; font-weight: 800;
+      font-family: "Noto Serif TC", "Cinzel", serif; color: #f6e7c4; letter-spacing: 0.4px;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    /* Legend & KPI */
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; border: 1px solid transparent; }
+    .leg-act { background: var(--c-act); border-color: #3a445d; }
+    .leg-hit { background: var(--c-hit); border-color: var(--c-hit-b); color: #8af0b6; }
+    .leg-salv { background: var(--c-salv); border-color: var(--c-salv-b); color: #ffc77d; }
+    .leg-gamb { background: var(--c-gamb); border-color: var(--c-gamb-b); color: #9bc4ff; }
+    .leg-brick { background: var(--c-brick); border-color: var(--c-brick-b); color: #ff9ea5; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #f7e3b5; font-family: "Cinzel", "Noto Serif TC", serif; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi-ok { color: #74e08a; font-weight: 700; }
+
+    /* Flowchart Stages */
+    .flow { display: flex; flex-direction: column; gap: 8px; }
+    .arrow-down {
+      text-align: center; font-size: 20px; color: var(--gold); opacity: 0.75; line-height: 1; user-select: none;
+    }
+    .stage-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr); gap: 20px; align-items: start;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    @media (max-width: 920px) {
+      .stage-card { grid-template-columns: 1fr; }
+    }
+    .stage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .stage-title { font-size: 17px; font-weight: 800; color: #f3e0b5; }
+    .cost-pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #1b2232; border: 1px solid #394869; color: #c7d9ff;
+    }
+
+    /* Currency Chips */
+    .curr-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .curr-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px;
+      background: var(--surface); border: 1px solid #303950; border-radius: 9px; font-size: 12.5px;
+    }
+    .curr-chip img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); }
+    .curr-price { color: var(--gold); font-weight: 700; font-size: 11.5px; }
+
+    /* Branch Boxes */
+    .branches { display: flex; flex-direction: column; gap: 9px; }
+    .branch {
+      border-radius: 10px; padding: 10px 13px; border-left: 4px solid; font-size: 13px;
+    }
+    .b-act { background: rgba(28, 34, 48, 0.85); border-color: #6b7b9e; }
+    .b-hit { background: rgba(20, 54, 36, 0.72); border-color: var(--c-hit-b); }
+    .b-salv { background: rgba(59, 38, 16, 0.72); border-color: var(--c-salv-b); }
+    .b-gamb { background: rgba(19, 40, 77, 0.75); border-color: var(--c-gamb-b); }
+    .b-brick { background: rgba(62, 20, 24, 0.78); border-color: var(--c-brick-b); }
+    .b-title { font-weight: 800; margin-bottom: 3px; display: block; }
+    .b-hit .b-title { color: #8af0b6; }
+    .b-salv .b-title { color: #ffc77d; }
+    .b-gamb .b-title { color: #9bc4ff; }
+    .b-brick .b-title { color: #ff9ea5; }
+
+    /* Authentic PoE2 In-Game Tooltip */
+    .tooltip-col { display: flex; flex-direction: column; gap: 8px; }
+    .toggle-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tbtn {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+      background: #171c28; color: var(--muted); border: 1px solid var(--border);
+    }
+    .tbtn.active { background: #2d2415; color: var(--gold); border-color: #7d6033; }
+
+    .poe-tooltip {
+      background: #06070a;
+      border: 1px solid #59492f;
+      box-shadow: inset 0 0 0 1px #1d1811, 0 10px 28px rgba(0, 0, 0, 0.85);
+      font-family: "Noto Serif TC", "Cinzel", Georgia, serif;
+      text-align: center;
+      color: #c8c8c8;
+      overflow: hidden;
+    }
+    .poe-tooltip.magic { border-color: #3b4f82; box-shadow: inset 0 0 0 1px #141b2e, 0 10px 28px rgba(0, 0, 0, 0.85); }
+    .poe-head {
+      padding: 8px 12px 7px;
+      background: linear-gradient(180deg, #3c2f17 0%, #1b150b 100%);
+      border-bottom: 1px solid #5c4a2d;
+      line-height: 1.3;
+    }
+    .poe-tooltip.magic .poe-head {
+      background: linear-gradient(180deg, #17213e 0%, #0c1121 100%);
+      border-bottom: 1px solid #354775;
+    }
+    .poe-name { font-size: 15.5px; font-weight: 700; color: var(--poe-rare); letter-spacing: 0.4px; }
+    .poe-tooltip.magic .poe-name { color: var(--poe-magic); }
+    .poe-base { font-size: 14px; font-weight: 600; color: var(--poe-rare); }
+    .poe-tooltip.magic .poe-base { color: var(--poe-magic); }
+
+    .poe-body { padding: 9px 14px 12px; font-size: 13.5px; line-height: 1.52; }
+    .poe-lbl { color: var(--poe-label); }
+    .poe-val { color: #ffffff; font-weight: 600; }
+    .poe-aug { color: var(--poe-magic); font-weight: 600; }
+    .poe-div {
+      height: 1px; margin: 7px auto; width: 88%;
+      background: linear-gradient(90deg, transparent, #4b4232 25%, #756548 50%, #4b4232 75%, transparent);
+    }
+    .poe-tooltip.magic .poe-div {
+      background: linear-gradient(90deg, transparent, #2a385c 25%, #445a91 50%, #2a385c 75%, transparent);
+    }
+    .poe-mod { color: var(--poe-magic); }
+    .poe-mod-desec { color: var(--poe-desec); }
+    .poe-mod-ess { color: var(--poe-essence); }
+    .poe-mod-empty { color: #566075; font-style: italic; font-size: 12.5px; }
+    .tag-src {
+      display: inline-block; font-family: "Noto Sans TC", sans-serif; font-size: 10.5px; font-weight: 700;
+      padding: 0 5px; border-radius: 4px; margin-right: 4px; vertical-align: 1px;
+      background: #171c29; color: #9cb0d4; border: 1px solid #2b354d;
+    }
+    .tag-desec { background: #102a1d; color: #74e08a; border-color: #266343; }
+    .tag-ess { background: #2c2312; color: #e5c07b; border-color: #634d23; }
+    .tag-hit { background: #143624; color: #8af0b6; border-color: #2b7a4f; }
+
+    .poe-art-row {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid #1b1f2a;
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+    }
+    .poe-sword-art { height: 74px; width: auto; filter: drop-shadow(0 0 10px rgba(224, 175, 90, 0.25)); }
+    .socket-group { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .socket-slot {
+      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #6e5a39;
+      background: #0d1017; display: flex; align-items: center; justify-content: center;
+    }
+    .socket-slot img { width: 22px; height: 22px; object-fit: contain; }
+    .pdps-banner {
+      margin-top: 6px; font-family: "Noto Sans TC", sans-serif; font-size: 12px; font-weight: 700;
+      color: var(--gold); background: #17130a; border: 1px solid #40321b; border-radius: 6px; padding: 3px 8px;
+      display: inline-block;
+    }
+
+    /* Footer & Table */
+    .panel-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    }
+    .panel-box h2 { margin: 0 0 10px; font-size: 16px; color: #f3e0b5; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #22283a; }
+    th { color: var(--muted); font-weight: 700; }
+    a { color: #79b8ff; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← 返回 PoE 2 Build Coach 公開發佈區</a>
+      <span style="font-size:12px; color:var(--muted);">資料基準：2026-12-16 · poe2db.tw × Craft of Exile 2 × poe.ninja × PoE2 Trade (securable)</span>
+    </div>
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">Path of Exile 2 · Conquerors of Wraeclast (1.0)</span>
+        <span class="badge badge-sub">≤ 120% 市場成品紅線</span>
+        <span class="badge badge-sub">五色結果分支決策樹</span>
+      </div>
+      <h1>焰形巨劍（Flamberge）公式化做裝可視化指南</h1>
+      <p>
+        以「保留 <code>削切之兆（Omen of Whittling）</code> 低價重骰通道 ＋ 先填滿 3 後綴再做最後前綴 <code>深淵褻瀆（Desecrate）</code> 0 風險兜底」為核心骨架，所有通貨圖示直連 <code>poe2db.tw</code>，右側面板比照遊戲內詞綴字色與襯線字體呈現。
+      </p>
+    </header>
+
+    <div class="legend">
+      <span class="leg-item leg-act">⬛ 操作步驟（通貨與成本）</span>
+      <span class="leg-item leg-hit">🟩 中獎（達成目標 → 進下一階）</span>
+      <span class="leg-item leg-salv">🟧 可挽救／過渡（重骰上限與止損）</span>
+      <span class="leg-item leg-gamb">🟦 賭狗步驟（風險與補救線）</span>
+      <span class="leg-item leg-brick">🟥 變廢件／致命陷阱（禁止誤觸）</span>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">市場成品 120% 紅線（#2 Dusk Bane）</div>
+        <div class="kpi-val">201.6 D</div>
+        <div class="kpi-sub">未汙染 <code>+4 近戰</code> · 938.3 pDPS · 市價 168 D（×120%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">同級成品 120% 紅線（#1 Empyrean Scratch）</div>
+        <div class="kpi-val">588.0 D</div>
+        <div class="kpi-sub">未汙染 <code>+5 近戰</code> · 1026.4 pDPS · 市價 490 D（×120%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Case A：保底 T1–T2 雙物理路線</div>
+        <div class="kpi-val">58.82 D <span style="font-size:13px;color:var(--muted)">(95% 上限 152.50 D)</span></div>
+        <div class="kpi-sub"><span class="kpi-ok">90.8% ≤ 120%</span>（Dusk Bane）｜<span class="kpi-ok">31.1% ≤ 120%</span>（Empyrean）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Case B：T1–T2 物理% + T1–T3 複合三物理</div>
+        <div class="kpi-val">41.25 D <span style="font-size:13px;color:var(--muted)">(95% 上限 100.23 D)</span></div>
+        <div class="kpi-sub"><span class="kpi-ok">59.7% ≤ 120%</span>（Dusk Bane）｜成品可達 979+ pDPS</div>
+      </div>
+    </section>
+
+    <main class="flow">
+      <!-- STAGE 0 -->
+      <section class="stage-card">
+        <div>
+          <div class="stage-head">
+            <span class="stage-title">起手底材：魔法 焰形巨劍（Flamberge）</span>
+            <span class="cost-pill">既有底材｜ilvl ≥ 82</span>
+          </div>
+          <div class="curr-row">
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="焰形巨劍" loading="lazy" />
+              <span><code>焰形巨劍（Flamberge）</code><br /><span class="curr-price">按住 Alt 確認 ilvl ≥ 82（解鎖 T1 170–179%）</span></span>
+            </div>
+          </div>
+          <div class="branches">
+            <div class="branch b-act">
+              <span class="b-title">⬛ 底材條件確認</span>
+              前綴已帶 <code>T1 迸出的（附加 34–68 物理傷害，lvl 75）</code>、後綴已帶 <code>T1 戰爭之（全部近戰技能的等級 +5，lvl 81）</code>。因後綴已佔，跳過 <code>科馬凱的血瓶（Bloodvial of Komaki）</code>，直接以 <code>lvl 75+</code> 雙核心詞起手。
+            </div>
+          </div>
+        </div>
+        <div class="tooltip-col">
+          <div class="poe-tooltip magic">
+            <div class="poe-head">
+              <div class="poe-name">迸出的戰爭之 焰形巨劍</div>
+              <div class="poe-base">雙手劍（Two Hand Sword）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">91 到 186</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span></div>
+              <div><span class="poe-lbl">每秒攻擊次數：</span><span class="poe-val">1.25</span></div>
+              <div><span class="poe-lbl">需求：等級 </span><span class="poe-val">71</span><span class="poe-lbl">，</span><span class="poe-val">44</span><span class="poe-lbl"> 力量，</span><span class="poe-val">31</span><span class="poe-lbl"> 敏捷</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">固定</span>擊中有 11% 機率刷新流血持續時間</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1・lvl 75）</div>
+              <div class="poe-mod-empty">[空前綴 P2]</div>
+              <div class="poe-mod-empty">[空前綴 P3]</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1・lvl 81）</div>
+              <div class="poe-mod-empty">[空後綴 S2]</div>
+              <div class="poe-mod-empty">[空後綴 S3]</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">起始面板：173.1 pDPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow-down">⬇</div>
+
+      <!-- STAGE 1 -->
+      <section class="stage-card">
+        <div>
+          <div class="stage-head">
+            <span class="stage-title">階段 1：完美富豪石 ＋ 削切之兆（Omen of Whittling）重骰循環</span>
+            <span class="cost-pill">期望 13.52 D｜上限 26.92 D</span>
+          </div>
+          <div class="curr-row">
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp" alt="完美富豪石" loading="lazy" />
+              <span><code>完美富豪石（Perfect Regal Orb）</code><br /><span class="curr-price">0.12 D（min_lvl ≥ 50）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens1Dark.webp" alt="削切之兆" loading="lazy" />
+              <span><code>削切之兆（Omen of Whittling）</code><br /><span class="curr-price">2.27 D / 次</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp" alt="完美混沌石" loading="lazy" />
+              <span><code>完美混沌石（Perfect Chaos Orb）</code><br /><span class="curr-price">1.08 D / 次</span></span>
+            </div>
+          </div>
+          <div class="branches">
+            <div class="branch b-act">
+              <span class="b-title">⬛ 操作步驟</span>
+              先丟 <code>完美富豪石（Perfect Regal Orb）</code> 藍轉黃（2P/1S 或 1P/2S），按住 <code>Alt</code> 核對新詞的 <code>詞綴等級（Modifier Level）</code>。
+            </div>
+            <div class="branch b-hit">
+              <span class="b-title">🟩 中獎（直接進階段 2 Case B）</span>
+              出 <code>T1–T2 增加 % 物理傷害（155–179%）</code>、<code>T1–T2 複合物理傷害 + 命中值（65–79%）</code>、<code>T1 攻擊速度（26–28%, lvl 77）</code> 或 <code>T1 暴擊率／暴擊傷害（lvl 73）</code>。
+            </div>
+            <div class="branch b-salv">
+              <span class="b-title">🟧 可挽救（出歪洗掉重來｜最多 8 次）</span>
+              新詞為 <code>lvl 50–74</code> 垃圾詞（佔前綴歪詞 59.3%、後綴 85.3%）→ 開 <code>削切之兆（Omen of Whittling）</code> ＋ <code>完美混沌石（Perfect Chaos Orb）</code>（<code>3.35 D/次</code>），<b>0% 風險傷到 lvl 75 附加物理與 lvl 81 +5 近戰</b>。
+            </div>
+            <div class="branch b-salv">
+              <span class="b-title">🟧 可過渡（止損轉階段 2 Case A）</span>
+              若歪出 <code>lvl ≥ 75</code> 非物理前綴（例：T1 元素點傷／命中）→ <b>立刻停止削切</b>，保留為過渡詞，交給階段 2 最後 1 格前綴褻瀆保底雙物理。
+            </div>
+            <div class="branch b-brick">
+              <span class="b-title">🟥 變廢件（致命陷阱）</span>
+              場上已有 <code>lvl ≥ 75</code> 歪詞時還硬丟 <code>削切之兆（Omen of Whittling）</code> → <b>50%–100% 直接刪掉 lvl 75 T1 附加物理傷害，底材直接報廢！</b>
+            </div>
+          </div>
+        </div>
+        <div class="tooltip-col">
+          <div class="toggle-bar" data-group="s1">
+            <button type="button" class="tbtn active" onclick="switchTip('s1','hit',this)">🟩 命中盤（T2 % 物理）</button>
+            <button type="button" class="tbtn" onclick="switchTip('s1','salv',this)">🟧 止損兜底盤（Case A）</button>
+          </div>
+          <div id="s1-hit" class="poe-tooltip">
+            <div class="poe-head">
+              <div class="poe-name">血誓・戰刃（稀有）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">238 到 487</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 攻速：</span><span class="poe-val">1.25</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1・lvl 75）</div>
+              <div class="poe-mod"><span class="tag-src tag-hit">目標 P2</span>增加 162% 物理傷害（T2 強橫的・lvl 75）</div>
+              <div class="poe-mod-empty">[空前綴 P3] ← 留給階段 2 褻瀆追複合</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1・lvl 81）</div>
+              <div class="poe-mod-empty">[空後綴 S2]</div>
+              <div class="poe-mod-empty">[空後綴 S3]</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">453.1 pDPS（進 Case B）</span>
+              </div>
+            </div>
+          </div>
+          <div id="s1-salv" class="poe-tooltip hidden">
+            <div class="poe-head">
+              <div class="poe-name">過渡・巨劍（稀有）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">91 到 186</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 攻速：</span><span class="poe-val">1.25</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1・lvl 75）</div>
+              <div class="poe-mod"><span class="tag-src">過渡 P2</span>高等非物理前綴（lvl ≥ 75・停削切）</div>
+              <div class="poe-mod-empty">[空前綴 P3] ← 留給階段 2 褻瀆保底 % 物理</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1・lvl 81）</div>
+              <div class="poe-mod-empty">[空後綴 S2]</div>
+              <div class="poe-mod-empty">[空後綴 S3]</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">173.1 pDPS（轉 Case A 兜底）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow-down">⬇</div>
+
+      <!-- STAGE 2 -->
+      <section class="stage-card">
+        <div>
+          <div class="stage-head">
+            <span class="stage-title">階段 2：先填滿 3 後綴 → 最後 1 前綴 深淵褻瀆（Desecrate）兜底循環</span>
+            <span class="cost-pill">Case B 24.69 / 70.26 D｜Case A 42.25 / 122.53 D</span>
+          </div>
+          <div class="curr-row">
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Yellow.webp" alt="右旋提升之兆" loading="lazy" />
+              <span><code>右旋提升之兆（Omen of Dextral Exaltation）</code><br /><span class="curr-price">0.05 D</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens1Yellow.webp" alt="大幅提升之兆" loading="lazy" />
+              <span><code>大幅提升之兆（Omen of Greater Exaltation）</code><br /><span class="curr-price">0.04 D</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp" alt="高階崇高石" loading="lazy" />
+              <span><code>高階崇高石（Greater Exalted Orb）</code><br /><span class="curr-price">0.06 D</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/AncientJawbone.webp" alt="古老的顎骨" loading="lazy" />
+              <span><code>古老的顎骨（Ancient Jawbone）</code><br /><span class="curr-price">2.26 D（min_lvl 40）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAbyssRerollOptions.webp" alt="深淵迴響之兆" loading="lazy" />
+              <span><code>深淵迴響之兆（Omen of Abyssal Echoes）</code><br /><span class="curr-price">2.67 D（6 選 1）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAnnulRemoveAbyssMod.webp" alt="光明之兆" loading="lazy" />
+              <span><code>光明之兆（Omen of Light）</code> ＋ <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/AnnullOrb.webp" alt="無效石" style="width:18px;height:18px;vertical-align:-4px" loading="lazy" /> <code>無效石</code><br /><span class="curr-price">8.14 D（安全重置）</span></span>
+            </div>
+          </div>
+          <div class="branches">
+            <div class="branch b-act">
+              <span class="b-title">⬛ 操作步驟</span>
+              先開 <code>右旋提升之兆</code> ＋ <code>大幅提升之兆</code> 丟 <code>高階崇高石</code> 一次補滿 3 後綴（省下 <code>左旋死靈術之兆</code>），再對最後 1 個空前綴開 <code>深淵迴響之兆</code> ＋ <code>古老的顎骨</code> 揭露（每輪 <code>4.93 D</code>）。
+            </div>
+            <div class="branch b-hit">
+              <span class="b-title">🟩 中獎（6 詞滿成型）</span>
+              • <b>Case B（階段 1 已中 % 物理）</b>：中 <code>T1–T3 複合物理/命中（55–79%）</code>（<code>p = 39.81%</code>，期望 <code>2.51</code> 輪 / 95% 上限 <code>6</code> 輪）。<br />
+              • <b>Case A（階段 1 兜底）</b>：中 <code>T1–T2 % 物理傷害（155–179%）</code>（<code>p = 25.93%</code>，期望 <code>3.86</code> 輪 / 95% 上限 <code>10</code> 輪）。
+            </div>
+            <div class="branch b-salv">
+              <span class="b-title">🟧 可挽救（0 風險重骰）</span>
+              6 選 1 全歪 → 必須開 <code>光明之兆（Omen of Light）</code> ＋ <code>無效石（Orb of Annulment）</code> 安全洗掉褻瀆詞重揭（0% 傷既有詞）。超過 95% 輪數見 <code>T3 殘酷的（135–154%）</code> 或 <code>T4 征服者複合</code> 可提早止血。
+            </div>
+            <div class="branch b-brick">
+              <span class="b-title">🟥 變廢件（致命陷阱）</span>
+              1. <b>忘開 <code>光明之兆</code> 裸丟 <code>無效石</code></b> → <b>83.3% 炸掉既有核心詞報廢！</b><br />
+              2. <b>超過停損上限硬洗</b> → 突破市場成品 <code>120%</code> 紅線（<code>201.6 D</code>）變虧錢廢件。
+            </div>
+          </div>
+        </div>
+        <div class="tooltip-col">
+          <div class="toggle-bar" data-group="s2">
+            <button type="button" class="tbtn active" onclick="switchTip('s2','b',this)">🟩 Case B（三物理大獎）</button>
+            <button type="button" class="tbtn" onclick="switchTip('s2','a',this)">🟧 Case A（雙物理兜底）</button>
+          </div>
+          <div id="s2-b" class="poe-tooltip">
+            <div class="poe-head">
+              <div class="poe-name">冥淵・戰刃（稀有・6 詞滿）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">293 到 599</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 攻速：</span><span class="poe-val">1.25</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1）</div>
+              <div class="poe-mod"><span class="tag-src">階段1 P2</span>增加 162% 物理傷害（T2 強橫的）</div>
+              <div class="poe-mod-desec"><span class="tag-src tag-desec">褻瀆 P3</span>增加 60% 物理傷害 + 135 命中值（T2 征服者的）</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1）</div>
+              <div class="poe-mod"><span class="tag-src">高階崇高 S2</span>隨機後綴（攻速／暴擊／力量／偷取）</div>
+              <div class="poe-mod"><span class="tag-src">高階崇高 S3</span>隨機後綴</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">557.5 pDPS（未計品質/符文/攻速）</span>
+              </div>
+            </div>
+          </div>
+          <div id="s2-a" class="poe-tooltip hidden">
+            <div class="poe-head">
+              <div class="poe-name">冥淵・戰刃（稀有・6 詞滿）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">238 到 487</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 攻速：</span><span class="poe-val">1.25</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1）</div>
+              <div class="poe-mod-desec"><span class="tag-src tag-desec">褻瀆 P2</span>增加 162% 物理傷害（T2 強橫的）</div>
+              <div class="poe-mod"><span class="tag-src">過渡 P3</span>高等過渡前綴</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1）</div>
+              <div class="poe-mod"><span class="tag-src">高階崇高 S2</span>隨機後綴</div>
+              <div class="poe-mod"><span class="tag-src">高階崇高 S3</span>隨機後綴</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">453.1 pDPS（未計品質/符文/攻速）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow-down">⬇</div>
+
+      <!-- STAGE 3 -->
+      <section class="stage-card">
+        <div>
+          <div class="stage-head">
+            <span class="stage-title">階段 3（可選）：滿 6 詞丟 完美迅捷精髓（Perfect Essence of Haste）洗後綴</span>
+            <span class="cost-pill">保守線 0 D｜進階線 0.024 D（補救 3.0 D）</span>
+          </div>
+          <div class="curr-row">
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssencePerfect.webp" alt="完美迅捷精髓" loading="lazy" />
+              <span><code>完美迅捷精髓（Perfect Essence of Haste）</code><br /><span class="curr-price">0.024 D（滿 6 詞只頂後綴）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Purple.webp" alt="右旋無效之兆" loading="lazy" />
+              <span><code>右旋無效之兆（Omen of Dextral Annulment）</code><br /><span class="curr-price">2.45 D（失敗補救）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssencePerfect.webp" alt="完美戰鬥精髓" loading="lazy" />
+              <span><code>完美戰鬥精髓（Perfect Essence of Battle）</code><br /><span class="curr-price">0.35 D（拿回 +3 攻擊等級）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune1.webp" alt="阿斯垂德的創造" loading="lazy" />
+              <span><code>阿斯垂德的創造（Astrid's Creativity）</code><br /><span class="curr-price">0.80 D（不建議硬拼雙精髓）</span></span>
+            </div>
+          </div>
+          <div class="branches">
+            <div class="branch b-gamb">
+              <span class="b-title">🟦 賭狗步驟（可跳過，保守直接進階段 4）</span>
+              確認 <b>6 詞全滿</b> 後直接丟 <code>完美迅捷精髓</code>（省 <code>右旋結晶之兆</code>，100% 只頂後綴，<b>66.7% 機率不傷 +5 近戰</b>）。
+            </div>
+            <div class="branch b-hit">
+              <span class="b-title">🟩 中獎（66.7%）</span>
+              頂掉 2 條隨機後綴之一，保留 <code>+5 全部近戰技能等級</code> ＋ 獲得 <code>以此武器擊中且為最後一擊時，有 20–25% 機率獲得猛攻</code>。
+            </div>
+            <div class="branch b-salv">
+              <span class="b-title">🟧 殘血挽救（33.3% 頂掉 +5 近戰）</span>
+              開 <code>右旋無效之兆</code> ＋ <code>無效石</code> 洗掉精髓詞 → 補滿 6 詞 → 改丟 <code>完美戰鬥精髓</code> 拿回 <code>+3 全部攻擊技能等級</code> 降級止血。
+            </div>
+            <div class="branch b-brick">
+              <span class="b-title">🟥 變廢件（致命陷阱）</span>
+              頂掉 <code>+5 近戰</code> 後硬插 <code>阿斯垂德的創造</code> 拼雙精髓 → <b>永久綁死 1 個符文槽（少 20% 物理）且雙精髓來回互頂燒乾預算！</b>
+            </div>
+          </div>
+        </div>
+        <div class="tooltip-col">
+          <div class="poe-tooltip">
+            <div class="poe-head">
+              <div class="poe-name">迅捷・冥淵戰刃（稀有・6 詞滿）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">293 到 599</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 攻速：</span><span class="poe-val">1.25</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1）</div>
+              <div class="poe-mod"><span class="tag-src">階段1 P2</span>增加 162% 物理傷害（T2）</div>
+              <div class="poe-mod-desec"><span class="tag-src tag-desec">褻瀆 P3</span>增加 60% 物理傷害 + 135 命中值（T2）</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1）</div>
+              <div class="poe-mod-ess"><span class="tag-src tag-ess">精髓 S2</span>以此武器擊中且為最後一擊時，20–25% 機率獲得猛攻</div>
+              <div class="poe-mod"><span class="tag-src">崇高 S3</span>隨機後綴（暴擊／攻速／力量）</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">後綴保 +5 近戰 ＋ 擊殺猛攻</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow-down">⬇</div>
+
+      <!-- STAGE 4 -->
+      <section class="stage-card">
+        <div>
+          <div class="stage-head">
+            <span class="stage-title">階段 4：20% 品質 ＋ 雙孔 ＋ 匠鍛符文自合 ＋ 神聖微調（＋ 選配灌注器）</span>
+            <span class="cost-pill">主線收尾 2.90 D</span>
+          </div>
+          <div class="curr-row">
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyWeaponQuality.webp" alt="磨刀石" loading="lazy" />
+              <span><code>磨刀石 × 20</code><br /><span class="curr-price">0.13 D（20% 品質）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddEquipmentSocket.webp" alt="工匠石" loading="lazy" />
+              <span><code>工匠石 × 2</code><br /><span class="curr-price">0.01 D（2 洞）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/EnhanceRuneTier2.webp" alt="高階鍛鐵符文" loading="lazy" />
+              <span><code>高階鍛鐵符文 × 2</code><br /><span class="curr-price">0.09 D</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/UpgradeRune.webp" alt="匠鍛符文" loading="lazy" />
+              <span><code>匠鍛符文 × 2</code><br /><span class="curr-price">0.67 D（自合省 0.93 D）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp" alt="完美鍛鐵符文" loading="lazy" />
+              <span>成品：<code>完美鍛鐵符文 × 2</code><br /><span class="curr-price">+40% 物理傷害</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyModValues.webp" alt="神聖石" loading="lazy" />
+              <span><code>神聖石 × 2</code><br /><span class="curr-price">2.00 D（洗至 42–72+）</span></span>
+            </div>
+            <div class="curr-chip">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaalBlacksmithsWhetstone.webp" alt="瓦爾鐵匠的灌注器" loading="lazy" />
+              <span><code>瓦爾鐵匠的灌注器</code>（選配）<br /><span class="curr-price">0.43 D（21–30% 品質）</span></span>
+            </div>
+          </div>
+          <div class="branches">
+            <div class="branch b-act">
+              <span class="b-title">⬛ 操作步驟</span>
+              打滿 20% 品質（物理基礎點傷總增 +20%）→ 打滿 2 洞 → 用 <code>匠鍛符文（Masterwork Rune）</code> 升級 2 顆 <code>高階鍛鐵符文（Greater Iron Rune）</code> 成 <code>完美鍛鐵符文（Perfect Iron Rune）</code>（比直購省 <code>0.93 D</code>）→ 丟 2 顆 <code>神聖石（Divine Orb）</code> 洗高數值。
+            </div>
+            <div class="branch b-hit">
+              <span class="b-title">🟩 中獎（未汙染畢業成品）</span>
+              • <b>Case B 三物理</b>：<code>430–825</code>（<code>1.56 APS</code> 下 <b><code>979.2 pDPS</code></b>；<code>1.25 APS</code> 下 <code>784.4 pDPS</code>）。<br />
+              • <b>Case A 雙物理</b>：<code>359–689</code>（<code>1.56 APS</code> 下 <b><code>817.4 pDPS</code></b>；<code>1.25 APS</code> 下 <code>655.0 pDPS</code>）。
+            </div>
+            <div class="branch b-gamb">
+              <span class="b-title">🟦 選配終局衝刺（瓦爾鐵匠的灌注器）</span>
+              <code>poe2db.tw ✅ / CoE2 未支援豁免</code>：成品全定型後可用 <code>瓦爾鐵匠的灌注器</code> 衝 21–30% 品質（未汙染最佳；觸發汙染🟧可接受但鎖死無法再神聖）。
+            </div>
+            <div class="branch b-brick">
+              <span class="b-title">🟥 變廢件（致命陷阱）</span>
+              <b>尚未打滿 2 洞、尚未鑲雙 <code>完美鍛鐵符文</code>、尚未洗好 <code>神聖石</code> 就提前丟 <code>瓦爾鐵匠的灌注器</code></b> → 一旦觸發汙染永久鎖死無洞／低傷成廢件！
+            </div>
+          </div>
+        </div>
+        <div class="tooltip-col">
+          <div class="toggle-bar" data-group="s4">
+            <button type="button" class="tbtn active" onclick="switchTip('s4','b',this)">🟩 成品 Case B（979.2 pDPS）</button>
+            <button type="button" class="tbtn" onclick="switchTip('s4','a',this)">🟧 成品 Case A（817.4 pDPS）</button>
+          </div>
+          <div id="s4-b" class="poe-tooltip">
+            <div class="poe-head">
+              <div class="poe-name">終焉・蒼穹巨劍（畢業成品）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">品質：</span><span class="poe-aug">+20%</span><span class="poe-lbl"> ｜ 插槽：</span><span class="poe-val">2 / 2</span></div>
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">430 到 825</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 每秒攻擊次數：</span><span class="poe-aug">1.56</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">符文×2</span>增加 40% 物理傷害（完美鍛鐵符文 × 2）</div>
+              <div class="poe-mod"><span class="tag-src">固定</span>擊中有 11% 機率刷新流血持續時間</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">神聖 P1</span>附加 42 至 72 物理傷害（T1 迸出的）</div>
+              <div class="poe-mod"><span class="tag-src">階段1 P2</span>增加 162% 物理傷害（T2 強橫的）</div>
+              <div class="poe-mod-desec"><span class="tag-src tag-desec">褻瀆 P3</span>增加 60% 物理傷害 + 135 命中值（T2）</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1 戰爭之）</div>
+              <div class="poe-mod"><span class="tag-src">後綴 S2</span>增加 25% 攻擊速度（或 精髓猛攻）</div>
+              <div class="poe-mod"><span class="tag-src">後綴 S3</span>暴擊率／暴擊傷害加成／力量</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <div class="socket-group">
+                  <div class="socket-slot"><img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp" alt="完美鍛鐵符文" loading="lazy" /></div>
+                  <div class="socket-slot"><img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp" alt="完美鍛鐵符文" loading="lazy" /></div>
+                </div>
+                <span class="pdps-banner">979.2 pDPS｜未汙染</span>
+              </div>
+            </div>
+          </div>
+          <div id="s4-a" class="poe-tooltip hidden">
+            <div class="poe-head">
+              <div class="poe-name">終焉・破軍巨劍（保底成品）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">品質：</span><span class="poe-aug">+20%</span><span class="poe-lbl"> ｜ 插槽：</span><span class="poe-val">2 / 2</span></div>
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">359 到 689</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 每秒攻擊次數：</span><span class="poe-aug">1.56</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">符文×2</span>增加 40% 物理傷害（完美鍛鐵符文 × 2）</div>
+              <div class="poe-mod"><span class="tag-src">固定</span>擊中有 11% 機率刷新流血持續時間</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">神聖 P1</span>附加 42 至 72 物理傷害（T1 迸出的）</div>
+              <div class="poe-mod-desec"><span class="tag-src tag-desec">褻瀆 P2</span>增加 162% 物理傷害（T2 強橫的）</div>
+              <div class="poe-mod"><span class="tag-src">過渡 P3</span>高等過渡前綴</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1 戰爭之）</div>
+              <div class="poe-mod"><span class="tag-src">後綴 S2</span>增加 25% 攻擊速度（或 精髓猛攻）</div>
+              <div class="poe-mod"><span class="tag-src">後綴 S3</span>隨機後綴</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <div class="socket-group">
+                  <div class="socket-slot"><img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp" alt="完美鍛鐵符文" loading="lazy" /></div>
+                  <div class="socket-slot"><img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp" alt="完美鍛鐵符文" loading="lazy" /></div>
+                </div>
+                <span class="pdps-banner">817.4 pDPS｜未汙染</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Verification & References -->
+    <section class="panel-box">
+      <h2>雙邊通貨驗證與參考來源</h2>
+      <table>
+        <thead>
+          <tr><th>通貨名稱（繁中 / English）</th><th>poe2db.tw</th><th>Craft of Exile 2</th><th>本流程用途與備註</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>完美富豪石（Perfect Regal Orb）</code> / <code>削切之兆（Omen of Whittling）</code> / <code>完美混沌石（Perfect Chaos Orb）</code></td><td>✅</td><td>✅</td><td>階段 1 保底 ≥ 50 級起手與 0% 風險重骰 <code>lvl 50–74</code> 歪詞</td></tr>
+          <tr><td><code>右旋提升之兆</code> ＋ <code>大幅提升之兆</code> ＋ <code>高階崇高石</code></td><td>✅</td><td>✅</td><td>階段 2 前置一次補滿 3 後綴（省 <code>左旋死靈術之兆</code>）</td></tr>
+          <tr><td><code>古老的顎骨（Ancient Jawbone）</code> ＋ <code>深淵迴響之兆</code> ＋ <code>光明之兆</code> ＋ <code>無效石</code></td><td>✅</td><td>✅</td><td>階段 2 最後 1 前綴 6 選 1 褻瀆與 0% 炸裝安全重置</td></tr>
+          <tr><td><code>完美迅捷精髓</code> / <code>右旋無效之兆</code> / <code>完美戰鬥精髓</code></td><td>✅</td><td>✅</td><td>階段 3 滿 6 詞同側頂後綴賭猛攻與頂掉 +5 的降級補救</td></tr>
+          <tr><td><code>匠鍛符文（Masterwork Rune）</code> ＋ <code>高階鍛鐵符文（Greater Iron Rune）</code></td><td>✅</td><td>✅</td><td>階段 4 自合 <code>完美鍛鐵符文</code>（2 顆省 0.93 D）</td></tr>
+          <tr><td><code>瓦爾鐵匠的灌注器（Vaal Blacksmith's Infuser）</code>（選配）</td><td>✅</td><td><b>未支援豁免</b></td><td><code>poe2db.tw ✅ / CoE2 未支援豁免</code>；定型後可衝 21–30% 品質</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:12px 0 0; font-size:12.5px; color:var(--muted);">
+        PoE2 Trade <code>Instant Buyout (securable)</code> 實盤查詢：<a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYq55STmJqUWpacq6YC1AHVEV8MkE_NSgMJpmTklqUUgidja2FoA5bjZhloAAAA" target="_blank" rel="noopener">Flamberge 實盤列表 ↗</a> ｜
+        方法論參考：<a href="https://www.bilibili.com/video/BV1GemUzcEdz/" target="_blank" rel="noopener">B 站《物理大伤巨剑》BV1GemUzcEdz ↗</a> · <a href="https://docs.qq.com/mind/DT214QkFCRVFUR2ZE" target="_blank" rel="noopener">POE魔法學院 1.0 思維導圖 ↗</a>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    function switchTip(group, target, btn) {
+      document.querySelectorAll(`[data-group="${group}"] .tbtn`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${group}-"]`).forEach(el => el.classList.add('hidden'));
+      const active = document.getElementById(`${group}-${target}`);
+      if (active) active.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
