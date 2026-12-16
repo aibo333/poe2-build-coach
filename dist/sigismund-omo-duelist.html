@@ -354,17 +354,13 @@
     <!-- COMPACT TOP BAR -->
     <header class="topbar">
       <div class="topbar-title-row">
-        <span class="badge-primary">v3.4 · Lv 55 Sync</span>
+        <span class="badge-primary">v3.5 · Lv 55 Sync</span>
         <h1>Sigismund_OmO（萬兵之主）破浪者大錘 → 碎地重擊（Earthshatter）</h1>
         <span class="badge-muted">已封存充能斬 · 暫緩剔骨</span>
       </div>
       <div class="topbar-links">
         <a class="pill-link" href="./index.html">← 首頁</a>
-        <a class="pill-link tree-link" href="https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO/passive-tree" target="_blank" rel="noopener">🌿 我的實機天賦樹 ↗</a>
-        <a class="pill-link tree-link" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener">🌿 Solved Exile 快照 ↗</a>
-        <a class="pill-link tree-link" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Master+at+Arms&skills=Earthshatter" target="_blank" rel="noopener">🌿 碎地重擊熱力圖 ↗</a>
-        <a class="pill-link" href="https://www.bilibili.com/video/BV1vJUNzyEZm" target="_blank" rel="noopener">📺 新攻略 BV1vJUNzyEZm ↗</a>
-        <a class="pill-link" href="https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1" target="_blank" rel="noopener">📄 騰訊文檔 ↗</a>
+        <a class="pill-link tree-link" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener">🌿 Solved Exile 天賦盤 ↗</a>
         <button id="themeToggle" type="button" class="btn">☀ 淺色</button>
       </div>
     </header>
@@ -411,7 +407,8 @@
           <button class="tab-btn" data-tab="gear">🛡️ 裝備與符文</button>
           <button class="tab-btn" data-tab="skills">💎 技能與輔助寶石</button>
           <button class="tab-btn" data-tab="tree">🌿 天賦樹與昇華</button>
-          <button class="tab-btn" data-tab="faq">❓ 實戰 FAQ</button>
+          <button class="tab-btn" data-tab="faq">❓ 實戰與 FAQ</button>
+          <button class="tab-btn" data-tab="refs">📚 附錄參考</button>
         </nav>
 
         <div class="tab-viewport" id="tabViewport">
@@ -572,54 +569,44 @@
             </div>
           </section>
 
-          <!-- TAB 4: PASSIVE TREE LINKS & ASCENDANCY -->
+          <!-- TAB 4: PASSIVE TREE ACTIONS & SOLVED EXILE LINKS ONLY -->
           <section class="tab-panel" id="tab-tree">
-            <div id="tree-links">
-              <h2>🌿 天賦樹直達連結（實機 ＋ 快照 ＋ 攻略對照）</h2>
-              <div class="cards-grid">
-                <a class="tree-link-card" href="https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO/passive-tree" target="_blank" rel="noopener">
-                  <span class="tree-link-title">1. poe.ninja — Sigismund_OmO 實機天賦樹（Lv 55 Live）↗</span>
-                  <span class="tree-link-desc">直接檢視目前 70/78 點實機天賦盤與組 I / 組 II 分流狀態。</span>
-                </a>
-                <a class="tree-link-card" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener">
-                  <span class="tree-link-title">2. Solved Exile — 破浪者大錘過渡天賦快照 ↗</span>
-                  <span class="tree-link-desc">大錘基準天賦＋裝備與 EHP 試算參考。</span>
-                </a>
-                <a class="tree-link-card" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Master+at+Arms&skills=Earthshatter" target="_blank" rel="noopener">
-                  <span class="tree-link-title">3. poe.ninja — 萬兵之主・碎地重擊（Earthshatter）天賦熱力圖 ↗</span>
-                  <span class="tree-link-desc">即時查看天梯高階碎地重擊萬兵之主的主流點法（餘震、被包圍、巨人之血）。</span>
-                </a>
-                <a class="tree-link-card" href="https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1" target="_blank" rel="noopener">
-                  <span class="tree-link-title">4. 騰訊文檔原攻略 — 舊版大錘＆新版碎地重擊天賦截圖 ↗</span>
-                  <span class="tree-link-desc">原作者（摸魚冠軍旭旭）完整雙版本天賦截圖與武器組紅綠分流圖。</span>
-                </a>
-              </div>
+            <div class="cards-grid" id="tree-links">
+              <a class="tree-link-card" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener">
+                <span class="tree-link-title">🌿 Solved Exile — 破浪者大錘基準天賦盤 ↗</span>
+                <span class="tree-link-desc">直接開 Solved Exile 對照大錘主樹、組 I / 組 II 分流與防禦配置。</span>
+              </a>
+              <a class="tree-link-card" href="https://app.solvedexile.com/poe2" target="_blank" rel="noopener">
+                <span class="tree-link-title">🌿 Solved Exile — 開啟模擬器改天賦／測節點評分 ↗</span>
+                <span class="tree-link-desc">用「天賦樹 → 節點評分」直接比對洗點後的 DPS 與 EHP 增幅。</span>
+              </a>
             </div>
 
             <div class="cards-grid">
               <div class="info-card" id="tree-respec">
                 <div class="info-head">
-                  <span class="info-title">🔧 天賦轉型微調重點（對應 BV1vJUNzyEZm）</span>
-                  <span class="tag warn">洗點預留 20w 金幣</span>
+                  <span class="info-title">🔧 我要做什麼：天賦洗點與路線（預留 20w 金幣）</span>
+                  <span class="tag warn">目前 70 / 78 點</span>
                 </div>
                 <ul style="margin:4px 0 0 0;padding-left:16px;font-size:12.5px;">
-                  <li><strong>立即洗掉</strong>：所有「先祖打擊」與「降低攻速換傷害」節點（碎地重擊極度吃攻速）。</li>
-                  <li><strong>優先往左上補齊</strong>：<strong>分裂大地（Splitting Ground）</strong>、<strong>破土</strong>，以及左側 <strong>餘震機率（Aftershock Chance）</strong> 輪盤拉至 <strong>80–90%+</strong>。</li>
-                  <li><strong>戴限制之令（包圍頭）後</strong>：往下點滿 <strong>被包圍（Surrounded）攻速／增傷／減傷</strong> 輪盤（並補少量敏捷穿毒蛇便帽）。</li>
-                  <li><strong>中後期防禦</strong>：多餘點數投向 <strong>護甲套用至元素傷害</strong> 與護甲／格擋節點；<strong>不點祭血術（Blood Magic）</strong>。</li>
+                  <li><strong>Lv 55 立刻洗掉</strong>：所有「先祖打擊」與「降低攻速換傷害」節點（碎地重擊極吃攻速）。</li>
+                  <li><strong>Lv 55–65 往左上補齊</strong>：優先點出 <strong>分裂大地（Splitting Ground）</strong>、<strong>破土</strong>，並把左側 <strong>餘震機率（Aftershock Chance）</strong> 拉到 <strong>80–90%+</strong>。</li>
+                  <li><strong>Lv 65–74 點核心大點</strong>：配 4 昇華瓦爾神器點出 <strong>巨人之血（Giant's Blood）</strong> 實現單手破浪者＋塔盾；多餘點數補 <strong>護甲套用至元素傷害</strong>。</li>
+                  <li><strong>Lv 75+ 戴限制之令（包圍頭）後</strong>：補少量敏捷穿毒蛇便帽，往下點滿 <strong>被包圍（Surrounded）攻速／增傷／減傷</strong> 輪盤；<strong>不點祭血術（Blood Magic）</strong>。</li>
+                  <li><strong>若改雙持信仰之錘</strong>：把武器組 II 的戰吼天賦全洗回主樹增傷／護甲。</li>
                 </ul>
               </div>
 
               <div class="info-card" id="tree-ascendancy">
                 <div class="info-head">
-                  <span class="info-title">👑 萬兵之主 1–4 昇華與武器專精順序</span>
-                  <span class="tag danger">目前僅 2/8 點！</span>
+                  <span class="info-title">👑 我要做什麼：1–4 昇華與武器專精</span>
+                  <span class="tag danger">目前僅 2 / 8 點！</span>
                 </div>
                 <ul style="margin:4px 0 0 0;padding-left:16px;font-size:12.5px;">
                   <li><strong>1 昇華（已完成）</strong>：<strong>競技場之血（Blood of the Arena）</strong> — 失血＋巨量生命偷取。</li>
-                  <li><strong>2 昇華（Lv 55 立刻打！）</strong>：<strong>萬兵之主（Manifold Master）</strong> — 解鎖免費武器專精（組 I 選 <strong>審慎：裂隙 +1</strong>；組 II 選 <strong>毀滅：戰吼強化 +1</strong>）＋ <code>-20%</code> 武器需求。</li>
-                  <li><strong>3 昇華（Lv 58–65）</strong>：<strong>防禦架勢（Defensive Styles）→ 生命偷取可溢流最大生命</strong> — 常駐 1.5× 血池（3,000–4,000+ 血）。</li>
-                  <li><strong>4 昇華（Lv 70–75）</strong>：<strong>瓦爾神器（Vaal Artefacts，-30% 武器需求）</strong> — 合計 <code>-50%</code> 輕鬆開 <strong>巨人之血（Giant's Blood）</strong> 單手拿破浪者配盾牌；僅當力量 ≥ 275 才考慮改點卡魯神器（+200 血）。</li>
+                  <li><strong>2 昇華（Lv 55 立刻打！）</strong>：<strong>萬兵之主（Manifold Master）</strong> — 組 I 專精選 <strong>審慎（裂隙 +1）</strong>、組 II 選 <strong>毀滅（戰吼強化 +1）</strong>，並拿 <code>-20%</code> 武器需求。</li>
+                  <li><strong>3 昇華（Lv 58–65）</strong>：<strong>防禦架勢（Defensive Styles）→ 生命偷取可溢流最大生命</strong> — 常駐 1.5× 溢流血池（3,000–4,000+ 血）。</li>
+                  <li><strong>4 昇華（Lv 70–75）</strong>：<strong>瓦爾神器（Vaal Artefacts，-30% 武器需求）</strong> — 合計 <code>-50%</code> 輕鬆開巨人之血；僅當力量 ≥ 275 才改點卡魯神器（+200 血）。</li>
                 </ul>
               </div>
             </div>
@@ -680,6 +667,37 @@
               <summary>5. 後期雙持信仰之錘（The Hammer of Faith，陸版：神龕錘）要注意什麼？</summary>
               <p>① 兩把信仰之錘不能重複插同一款靈核；② <strong>裝備信仰之錘後絕對禁止切換武器組 II（例如組 II 戰吼）</strong>，切換武器組會直接讓聖壇 Buff 失效！</p>
             </details>
+          </section>
+
+          <!-- TAB 6: APPENDIX REFERENCES -->
+          <section class="tab-panel" id="tab-refs">
+            <h2>📚 附錄：原始參考文件與外部連結</h2>
+            <div class="cards-grid">
+              <a class="tree-link-card" href="https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO" target="_blank" rel="noopener">
+                <span class="tree-link-title">Sigismund_OmO — poe.ninja Live 角色頁 ↗</span>
+                <span class="tree-link-desc">實機裝備、技能與天賦即時追蹤頁面。</span>
+              </a>
+              <a class="tree-link-card" href="https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO/passive-tree" target="_blank" rel="noopener">
+                <span class="tree-link-title">Sigismund_OmO — poe.ninja 實機天賦樹 ↗</span>
+                <span class="tree-link-desc">檢視當前 70/78 點實機天賦與組 I / 組 II 分流。</span>
+              </a>
+              <a class="tree-link-card" href="https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Master+at+Arms&skills=Earthshatter" target="_blank" rel="noopener">
+                <span class="tree-link-title">poe.ninja — 碎地重擊（Earthshatter）天梯熱力圖 ↗</span>
+                <span class="tree-link-desc">天梯高階萬兵之主碎地重擊主流配裝與天賦參考。</span>
+              </a>
+              <a class="tree-link-card" href="https://www.bilibili.com/video/BV1vJUNzyEZm" target="_blank" rel="noopener">
+                <span class="tree-link-title">B 站新版攻略：BV1vJUNzyEZm（碎地重擊轉型）↗</span>
+                <span class="tree-link-desc">摸魚冠軍旭旭：鍛造之錘削弱後轉碎地重擊（陸版：尖刺戰吼）保姆級攻略。</span>
+              </a>
+              <a class="tree-link-card" href="https://www.bilibili.com/video/BV1ffC9zCEzJ" target="_blank" rel="noopener">
+                <span class="tree-link-title">B 站舊版攻略：BV1ffC9zCEzJ（大地震擊 T15）↗</span>
+                <span class="tree-link-desc">摸魚冠軍旭旭：原版破浪者＋大地震擊＋鍛造之錘異界攻略。</span>
+              </a>
+              <a class="tree-link-card" href="https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1" target="_blank" rel="noopener">
+                <span class="tree-link-title">原作者騰訊文檔（持續更新原稿）↗</span>
+                <span class="tree-link-desc">含雙版本完整文字、天賦截圖與作者問答紀錄。</span>
+              </a>
+            </div>
           </section>
         </div>
       </main>
