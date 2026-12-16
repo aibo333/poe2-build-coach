@@ -17,9 +17,9 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **PoE2 Trade (via `poe2-trade` skill)**: Live `Instant Buyout (securable)` listings for high-priced / top-DPS finished items on the same base, used to reverse-engineer real crafting fingerprints and compare craft-vs-buy value.
    - **`poe.ninja` Currency Exchange (`/poe2/api/economy/exchange/current/overview`)**: Live league prices in `神聖石（Divine Orb）` across `Currency`, `Essences`, `Ritual`, `Abyss`, `Expedition`, `Runes`, and `SoulCores`.
 
-2. **Local Currency Patch Registry & Pre-Flight `poe2db.tw` Check（通貨版號紀錄與行前求證）**:
+2. **Local Currency Patch Registry & Pre-Flight `poe2db.tw` Check（通貨版號紀錄與行前求證・每日最多一次）**:
    - Maintain [`references/currency_registry.md`](references/currency_registry.md) as the local currency version registry (`League`, `Last Verified Date`, verified currencies, and 1.0 additions).
-   - **Pre-Flight Check**: Before running any craft simulation, query `poe2db.tw` to verify how many crafting currencies are currently available in the active patch and diff against `references/currency_registry.md`; update the registry first if any new, changed, or deprecated currencies are found.
+   - **Pre-Flight Check (Max Once Per Day / 每日最多一次)**: Before running any craft simulation, check `Last Verified Date` in `references/currency_registry.md`. If it is **already today's date**, skip querying `poe2db.tw` for the rest of the day and proceed directly. Otherwise, query `poe2db.tw` to verify how many crafting currencies are currently available in the active patch, diff against `references/currency_registry.md`, and update `Last Verified Date` (and any new/changed/deprecated entries) before starting the simulation.
 
 3. **Double-Verification Gate & New-League Exemption（雙重驗證與新賽季豁免規則）**:
    - Every currency, `預兆（Omen）`, and `深淵顎骨／骸骨（Abyss Jawbone / Bone）` supported by both platforms **must be verified on both `poe2db.tw` and `Craft of Exile 2`** for exact effect, minimum modifier level, guaranteed modifier values, target item class, and active drop status.
@@ -45,7 +45,14 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
      3. Expected cost and confidence-cap cost.
      4. **Target item panel after completing that stage** (damage range, APS, critical hit chance, pDPS / eDPS or defence/resistance totals, plus prefix/suffix slots).
 
-8. **Bilingual & Trade Discipline**:
+8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與補救決策樹）**:
+   - Every random crafting step **must** explicitly specify both its **Hit Branch（命中分支）** and **Miss / Reroll / Stop-Loss Branch（出歪重骰與停損分支）** — never present blind 1-shot slams without recovery logic.
+   - **Preserve Cheap Reroll Channels（保留低價重骰通道）**: Check `詞綴等級（Modifier Level）` stratification before locking in low-level essences (e.g., `lvl 48` `高階迅捷精髓（Greater Essence of Haste）`) so `削切之兆（Omen of Whittling）` + `完美混沌石（Perfect Chaos Orb）` remains available to surgically reroll `lvl 50–74` misses without touching `lvl 75+` core mods.
+   - **Reserve Desecration for the Final Open Slot（預留深淵褻瀆作為最後兜底）**: Fill the opposite affix side first (e.g., fill 3 suffixes before desecrating the final prefix, saving `左旋／右旋死靈術之兆（Omen of Sinistral / Dextral Necromancy）`) so `深淵褻瀆（Desecrate）` + `光明之兆（Omen of Light）` serves as a 0%-brick recovery loop.
+   - **6-Mod Full Perfect Essence Same-Side Targeting（滿 6 詞完美精髓必定只頂同側）**: When all 6 affix slots are full, applying a `完美精髓（Perfect Essence）` only replaces a modifier on the **same side** (prefix or suffix) as the essence mod, saving `左旋／右旋結晶之兆（Omen of Sinistral / Dextral Crystallisation）`. Always document the recovery branch if a core mod on that side is replaced (e.g., `右旋無效之兆（Omen of Dextral Annulment）` + `無效石（Orb of Annulment）` vs. `阿斯垂德的創造（Astrid's Creativity）` slot-lock trade-off).
+   - **Rune-Upgrade Arbitrage（符文升階價差檢查）**: Compare direct `完美鍛鐵符文（Perfect Iron Rune）` cost against `匠鍛符文（Masterwork Rune）` + `高階鍛鐵符文（Greater Iron Rune）` upgrade cost on `poe.ninja` and recommend the cheaper option.
+
+9. **Bilingual & Trade Discipline**:
    - Follow `AGENTS.md` Rule 2: always write PoE2 in-game terms with Traditional Chinese and English (`中文（English）`).
    - Follow `AGENTS.md` Rules 3–4: all PoE2 Trade queries use `status: { option: "securable" }` with sequential rate-limit spacing.
 
@@ -53,9 +60,9 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
 
 ## Workflow
 
-1. **Pre-Flight `poe2db.tw` Currency Count & Registry Sync**:
-   - Query `poe2db.tw` to confirm how many crafting currencies are currently active in the patch and compare with [`references/currency_registry.md`](references/currency_registry.md); update the local registry if any delta exists.
-   - **Done when**: local registry matches current `poe2db.tw` currency availability.
+1. **Pre-Flight `poe2db.tw` Currency Count & Registry Sync (Max Once Per Day)**:
+   - Check `Last Verified Date` in [`references/currency_registry.md`](references/currency_registry.md). If it already matches today's date, skip the `poe2db.tw` currency count query for the rest of the day. Otherwise, query `poe2db.tw` to confirm how many crafting currencies are currently active in the patch, diff against [`references/currency_registry.md`](references/currency_registry.md), and update the registry + `Last Verified Date`.
+   - **Done when**: local registry is verified for today (at most once per day).
 
 2. **Establish Target Cost Anchor & Audit Starting Base**:
    - Lock in at least one reference target cost (user-specified budget cap or Trade-derived finished benchmark).
@@ -78,9 +85,9 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **Synthesize the Target Affix Set（雙邊綜合目標詞綴組）** from `poe2db.tw` modifier tables + PoE2 Trade finished items **before** running any probability/cost calculation.
    - **Done when**: currency verification (with any 1.0 exemptions), extracted weight tables, and the synthesized target affix set are locked in.
 
-6. **Run Cost & Stage-Panel Math**:
-   - Use a calculation script (never mental math) on the extracted `poe2db.tw` / `Craft of Exile 2` weights and synthesized target affix set to compute exact `p`, `E[N]`, `N_conf`, expected cost, confidence-cap cost, and exact post-stage item panel numbers for every step, confirming total `confidence-cap cost <= budget`.
-   - **Done when**: all probabilities, costs, and stage panels are script-verified within budget.
+6. **Run Cost, Reroll Decision Tree & Stage-Panel Math**:
+   - Use a calculation script (never mental math) on the extracted `poe2db.tw` / `Craft of Exile 2` weights and synthesized target affix set to compute exact `p`, `E[N]`, `N_conf`, expected cost, confidence-cap cost (including Miss/Reroll retry branches and stop-loss caps), and exact post-stage item panel numbers for every step, confirming total `confidence-cap cost <= budget`.
+   - **Done when**: all probabilities, Hit/Miss/Reroll branches, costs, and stage panels are script-verified within budget.
 
 7. **Deliver Concise Crafting Guide**:
    - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, Target Outcome/Stop Rule, Cost, Current Target Panel) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).

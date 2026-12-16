@@ -4,7 +4,7 @@
 - **Last Verified Date**: `2026-12-16`
 - **Verification Sources**: `poe2db.tw/tw/` × `Craft of Exile 2 (poec_data.json)`
 
-> **更新協議（Update Protocol）**：每次執行 `poe2-craft-guide` 做裝試算前，**必須先向 `poe2db.tw` 求證當前版本有多少做裝通貨可用**，並與本表比對（數量、名稱、效果、最小詞綴等級、停掉狀態）。若發現新增、改動或停掉項目，先更新本文件再開始模擬。
+> **更新協議（Update Protocol・每日最多一次）**：每次執行 `poe2-craft-guide` 做裝試算前，先檢查上方 `Last Verified Date`。**若已為今日日期，當日後續模擬直接跳過 `poe2db.tw` 通貨數量求證**；若非今日日期，才向 `poe2db.tw` 求證當前版本有多少做裝通貨可用，並與本表比對（數量、名稱、效果、最小詞綴等級、停掉狀態）後更新本文件與日期。每日最多檢查一次。
 
 ---
 
@@ -25,6 +25,9 @@
 | `破裂石（Fracturing Orb）` | ≥ 4 詞稀有物品隨機永久鎖定 1 詞綴 | ✅ | ✅ | `褻瀆詞綴` 不可破裂 |
 | `神聖石（Divine Orb）` | 重骰物品隨機詞綴數值 | ✅ | ✅ | — |
 | `瓦爾寶珠（Vaal Orb）` | 汙染物品，不可預測改動 | ✅ | ✅ | 高風險收尾 |
+| `科馬凱的血瓶（Bloodvial of Komaki）` | 為魔法物品賦予 1 條柯馬凱鮮血詞綴（雙手劍全為後綴） | ✅ | ✅ | 雙手劍 4 種鮮血後綴（lvl 65） |
+| `匠鍛符文（Masterwork Rune）` | 將高階符文升階為完美符文（例如 `高階鍛鐵符文` → `完美鍛鐵符文`） | ✅ | ✅ | 常與直接買完美符文存在價差 |
+| `阿斯垂德的創造（Astrid's Creativity）` | 鑲嵌於武器可允許同時存在 2 條精髓詞綴（但插槽綁定） | ✅ | ✅ | 雙精髓硬上成本高、慎用 |
 
 ---
 
@@ -51,6 +54,7 @@
 | `深淵迴響之兆（Omen of Abyssal Echoes）` | 靈魂之井揭露可免費重骰 1 次（3 選 1 變 6 選 1） | ✅ | ✅ | — |
 | `光明之兆（Omen of Light）` | 下次 `無效石` 只會移除 `褻瀆詞綴` | ✅ | ✅ | 安全重置褻瀆 |
 | `左旋／右旋提升之兆（Omen of Sinistral / Dextral Exaltation）` | 下次 `崇高石` 只加前綴／後綴 | ✅ | ✅ | — |
+| `大幅提升之兆（Omen of Greater Exaltation）` | 下次 `崇高石` 改為新增 2 個詞綴 | ✅ | ✅ | 常搭 `高階崇高石` 一次填滿雙空位 |
 | `左旋／右旋加冕之兆（Omen of Sinistral / Dextral Coronation）` | 下次 `富豪石` 只加前綴／後綴 | ✅ | ✅ | — |
 | `左旋／右旋結晶之兆（Omen of Sinistral / Dextral Crystallisation）` | 下次 `熔劑／完美／腐化精髓` 只移除前綴／後綴 | ✅ | ✅ | — |
 | `左旋／右旋抹除之兆（Omen of Sinistral / Dextral Erasure）` | 下次 `混沌石` 只移除前綴／後綴 | ✅ | ✅ | — |
