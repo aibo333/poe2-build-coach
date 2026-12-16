@@ -44,7 +44,11 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
      1. Exact currencies used (including `預兆（Omens）` and reset currencies).
      2. Expected / gambled outcomes and stop/retry conditions.
      3. Expected cost and confidence-cap cost.
-     4. **Target item panel after completing that stage** (damage range, APS, critical hit chance, pDPS / eDPS or defence/resistance totals, plus prefix/suffix slots).
+     4. **In-Game Tooltip-Style Target Item Panel（遊戲面板風階段目標詞綴對照）**: Every stage must render a compact tooltip-style affix block (like the in-game item card) showing:
+        - Base name + core stats (`物理傷害`, `APS`, `暴擊率`, `pDPS` / `品質`).
+        - **Upper section — 前綴（Prefixes 1–3）**: each slot explicitly listed with its source/status tag (`[既有]`, `[目標/新出]`, `[褻瀆]`, `[隨機]`, `[空前綴]`).
+        - **Divider line** (`────────────────────`).
+        - **Lower section — 後綴（Suffixes 1–3）**: each slot explicitly listed with its source/status tag (`[既有]`, `[精髓]`, `[破裂]`, `[隨機]`, `[空後綴]`).
 
 8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與補救決策樹）**:
    - Every random crafting step **must** explicitly specify both its **Hit Branch（命中分支）** and **Miss / Reroll / Stop-Loss Branch（出歪重骰與停損分支）** — never present blind 1-shot slams without recovery logic.
@@ -91,8 +95,8 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **Done when**: all probabilities, Hit/Miss/Reroll branches, costs, and stage panels are script-verified within budget.
 
 7. **Deliver Concise Crafting Guide**:
-   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, Target Outcome/Stop Rule, Cost, Current Target Panel) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
-   - **Done when**: all 4 per-stage elements, verification/exemption tags, and budget compliance are present.
+   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, Target Outcome/Stop Rule, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
+   - **Done when**: all 4 per-stage elements (including tooltip-style prefix/suffix target panels), verification/exemption tags, and budget compliance are present.
 
 ---
 
