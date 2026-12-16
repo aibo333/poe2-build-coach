@@ -30,12 +30,13 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **Synthesize Before Calculating**: Before running any crafting probability or cost calculation, synthesize the exact **目標詞綴組（Target Affix Set）** by combining **`poe2db.tw` modifier database** (valid families, ilvl caps, weights, mutual exclusions) and **PoE2 Trade finished items** (proven high-value affix combinations) — never guess target affixes.
 
 5. **Mandatory Reference Target Cost & Directional Compass（必備參考目標成本與方向引導）**:
-   - **Mandatory Target Cost**: Every craft guide **must have at least one reference target cost** — either explicitly provided by the user (e.g., `95% 信心下成本 ≤ 100 D`) or derived by the agent from live PoE2 Trade finished-item buyouts when the user does not provide one. Never simulate without a cost anchor.
+   - **Mandatory Target Cost**: Every craft guide **must have at least one reference target cost** — derived from live PoE2 Trade equivalent finished-item buyouts (`securable`) and/or explicitly provided by the user. Never simulate without a cost anchor, and **never impose an arbitrary hardcoded cap** (such as `100 D`) without a market or user basis.
+   - **120% Market Reference Cap（市場成品參考 120% 紅線）**: Whenever a PoE2 Trade equivalent finished-item reference exists, the craft's confidence-cap cost (default 95% confidence) **must not exceed `120%` of that market finished-item price** (`confidence-cap cost <= market_reference_price × 1.20`). If it exceeds `120%`, warn explicitly and recommend either buying the finished item directly or tuning the target affix tiers down until `≤ 120%`. If the user also specifies a hard budget, apply the stricter constraint (or follow the user's explicit override).
    - **Directional Guide (Not Rigid Copy)**: A reference target cost or Trade finished item is **not necessarily the exact final item to replicate** — it serves as a **directional crafting compass**. Inspect where `精髓（Essence）`, `破裂（Fractured）`, and `褻瀆（Desecrated）` modifiers appear on top Trade items to deduce whether the optimal path should start **Prefixes first（前綴起手）** or **Suffixes first（後綴起手）**, then tune the target tier/path to fit the budget.
 
 6. **Confidence-Level Budget Gate（統計預算硬上限）**:
    - Compute single-attempt hit probability `p` from extracted `poe2db.tw` / `Craft of Exile 2` weights, expected attempts `E[N] = 1 / p`, and confidence-level attempt cap (default 95% unless specified otherwise: `N_95 = ceil(ln(0.05) / ln(1 - p))`).
-   - Report both **expected cost** and **confidence-cap cost** per step and in total; enforce `total confidence-cap cost <= user budget` (e.g., `95% 信心下成本 <= 100 D`) with explicit retry/stop-loss limits.
+   - Report both **expected cost** and **confidence-cap cost** per step and in total; enforce `total confidence-cap cost <= 120% × market_reference_price` (and `<= user_budget` if explicitly given) with explicit retry/stop-loss limits.
 
 7. **Concise Output + Per-Stage Target Panel（精簡輸出與階段面板）**:
    - Present a tight, scannable guide (TL;DR table or compact stage cards), avoiding prose walls.
