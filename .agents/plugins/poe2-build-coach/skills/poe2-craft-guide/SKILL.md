@@ -1,0 +1,98 @@
+---
+name: poe2-craft-guide
+description: Simulate PoE2 item crafting, design step-by-step crafting guides with per-stage target panels, reverse-engineer high-priced finished items from PoE2 Trade, and budget crafting under a confidence-level cost cap using double-verified poe2db.tw, Craft of Exile 2, and poe.ninja data.
+---
+
+# PoE2 Craft Guide
+
+Produce concise, statistically verified Path of Exile 2 crafting guides that reverse-engineer live market benchmarks, double-verify every currency and modifier pool against `poe2db.tw` and `Craft of Exile 2`, and stay strictly under the user's confidence-level budget cap.
+
+---
+
+## Core Principles
+
+1. **Four Authoritative Data Sources**:
+   - **`poe2db.tw/tw/` & `poe2db.tw/tw/Modifiers`**: Traditional Chinese translations, modifier tiers, minimum modifier levels, and current 1.0 league currencies.
+   - **`Craft of Exile 2` (`https://www.craftofexile.com/?game=poe2`)**: Authoritative modifier weights (`poec_data.json`) and simulator-verified crafting rules.
+   - **PoE2 Trade (via `poe2-trade` skill)**: Live `Instant Buyout (securable)` listings for high-priced / top-DPS finished items on the same base, used to reverse-engineer real crafting fingerprints and compare craft-vs-buy value.
+   - **`poe.ninja` Currency Exchange (`/poe2/api/economy/exchange/current/overview`)**: Live league prices in `神聖石（Divine Orb）` across `Currency`, `Essences`, `Ritual`, `Abyss`, `Expedition`, `Runes`, and `SoulCores`.
+
+2. **Local Currency Patch Registry & Pre-Flight `poe2db.tw` Check（通貨版號紀錄與行前求證）**:
+   - Maintain [`references/currency_registry.md`](references/currency_registry.md) as the local currency version registry (`League`, `Last Verified Date`, verified currencies, and 1.0 additions).
+   - **Pre-Flight Check**: Before running any craft simulation, query `poe2db.tw` to verify how many crafting currencies are currently available in the active patch and diff against `references/currency_registry.md`; update the registry first if any new, changed, or deprecated currencies are found.
+
+3. **Double-Verification Gate & New-League Exemption（雙重驗證與新賽季豁免規則）**:
+   - Every currency, `預兆（Omen）`, and `深淵顎骨／骸骨（Abyss Jawbone / Bone）` supported by both platforms **must be verified on both `poe2db.tw` and `Craft of Exile 2`** for exact effect, minimum modifier level, guaranteed modifier values, target item class, and active drop status.
+   - **New-League Exemption（新賽季通貨豁免條款）**: If `Craft of Exile 2` does not yet support a new-league / 1.0 currency (e.g., `瓦爾鐵匠的灌注器（Vaal Blacksmith's Infuser）`, `君主合金（Sovereign Alloy）`, `超凡合金（Transcendent Alloy）`, `星界合金（Celestial Alloy）`, `聖化之兆（Omen of Sanctification）`), **do not force `Craft of Exile 2` verification** (it is meaningless when unsupported). Instead, verify directly via **`poe2db.tw` + live PoE2 Trade finished items**, allow it directly in the crafting path when optimal, and mark it `poe2db.tw ✅ / CoE2 未支援豁免`.
+
+4. **Direct `poe2db.tw` Weight Extraction & Pre-Calculation Target Synthesis（詞綴庫權重直取與目標詞綴組雙邊綜合）**:
+   - **No Mental Estimation**: Always extract exact modifier weights (`權重`) directly from `poe2db.tw` modifier tables (cross-checked with `Craft of Exile 2` where supported) and compute target-stage hit probabilities by script.
+   - **Synthesize Before Calculating**: Before running any crafting probability or cost calculation, synthesize the exact **目標詞綴組（Target Affix Set）** by combining **`poe2db.tw` modifier database** (valid families, ilvl caps, weights, mutual exclusions) and **PoE2 Trade finished items** (proven high-value affix combinations) — never guess target affixes.
+
+5. **Mandatory Reference Target Cost & Directional Compass（必備參考目標成本與方向引導）**:
+   - **Mandatory Target Cost**: Every craft guide **must have at least one reference target cost** — either explicitly provided by the user (e.g., `95% 信心下成本 ≤ 100 D`) or derived by the agent from live PoE2 Trade finished-item buyouts when the user does not provide one. Never simulate without a cost anchor.
+   - **Directional Guide (Not Rigid Copy)**: A reference target cost or Trade finished item is **not necessarily the exact final item to replicate** — it serves as a **directional crafting compass**. Inspect where `精髓（Essence）`, `破裂（Fractured）`, and `褻瀆（Desecrated）` modifiers appear on top Trade items to deduce whether the optimal path should start **Prefixes first（前綴起手）** or **Suffixes first（後綴起手）**, then tune the target tier/path to fit the budget.
+
+6. **Confidence-Level Budget Gate（統計預算硬上限）**:
+   - Compute single-attempt hit probability `p` from extracted `poe2db.tw` / `Craft of Exile 2` weights, expected attempts `E[N] = 1 / p`, and confidence-level attempt cap (default 95% unless specified otherwise: `N_95 = ceil(ln(0.05) / ln(1 - p))`).
+   - Report both **expected cost** and **confidence-cap cost** per step and in total; enforce `total confidence-cap cost <= user budget` (e.g., `95% 信心下成本 <= 100 D`) with explicit retry/stop-loss limits.
+
+7. **Concise Output + Per-Stage Target Panel（精簡輸出與階段面板）**:
+   - Present a tight, scannable guide (TL;DR table or compact stage cards), avoiding prose walls.
+   - **Every stage must include 4 elements**:
+     1. Exact currencies used (including `預兆（Omens）` and reset currencies).
+     2. Expected / gambled outcomes and stop/retry conditions.
+     3. Expected cost and confidence-cap cost.
+     4. **Target item panel after completing that stage** (damage range, APS, critical hit chance, pDPS / eDPS or defence/resistance totals, plus prefix/suffix slots).
+
+8. **Bilingual & Trade Discipline**:
+   - Follow `AGENTS.md` Rule 2: always write PoE2 in-game terms with Traditional Chinese and English (`中文（English）`).
+   - Follow `AGENTS.md` Rules 3–4: all PoE2 Trade queries use `status: { option: "securable" }` with sequential rate-limit spacing.
+
+---
+
+## Workflow
+
+1. **Pre-Flight `poe2db.tw` Currency Count & Registry Sync**:
+   - Query `poe2db.tw` to confirm how many crafting currencies are currently active in the patch and compare with [`references/currency_registry.md`](references/currency_registry.md); update the local registry if any delta exists.
+   - **Done when**: local registry matches current `poe2db.tw` currency availability.
+
+2. **Establish Target Cost Anchor & Audit Starting Base**:
+   - Lock in at least one reference target cost (user-specified budget cap or Trade-derived finished benchmark).
+   - Record base stats, `固定詞綴（Implicit）`, `物品等級（Item Level）` (remind user to hold `Alt` to verify ilvl, which caps available modifier tiers), current occupied prefixes/suffixes, and starting panel DPS/defences.
+   - **Done when**: target cost anchor, starting state, open affix slots, and ilvl constraints are explicit.
+
+3. **Reverse-Engineer PoE2 Trade Top Finished Items (Directional Deduction)**:
+   - Use `poe2-trade` (`securable` only) to fetch top-priced / top-DPS finished items on the same base.
+   - Decode each item's `破裂（Fractured）`, `褻瀆（Desecrated）`, `精髓／合金（Essence / Alloy）`, quality infuser, and `符文（Rune）` positions to deduce **Prefixes-first（前綴起手）vs. Suffixes-first（後綴起手）** direction and identify market price gaps (treating Trade listings as directional guidance, not a rigid copy).
+   - **Done when**: craft-vs-buy benchmark, starting direction (prefix vs. suffix), and target affix blueprint are established.
+
+4. **Fetch Live `poe.ninja` Exchange Rates**:
+   - Query current league prices for all relevant categories (`Currency`, `Essences`, `Ritual`, `Abyss`, `Expedition`, `Runes`, `SoulCores`).
+   - Flag expensive reset bottlenecks (e.g., `光明之兆（Omen of Light）` + `無效石（Orb of Annulment）`) that dominate retry cost.
+   - **Done when**: every planned currency, omen, and base consumable has a live `Divine Orb` unit price.
+
+5. **Verify Currencies, Extract `poe2db.tw` Weights & Synthesize Target Affix Set**:
+   - Cross-check supported currencies across `poe2db.tw` and `Craft of Exile 2`; for unsupported new-league currencies, apply the **Exemption Rule** and verify via `poe2db.tw` + PoE2 Trade finished items.
+   - Extract exact modifier weights (`權重`), ilvl caps, and mutual exclusions directly from `poe2db.tw` (cross-checked with `Craft of Exile 2` where supported).
+   - **Synthesize the Target Affix Set（雙邊綜合目標詞綴組）** from `poe2db.tw` modifier tables + PoE2 Trade finished items **before** running any probability/cost calculation.
+   - **Done when**: currency verification (with any 1.0 exemptions), extracted weight tables, and the synthesized target affix set are locked in.
+
+6. **Run Cost & Stage-Panel Math**:
+   - Use a calculation script (never mental math) on the extracted `poe2db.tw` / `Craft of Exile 2` weights and synthesized target affix set to compute exact `p`, `E[N]`, `N_conf`, expected cost, confidence-cap cost, and exact post-stage item panel numbers for every step, confirming total `confidence-cap cost <= budget`.
+   - **Done when**: all probabilities, costs, and stage panels are script-verified within budget.
+
+7. **Deliver Concise Crafting Guide**:
+   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, Target Outcome/Stop Rule, Cost, Current Target Panel) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
+   - **Done when**: all 4 per-stage elements, verification/exemption tags, and budget compliance are present.
+
+---
+
+## Pitfalls Checklist
+
+- **Guaranteed Add vs. Permanent Lock**: `高階精髓（Greater Essence）` guarantees adding a modifier on magic-to-rare upgrade, **not** locking it; only `破裂石（Fracturing Orb）` permanently locks a modifier. Never use "鎖定" for essences.
+- **Modifier Level vs. `削切之兆（Omen of Whittling）`**: Check the `詞綴等級（Modifier Level）` of essence/mid-tier mods before recommending `削切之兆（Omen of Whittling）` + `混沌石（Chaos Orb）` (e.g., `高階迅捷精髓（Greater Essence of Haste）` grants level-48 Attack Speed, which is lower than level-50+ `完美崇高石（Perfect Exalted Orb）` mods and would be removed first).
+- **Deprecated / Changed Mechanics**:
+  - `均勻加冕之兆（Omen of Homogenising Coronation）` and `均勻喜悅之兆（Omen of Homogenising Exaltation）` no longer drop since 0.4.0.
+  - `褻瀆詞綴（Desecrated Modifiers）` cannot be fractured by `破裂石（Fracturing Orb）`.
+  - Verify current-patch essence effects on `poe2db.tw` before assuming legacy values (e.g., `高階探尋精髓（Greater Essence of Seeking）` grants `% increased Critical Hit Chance` at level 35 rather than flat base crit).

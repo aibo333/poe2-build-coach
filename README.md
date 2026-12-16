@@ -35,6 +35,9 @@
 │               ├── poe2-build-coach/      # 主流程 Skill（poe.ninja + Solved Exile + CP 排序）
 │               │   ├── SKILL.md
 │               │   └── references/solvedexile_workflow.md
+│               ├── poe2-craft-guide/      # 做裝模擬與指南 Skill（poe2db × CoE2 雙重驗證 + poe.ninja 匯率 + Trade 逆推）
+│               │   ├── SKILL.md
+│               │   └── references/currency_registry.md  # 通貨版號紀錄文件（行前向 poe2db 求證）
 │               └── poe2-trade/            # 底層查價 Skill（PoE2 Trade API + 詞綴 ID + 腳本）
 │                   ├── SKILL.md
 │                   └── references/{stat_ids.md, query_template.js}
