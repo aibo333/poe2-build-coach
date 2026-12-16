@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sigismund_OmO 四線等級甘特圖（PoE 2 1.0 萬兵之主：Lv 38 大劍 → Lv 45 破浪者大錘 → Lv 66+ 剔骨）</title>
+  <title>Sigismund_OmO 四線等級甘特圖（PoE 2 1.0 萬兵之主：Lv 55 破浪者大錘 → 碎地重擊 Earthshatter）</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0f1117;
@@ -17,6 +17,12 @@
       --primary-fg: #14110b;
       --accent: #242a3a;
       --link: #6cb4ff;
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.12);
       --chart-1: #e09f3e;
       --chart-2: #3b9eff;
       --chart-3: #38c172;
@@ -35,6 +41,12 @@
       --primary-fg: #ffffff;
       --accent: #edf1f8;
       --link: #1d64c2;
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.09);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.09);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.09);
       --chart-1: #c97a16;
       --chart-2: #1f74d4;
       --chart-3: #1e9654;
@@ -50,16 +62,12 @@
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -67,1100 +75,392 @@
       padding: 18px 20px;
       box-shadow: var(--shadow);
     }
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
     .badge-primary {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: var(--primary-fg);
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
     }
     .badge-muted {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12px; color: var(--muted); padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
     }
-    h1 {
-      margin: 0 0 4px 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .subtitle {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    h1 { margin: 0 0 4px 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 12px 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    h3 { margin: 0 0 8px 0; font-size: 14px; font-weight: 700; }
+    .subtitle { margin: 0; font-size: 13px; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      cursor: pointer;
-      transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg); cursor: pointer;
     }
-    .btn:hover:not(:disabled) { background: var(--accent); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn.active {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-    .btn-mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      padding: 5px 10px;
-      font-weight: 700;
-    }
+    .btn:hover { background: var(--accent); }
+    .links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 12.5px; }
 
-    /* Quick Solved Exile Links Bar */
-    .quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-soft);
-      font-size: 12px;
-      align-items: center;
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px;
     }
-    .quick-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--link);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .quick-link:hover { background: var(--accent); }
+    .kpi.danger { border-color: var(--danger); background: var(--danger-bg); }
+    .kpi.warn { border-color: var(--warn); background: var(--warn-bg); }
+    .kpi.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 18px; font-weight: 800; margin: 2px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
 
-    /* Scrubber & HUD */
-    .scrubber-wrap {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Slider & Stage Bar */
+    .slider-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .slider-wrap input[type="range"] { flex: 1; min-width: 220px; accent-color: var(--primary); cursor: pointer; }
+    .lv-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 800;
+      padding: 4px 12px; border-radius: 8px; background: var(--primary); color: var(--primary-fg);
     }
-    .scrubber-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .slider-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 240px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .slider-group input[type="range"] {
-      flex: 1;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .lv-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lv-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: var(--primary-fg);
-      font-variant-numeric: tabular-nums;
-    }
-    .phase-badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .hud-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .hud-box {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-    }
-    .hud-label { color: var(--muted); font-size: 12px; }
-    .hud-val { font-weight: 700; margin-top: 2px; color: var(--fg); }
+    .preset-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
 
-    /* Gantt Section */
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
+    /* Gantt */
+    .gantt-grid { display: flex; flex-direction: column; gap: 10px; }
+    .gantt-row {
+      display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center;
     }
-    .legend-items { display: flex; flex-wrap: wrap; gap: 14px; }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .gantt-label { font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .track {
+      position: relative; height: 42px; background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: 8px; overflow: hidden;
+    }
+    .bar {
+      position: absolute; top: 5px; bottom: 5px; border-radius: 6px; padding: 0 8px;
+      display: flex; align-items: center; font-size: 11.5px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+      color: #fff; opacity: 0.88; transition: opacity 120ms ease, transform 120ms ease;
+    }
+    .bar:hover, .bar.active { opacity: 1; box-shadow: 0 0 0 2px var(--fg); z-index: 2; }
+    .cursor-line {
+      position: absolute; top: 0; bottom: 0; width: 2px; background: var(--danger);
+      z-index: 3; pointer-events: none;
+    }
+    .stage-detail {
+      margin-top: 12px; padding: 14px 16px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .stage-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 8px; }
+    .stage-box {
+      padding: 10px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border-soft);
+    }
+    .stage-box-title { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .stage-box ul { margin: 0; padding-left: 16px; font-size: 12.5px; }
+    .stage-box li { margin-bottom: 3px; }
 
-    .gantt-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; }
-    .gantt-inner { min-width: 860px; position: relative; }
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); font-weight: 700; background: var(--surface); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface); white-space: nowrap;
+    }
+    .tag.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+    .tag.danger { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
+    .tag.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); }
 
-    .gantt-grid-row {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      align-items: center;
-    }
-    .phase-band-wrap {
-      height: 28px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-      display: flex;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .phase-seg {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      border-right: 1px solid var(--border-soft);
-    }
-    .phase-seg:last-child { border-right: none; }
-
-    .axis-row { margin-top: 8px; margin-bottom: 10px; }
-    .axis-track {
-      position: relative;
-      height: 26px;
-      border-bottom: 1px solid var(--border);
-    }
-    .tick-btn {
-      position: absolute;
-      top: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 2px 5px;
-      border-radius: 5px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      transition: background 120ms ease, color 120ms ease;
-    }
-    .tick-btn:hover { background: var(--accent); color: var(--fg); }
-    .tick-btn.is-current {
-      background: var(--primary);
-      color: var(--primary-fg);
-      font-weight: 800;
-    }
-
-    .track-group {
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .track-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .track-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .row-label {
-      font-size: 12px;
-      color: var(--muted);
-      padding-right: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lane {
-      position: relative;
-      height: 38px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-    }
-    .gridline {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: var(--border-soft);
-      pointer-events: none;
-    }
-    .needle {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--primary);
-      pointer-events: none;
-      z-index: 30;
-    }
-    .gantt-bar {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      border-radius: 6px;
-      padding: 0 8px;
-      text-align: left;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-      border: 1px solid transparent;
-      color: var(--fg);
-      transition: transform 130ms ease, opacity 130ms ease, box-shadow 130ms ease;
-    }
-    .gantt-bar:hover { transform: translateY(-1px); z-index: 20; }
-    .gantt-bar.is-selected { outline: 2px solid var(--fg); outline-offset: 1px; z-index: 25; }
-    .gantt-bar.is-dimmed { opacity: 0.4; }
-
-    /* Detail Panel */
-    .detail-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .detail-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .detail-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: #ffffff;
-      flex-shrink: 0;
-    }
-    .detail-title { margin: 0; font-size: 15px; font-weight: 800; }
-    .detail-range {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .cols-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .cols-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-    }
-    .info-box-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    /* Skill Panel (In-Game Style) */
-    .skill-list { display: flex; flex-direction: column; gap: 8px; }
+    /* Skills Grid */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
     .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px;
     }
-    .skill-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .skill-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .skill-name { font-weight: 800; font-size: 14px; }
+    .gem-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .gem {
+      font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: var(--card); border: 1px solid var(--border);
     }
-    .skill-name-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 13px;
-    }
-    .ws-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--chart-2);
-      color: #ffffff;
-    }
-    .spirit-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: var(--accent);
-      color: var(--fg);
-    }
-    .gem-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-    }
-    .gem-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
-    }
-    .gem-idx {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 800;
-      background: var(--chart-2);
-      color: #ffffff;
-    }
+    .gem.hot { border-color: var(--primary); color: var(--primary); }
+    .skill-note { font-size: 12px; color: var(--muted); margin: 0; }
 
-    /* Solved Exile Links View */
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .tag-chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 10px; background: var(--surface); border: 1px solid var(--border-soft); cursor: pointer;
     }
-    .link-card {
-      display: block;
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      color: inherit;
-      transition: background 120ms ease, border-color 120ms ease;
-    }
-    .link-card:hover { background: var(--accent); border-color: var(--link); }
-    .link-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      color: var(--link);
-      font-size: 13px;
-    }
-    .link-card-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .link-card-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .note-box {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .note-box strong { color: var(--fg); }
+    .check-item input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .check-item.done { opacity: 0.58; text-decoration: line-through; }
 
-    @media (max-width: 768px) {
-      body { padding: 12px; }
-      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols-3, .cols-2 { grid-template-columns: 1fr; }
+    /* Alerts / FAQ */
+    .alert {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--warn);
+      background: var(--warn-bg); font-size: 13px; margin-bottom: 10px;
+    }
+    .alert.danger { border-color: var(--danger); background: var(--danger-bg); }
+    details {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin: 6px 0 0 0; font-size: 13px; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 14px; }
+
+    @media (max-width: 720px) {
+      .gantt-row { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-
-    <!-- Header Card -->
+    <!-- HEADER -->
     <header class="card">
       <div class="header-top">
         <div>
           <div class="badges">
-            <span class="badge-primary">PoE 2 1.0 萬兵之主 Master at Arms</span>
-            <span class="badge-muted">Sigismund_OmO・單檔離線靜態版（v2.8：含等級／三圍限制欄位）</span>
+            <span class="badge-primary">v3.0 · 2026-12-16 Live Sync</span>
+            <span class="badge-muted">PoE 2 1.0 · Conquerors of Wraeclast</span>
+            <span class="badge-muted">已封存充能斬 · 暫緩剔骨</span>
           </div>
-          <h1>決鬥者四線等級甘特圖：Lv 38 大劍 → Lv 45/65 破浪者大錘 → Lv 73+ 剔骨</h1>
-          <p class="subtitle">拖動滑桿、點 <code>-1/+1</code> 或直接點時間軸等級刻度跳轉；點擊任一甘特條檢視遊戲內技能串連或 Solved Exile 直達連結。</p>
+          <h1>Sigismund_OmO（Lv 55 萬兵之主）破浪者大錘 → 碎地重擊（Earthshatter）轉型指南</h1>
+          <p class="subtitle">整合 B 站舊版大錘（BV1ffC9zCEzJ）→ 削弱後新版碎地重擊（BV1vJUNzyEZm，陸版：尖刺戰吼）＋ 實機 Solved Exile 健檢。</p>
+          <div class="links-row">
+            <a href="./index.html">← 回公開首頁</a>
+            <a href="https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO" target="_blank" rel="noopener">poe.ninja Live 角色 ↗</a>
+            <a href="https://www.bilibili.com/video/BV1ffC9zCEzJ" target="_blank" rel="noopener">原大錘攻略 BV1ffC9zCEzJ ↗</a>
+            <a href="https://www.bilibili.com/video/BV1vJUNzyEZm" target="_blank" rel="noopener">新碎地重擊攻略 BV1vJUNzyEZm ↗</a>
+            <a href="https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1" target="_blank" rel="noopener">原作者騰訊文檔 ↗</a>
+          </div>
         </div>
         <div class="toolbar">
-          <a href="./index.html" class="btn" style="text-decoration:none;">← 公開目錄</a>
-          <div class="toolbar" id="trackFilters">
-            <button data-track="all" class="btn active">全部四線</button>
-            <button data-track="gear" class="btn">裝備</button>
-            <button data-track="skill" class="btn">技能＆精魂</button>
-            <button data-track="tree" class="btn">天賦</button>
-            <button data-track="asc" class="btn">昇華＆專精</button>
-          </div>
-          <button id="themeToggle" type="button" class="btn" title="切換深淺色主題">☀ 淺色</button>
-        </div>
-      </div>
-
-      <!-- Quick Solved Exile Links -->
-      <div class="quick-links">
-        <span style="color: var(--muted); font-weight: 700;">Solved Exile 三階段快照：</span>
-        <a class="quick-link" href="https://app.solvedexile.com/b/fdw6y2x" target="_blank" rel="noopener noreferrer">Lv 38 現況 (EHP 705) ↗</a>
-        <a class="quick-link" href="https://app.solvedexile.com/b/wkqcyvk" target="_blank" rel="noopener noreferrer">Lv 45 破浪者大錘 (EHP 1,976) ↗</a>
-        <a class="quick-link" href="https://app.solvedexile.com/u/definitiv/eviscerate-duelist" target="_blank" rel="noopener noreferrer">Lv 66–85+ 剔骨終局官方配置 ↗</a>
-      </div>
-
-      <!-- Level Scrubber & Live HUD -->
-      <div class="scrubber-wrap">
-        <div class="scrubber-row">
-          <div class="slider-group">
-            <span style="color: var(--muted); white-space: nowrap;">模擬角色等級</span>
-            <button id="lvDec" type="button" class="btn btn-mono" aria-label="減少 1 等">-1</button>
-            <input id="lvSlider" type="range" min="38" max="85" value="38" />
-            <button id="lvInc" type="button" class="btn btn-mono" aria-label="增加 1 等">+1</button>
-          </div>
-          <div class="lv-status">
-            <span id="lvBadge" class="lv-badge">Lv 38</span>
-            <span id="phaseBadge" class="phase-badge">階段 1：大劍續推＋抗性止血</span>
-          </div>
-        </div>
-
-        <div class="hud-grid">
-          <div class="hud-box">
-            <div class="hud-label">抗性防線（Hard Guardrail）</div>
-            <div id="hudRes" class="hud-val">三抗 ≥ 50%（消滅負抗）</div>
-          </div>
-          <div class="hud-box">
-            <div class="hud-label">生命／EHP 目標</div>
-            <div id="hudEhp" class="hud-val">血 1,100+（換頭＋胸＋吸血）</div>
-          </div>
-          <div class="hud-box">
-            <div class="hud-label">三圍紅線（力／敏／智）</div>
-            <div id="hudAttr" class="hud-val">現有 158 力 / 40 敏 / 41 智</div>
-          </div>
-          <div class="hud-box">
-            <div class="hud-label">階段預估花費</div>
-            <div id="hudBudget" class="hud-val">~1–2 C（僅符文，0 武器/胸甲費）</div>
-          </div>
+          <button id="themeToggle" type="button" class="btn">☀ 淺色</button>
         </div>
       </div>
     </header>
 
-    <!-- Gantt Chart Card -->
+    <!-- LIVE AUDIT KPIS -->
     <section class="card">
-      <div class="legend-row">
-        <div class="legend-items">
-          <span class="legend-item"><span class="dot" style="background: var(--chart-1)"></span>裝備（Gear）</span>
-          <span class="legend-item"><span class="dot" style="background: var(--chart-2)"></span>技能＆精魂（Skills）</span>
-          <span class="legend-item"><span class="dot" style="background: var(--chart-3)"></span>天賦（Passives）</span>
-          <span class="legend-item"><span class="dot" style="background: var(--chart-4)"></span>昇華＆專精（Ascendancy）</span>
+      <h2>📊 Lv 55 真實現況健檢（poe.ninja ＋ Solved Exile 實機解碼）</h2>
+      <div class="kpi-grid">
+        <div class="kpi danger">
+          <div class="kpi-label">🚨 四元素抗性（P0 紅燈）</div>
+          <div class="kpi-val">50 / 46 / 6% / 27%</div>
+          <div class="kpi-sub">閃電抗性僅 6%（電最大承傷 1,386）！換高階符文＋攻速電抗手套立刻滿抗</div>
         </div>
-        <span>前包後不包 [start, end)｜點擊等級數字可直接跳轉</span>
-      </div>
-
-      <div class="gantt-scroll">
-        <div class="gantt-inner">
-          <!-- Phase Bands -->
-          <div class="gantt-grid-row">
-            <div class="row-label" style="font-weight: 700;">階段分區</div>
-            <div class="phase-band-wrap">
-              <div id="phaseBand1" class="phase-seg" style="background: color-mix(in srgb, var(--chart-1) 18%, transparent)">階段 1：大劍止血</div>
-              <div id="phaseBand2" class="phase-seg" style="background: color-mix(in srgb, var(--chart-2) 18%, transparent)">階段 2：Lv 45 破浪者 → Lv 65 符鍛升級穩刷異界</div>
-              <div id="phaseBand3a" class="phase-seg" style="background: color-mix(in srgb, var(--chart-4) 20%, transparent)">3A：Lv 73 宏偉巨劍轉剔骨</div>
-              <div id="phaseBand3b" class="phase-seg" style="background: color-mix(in srgb, var(--chart-3) 22%, transparent)">3B：卡魯終局</div>
-            </div>
-          </div>
-
-          <!-- Level Axis -->
-          <div class="gantt-grid-row axis-row">
-            <div class="row-label">四線軌道 / 等級</div>
-            <div class="axis-track" id="axisHeader"></div>
-          </div>
-
-          <!-- Tracks -->
-          <div id="tracksContainer"></div>
+        <div class="kpi danger">
+          <div class="kpi-label">🚨 昇華 / 天賦點數（P0 漏點）</div>
+          <div class="kpi-val">2/8 · 70/78</div>
+          <div class="kpi-sub">立刻可打 2 昇華（萬兵之主）＋ 準備 3 昇華（溢流吸血）；檢查支線技能書</div>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">生命 / 有效生命（EHP）</div>
+          <div class="kpi-val">1,291 / 2,003</div>
+          <div class="kpi-sub">護甲 1,041（10%）｜閃避 1,270（12%）｜3 昇華溢流後血池 ×1.5</div>
+        </div>
+        <div class="kpi ok">
+          <div class="kpi-label">破浪者（Tidebreaker）爆發</div>
+          <div class="kpi-val">48.2k 單擊</div>
+          <div class="kpi-sub">+3 近戰等級 / Lv 18 錨落（23.9k DPS）＋ 高階心靈符文 7% 偷魔</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">目前三圍（力 / 敏 / 智）</div>
+          <div class="kpi-val">161 / 43 / 49</div>
+          <div class="kpi-sub">過渡夠用；未來戴限制之令補敏、巨人之血預留力至 200+（不點瓦爾需 275）</div>
         </div>
       </div>
     </section>
 
-    <!-- Detail Inspector -->
+    <!-- INTERACTIVE 4-TRACK GANTT -->
     <section class="card">
-      <div class="detail-header">
-        <div class="detail-title-wrap">
-          <span id="detailTrackTag" class="detail-tag" style="background: var(--chart-1)">裝備</span>
-          <h2 id="detailTitle" class="detail-title">點擊上方任一條甘特條查看詳情</h2>
+      <h2>🗓️ 互動四線等級甘特圖（Lv 55 現況 → Lv 85 碎地重擊 T15 成型）</h2>
+      <div class="slider-wrap">
+        <span class="lv-pill" id="lvLabel">Lv 55</span>
+        <input id="lvSlider" type="range" min="55" max="85" value="55" step="1" />
+        <div class="preset-btns">
+          <button class="btn preset-btn active" data-lv="55">Lv 55 現況止血</button>
+          <button class="btn preset-btn" data-lv="60">Lv 60 轉餘震＋3昇華</button>
+          <button class="btn preset-btn" data-lv="65">Lv 65 符鍛破浪者</button>
+          <button class="btn preset-btn" data-lv="75">Lv 75 包圍頭＋斯瓦林</button>
+          <button class="btn preset-btn" data-lv="82">Lv 82+ T15 畢業</button>
         </div>
-        <span id="detailRange" class="detail-range">Lv 38 – Lv 42</span>
       </div>
-      <div id="detailBody"></div>
+
+      <div class="gantt-grid" id="ganttGrid"></div>
+
+      <div class="stage-detail" id="stageDetail"></div>
     </section>
 
-    <!-- PoE2 Trade Live Instant Buyout Shopping List -->
+    <!-- CHECKLIST -->
     <section class="card">
-      <div class="detail-header">
-        <div class="detail-title-wrap">
-          <span class="detail-tag" style="background: var(--primary); color: var(--primary-fg);">PoE2 Trade</span>
-          <h2 class="detail-title">即時直購採購清單（2026-12-15 實測・嚴格鎖定 Instant Buyout / securable）</h2>
-        </div>
-        <span class="detail-range">綠獠牙實測僅 4–5 C！</span>
+      <h2>✅ 今晚立即執行檢核表（自動儲存勾選狀態）</h2>
+      <div class="alert danger">
+        <strong>好消息：你的破浪者（Tidebreaker）＋ 光榮死者（The Honoured Dead）＋ 辛格拉的凝視（Hinekora's Sight）完全沒白買！</strong>
+        現在直接續用穩推到 Lv 75 存錢，<strong>只要先救閃電抗性（6% → 75%）、補打 2 昇華、切出 20% 品質碎地重擊（Earthshatter）淘汰鍛造之錘</strong>就能無痛起飛！
       </div>
-      <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 12px; min-width: 820px;">
+      <div class="checklist" id="checklist"></div>
+    </section>
+
+    <!-- EQUIPMENT AUDIT -->
+    <section class="card">
+      <h2>🛡️ 逐部位裝備現況與轉型處置（Lv 55 實機盤點）</h2>
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr style="border-bottom: 1px solid var(--border); text-align: left; color: var(--muted);">
-              <th style="padding: 8px 6px;">階段</th>
-              <th style="padding: 8px 6px;">部位／物品（繁中／英文）</th>
-              <th style="padding: 8px 6px;">等級／三圍需求</th>
-              <th style="padding: 8px 6px;">實測直購起價</th>
-              <th style="padding: 8px 6px;">代表性掛單／說明</th>
-              <th style="padding: 8px 6px; text-align: right;">直達搜尋</th>
+            <tr>
+              <th>部位</th>
+              <th>目前實機裝備</th>
+              <th>處置</th>
+              <th>轉型碎地重擊（Earthshatter）具體動作</th>
             </tr>
           </thead>
-          <tbody id="tradeTableBody"></tbody>
+          <tbody>
+            <tr>
+              <td><strong>主手武器</strong></td>
+              <td><strong>破浪者 尖銳重錘（Tidebreaker）</strong><br>ilvl 79｜20% 品｜+3 近戰｜Lv 18 錨落｜高階鋼鐵＋高階心靈（7% 偷魔）</td>
+              <td><span class="tag ok">核心保留</span></td>
+              <td>極品 Roll！直接用到 <strong>Lv 65 探險礦升級為符鍛破浪者（Runeforged Tidebreaker）</strong> 打穿 T15；後期有餘裕再改雙持 <strong>信仰之錘（The Hammer of Faith）</strong> 或高攻速稀有錘。</td>
+            </tr>
+            <tr>
+              <td><strong>手套</strong></td>
+              <td>稀有 <code>Woe Mitts</code>（Lv 33）<br>149 護甲｜17% 冰｜次級風暴符文（+10% 電）｜0 攻速</td>
+              <td><span class="tag danger">P0 立刻換</span></td>
+              <td><strong>第一優先採購（1–3 C，僅限即時直購 securable）</strong>：找 <strong>攻擊速度 ≥ 10–14% ＋ 最大生命 ≥ 60 ＋ 閃電抗性 ≥ 25%</strong>，打洞插高階風暴符文（+18% 電）；後期升 <code>+2 近戰等級</code> 攻速手。</td>
+            </tr>
+            <tr>
+              <td><strong>戒指 1</strong></td>
+              <td>稀有 <code>Loath Turn</code>（Lv 20 紅玉戒）<br>24% 火｜8% 全抗｜20% 電｜<strong>0 生命</strong></td>
+              <td><span class="tag warn">P1 盡快換</span></td>
+              <td>換 Lv 50–65 稀有戒：<strong>最大生命 ≥ 70 ＋ 高抗性</strong>（若日後武器想改雙鋼鐵符文，此戒順便找一條 <strong>物理攻擊傷害偷取魔力 Mana Leech</strong>）。</td>
+            </tr>
+            <tr>
+              <td><strong>頭盔</strong></td>
+              <td><strong>光榮死者 緊閉之盔（The Honoured Dead）</strong><br>+149 血｜15% 混｜10% 跑速｜暴擊碎 705 護甲｜普通風暴（+14% 電）</td>
+              <td><span class="tag ok">續用至 Lv 75</span></td>
+              <td>立刻把普通風暴符文換 <strong>高階風暴符文（+18% 電）</strong>。存夠預算再換 <strong>限制之令 毒蛇便帽（Constricting Command，-3 或 -4）</strong> 啟動被包圍天賦（記得補敏捷）。</td>
+            </tr>
+            <tr>
+              <td><strong>項鍊</strong></td>
+              <td><strong>辛格拉的凝視 星輝項鍊（Hinekora's Sight）</strong><br>+922 命中｜+784 閃避｜免致盲｜命定攻擊暴擊</td>
+              <td><span class="tag ok">綁頭盔續用</span></td>
+              <td>與光榮死者聯動觸發碎甲＋拾荒者護板；未來換下光榮死者改戴「限制之令」時，同步換 <strong>稀有 +近戰技能等級 ＋ 生命 ＋ 抗性</strong> 項鍊。</td>
+            </tr>
+            <tr>
+              <td><strong>胸甲</strong></td>
+              <td><strong>埃狄恩的曲牙（Edyrn's Tusks）</strong><br>20% 品｜野豬之魂（+20% 額外物傷 / 8% 全減傷）｜2× 普通沙漠</td>
+              <td><span class="tag ok">續用至異界</span></td>
+              <td>立刻把 2 顆普通沙漠符文換成 <strong>1× 高階沙漠（+18% 火）＋ 1× 高階風暴（+18% 電）</strong>（或 2 電），立即補齊電抗缺口！</td>
+            </tr>
+            <tr>
+              <td><strong>鞋子</strong></td>
+              <td>稀有 <code>Skull Trail</code>（Lv 54）<br>20% 跑速｜26% 火｜20% 冰｜普通冰川（+14% 冰）</td>
+              <td><span class="tag ok">換符文續用</span></td>
+              <td>把普通冰川符文換成 <strong>高階風暴符文（+18% 電）</strong>；Lv 70+ 再升級 25–30% 跑速高血抗純護甲鞋。</td>
+            </tr>
+            <tr>
+              <td><strong>戒指 2 / 腰帶</strong></td>
+              <td><code>Behemoth Whorl</code>（20 力 / 14% 全抗）＋ <code>Vengeance Trap</code>（2 槽 / +127 血 / 12% 混）</td>
+              <td><span class="tag ok">暫時保留</span></td>
+              <td>腰帶非常優質可穿到 Lv 75+；咒符建議常備 <strong>真銀咒符（Silver Charm）＋ 磐石咒符（Stone Charm，防暈）</strong>（帶每秒充能詞綴佳）。</td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </section>
 
+    <!-- SKILLS & GEMS -->
+    <section class="card">
+      <h2>💎 新版碎地重擊（Earthshatter）＋ 大地震擊（Sunder）技能串連</h2>
+      <div class="alert">
+        <strong>三大啟動鐵律：</strong>① <strong>碎地重擊（Earthshatter）必砸 20% 品質</strong>（常駐 10 根石柱 ＝ <strong>+60% More 傷害</strong>）；② 天賦 <strong>餘震機率（Aftershock Chance）需達 80–90%+</strong>；③ <strong>絕不串沉重揮擊（Heavy Swing）</strong>，避免拖慢攻速毀掉手感！
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-name">碎地重擊（Earthshatter）</span>
+            <span class="tag danger">必砸 20% 品質 · 組 I</span>
+          </div>
+          <div class="gem-list">
+            <span class="gem hot">疾速攻擊 II（Rapid Attacks II）</span>
+            <span class="gem hot">餘震 II（Aftershock II）</span>
+            <span class="gem">分量（Heft）</span>
+            <span class="gem">盛怒 III（Rage III）</span>
+            <span class="gem">拳霸 II（Fist of War II）</span>
+          </div>
+          <p class="skill-note">單體秒王／打菁英主力，按住不放靠高餘震自動引爆石柱，<strong>免手動戰吼</strong>。後期血脈輔助可換 <strong>梅德偉的殞落（Medved's Felling）</strong> ＋ <strong>沃拉娜的圍攻（Vorana's Siege）</strong>。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-name">大地震擊（Sunder）</span>
+            <span class="tag ok">全屏刷圖共存 · 組 I</span>
+          </div>
+          <div class="gem-list">
+            <span class="gem">疾速攻擊 II（Rapid Attacks II）</span>
+            <span class="gem">拳霸 III（Fist of War III）</span>
+            <span class="gem">餘震 II（Aftershock II）</span>
+            <span class="gem">增幅光環 II（Magnified Area II）</span>
+            <span class="gem">分量（Heft）或 沉重揮擊</span>
+          </div>
+          <p class="skill-note">日常清小怪最順手；後期 6 連可補血脈輔助 <strong>卡歐姆的瘋狂（Kaom's Madness）</strong> 實現 5–6 道裂隙全屏覆蓋。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-name">錨落（Anchor Drop）</span>
+            <span class="tag ok">破浪者 Lv 18 內建 · 組 I</span>
+          </div>
+          <div class="gem-list">
+            <span class="gem">盛怒鍛造 II（Rageforged II）</span>
+            <span class="gem">縮短持續時間 II（Compressed Duration II）</span>
+            <span class="gem">殘暴 II（Brutality II）</span>
+            <span class="gem">分量（Heft）</span>
+          </div>
+          <p class="skill-note">目前單擊已達 48.2k！重度暈眩稀有／傳奇敵人自動砸下補海量大爆發，沿用現有串連即可。</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-head">
+            <span class="skill-name">精魂光環與輔助技能</span>
+            <span class="tag warn">繁中防呆必看</span>
+          </div>
+          <div class="gem-list">
+            <span class="gem">灰燼之捷（Herald of Ash）＋ 增幅光環</span>
+            <span class="gem">拾荒者護板（Scavenged Plating）</span>
+            <span class="gem">緊急時刻（Time of Need）＋ 冷卻 II</span>
+            <span class="gem">狂戰（Berserk）＋ 食人</span>
+            <span class="gem">煉獄戰吼（Infernal Cry，組 II 選配）</span>
+          </div>
+          <p class="skill-note">⚠️ <strong>千萬不要同時開「無盡怒火（Eternal Rage）」＋「狂戰（Berserk）」</strong> 會狂扣血！淘汰 <strong>鍛造之錘（Forge Hammer）</strong>；改雙持信仰之錘後停用組 II 戰吼切換。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card">
+      <h2>❓ 轉型常見踩坑 FAQ（作者實戰整理）</h2>
+      <details>
+        <summary>為什麼我換碎地重擊（Earthshatter）後感覺沒傷害？</summary>
+        <p>三個硬指標缺一不可：① 天賦餘震機率（Aftershock Chance）還沒點到 80–90%+；② 碎地重擊沒砸滿 20% 品質（少了 +60% More）；③ 手套與天賦攻速太低（或誤串降攻速的沉重揮擊）。</p>
+      </details>
+      <details>
+        <summary>碎地重擊（Earthshatter）需不需要自己按戰吼引爆石柱？</summary>
+        <p>完全不用！高餘震機率會自動震爆地上的石柱，打頭目直接按住碎地重擊三錘結束戰鬥，比舊版丟鍛造之錘＋戰吼更輪椅。</p>
+      </details>
+      <details>
+        <summary>力量不夠 275 時，4 昇華要點什麼？需要點祭血術（Blood Magic）嗎？</summary>
+        <p>力量未滿 275 前，4 昇華一律點 <strong>瓦爾神器（Vaal Artefacts，-30% 武器屬性需求）</strong> 才能輕鬆開 <strong>巨人之血（Giant's Blood）</strong> 單手拿破浪者配盾牌；魔耗未拉高前也 <strong>不要點祭血術</strong>，靠心靈符文／戒指物理偷魔完全夠用。</p>
+      </details>
+      <details>
+        <summary>後期雙持信仰之錘（The Hammer of Faith，陸版：神龕錘）要注意什麼？</summary>
+        <p>① 兩把信仰之錘不能重複插同一款靈核；② <strong>裝備信仰之錘後絕對禁止切換武器組 II（例如組 II 戰吼）</strong>，切換武器組會直接讓聖壇 Buff 失效！</p>
+      </details>
+    </section>
+
+    <footer>
+      Sigismund_OmO（fredakashimon#5716）· PoE 2 Build Coach · Published from <code>dist/</code> via GitHub Pages
+    </footer>
   </div>
 
   <script>
-    const MIN_LV = 38;
-    const MAX_LV = 85;
-    const SPAN = MAX_LV - MIN_LV;
-    const TICKS = [38, 43, 45, 52, 58, 65, 73, 78, 85];
-
-    const pct = (lv) => ((lv - MIN_LV) / SPAN) * 100;
-    const widthPct = (start, end) => ((end - start) / SPAN) * 100;
-
-    document.getElementById('phaseBand1').style.width = widthPct(38, 45) + '%';
-    document.getElementById('phaseBand2').style.width = widthPct(45, 73) + '%';
-    document.getElementById('phaseBand3a').style.width = widthPct(73, 78) + '%';
-    document.getElementById('phaseBand3b').style.width = widthPct(78, 85) + '%';
-
-    const TRACK_META = {
-      gear:  { name: '裝備（Gear）', short: '裝備', color: 'var(--chart-1)' },
-      skill: { name: '技能＆精魂（Skills）', short: '技能＆精魂', color: 'var(--chart-2)' },
-      tree:  { name: '天賦（Passives）', short: '天賦', color: 'var(--chart-3)' },
-      asc:   { name: '昇華＆專精（Ascendancy）', short: '昇華＆專精', color: 'var(--chart-4)' },
-    };
-
-    const TRACKS = [
-      {
-        id: 'gear',
-        rows: [
-          {
-            label: '主武器組',
-            items: [
-              {
-                id: 'g-w1', start: 38, end: 45, title: '沿用現有「匯流之刃」大劍',
-                action: 'Lv 38–44 繼續用目前的傳奇匯流之刃（Edge of Confluence，20% 品雙風暴符文）順推到 Lv 45，不買過渡雙手錘、不提前洗點。',
-                guard: '省下過渡武器與提前洗點成本，專心把防具抗性救起來。',
-                cost: '0 C（現有武器直接沿用）。'
-              },
-              {
-                id: 'g-w2', start: 45, end: 65, title: '★ Lv 45 自備「破浪者（Tidebreaker）」',
-                action: '準時換上傳奇破浪者 尖銳重錘（Tidebreaker，Lv 45／80 力量，0 成本自備）！用倉庫磨刀石打滿 20% 品質、巧匠石打洞插心靈符文（Mind Rune，6% 物傷偷魔），一把碾壓第四～六章。',
-                guard: '自帶 +140–180% 物傷、+150–200% 暈眩累積、+2–3 所有近戰技能等級、+20–30 智慧與 Lv 11 錨落（Anchor Drop）自動觸發！',
-                cost: '武器 0 C（自備）；僅心靈符文 ~1–2 C，打洞／品質全自備。'
-              },
-              {
-                id: 'g-w3', start: 65, end: 73, title: '★ Lv 65 探險礦升級「符鍛破浪者（~500 pDPS）」',
-                action: '方案 A 核心：Lv 65 用探險礦將身上的破浪者升級為「符鍛破浪者（Runeforged Tidebreaker，455–518 pDPS ＋ Lv 15 錨落）」！直接爽刷黃／紅圖、順手打完 4 昇華，買齊宏偉巨劍再一次轉剔骨。',
-                guard: '零過渡劍、零重複洗點、不卡三圍；退役後的符鍛破浪者還能轉賣回血！',
-                cost: '建議用探險礦自升（市集現買 15–48 C）；省下 Lv 66 過渡劍折騰。'
-              },
-              {
-                id: 'g-w4', start: 73, end: 85, title: '一步到位：雙持宏偉巨劍（Lv 73）＋雙綠獠牙',
-                action: '組 I 雙持高 DPS 宏偉巨劍（Greatsword，工藝 +3 全部攻擊技能等級）；組 II 拿任意魔符；組 III 雙持綠獠牙（Greentusk，4–5C/把）秒產 3 球＋單體保留受招架等效 +50% 更多傷害。',
-                guard: '鎖定宏偉巨劍（瓦爾神器 ×1.5 僅 171 力/61 敏；換卡魯神器 ×2.4 為 273 力/98 敏）。避開神聖長劍（160 敏）與暴君重劍（175 敏）！',
-                cost: '雙綠獠牙 8–10 C ＋ 450+ pDPS 宏偉巨劍實測 2 D／把；磨刀石 × 39 自備。'
-              }
-            ]
-          },
-          {
-            label: '防具＆飾品',
-            items: [
-              {
-                id: 'g-a1', start: 38, end: 43, title: '立刻換繼承頭＋保留「埃狄恩的曲牙」打 2 洞',
-                action: '立刻脫下 0 抗顫慄之鋼（Thrillsteel）→ 穿繼承頭 Onslaught Keep（+120 血、25火/18冰/31電）；保留埃狄恩的曲牙（Edyrn\'s Tusks），用自備巧匠石打 2 洞插 2× 高階沙漠符文（+36% 火抗）！',
-                guard: '保留曲牙白賺野豬之魂附體（+20% 額外物傷／8% 全減傷／衝刺免暈），加上繼承頭與 2 顆火抗符文，三抗立刻由全負抗轉正為 火+20% / 冰+9% / 電+10%！',
-                cost: '頭盔＆胸甲皆 0 C；僅 2 顆高階火抗符文 ~1–2 C，打洞用自備巧匠石。'
-              },
-              {
-                id: 'g-a2', start: 43, end: 52, title: 'Lv 43 戒＋44 腰帶（續穿曲牙／選配辛格拉）',
-                action: 'Lv 43 脫幽暗之語（Blackheart）→ 戴繼承戒 Behemoth Whorl（Dusk Hold 已戴在身上）；Lv 44 穿繼承腰帶 Vengeance Trap（2 槽＋二章獎勵滿 3 護符槽）；續穿埃狄恩的曲牙；選配 1–3C 辛格拉的凝視（Hinekora\'s Sight）。',
-                guard: '三抗拉升至 火+40% / 冰+41% / 電+24% / 混12%。脫下屠戮之心（Carnage Heart）會少 19% 全抗但血量暴漲 +25%（智慧有破浪者 +20–30 補滿）。',
-                cost: '繼承戒／腰帶 0 C；辛格拉項鍊 1–3 C（日後退給刺客大號零浪費）。'
-              },
-              {
-                id: 'g-a3', start: 52, end: 66, title: 'Lv 52 繼承鞋＋電抗符文（續穿曲牙推異界）',
-                action: 'Lv 52 穿繼承鞋 Skull Trail（20% 跑速、26火/34冰），鞋子與手套各打 1 洞塞高階風暴符文（+18% 電抗 × 2）；Lv 60 接棒繼承終極藥劑；全程續穿埃狄恩的曲牙（Edyrn\'s Tusks）！',
-                guard: '搭配第四章三抗 +5%，三抗直衝 火71% / 冰75%+ / 電65%+，五章尾王前輕鬆補滿 75% 電抗，兼享 8% 全減傷與 +20% 額外物傷。',
-                cost: '繼承鞋／藥劑 0 C；電抗符文 ~1–2 C。'
-              },
-              {
-                id: 'g-a4', start: 66, end: 85, title: '雙用純護甲畢業裝（曲牙可穿至仲裁者後再換士兵胸甲）',
-                action: '進異界先用 Solved Exile 重算面板，買齊狂戰者巨盔、純護甲手套、塔薩利亞長靴、寬大腰帶、日耀項鍊（Solar Amulet）、雙戒。只要其他部位已撐滿三抗 75%，埃狄恩的曲牙可一路穿到打完神聖仲裁者（Arbiter of Ash）後，再視 Solved Exile 實測換高護甲士兵胸甲（Soldier Cuirass）。',
-                guard: '硬性防線：火／冰／電 ≥ 75%、渾沌抗 ≥ 35–50%、基礎血 2,400–3,000（溢流 3,600–4,200+），最終三圍達 280 力 / 105 敏 / 40 智。',
-                cost: '約 20–35 C（省下早期胸甲錢）；護甲片 × 37 與巧匠石 × 24 全自備。'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'skill',
-        rows: [
-          {
-            label: '主力技能',
-            items: [
-              {
-                id: 's-m1', start: 38, end: 45, title: '維持現有 DS 兩鍵（充能斬＋浴血之刃）',
-                skills: [
-                  { name: '充能斬（Charged Slash）Lv 10', ws: '組 I', gems: ['元素武裝 II（Elemental Armament II）', '盛怒 III（Rage III）', '閃電同調（Lightning Attunement）', '增幅光環 I（Magnified Area I）'] },
-                  { name: '浴血之刃（Bloodied Blade）Lv 9', ws: '組 I', gems: ['疾速攻擊 I（Rapid Attacks I）', '盛怒 III（Rage III）', '開放性傷口（Open Wound）', '（卸除吸血主義避開斷線）'] },
-                  { name: '裂地斬（Earthrend）Lv 9', ws: '組 I', gems: ['動盪（Upheaval）', '雷導利刃 II（Galvanising Blades II）', '疾速攻擊 I（Rapid Attacks I）'] },
-                  { name: '風切突刺（Rending Dash）Lv 8', ws: '組 I', gems: ['冷卻時間恢復 I（Cooldown Recovery I）'] },
-                ],
-                note: '留倉風切突刺與 4 顆寶石匠的稜鏡（GCP）留給 Lv 66 剔骨；提早備好 9 階大地震擊／鍛造之錘／煉獄戰吼。'
-              },
-              {
-                id: 's-m2', start: 45, end: 55, title: 'Lv 45 轉大錘＋破浪者「錨落」＋4 階沉重揮擊',
-                skills: [
-                  { name: '大地震擊（Sunder）Lv 12+', ws: '組 I', gems: ['疾速攻擊 I（Rapid Attacks I）', '拳霸 I（Fist of War I）', '餘震 I（Aftershock I）', '沉重揮擊（Heavy Swing，4 階）'] },
-                  { name: '鍛造之錘（Forge Hammer）Lv 12+', ws: '組 I', gems: ['元素武裝 II（Elemental Armament II）', '堅忍 I（Persistence I）', '火焰同調（Fire Infusion）'] },
-                  { name: '錨落（Anchor Drop）Lv 11（破浪者賦予）', ws: '組 I', gems: ['沉重揮擊（Heavy Swing）', '縮短持續時間（Compressed Duration）', '盛怒鍛造 I / 處決（Rageforged / Execute）'] },
-                  { name: '躍擊（Leap Slam）', ws: '組 I', gems: ['疾速攻擊 I（Rapid Attacks I）', '盛怒 III（Rage III）'] },
-                  { name: '煉獄戰吼（Infernal Cry）', ws: '組 II', gems: ['激怒戰吼（Enraged Warcry）', '增幅光環 I（Magnified Area I）', '孜孜不倦（Tireless）'] },
-                ],
-                note: '開大地震擊 5 連可買 1 顆高階工匠石（~1.3 C）；其餘輔助直接從大劍插拔沿用。'
-              },
-              {
-                id: 's-m3', start: 55, end: 73, title: 'Lv 55 補「分量」＋ Lv 65 符鍛「Lv 15 錨落」爽刷異界',
-                skills: [
-                  { name: '大地震擊（Sunder）Lv 14+', ws: '組 I', gems: ['疾速攻擊 II（Rapid Attacks II）', '拳霸 II（Fist of War II）', '餘震（Aftershock）', '沉重揮擊（Heavy Swing）', '分量（Heft，5 階）'] },
-                  { name: '鍛造之錘（Forge Hammer）', ws: '組 I', gems: ['元素武裝 II（Elemental Armament II）', '火焰同調（Fire Infusion）', '堅忍 II（Persistence II）', '盛怒鍛造 II（Rageforged II）'] },
-                  { name: '錨落（Anchor Drop）Lv 15（Lv 65 符鍛破浪者賦予）', ws: '組 I', gems: ['沉重揮擊（Heavy Swing）', '縮短持續時間 II（Compressed Duration II）', '分量（Heft）', '盛怒鍛造 II（Rageforged II）'] },
-                  { name: '躍擊（Leap Slam）', ws: '組 I', gems: ['終止（Finish / Cadence）', '疾速攻擊 II（Rapid Attacks II）', '盛怒 III（Rage III）'] },
-                  { name: '煉獄戰吼（Infernal Cry）', ws: '組 II', gems: ['激怒戰吼（Enraged Warcry）', '增幅光環 II（Magnified Effect II）', '孜孜不倦（Tireless）'] },
-                ],
-                note: '切勿把倉庫的 7 顆寶石匠的稜鏡（GCP）浪費在大錘寶石上，留 4 顆給 Lv 73 剔骨！'
-              },
-              {
-                id: 's-e1', start: 73, end: 78, title: 'Lv 73 一步轉剔骨（20% 品＋活栓）＋無畏突刺 Lv 16',
-                skills: [
-                  { name: '剔骨（Eviscerate）Lv 16+ / 20% 品', ws: '組 I', gems: ['能量球增強（Heightened Charges）', '近身戰 II（Close Combat II）', '氣勢（Momentum）', '沉重揮擊（Heavy Swing）', '活栓（Lifetap）'] },
-                  { name: '無畏突刺（Engage）Lv 16', ws: '組 III', gems: ['疾速攻擊 II（Rapid Attacks II）', '能量球激增 I（Charge Profusion I）', '先祖怒嚎 II（Ancestral Call II）'] },
-                  { name: '風切突刺（Rending Dash）Lv 16', ws: '組 III', gems: ['冷卻回復 II（Cooldown Recovery II）', '疾速攻擊 II（Rapid Attacks II）', '效率 II（Efficiency II）'] },
-                  { name: '煉獄戰吼（Infernal Cry）Lv 16', ws: '組 III', gems: ['激怒戰吼 II（Enraged Warcry II）', '迴響戰吼（Echoing Cry）', '孜孜不倦（Tireless）'] },
-                  { name: '猛撲（Pounce）Lv 3', ws: '組 II', gems: ['鮮血獵犬印記（Bloodhound\'s Mark）', '死亡標記 II（Mark for Death II）', '汲取印記 II（Mark of Siphoning II）', '蓄電印記（Charged Mark）'] },
-                  { name: '兇猛怒吼（Ferocious Roar）Lv 10', ws: '組 II', gems: ['孜孜不倦（Tireless）', '激怒戰吼 II（Enraged Warcry II）', '迴響戰吼（Echoing Cry）'] },
-                ],
-                note: '⚠️ 活栓打單體王（無小怪可殺）時，務必穿插風切突刺（Rending Dash）消耗失血觸發競技場之血回血！'
-              },
-              {
-                id: 's-e2', start: 78, end: 85, title: '換「阿特路伊的出血」＋風切居合',
-                skills: [
-                  { name: '剔骨（Eviscerate）Lv 19 / 20% 品', ws: '組 I', gems: ['能量球增強（Heightened Charges）', '近身戰 II（Close Combat II）', '氣勢（Momentum）', '沉重揮擊（Heavy Swing）', '阿特路伊的出血（Atalui\'s Bloodletting）'] },
-                  { name: '風切居合（Slicing Winds）Lv 19 / 20% 品', ws: '組 I', gems: ['能量球增強（Heightened Charges）', '延長持續時間 II（Prolonged Duration II）'] },
-                  { name: '無畏突刺（Engage）Lv 16', ws: '組 III', gems: ['疾速攻擊 II（Rapid Attacks II）', '能量球激增 I（Charge Profusion I）', '先祖怒嚎 II（Ancestral Call II）'] },
-                  { name: '風切突刺（Rending Dash）Lv 16', ws: '組 III', gems: ['冷卻回復 II（Cooldown Recovery II）', '疾速攻擊 II（Rapid Attacks II）', '效率 II（Efficiency II）'] },
-                  { name: '煉獄戰吼（Infernal Cry）Lv 16 / 20%', ws: '組 III', gems: ['激怒戰吼 II（Enraged Warcry II）', '迴響戰吼（Echoing Cry）', '孜孜不倦（Tireless）'] },
-                  { name: '猛撲（Pounce）＋ 兇猛怒吼（Ferocious Roar）', ws: '組 II', gems: ['維持 3A 印記與戰吼串連'] },
-                ],
-                note: '持續避開吸血主義（Vampirism，1.0 偶發斷線），以沉重揮擊穩定輸出。'
-              }
-            ]
-          },
-          {
-            label: '精魂光環',
-            items: [
-              {
-                id: 's-sp1', start: 38, end: 45, title: '60 精魂：灰燼之捷＋鮮血之捷',
-                skills: [
-                  { name: '灰燼之捷（Herald of Ash）Lv 10', ws: '全組', spirit: '30 精魂', gems: ['（可單放）'] },
-                  { name: '鮮血之捷（Herald of Blood）Lv 10', ws: '全組', spirit: '30 精魂', gems: ['（可單放）'] },
-                ],
-                note: '大劍期維持現有 60 精魂配置，等 Lv 45 轉大錘再一次切換。'
-              },
-              {
-                id: 's-sp2', start: 45, end: 73, title: '60→100 精魂：灰燼之捷＋緊急時刻＋戰旗/狂戰',
-                skills: [
-                  { name: '灰燼之捷（Herald of Ash）', ws: '全組', spirit: '30 精魂', gems: ['增幅光環（Magnified Effect）', '火焰同調（Fire Infusion）'] },
-                  { name: '緊急時刻（Time of Need）Lv 8–12', ws: '全組', spirit: '30 精魂', gems: ['冷卻時間恢復 I/II（Cooldown Recovery）'] },
-                  { name: '戰爭之旗（War Banner）或 狂戰（Berserk）', ws: '全組', spirit: '30 精魂（100 精魂後補開）', gems: ['延長持續時間（War Banner）／食人（Berserk）'] },
-                ],
-                note: '關掉鮮血之捷；不走破甲頭就不要空開拾荒者護板（Scavenged Plating）。破浪者自帶 +20–30 智慧，緊急時刻不怕卡智。'
-              },
-              {
-                id: 's-sp3', start: 73, end: 85, title: '100 精魂：無盡怒火（鎖定全武器組）',
-                skills: [
-                  { name: '無盡怒火（Eternal Rage）Lv 16+', ws: '全組 I/II/III 鎖定', spirit: '100 精魂', gems: ['（無輔助寶石）'] },
-                ],
-                note: '關閉所有 30 精魂光環，100 精魂全數保留給無盡怒火；搭配日耀項鍊（+14 精魂）更有緩衝。'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'tree',
-        rows: [
-          {
-            label: '天賦盤連結',
-            items: [
-              {
-                id: 't-1', start: 38, end: 45, title: 'Lv 38 現況天賦（Solved Exile 快照）',
-                tags: ['不洗點維持現況', '補第三章劇毒墓穴 +25% 暈眩門檻', '實測 EHP 705 / 火-41% 冰-9% 電-21%'],
-                links: [
-                  { label: 'Solved Exile — Sigismund_OmO Lv 38 現況快照', url: 'https://app.solvedexile.com/b/fdw6y2x', desc: '直接檢視目前實機天賦盤、裝備與紅燈抗性／EHP（生命 710、EHP 705）。' },
-                  { label: 'poe.ninja — Sigismund_OmO 實機天賦樹', url: 'https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO/passive-tree', desc: '同步檢視 poe.ninja 角色天賦樹。' }
-                ]
-              },
-              {
-                id: 't-2', start: 45, end: 73, title: 'Lv 45–72 破浪者大錘天賦（Solved Exile 快照）',
-                tags: ['洗掉 DS 劍圈 → 組 I 錘／裂隙＋組 II 戰吼', '第四章 +30% 護甲套用元素傷', 'Lv 65 升符鍛破浪者零洗點爽刷到 Lv 73'],
-                links: [
-                  { label: 'Solved Exile — Sigismund_OmO Lv 45 破浪者大錘過渡', url: 'https://app.solvedexile.com/b/wkqcyvk', desc: '已套用破浪者＋繼承頭/戒/腰＋純力高抗胸甲與大錘技能組（EHP 705→1,976、三抗 54/59/52/混12%）。' },
-                  { label: '大錘原攻略參考（騰訊文檔）', url: 'https://docs.qq.com/doc/DZUhuY0dSZkZyeUNi?nlc=1', desc: '對照原文大錘天賦盤截圖。' }
-                ]
-              },
-              {
-                id: 't-3', start: 73, end: 78, title: 'Lv 73 剔骨天賦盤（Solved Exile 官方完整配置）',
-                tags: ['保留組 II 戰吼輪盤', '點巨人之血（配瓦爾神器 ×1.5）', '洗組 I 改劍＋補組 III 招架攻速'],
-                links: [
-                  { label: 'Solved Exile — 剔骨萬兵之主完整天賦盤（CyclonDefinitiv）', url: 'https://app.solvedexile.com/u/definitiv/eviscerate-duelist', desc: '含主樹＋武器組 I / II / III 完整天賦配置、裝備與 EHP 快照，直接照抄！' }
-                ]
-              },
-              {
-                id: 't-4', start: 78, end: 85, title: '剔骨終局天賦盤（Solved Exile 官方完整配置）',
-                tags: ['三圍 280 力 / 105 敏 / 40 智（×2.4）', '補滿主樹護甲元素減傷與抗暴'],
-                links: [
-                  { label: 'Solved Exile — 剔骨萬兵之主終局完整配置（CyclonDefinitiv）', url: 'https://app.solvedexile.com/u/definitiv/eviscerate-duelist', desc: '直接對照終局 Lv 89 完整天賦樹與數值基準。' }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'asc',
-        rows: [
-          {
-            label: '昇華＆專精',
-            items: [
-              {
-                id: 'a-1', start: 38, end: 55, title: '1 競技場之血 ＋ 2 萬兵之主（-20%）',
-                tags: ['1 昇華：競技場之血（現有）', '2 昇華：萬兵之主（-20% 需求）', 'Lv 45 專精：組 I 審慎／組 II 毀滅'],
-                links: [
-                  { label: 'Solved Exile — Lv 38 現況快照', url: 'https://app.solvedexile.com/b/fdw6y2x', desc: '現況 1 昇華競技場之血。' },
-                  { label: 'Solved Exile — Lv 45 破浪者大錘過渡快照', url: 'https://app.solvedexile.com/b/wkqcyvk', desc: 'Lv 45 破浪者大錘過渡配置。' }
-                ]
-              },
-              {
-                id: 'a-2', start: 55, end: 73, title: '3 昇華：防禦架勢（1.5 倍溢流）＋ 大錘期穩刷 4 昇華',
-                tags: ['3 昇華：防禦架勢 → 生命偷取可溢流最大生命', '全程零洗昇華'],
-                links: [
-                  { label: 'Solved Exile — 對照防禦架勢溢流配置', url: 'https://app.solvedexile.com/u/definitiv/eviscerate-duelist', desc: '與剔骨終局共用同一條防禦架勢分支。' }
-                ]
-              },
-              {
-                id: 'a-3', start: 73, end: 78, title: '4 昇華跳板：瓦爾神器（-30% → 共 -50%）',
-                tags: ['4 昇華過渡：瓦爾神器（-30% 需求，×1.5）', '轉剔骨專精：組 I 毀滅／組 II 堅定／組 III 精確'],
-                links: [
-                  { label: 'Solved Exile — 剔骨三組武器專精對照', url: 'https://app.solvedexile.com/u/definitiv/eviscerate-duelist', desc: '查看組 I 毀滅、組 II 堅定、組 III 精確配置；4 昇華先以瓦爾神器過渡減 30% 需求。' }
-                ]
-              },
-              {
-                id: 'a-4', start: 78, end: 85, title: '4 昇華終局：洗 1 點換「卡魯神器」',
-                tags: ['4 昇華終局：卡魯神器（+200 血／耗血 15% 物傷／魔水 100% 護衛）', '三組專精：毀滅／堅定／精確'],
-                links: [
-                  { label: 'Solved Exile — 剔骨終局 8 點昇華完整配置', url: 'https://app.solvedexile.com/u/definitiv/eviscerate-duelist', desc: '100% 對齊 CyclonDefinitiv 終局昇華與武器專精配置。' }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    ];
-
-    const PHASE_HUD = [
-      { max: 44, badge: '階段 1：大劍續推＋抗性止血', res: '三抗轉正（換頭＋曲牙2洞火抗）', ehp: '曲牙8%全減傷＋+20%額外物傷', attr: '現有 158 力 / 40 敏 / 41 智', budget: '~1–2 C（僅符文，0 武器/胸甲費）' },
-      { max: 64, badge: '階段 2：Lv 45 破浪者＋曲牙推劇情', res: '火71/冰75/電75（鞋手補電抗）', ehp: '8%全減傷＋3 昇華溢流血 3,000', attr: '80 力即可（破浪者再送 +20–30 智）', budget: '累計 < 8 C（破浪者＆曲牙 0 成本）' },
-      { max: 72, badge: '階段 2B：Lv 65 符鍛破浪者爽刷異界', res: '三抗嚴格 ≥ 75%／混抗 35%+', ehp: '500 pDPS＋Lv15錨落＋溢流3,500+', attr: '114 力（不需點巨人之血）', budget: '探險礦自升（退役可賣回血）' },
-      { max: 77, badge: '階段 3A：Lv 73 宏偉巨劍＋瓦爾神器轉剔骨', res: '三抗嚴格 ≥ 75%／混抗 35–50%', ehp: '溢流血 3,600+／護甲 10k+', attr: '171 力 / 61 敏 / 40 智（×1.5）', budget: '雙綠獠牙+防具 ~20–35C ＋ 雙劍 4D' },
-      { max: 85, badge: '階段 3B：卡魯神器終局完整體', res: '三抗 ≥ 75%／混抗 50–75%', ehp: '溢流血 4,000+／護甲 13k+／護衛', attr: '280 力 / 105 敏 / 40 智（×2.4）', budget: '全流程現有資產＋6連石覆蓋' },
-    ];
-
-    const axisHeader = document.getElementById('axisHeader');
-    const tickButtons = {};
-    TICKS.forEach((lv) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tick-btn';
-      btn.title = `跳轉至 Lv ${lv}`;
-      btn.style.left = pct(lv) + '%';
-      if (lv === MIN_LV) btn.style.transform = 'translateX(0)';
-      else if (lv === MAX_LV) btn.style.transform = 'translateX(-100%)';
-      else btn.style.transform = 'translateX(-50%)';
-      btn.textContent = 'Lv' + lv;
-      btn.addEventListener('click', () => setLevel(lv));
-      axisHeader.appendChild(btn);
-      tickButtons[lv] = btn;
-    });
-
-    function updateTickStyles(curLv) {
-      TICKS.forEach((lv) => {
-        tickButtons[lv].classList.toggle('is-current', lv === curLv);
-      });
-    }
-
-    const tracksContainer = document.getElementById('tracksContainer');
-    let selectedId = 'g-a1';
-    let currentFilter = 'all';
-    const allItemsMap = {};
-
-    function renderTracks() {
-      tracksContainer.innerHTML = '';
-      const curLv = Number(document.getElementById('lvSlider').value);
-
-      TRACKS.forEach((track) => {
-        if (currentFilter !== 'all' && currentFilter !== track.id) return;
-        const meta = TRACK_META[track.id];
-
-        const group = document.createElement('div');
-        group.className = 'track-group';
-
-        const heading = document.createElement('div');
-        heading.className = 'track-title';
-        heading.innerHTML = `<span class="dot" style="background:${meta.color}"></span><span>${meta.name}</span>`;
-        group.appendChild(heading);
-
-        track.rows.forEach((row) => {
-          const rowEl = document.createElement('div');
-          rowEl.className = 'gantt-grid-row';
-
-          const labelEl = document.createElement('div');
-          labelEl.className = 'row-label';
-          labelEl.textContent = row.label;
-          rowEl.appendChild(labelEl);
-
-          const lane = document.createElement('div');
-          lane.className = 'lane';
-
-          TICKS.forEach((lv) => {
-            if (lv === MIN_LV || lv === MAX_LV) return;
-            const line = document.createElement('div');
-            line.className = 'gridline';
-            line.style.left = pct(lv) + '%';
-            lane.appendChild(line);
-          });
-
-          row.items.forEach((item) => {
-            allItemsMap[item.id] = { ...item, trackId: track.id };
-            const isActiveAtLv = curLv >= item.start && (item.end === MAX_LV ? curLv <= item.end : curLv < item.end);
-            const displayEnd = item.end === MAX_LV ? `${item.end}+` : `${item.end - 1}`;
-            const bar = document.createElement('button');
-            bar.type = 'button';
-            bar.className = 'gantt-bar';
-            if (item.id === selectedId) bar.classList.add('is-selected');
-            if (!isActiveAtLv) bar.classList.add('is-dimmed');
-
-            bar.style.left = `calc(${pct(item.start)}% + 2px)`;
-            bar.style.width = `calc(${widthPct(item.start, item.end)}% - 4px)`;
-            bar.style.background = `color-mix(in srgb, ${meta.color} ${isActiveAtLv ? '28%' : '14%'}, var(--card))`;
-            bar.style.borderColor = meta.color;
-            bar.title = `Lv ${item.start}–${displayEnd}：${item.title}`;
-            bar.textContent = item.title;
-
-            bar.addEventListener('click', () => {
-              selectedId = item.id;
-              updateDetail(allItemsMap[item.id]);
-              renderTracks();
-            });
-            lane.appendChild(bar);
-          });
-
-          const needle = document.createElement('div');
-          needle.className = 'needle';
-          needle.style.left = pct(curLv) + '%';
-          lane.appendChild(needle);
-
-          rowEl.appendChild(lane);
-          group.appendChild(rowEl);
-        });
-
-        tracksContainer.appendChild(group);
-      });
-    }
-
-    function updateDetail(item) {
-      if (!item) return;
-      const meta = TRACK_META[item.trackId];
-      const tag = document.getElementById('detailTrackTag');
-      tag.textContent = meta.short;
-      tag.style.background = meta.color;
-      document.getElementById('detailTitle').textContent = item.title;
-      const displayEnd = item.end === MAX_LV ? `${item.end}+` : `${item.end - 1}`;
-      document.getElementById('detailRange').textContent = `Lv ${item.start} – Lv ${displayEnd}`;
-
-      const body = document.getElementById('detailBody');
-
-      if (item.skills) {
-        const rowsHtml = item.skills.map((sk) => {
-          const spiritBadge = sk.spirit ? `<span class="spirit-pill">${sk.spirit}</span>` : '';
-          const gemsHtml = sk.gems.map((g, i) => `
-            <span class="gem-pill"><span class="gem-idx">${i + 1}</span><span>${g}</span></span>
-          `).join('');
-          return `
-            <div class="skill-card">
-              <div class="skill-top">
-                <div class="skill-name-row"><span class="ws-pill">${sk.ws}</span><span>${sk.name}</span></div>
-                ${spiritBadge}
-              </div>
-              <div class="gem-row">
-                <span style="color: var(--muted);">串連：</span>${gemsHtml}
-              </div>
-            </div>
-          `;
-        }).join('');
-        const noteHtml = item.note ? `<div class="note-box"><strong>備註：</strong>${item.note}</div>` : '';
-        body.innerHTML = `<div class="skill-list">${rowsHtml}${noteHtml}</div>`;
-        return;
-      }
-
-      if (item.links) {
-        const tagsHtml = (item.tags || []).map((t) => `<span class="tag-chip">${t}</span>`).join('');
-        const linksHtml = item.links.map((lk) => `
-          <a class="link-card" href="${lk.url}" target="_blank" rel="noopener noreferrer">
-            <div class="link-card-head"><span>${lk.label}</span><span style="font-family:monospace;">↗ 開啟</span></div>
-            <div class="link-card-desc">${lk.desc}</div>
-            <div class="link-card-url">${lk.url}</div>
-          </a>
-        `).join('');
-        body.innerHTML = `<div class="tag-row">${tagsHtml}</div><div class="cols-2">${linksHtml}</div>`;
-        return;
-      }
-
-      body.innerHTML = `
-        <div class="cols-3">
-          <div class="info-box"><div class="info-box-title">執行重點</div><div>${item.action}</div></div>
-          <div class="info-box"><div class="info-box-title">抗性／EHP／三圍防呆</div><div>${item.guard}</div></div>
-          <div class="info-box"><div class="info-box-title">預算＆資源銜接</div><div>${item.cost}</div></div>
-        </div>
-      `;
-    }
-
-    function updateHud(lv) {
-      document.getElementById('lvBadge').textContent = `Lv ${lv}`;
-      const phase = PHASE_HUD.find((p) => lv <= p.max) || PHASE_HUD[PHASE_HUD.length - 1];
-      document.getElementById('phaseBadge').textContent = phase.badge;
-      document.getElementById('hudRes').textContent = phase.res;
-      document.getElementById('hudEhp').textContent = phase.ehp;
-      document.getElementById('hudAttr').textContent = phase.attr;
-      document.getElementById('hudBudget').textContent = phase.budget;
-    }
-
-    function setLevel(lv) {
-      const clamped = Math.max(MIN_LV, Math.min(MAX_LV, lv));
-      document.getElementById('lvSlider').value = clamped;
-      document.getElementById('lvDec').disabled = clamped <= MIN_LV;
-      document.getElementById('lvInc').disabled = clamped >= MAX_LV;
-      updateTickStyles(clamped);
-      updateHud(clamped);
-      renderTracks();
-    }
-
-    document.getElementById('lvSlider').addEventListener('input', (e) => setLevel(Number(e.target.value)));
-    document.getElementById('lvDec').addEventListener('click', () => setLevel(Number(document.getElementById('lvSlider').value) - 1));
-    document.getElementById('lvInc').addEventListener('click', () => setLevel(Number(document.getElementById('lvSlider').value) + 1));
-
-    document.querySelectorAll('#trackFilters button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentFilter = btn.dataset.track;
-        document.querySelectorAll('#trackFilters button').forEach((b) => {
-          b.classList.toggle('active', b.dataset.track === currentFilter);
-        });
-        renderTracks();
-      });
-    });
-
+    // Theme toggle
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       const html = document.documentElement;
@@ -1169,37 +469,163 @@
       themeBtn.textContent = next === 'dark' ? '☀ 淺色' : '☾ 深色';
     });
 
-    setLevel(38);
-    updateDetail(allItemsMap[selectedId]);
-
-    // Render Live PoE2 Trade Table (securable only)
-    const TRADE_ROWS = [
-      { stage: '1–2', item: '心靈符文（Mind Rune）＋ 高階沙漠／風暴符文', req: '依鑲嵌裝備（無屬性限制）', price: '通貨交易所', note: '破浪者插心靈符文；曲牙／鞋／手用自備巧匠石打洞插 +18% 抗性符文', url: null },
-      { stage: '2 (選)', item: '辛格拉的凝視 星輝項鍊（Hinekora\'s Sight）', req: 'Lv 24｜無三圍需求', price: '2 C', note: '1,848 件現貨（日後退給刺客大號）', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYp5ZOalZucXJaoXKwRnpmeUKNUCAGeodUQ7AAAA' },
-      { stage: '2 (Lv65)', item: '符鍛破浪者（Runeforged Tidebreaker，~500 pDPS）', req: 'Lv 65｜114 力（萬兵 -20% 僅 91 力）', price: '探險礦自升', note: '建議用探險礦升級身上這把（市集現買 15–48 C）；退役還能轉賣回血', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MvQ6AIBCD36Uzqw48h7sBPZOL_OgBLoR3F53o0n5N2oqUTS4JuiJemWOARqKtiLGO0BSC8dS7hXeyQuYkgcLBLpP8K6F7HXCI7nGfee6f89Q-vXBZRflvAAAA' },
-      { stage: '3 (必)', item: '綠獠牙 聖域之劍（Greentusk Sanctuary Sword）×1–2', req: 'Lv 10｜11 力 / 15 敏（×2.4 僅 26/36）', price: '4–5 C', note: '10,000 件現貨；4C 即有 15% 滿攻速（雙綠獠牙僅 8–10 C）', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYq5F6Wm5gEVZivVAgBjr_wuNAAAAA' },
-      { stage: '3', item: '純護甲頭盔（AR ≥ 350 ＋ 120 血 ＋ 50% 抗）', req: 'Lv 65–75｜~110–145 力', price: '1 C', note: '2,274 件現貨；1C 即有 562 護甲、+160 血、52% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31P7QrCMAx8l_wW8QP_7FVERuwyV-jWmqZDkb276QbSIUqhTdK7y90LoqCkCNULfBDrB6ggkkmMV0cwbaC1TohngDwD1UVflAaFbp6fKx3k3ifeduR6EpgmVaN7sqGnQX7oIOe7t0o_nnaZMM4DfEA1t7Fos6AwNr9MBbaGVo5Mhz5mJ8rMwRV2XnJlu0MDRV79sI2OQ6TU-O3y1OIFXe1sS4od0SX6GN4f1NLmD4sc5ehaMUWr-wfzraKpp4ueNzhFITCaAQAA' },
-      { stage: '3', item: '2 護符槽寬大腰帶（Wide Belt，110 血 ＋ 40% 抗）', req: 'Lv 60–75｜無三圍需求', price: '1 C', note: '430 件現貨；1C 即有 +169 血、46% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32NwQrCMAyGX0VyHuLA046-hAeREdsMA1lb2lQYY-9unAgTweSQ8Cf_989QFLUW6GaISTkG6KCQqxlvQrA0oFMi087saXciUWhgYFHKq0czeuo3wmZNmR19gd0dY4HFqllz7e0yfxIw-C3bDuxNToWqj_v36DUqSi88kP0-UOoaMLLR2_Zg3D8uEhopvLZMhS0_uF_K0SBX6ydpjetaGQEAAA' },
-      { stage: '3', item: '雙用高血高抗敏捷戒指（70 血 ＋ 55% 抗 ＋ 20 敏）×2', req: 'Lv 60–75｜無三圍需求', price: '1–2 C', note: '399 件現貨；1C 即有 +74 血、+22 敏、57% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32OwQqDMBBE_2XPRUpBCv5KKZImq12ISUg2pSL-ezd6UaSSQzabmTczQWLFOUEzgQ9M3kEDCXWO6mUR5gt0ZBnjIuAxYLt5b0atGHsfxx1HaY0pybaK5HqYZ8FxVOYfJETSuCPot_KpGMVZiorssfYoeGdg008-yMg6JMzGV-vVsmdlW0sdivajbF4CBhL6_SrYExNaHNCVKWIiiXf6CKnrc4jBr9QjHg_Om8Q_5fwAOjq0OIMBAAA' },
-      { stage: '3', item: '純護甲 +2 近戰＋60 血手套', req: 'Lv 32–70｜~60–115 力', price: '2–10 C', note: '2C 即有 +2 近戰/+48 血/+15 力；9C 有 +138 血', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VP7QrCMAx8l_yWoSJ-7FVERuyyGejW2qZDkb276RSZiBTaXHp33D0gCkqKUD7AeWHXQwmRTAp4tgTjAhq2QmEiyN1TNcOz0aBQ68L9ywdD51IoWusGijCO6kbXxL6jXv74YMh3xypfLZdZMEwLvEE5wTiD2VAC1v9C-cCGvhKZC7opiSpzcaUdX71y3L6GWV_94FrXdPOWDUuRBdVhtd9tDmslDmgTfdKu1fIt8JFS7YrXU4kTtJXlhn40W61w0vMEG1rLn4UBAAA' },
-      { stage: '3', item: '純護甲長靴（25%+ 跑速 ＋ 100 血 ＋ 50% 抗）', req: 'Lv 61–75｜~95–125 力', price: '4–9 C', note: '4–5C 即有 25% 跑速、+150 血、52% 雙抗', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31QQWoDMQz8i84lbAu97FdKWRRbaQ1ey5XlJSHs3ys7F4c0xSBLsmY04ysURa0F5itw1sAJZijkquAxEuwvcApRSfqAXjItQz2kDpW-WC53PCgrVzkcmbXAvhsZ_dSQV0r6hAalxTUY-u19aoCtN_AMcy_LUDZCFfTPNGUJju4EuW_krsSQzbeNfdxsNbXJw2DXHoK3di5UPR9u1xKSE8JCfll5o-6kZKKG3DBWGuTbkj8plBXjEsOJHkCv0_Q_imLfaZlQCWYhuUcW-7j9084v4jZQcdwBAAA' },
-      { stage: '3 (選)', item: '日耀項鍊（Solar Amulet，+2 近戰 ＋ 60 血）', req: 'Lv 52–75｜無三圍需求', price: '18–25 C', note: '18C 起；劇情 100 精魂已夠開無盡怒火，預算緊可用一般底省錢', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WN3QrCMAyFX0VyPYYO8Wd3PoOXIqW2GRaytbSpKKPvbpwKE5OLhJOc74yQWHNO0I7gAzs_QAsJTY76QgilAn4EFO3oScfFoc-EDBV0jhjjZOOoLaqZMFtDdAZ_2OaqfYIiVU3R8nYavyF6sHO2HJwVGe-BnHFcvwxqv9pt1_tGHm-a8kTvnaAbQX4MIWG2vn4PxZ41KXId_nk2y1LO0k-pdJdLBwEAAA' },
-      { stage: '3 (備選)', item: 'Lv 66 過渡雙手劍（需求 ≤ 66，pDPS ≥ 300）×2', req: 'Lv 56–65｜瓦爾 ×1.5：~100–126 力 / 70–88 敏', price: '1–3 C / 把', note: '方案 A 可直接跳過；僅若想提早 Lv 66 轉剔骨時備用', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOsQ6DMAxE_8VzVSFVYuBnKjdxS6QQG8eUIpR_L2SCgenO0t3zrZANbcrQrcBigRN0kMlNiq9IUG7wDtFIa8AWoefhPliHRh_W5cSZCYXT3WbOM6uHUjae0njBiN-4y4A_6Nq2hmmcggyU7KIiXqoOYfv3aJpaMkV_tVM0ODqNdD1y3qeV8gcPP0TCDQEAAA' },
-      { stage: '3 (Lv73)', item: '宏偉巨劍（Greatsword，Lv 73，pDPS ≥ 450）×2', req: 'Lv 73｜瓦爾 ×1.5：171/61｜卡魯 ×2.4：273/98', price: '2 D / 把', note: '587 件現貨；2D 即有 476 pDPS / 12% 攻速 / +21 力', url: 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02MQQqAIBRE7zJrFy1q4wU6Rlj-QEj96ZeI8O6VK2fzhgczD7IYKRn6QWRxMUAj01aSWQ9CVZCb6XNzIiP5islCYXeHUGojOotjT0GWTnaVLTd69z2P01D_vL7pNnt2AAAA' }
+    // Gantt Data (Lv 55 -> 85)
+    const MIN_LV = 55, MAX_LV = 85;
+    const TRACKS = [
+      {
+        name: '裝備路線', color: 'var(--chart-1)',
+        bars: [
+          { from: 55, to: 65, label: '高階符文救電抗＋換攻速電抗手套（續用破浪者＋光榮死者）' },
+          { from: 65, to: 75, label: 'Lv65 符鍛破浪者＋換高血左戒＋稀有塔盾補抗' },
+          { from: 75, to: 85, label: '限制之令(-3/-4)＋近戰項鍊＋斯瓦林盾（或雙持信仰之錘）' }
+        ]
+      },
+      {
+        name: '核心技能', color: 'var(--chart-2)',
+        bars: [
+          { from: 55, to: 60, label: '淘汰鍛造之錘 · 切碎地重擊砸20%品 ＋ 大地震擊共存' },
+          { from: 60, to: 75, label: '大地震擊刷圖 ＋ 碎地重擊秒菁英/王 ＋ 錨落觸發' },
+          { from: 75, to: 85, label: '補齊血脈輔助（梅德偉的殞落 / 沃拉娜的圍攻 / 卡歐姆的瘋狂）' }
+        ]
+      },
+      {
+        name: '天賦路線', color: 'var(--chart-3)',
+        bars: [
+          { from: 55, to: 65, label: '洗降攻速點 · 往左上點分裂大地＋餘震機率 80–90%+' },
+          { from: 65, to: 75, label: '巨人之血（單手雙手錘＋盾）＋ 護甲套用元素傷' },
+          { from: 75, to: 85, label: '戴限制之令後點滿「被包圍」攻速/增傷/減傷輪盤' }
+        ]
+      },
+      {
+        name: '昇華進度', color: 'var(--chart-4)',
+        bars: [
+          { from: 55, to: 58, label: '立刻補打 2 昇華：萬兵之主（免費專精 / -20% 需求）' },
+          { from: 58, to: 70, label: '3 昇華：防禦架勢（生命偷取溢流 1.5× 血池）' },
+          { from: 70, to: 85, label: '4 昇華：瓦爾神器（-30% 需求；力量≥275才改卡魯）' }
+        ]
+      }
     ];
-    const tradeTbody = document.getElementById('tradeTableBody');
-    tradeTbody.innerHTML = TRADE_ROWS.map((r) => `
-      <tr style="border-bottom: 1px solid var(--border-soft);">
-        <td style="padding: 8px 6px; font-family: monospace; font-weight: 700; white-space: nowrap;">${r.stage}</td>
-        <td style="padding: 8px 6px; font-weight: 700;">${r.item}</td>
-        <td style="padding: 8px 6px; font-family: monospace; font-size: 12px; color: var(--fg); white-space: nowrap;">${r.req}</td>
-        <td style="padding: 8px 6px; font-family: monospace; font-weight: 800; color: var(--primary); white-space: nowrap;">${r.price}</td>
-        <td style="padding: 8px 6px; color: var(--muted);">${r.note}</td>
-        <td style="padding: 8px 6px; text-align: right; white-space: nowrap;">
-          ${r.url ? `<a class="quick-link" href="${r.url}" target="_blank" rel="noopener noreferrer">直購搜尋 ↗</a>` : `<span style="color: var(--muted);">遊戲內交易所</span>`}
-        </td>
-      </tr>
-    `).join('');
+
+    const STAGES = [
+      {
+        min: 55, max: 59, title: '階段 1（Lv 55–59）：電抗止血 ＋ 2 昇華 ＋ 碎地重擊 20% 品質啟動',
+        equip: ['頭／胸／鞋全換高階符文（+18%），優先補 2–3 顆高階風暴符文救 6% 電抗', '市集買攻速＋血＋電抗手套汰換 Lv 33 Woe Mitts', '續用破浪者＋光榮死者＋辛格拉的凝視＋埃狄恩的曲牙'],
+        skill: ['拔掉削弱的鍛造之錘（Forge Hammer）', '切碎地重擊（Earthshatter）用倉庫 GCP 砸滿 20% 品質（+60% More）', '大地震擊（Sunder）清小怪、碎地重擊打菁英／頭目'],
+        tree: ['立刻補打 2 昇華（萬兵之主）：組 I 審慎（裂隙+1）、組 II 毀滅', '洗掉「降低攻速換傷害」節點，往左上補分裂大地與餘震機率', '檢查 70/78 漏拿天賦點與第三／四章永久獎勵']
+      },
+      {
+        min: 60, max: 69, title: '階段 2（Lv 60–69）：3 昇華溢流吸血 ＋ Lv 65 符鍛破浪者進異界',
+        equip: ['Lv 65 用探險礦把破浪者升為「符鍛破浪者（Runeforged Tidebreaker）」', '換掉 Lv 20 零血左戒 Loath Turn，補最大生命 ≥ 80 ＋ 抗性（選配物理偷魔）', '進異界前確保火／冰／電全滿 75%、基礎血量 ≥ 1,800'],
+        skill: ['碎地重擊補 5 連（疾速攻擊 II＋餘震 II＋分量＋盛怒 III＋拳霸 II）', '100 精魂後補開緊急時刻（冷卻 II）或狂戰（食人）', '切記勿同時開無盡怒火＋狂戰'],
+        tree: ['打完 3 昇華點「防禦架勢 → 生命偷取溢流」，常駐 2,700–3,000+ 血池', '確保天賦餘震機率達 80–90%+，碎地重擊手感與傷害正式起飛', '開始補強護甲套用至元素傷害節點']
+      },
+      {
+        min: 70, max: 79, title: '階段 3（Lv 70–79）：4 昇華瓦爾神器 ＋ 巨人之血持盾 ＋ 換裝包圍體系',
+        equip: ['點出巨人之血後副手拿高抗塔盾，存錢換斯瓦林（Svalinn）幸運格擋', '存夠資金＋20 萬金幣手續費後，一次換「限制之令（-3/-4 包圍頭）＋ 稀有近戰等級項鍊」', '手套進階「+2 近戰等級 ＋ 攻擊速度 ＋ 生命／力量」'],
+        skill: ['碎地重擊 20/20 以上即可三錘融化 T15 金圖頭目', '大地震擊保留刷圖或視手感全程一鍵碎地重擊', '不點祭血術，靠戒指物理偷魔維持零耗藍壓力'],
+        tree: ['4 昇華點「瓦爾神器（-30% 武器需求）」，合計 -50% 輕鬆單手拿破浪者', '戴上限制之令後立刻往下點滿「被包圍（Surrounded）」攻速／增傷／減傷', '留意補少量敏捷以滿足毒蛇便帽需求']
+      },
+      {
+        min: 80, max: 85, title: '階段 4（Lv 80–85+）：T15 終局畢業（雙持信仰之錘 / 血脈輔助）',
+        equip: ['武器畢業二選一：① 雙持信仰之錘（The Hammer of Faith）常駐聖壇；② 高攻速大傷稀有錘配斯瓦林', '雙持信仰之錘不可插重複靈核，且「禁止切武器組 II」防聖壇失效', '力量撐滿 275+ 才考慮 4 昇華改點卡魯神器（+200 血 → 4,000+ 溢流血）'],
+        skill: ['碎地重擊補血脈輔助：梅德偉的殞落（Medved\'s Felling）＋ 沃拉娜的圍攻（Vorana\'s Siege）', '大地震擊補血脈輔助：卡歐姆的瘋狂（Kaom\'s Madness）全屏 5–6 裂隙', '（資金完全充裕後，若想嘗鮮再評估轉剔骨）'],
+        tree: ['天賦點出至少 1 點擊中獲盛怒以穩定觸發梅德偉的殞落', '剩餘點數全部堆高護甲、護甲套用元素傷與最大生命', '若改雙持信仰之錘，把組 II 戰吼點全洗回主樹增傷／防禦']
+      }
+    ];
+
+    const ganttGrid = document.getElementById('ganttGrid');
+    const stageDetail = document.getElementById('stageDetail');
+    const lvSlider = document.getElementById('lvSlider');
+    const lvLabel = document.getElementById('lvLabel');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+
+    function pct(lv) { return ((lv - MIN_LV) / (MAX_LV - MIN_LV)) * 100; }
+
+    function renderGantt(currentLv) {
+      lvLabel.textContent = `Lv ${currentLv}`;
+      presetBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.lv) === currentLv));
+
+      ganttGrid.innerHTML = TRACKS.map(t => {
+        const barsHtml = t.bars.map(b => {
+          const left = pct(b.from);
+          const width = pct(b.to) - left;
+          const active = currentLv >= b.from && (currentLv < b.to || (b.to === MAX_LV && currentLv === MAX_LV));
+          return `<div class="bar ${active ? 'active' : ''}" style="left:${left}%;width:${width}%;background:${t.color}" data-lv="${b.from}" title="${b.label}">${b.label}</div>`;
+        }).join('');
+        const cursorLeft = pct(currentLv);
+        return `
+          <div class="gantt-row">
+            <div class="gantt-label"><span class="dot" style="background:${t.color}"></span>${t.name}</div>
+            <div class="track">
+              ${barsHtml}
+              <div class="cursor-line" style="left:${cursorLeft}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      ganttGrid.querySelectorAll('.bar').forEach(el => {
+        el.addEventListener('click', () => {
+          const lv = Number(el.dataset.lv);
+          lvSlider.value = lv;
+          renderGantt(lv);
+        });
+      });
+
+      const st = STAGES.find(s => currentLv >= s.min && currentLv <= s.max) || STAGES[0];
+      stageDetail.innerHTML = `
+        <h3>${st.title}</h3>
+        <div class="stage-detail-grid">
+          <div class="stage-box">
+            <div class="stage-box-title" style="color:var(--chart-1)">🛡️ 裝備重點</div>
+            <ul>${st.equip.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="stage-box">
+            <div class="stage-box-title" style="color:var(--chart-2)">💎 技能調整</div>
+            <ul>${st.skill.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="stage-box">
+            <div class="stage-box-title" style="color:var(--chart-3)">🌿 天賦與昇華</div>
+            <ul>${st.tree.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+    }
+
+    lvSlider.addEventListener('input', e => renderGantt(Number(e.target.value)));
+    presetBtns.forEach(b => b.addEventListener('click', () => {
+      const lv = Number(b.dataset.lv);
+      lvSlider.value = lv;
+      renderGantt(lv);
+    }));
+    renderGantt(55);
+
+    // Interactive Checklist persisted in localStorage
+    const CHECK_ITEMS = [
+      { id: 'c1', text: '把頭（光榮死者）／胸（埃狄恩的曲牙）／鞋（Skull Trail）普通符文換成高階符文（+18%），優先塞 2–3 顆高階風暴符文救 6% 電抗' },
+      { id: 'c2', text: '市集採購「攻擊速度 ≥ 10% ＋ 最大生命 ≥ 60 ＋ 電抗」手套汰換 Lv 33 Woe Mitts（僅限即時直購 securable）' },
+      { id: 'c3', text: '立刻補打第 2 次昇華（萬兵之主 Manifold Master），並檢查第三／四章永久獎勵與漏拿天賦點（70/78）' },
+      { id: 'c4', text: '切出碎地重擊（Earthshatter）並用倉庫 GCP 砸滿 20% 品質（+60% More），拔掉削弱後的鍛造之錘（Forge Hammer）' },
+      { id: 'c5', text: '洗掉天賦「降攻速換傷害」節點，往左上點出分裂大地（Splitting Ground）並將餘震機率堆至 80–90%+' },
+      { id: 'c6', text: 'Lv 58–65 打第 3 次昇華（防禦架勢 → 溢流吸血）＋ Lv 65 探險礦升級符鍛破浪者（Runeforged Tidebreaker）' }
+    ];
+    const STORAGE_KEY = 'sigismund_omo_earthshatter_v3_checks';
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const checklistEl = document.getElementById('checklist');
+
+    function renderChecklist() {
+      checklistEl.innerHTML = CHECK_ITEMS.map(item => `
+        <label class="check-item ${saved[item.id] ? 'done' : ''}">
+          <input type="checkbox" data-id="${item.id}" ${saved[item.id] ? 'checked' : ''} />
+          <span>${item.text}</span>
+        </label>`).join('');
+      checklistEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.id] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          renderChecklist();
+        });
+      });
+    }
+    renderChecklist();
   </script>
 </body>
 </html>
