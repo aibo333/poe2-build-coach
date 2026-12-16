@@ -50,6 +50,7 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
         - **Divider line** (`────────────────────`).
         - **Lower section — 後綴（Suffixes 1–3）**: each slot explicitly listed with its source/status tag (`[既有]`, `[精髓]`, `[破裂]`, `[隨機]`, `[空後綴]`).
      5. **HTML Currency Hover Popup & Inline Box Units（HTML 通貨懸停彈窗與行內圖文方塊）**: When publishing a visual crafting HTML page, every currency, `預兆（Omen）`, `符文（Rune）`, or `顎骨（Jawbone）` icon badge **must provide a `poe2db.tw`-style hover tooltip popup** displaying its official Traditional Chinese & English name, item category (`可堆疊通貨` / `預兆` / `符文`), stack size, minimum modifier level (if any), exact `poe2db.tw` effect description, usage instruction, and live `poe.ninja` price. Inside step descriptions (`⬛ 操作步驟` / `🟧 可挽救` / `🟦 賭狗步驟` / `🟥 變廢件`), render mentioned currencies inline as compact **`[poe2db 圖示 + 中文名]` box units** wired to the same hover popup instead of plain text.
+     6. **Full Crafting Rationale & Mid-Craft Pivot Rubric（完整做裝思路與中途變盤依據）**: Always preserve *why* the chosen stage order was picked, *why* alternative paths/currencies were rejected, and the decision rubric for mid-craft surprises (e.g., via a collapsible `<details>` block in HTML or a dedicated section in Markdown), so mid-craft consultations have full context without cluttering the stage cards.
 
 8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與五色結果分支決策樹）**:
    - Every random or risky crafting stage **must** explicitly output **color-coded outcome branches** following [`references/formulaic_guide_template.md`](references/formulaic_guide_template.md) (never present blind 1-shot slams without recovery or brick warnings):
@@ -101,8 +102,8 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **Done when**: all probabilities, Hit/Miss/Reroll branches, costs, and stage panels are script-verified within budget.
 
 7. **Deliver Concise Crafting Guide**:
-   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, **🟩 中獎 / 🟧 可挽救 / 🟥 變廢件** Outcome Branches, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
-   - **Done when**: all 4 per-stage elements (including 3-way outcome branches and tooltip-style prefix/suffix target panels), verification/exemption tags, and budget compliance are present.
+   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, **🟩 中獎 / 🟧 可挽救 / 🟥 變廢件** Outcome Branches, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> **Full Crafting Rationale & Mid-Craft Pivot Rubric** -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
+   - **Done when**: all per-stage elements (including 5-color outcome branches and tooltip-style prefix/suffix target panels), full crafting rationale, verification/exemption tags, and budget compliance are present.
 
 ---
 

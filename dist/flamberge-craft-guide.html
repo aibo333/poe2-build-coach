@@ -818,6 +818,40 @@
       </section>
     </main>
 
+    <!-- Preserved Crafting Rationale & Mid-Craft Pivot Rubric -->
+    <details class="panel-box" open>
+      <summary style="cursor:pointer; font-size:16px; font-weight:800; color:#f3e0b5; margin-bottom:10px;">
+        完整做裝思路與中途變盤決策依據（Mid-Craft Reference）
+      </summary>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; font-size:13px; color:var(--fg);">
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px;">
+          <div style="font-weight:800; color:#8af0b6; margin-bottom:6px;">1. 為何採「完美富豪＋削切 → 填滿後綴 → 前綴褻瀆 → 血瓶」順序</div>
+          <ul style="margin:0; padding-left:18px; color:var(--muted);">
+            <li><b>保留 <code>lvl 75+</code> 等級防線</b>：階段 1 用 <span class="curr-inline" data-curr="Perfect_Regal_Orb" tabindex="0"></span> 起手，讓 <span class="curr-inline" data-curr="Omen_of_Whittling" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Perfect_Chaos_Orb" tabindex="0"></span> 能 0% 風險精準洗掉所有 <code>lvl 50–74</code> 歪詞。</li>
+            <li><b>先填滿 3 後綴再褻瀆前綴</b>：用 <span class="curr-inline" data-curr="Omen_of_Dextral_Exaltation" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Omen_of_Greater_Exaltation" tabindex="0"></span> 一次補滿後綴，省下 <span class="curr-inline" data-curr="Omen_of_Sinistral_Necromancy" tabindex="0"></span>，並把 <span class="curr-inline" data-curr="Omen_of_Light" tabindex="0"></span> 0% 炸裝重骰保險留給最後 1 格前綴。</li>
+            <li><b>後綴收尾交給科馬凱血瓶</b>：階段 3 用 <span class="curr-inline" data-curr="Bloodvial_of_Komaki" tabindex="0"></span> 手動指定替換 1 條垃圾後綴為 <code>鮮血標記（Bloodmark）</code>，<b>0% 風險傷到 <code>+5 近戰</code></b>。</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px;">
+          <div style="font-weight:800; color:#ff9ea5; margin-bottom:6px;">2. 為何排除其他候選路線</div>
+          <ul style="margin:0; padding-left:18px; color:var(--muted);">
+            <li><b>不起手丟 <code>高階迅捷精髓（Greater Essence of Haste）</code></b>：其詞綴等級為 <code>48</code>，會變成全裝最低等級詞，直接廢掉 <span class="curr-inline" data-curr="Omen_of_Whittling" tabindex="0"></span> 重骰通道。</li>
+            <li><b>不賭 <code>破裂石（Fracturing Orb）</code></b>：4 詞只有 25% 鎖到 <code>+5 近戰</code>、50% 鎖到任一核心詞，鎖歪即毀掉稀有雙 T1 底材。</li>
+            <li><b>不用 <code>君主合金（Sovereign Alloy）</code>／<code>超凡合金（Transcendent Alloy）</code></b>：兩者皆會隨機移除 1 詞，存在炸掉 <code>+5 近戰</code> 或 <code>T1 附加物理</code> 的風險。</li>
+            <li><b>不硬插 <span class="curr-inline" data-curr="Astrids_Creativity" tabindex="0"></span> 拼雙精髓</b>：永久綁死 1 個符文槽（少 20% 物理傷害）且雙精髓互頂成本極易突破 <code>120%</code> 紅線。</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px;">
+          <div style="font-weight:800; color:#ffc77d; margin-bottom:6px;">3. 中途實作變盤判斷準則</div>
+          <ul style="margin:0; padding-left:18px; color:var(--muted);">
+            <li><b>階段 1 歪出 <code>lvl ≥ 75</code> 好詞</b>（如 <code>T1 攻速 26–28%</code> 或 <code>T1 複合物理</code>）：直接鎖定保留，改從剩餘前綴走階段 2 褻瀆。</li>
+            <li><b>階段 1 歪出 <code>lvl ≥ 75</code> 垃圾詞</b>：立刻停用 <span class="curr-inline" data-curr="Omen_of_Whittling" tabindex="0"></span>，無痛切換至 Case A 兜底線。</li>
+            <li><b>階段 2 接近停損輪數時見 <code>T3 殘酷的（135–154%）</code></b>：核對「已花費＋剩餘期望成本」是否逼近 <code>120%</code> 紅線（<code>201.6 D</code>），逼近則直接收手止血。</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
     <!-- Verification & References -->
     <section class="panel-box">
       <h2>雙邊通貨驗證與參考來源</h2>
