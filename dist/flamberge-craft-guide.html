@@ -117,9 +117,45 @@
     .curr-chip {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px;
       background: var(--surface); border: 1px solid #303950; border-radius: 9px; font-size: 12.5px;
+      transition: border-color 120ms ease, transform 120ms ease, background 120ms ease;
+    }
+    .curr-chip[data-curr] { cursor: help; }
+    .curr-chip[data-curr]:hover, .curr-chip[data-curr]:focus-visible {
+      border-color: var(--gold); background: #171c28; transform: translateY(-1px); outline: none;
     }
     .curr-chip img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); }
     .curr-price { color: var(--gold); font-weight: 700; font-size: 11.5px; }
+
+    /* poe2db.tw Currency Hover Popup */
+    .poe-curr-popup {
+      position: fixed; z-index: 9999; pointer-events: none; width: 340px; max-width: calc(100vw - 24px);
+      background: #06070a; border: 1px solid #5c5240;
+      box-shadow: inset 0 0 0 1px #1e1912, 0 14px 34px rgba(0, 0, 0, 0.92);
+      font-family: "Noto Serif TC", "Cinzel", Georgia, serif; text-align: center; color: #c8c8c8;
+      overflow: hidden;
+    }
+    .poe-curr-popup .pcp-head {
+      padding: 7px 12px 6px; background: linear-gradient(180deg, #332c20 0%, #16130e 100%);
+      border-bottom: 1px solid #5c5240;
+    }
+    .poe-curr-popup .pcp-title { font-size: 15px; font-weight: 700; color: #aa9e82; line-height: 1.3; }
+    .poe-curr-popup .pcp-en { font-size: 11.5px; color: #8c826b; font-family: "Cinzel", serif; }
+    .poe-curr-popup .pcp-body { padding: 8px 13px 10px; font-size: 12.8px; line-height: 1.5; }
+    .poe-curr-popup .pcp-cat { color: #7f7f7f; }
+    .poe-curr-popup .pcp-stack { color: #7f7f7f; }
+    .poe-curr-popup .pcp-stack span, .poe-curr-popup .pcp-ilvl span { color: #ffffff; font-weight: 600; }
+    .poe-curr-popup .pcp-ilvl { color: #7f7f7f; }
+    .poe-curr-popup .pcp-eff { color: #8888ff; margin: 2px 0; }
+    .poe-curr-popup .pcp-use { color: #7f7f7f; font-size: 12px; }
+    .poe-curr-popup .pcp-div {
+      height: 1px; margin: 6px auto; width: 88%;
+      background: linear-gradient(90deg, transparent, #4b4232 25%, #756548 50%, #4b4232 75%, transparent);
+    }
+    .poe-curr-popup .pcp-price {
+      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 5px;
+      font-family: "Noto Sans TC", sans-serif; font-size: 11.5px; font-weight: 700;
+      color: var(--gold); background: #17130a; border: 1px solid #45361d;
+    }
 
     /* Branch Boxes */
     .branches { display: flex; flex-direction: column; gap: 9px; }
@@ -335,15 +371,15 @@
             <span class="cost-pill">期望 13.52 D｜上限 26.92 D</span>
           </div>
           <div class="curr-row">
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Perfect_Regal_Orb" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp" alt="完美富豪石" loading="lazy" />
               <span><code>完美富豪石（Perfect Regal Orb）</code><br /><span class="curr-price">0.12 D（min_lvl ≥ 50）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Omen_of_Whittling" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens1Dark.webp" alt="削切之兆" loading="lazy" />
               <span><code>削切之兆（Omen of Whittling）</code><br /><span class="curr-price">2.27 D / 次</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Perfect_Chaos_Orb" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp" alt="完美混沌石" loading="lazy" />
               <span><code>完美混沌石（Perfect Chaos Orb）</code><br /><span class="curr-price">1.08 D / 次</span></span>
             </div>
@@ -433,29 +469,33 @@
             <span class="cost-pill">Case B 24.69 / 70.26 D｜Case A 42.25 / 122.53 D</span>
           </div>
           <div class="curr-row">
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Omen_of_Dextral_Exaltation" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Yellow.webp" alt="右旋提升之兆" loading="lazy" />
               <span><code>右旋提升之兆（Omen of Dextral Exaltation）</code><br /><span class="curr-price">0.05 D</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Omen_of_Greater_Exaltation" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens1Yellow.webp" alt="大幅提升之兆" loading="lazy" />
               <span><code>大幅提升之兆（Omen of Greater Exaltation）</code><br /><span class="curr-price">0.04 D</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Greater_Exalted_Orb" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp" alt="高階崇高石" loading="lazy" />
               <span><code>高階崇高石（Greater Exalted Orb）</code><br /><span class="curr-price">0.06 D</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Ancient_Jawbone" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/AncientJawbone.webp" alt="古老的顎骨" loading="lazy" />
               <span><code>古老的顎骨（Ancient Jawbone）</code><br /><span class="curr-price">2.26 D（min_lvl 40）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Omen_of_Abyssal_Echoes" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAbyssRerollOptions.webp" alt="深淵迴響之兆" loading="lazy" />
               <span><code>深淵迴響之兆（Omen of Abyssal Echoes）</code><br /><span class="curr-price">2.67 D（6 選 1）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Omen_of_Light" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/OmenOnAnnulRemoveAbyssMod.webp" alt="光明之兆" loading="lazy" />
-              <span><code>光明之兆（Omen of Light）</code> ＋ <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/AnnullOrb.webp" alt="無效石" style="width:18px;height:18px;vertical-align:-4px" loading="lazy" /> <code>無效石</code><br /><span class="curr-price">8.14 D（安全重置）</span></span>
+              <span><code>光明之兆（Omen of Light）</code><br /><span class="curr-price">7.92 D（只移褻瀆）</span></span>
+            </div>
+            <div class="curr-chip" data-curr="Orb_of_Annulment" tabindex="0">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/AnnullOrb.webp" alt="無效石" loading="lazy" />
+              <span><code>無效石（Orb of Annulment）</code><br /><span class="curr-price">0.22 D（搭光明重置）</span></span>
             </div>
           </div>
           <div class="branches">
@@ -541,19 +581,19 @@
             <span class="cost-pill">保守線 0 D｜進階線 0.024 D（補救 3.0 D）</span>
           </div>
           <div class="curr-row">
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Perfect_Essence_of_Haste" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssencePerfect.webp" alt="完美迅捷精髓" loading="lazy" />
               <span><code>完美迅捷精髓（Perfect Essence of Haste）</code><br /><span class="curr-price">0.024 D（滿 6 詞只頂後綴）</span></span>
             </div>
-            <div class="curr-chip">
-              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Purple.webp" alt="右旋無效之兆" loading="lazy" />
-              <span><code>右旋無效之兆（Omen of Dextral Annulment）</code><br /><span class="curr-price">2.45 D（失敗補救）</span></span>
+            <div class="curr-chip" data-curr="Omen_of_Dextral_Annulment" tabindex="0">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Purple.webp" alt="右旋廢止之兆" loading="lazy" />
+              <span><code>右旋廢止之兆（Omen of Dextral Annulment）</code><br /><span class="curr-price">2.45 D（失敗補救）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Perfect_Essence_of_Battle" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssencePerfect.webp" alt="完美戰鬥精髓" loading="lazy" />
               <span><code>完美戰鬥精髓（Perfect Essence of Battle）</code><br /><span class="curr-price">0.35 D（拿回 +3 攻擊等級）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Astrids_Creativity" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune1.webp" alt="阿斯垂德的創造" loading="lazy" />
               <span><code>阿斯垂德的創造（Astrid's Creativity）</code><br /><span class="curr-price">0.80 D（不建議硬拼雙精髓）</span></span>
             </div>
@@ -569,7 +609,7 @@
             </div>
             <div class="branch b-salv">
               <span class="b-title">🟧 殘血挽救（33.3% 頂掉 +5 近戰）</span>
-              開 <code>右旋無效之兆</code> ＋ <code>無效石</code> 洗掉精髓詞 → 補滿 6 詞 → 改丟 <code>完美戰鬥精髓</code> 拿回 <code>+3 全部攻擊技能等級</code> 降級止血。
+              開 <code>右旋廢止之兆（Omen of Dextral Annulment）</code> ＋ <code>無效石（Orb of Annulment）</code> 洗掉精髓詞 → 補滿 6 詞 → 改丟 <code>完美戰鬥精髓</code> 拿回 <code>+3 全部攻擊技能等級</code> 降級止血。
             </div>
             <div class="branch b-brick">
               <span class="b-title">🟥 變廢件（致命陷阱）</span>
@@ -613,31 +653,31 @@
             <span class="cost-pill">主線收尾 2.90 D</span>
           </div>
           <div class="curr-row">
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Blacksmiths_Whetstone" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyWeaponQuality.webp" alt="磨刀石" loading="lazy" />
               <span><code>磨刀石 × 20</code><br /><span class="curr-price">0.13 D（20% 品質）</span></span>
             </div>
-            <div class="curr-chip">
-              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddEquipmentSocket.webp" alt="工匠石" loading="lazy" />
-              <span><code>工匠石 × 2</code><br /><span class="curr-price">0.01 D（2 洞）</span></span>
+            <div class="curr-chip" data-curr="Artificers_Orb" tabindex="0">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddEquipmentSocket.webp" alt="巧匠石" loading="lazy" />
+              <span><code>巧匠石 × 2</code><br /><span class="curr-price">0.01 D（2 洞）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Greater_Iron_Rune" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/EnhanceRuneTier2.webp" alt="高階鍛鐵符文" loading="lazy" />
               <span><code>高階鍛鐵符文 × 2</code><br /><span class="curr-price">0.09 D</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Masterwork_Rune" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/UpgradeRune.webp" alt="匠鍛符文" loading="lazy" />
               <span><code>匠鍛符文 × 2</code><br /><span class="curr-price">0.67 D（自合省 0.93 D）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Perfect_Iron_Rune" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp" alt="完美鍛鐵符文" loading="lazy" />
               <span>成品：<code>完美鍛鐵符文 × 2</code><br /><span class="curr-price">+40% 物理傷害</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Divine_Orb" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyModValues.webp" alt="神聖石" loading="lazy" />
               <span><code>神聖石 × 2</code><br /><span class="curr-price">2.00 D（洗至 42–72+）</span></span>
             </div>
-            <div class="curr-chip">
+            <div class="curr-chip" data-curr="Vaal_Blacksmiths_Infuser" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaalBlacksmithsWhetstone.webp" alt="瓦爾鐵匠的灌注器" loading="lazy" />
               <span><code>瓦爾鐵匠的灌注器</code>（選配）<br /><span class="curr-price">0.43 D（21–30% 品質）</span></span>
             </div>
@@ -754,7 +794,179 @@
     </section>
   </div>
 
+  <div id="poeCurrPopup" class="poe-curr-popup hidden" role="tooltip"></div>
+
   <script>
+    const CURR_DATA = {
+      Perfect_Regal_Orb: {
+        name: "完美富豪石", en: "Perfect Regal Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "50",
+        eff: ["將一件魔法物品升級成稀有物品，並新增 1 條詞綴"],
+        use: "右鍵點擊此物品，再左鍵點擊一件魔法物品使用。此物品上原有的屬性會保留並額外再增加一個屬性。",
+        price: "poe.ninja：0.12 D"
+      },
+      Omen_of_Whittling: {
+        name: "削切之兆", en: "Omen of Whittling", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包裡啟動時，你的下一個混沌石會移除最低等級的詞綴"],
+        use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
+        price: "poe.ninja：2.27 D"
+      },
+      Perfect_Chaos_Orb: {
+        name: "完美混沌石", en: "Perfect Chaos Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "50",
+        eff: ["移除一條隨機詞綴，並為一件稀有物品新增一項隨機詞綴"],
+        use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
+        price: "poe.ninja：1.08 D"
+      },
+      Omen_of_Dextral_Exaltation: {
+        name: "右旋提升之兆", en: "Omen of Dextral Exaltation", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包內啟動時，你的下一個崇高石只會附加後綴"],
+        use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
+        price: "poe.ninja：0.05 D"
+      },
+      Omen_of_Greater_Exaltation: {
+        name: "大幅提升之兆", en: "Omen of Greater Exaltation", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包內啟動時，你的下一個崇高石會附加兩個隨機詞綴"],
+        use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
+        price: "poe.ninja：0.04 D"
+      },
+      Greater_Exalted_Orb: {
+        name: "高階崇高石", en: "Greater Exalted Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "35",
+        eff: ["為一件稀有物品新增一項隨機詞綴"],
+        use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。稀有物品最多可以擁有六個屬性。",
+        price: "poe.ninja：0.06 D"
+      },
+      Ancient_Jawbone: {
+        name: "古老的顎骨", en: "Ancient Jawbone", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "40",
+        eff: ["褻瀆一件稀有武器或箭袋"],
+        use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
+        price: "poe.ninja：2.26 D"
+      },
+      Omen_of_Abyssal_Echoes: {
+        name: "深淵迴響之兆", en: "Omen of Abyssal Echoes", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包中生效時，你下一次揭露褻瀆詞綴可重骰一次"],
+        use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
+        price: "poe.ninja：2.67 D"
+      },
+      Omen_of_Light: {
+        name: "光明之兆", en: "Omen of Light", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包中生效時，你的下一個無效石只會移除褻瀆詞綴"],
+        use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
+        price: "poe.ninja：7.92 D"
+      },
+      Orb_of_Annulment: {
+        name: "無效石", en: "Orb of Annulment", cat: "可堆疊通貨", stack: "1 / 20", ilvl: null,
+        eff: ["從物品中隨機移除一個屬性"],
+        use: "右鍵點擊此物品，再左鍵點擊一件魔法或稀有物品來使用。",
+        price: "poe.ninja：0.22 D"
+      },
+      Perfect_Essence_of_Haste: {
+        name: "完美迅捷精髓", en: "Perfect Essence of Haste", cat: "可堆疊通貨", stack: "1 / 10", ilvl: null,
+        eff: ["移除一條隨機詞綴，且必定為一件稀有物品新增一條詞綴", "軍用武器：以此武器擊中且為最後一擊時，有 (20—25)% 機率獲得猛攻"],
+        use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
+        price: "poe.ninja：0.024 D"
+      },
+      Omen_of_Dextral_Annulment: {
+        name: "右旋廢止之兆", en: "Omen of Dextral Annulment", cat: "預兆", stack: "1 / 10", ilvl: null,
+        eff: ["此物品在你的背包內啟動時，你的下一個無效石只會移除後綴。"],
+        use: "在你的背包內右鍵點擊此物品以將其啟動。此物品會在觸發時被消耗。",
+        price: "poe.ninja：2.45 D"
+      },
+      Perfect_Essence_of_Battle: {
+        name: "完美戰鬥精髓", en: "Perfect Essence of Battle", cat: "可堆疊通貨", stack: "1 / 10", ilvl: null,
+        eff: ["移除一條隨機詞綴，且必定為一件稀有物品新增一條詞綴", "雙手近戰武器、陷阱或十字弓：+3 全部攻擊技能等級"],
+        use: "右鍵點擊此物品，再左鍵點擊一件稀有物品來使用。",
+        price: "poe.ninja：0.35 D"
+      },
+      Astrids_Creativity: {
+        name: "阿斯垂德的創造", en: "Astrid's Creativity", cat: "符文（僅限: 1｜插槽綁定）", stack: "1 / 10", ilvl: null,
+        eff: ["所有裝備：可以有 1 個額外工藝詞綴"],
+        use: "放置於任意裝備上的空增幅插槽。一旦鑲嵌便無法取回（可被替換），不建議在本底材強拼雙精髓。",
+        price: "poe.ninja：0.80 D"
+      },
+      Blacksmiths_Whetstone: {
+        name: "磨刀石", en: "Blacksmith's Whetstone", cat: "可堆疊通貨", stack: "1 / 20", ilvl: null,
+        eff: ["提升軍用武器的品質（每 1% 品質為物理基礎點傷總增 +1%）"],
+        use: "右鍵點擊此物品，再左鍵點擊一把軍用武器來使用。",
+        price: "poe.ninja：0.0065 D / 顆（20 顆 0.13 D）"
+      },
+      Artificers_Orb: {
+        name: "巧匠石", en: "Artificer's Orb", cat: "可堆疊通貨", stack: "1 / 20", ilvl: null,
+        eff: ["在一個軍用武器、法杖、長杖或護甲上增加一個符文插槽"],
+        use: "右鍵點擊此物品，再左鍵點擊一個軍用武器、法杖、長杖或護甲來套用。",
+        price: "poe.ninja：0.0059 D / 顆（2 顆 0.01 D）"
+      },
+      Greater_Iron_Rune: {
+        name: "高階鍛鐵符文", en: "Greater Iron Rune", cat: "符文（需求等級 30）", stack: "1 / 10", ilvl: null,
+        eff: ["軍用武器：增加 18% 物理傷害", "（搭配匠鍛符文可直接升階為完美鍛鐵符文）"],
+        use: "放入武器空白符文插槽；放入後無法取出，但可用其他可鑲嵌物品取代或以匠鍛符文升階。",
+        price: "poe.ninja：0.045 D / 顆"
+      },
+      Masterwork_Rune: {
+        name: "匠鍛符文", en: "Masterwork Rune", cat: "符文", stack: "1 / 10", ilvl: null,
+        eff: ["所有裝備：升級插槽中的符文"],
+        use: "放置於一個含有任意階級符文的增幅插槽以升級該符文（比直購完美鍛鐵符文 2 顆省 0.93 D）。",
+        price: "poe.ninja：0.335 D / 顆"
+      },
+      Perfect_Iron_Rune: {
+        name: "完美鍛鐵符文", en: "Perfect Iron Rune", cat: "符文（需求等級 50）", stack: "1 / 10", ilvl: null,
+        eff: ["軍用武器：增加 20% 物理傷害"],
+        use: "放入武器空白符文插槽套用效果；雙孔合計增加 40% 物理傷害。",
+        price: "poe.ninja：0.84 D / 顆（建議以高階＋匠鍛自合僅 0.38 D）"
+      },
+      Divine_Orb: {
+        name: "神聖石", en: "Divine Orb", cat: "可堆疊通貨", stack: "1 / 10", ilvl: null,
+        eff: ["重置一件物品上詞綴的數值"],
+        use: "右鍵點擊此物品，再左鍵點擊一件物品來使用。",
+        price: "poe.ninja：1.00 D / 顆"
+      },
+      Vaal_Blacksmiths_Infuser: {
+        name: "瓦爾鐵匠的灌注器", en: "Vaal Blacksmith's Infuser", cat: "可堆疊通貨（poe2db ✅ / CoE2 豁免）", stack: "1 / 10", ilvl: null,
+        eff: ["提高一件軍用武器的品質", "允許物品的品質超過最大品質 10%，但有機率汙染該物品"],
+        use: "右鍵點擊此物品，再左鍵點擊一件軍用武器來使用。僅能用於品質達到上限或以上的物品。",
+        price: "poe.ninja：0.43 D"
+      }
+    };
+
+    const popup = document.getElementById('poeCurrPopup');
+    function showCurrPopup(key, rect) {
+      const d = CURR_DATA[key];
+      if (!d) return;
+      popup.innerHTML = `
+        <div class="pcp-head">
+          <div class="pcp-title">${d.name}</div>
+          <div class="pcp-en">${d.en}</div>
+        </div>
+        <div class="pcp-body">
+          <div class="pcp-cat">${d.cat}</div>
+          <div class="pcp-stack">堆疊數量: <span>${d.stack}</span></div>
+          ${d.ilvl ? `<div class="pcp-ilvl">最小詞綴等級: <span>${d.ilvl}</span></div>` : ''}
+          <div class="pcp-div"></div>
+          ${d.eff.map(line => `<div class="pcp-eff">${line}</div>`).join('')}
+          <div class="pcp-div"></div>
+          <div class="pcp-use">${d.use}</div>
+          <div class="pcp-price">${d.price}</div>
+        </div>
+      `;
+      popup.classList.remove('hidden');
+      const pad = 12;
+      const pw = popup.offsetWidth;
+      const ph = popup.offsetHeight;
+      let left = rect.left;
+      let top = rect.bottom + 8;
+      if (left + pw > window.innerWidth - pad) left = window.innerWidth - pw - pad;
+      if (left < pad) left = pad;
+      if (top + ph > window.innerHeight - pad) top = Math.max(pad, rect.top - ph - 8);
+      popup.style.left = `${left}px`;
+      popup.style.top = `${top}px`;
+    }
+
+    document.querySelectorAll('.curr-chip[data-curr]').forEach(chip => {
+      const key = chip.getAttribute('data-curr');
+      chip.addEventListener('mouseenter', () => showCurrPopup(key, chip.getBoundingClientRect()));
+      chip.addEventListener('focus', () => showCurrPopup(key, chip.getBoundingClientRect()));
+      chip.addEventListener('mouseleave', () => popup.classList.add('hidden'));
+      chip.addEventListener('blur', () => popup.classList.add('hidden'));
+    });
+
     function switchTip(group, target, btn) {
       document.querySelectorAll(`[data-group="${group}"] .tbtn`).forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
