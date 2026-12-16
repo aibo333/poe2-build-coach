@@ -232,6 +232,7 @@
     .poe-mod { color: var(--poe-magic); }
     .poe-mod-desec { color: var(--poe-desec); }
     .poe-mod-ess { color: var(--poe-essence); }
+    .poe-mod-blood { color: #ff7e7e; }
     .poe-mod-empty { color: #566075; font-style: italic; font-size: 12.5px; }
     .tag-src {
       display: inline-block; font-family: "Noto Sans TC", sans-serif; font-size: 10.5px; font-weight: 700;
@@ -240,6 +241,7 @@
     }
     .tag-desec { background: #102a1d; color: #74e08a; border-color: #266343; }
     .tag-ess { background: #2c2312; color: #e5c07b; border-color: #634d23; }
+    .tag-blood { background: #361418; color: #ff8e8e; border-color: #7d2a33; }
     .tag-hit { background: #143624; color: #8af0b6; border-color: #2b7a4f; }
 
     .poe-art-row {
@@ -338,7 +340,7 @@
           <div class="branches">
             <div class="branch b-act">
               <span class="b-title">⬛ 底材條件確認</span>
-              前綴已帶 <code>T1 迸出的（附加 34–68 物理傷害，lvl 75）</code>、後綴已帶 <code>T1 戰爭之（全部近戰技能的等級 +5，lvl 81）</code>。因後綴已佔，跳過 <span class="curr-inline" data-curr="Bloodvial_of_Komaki" tabindex="0"></span>，直接以 <code>lvl 75+</code> 雙核心詞起手。
+              前綴已帶 <code>T1 迸出的（附加 34–68 物理傷害，lvl 75）</code>、後綴已帶 <code>T1 戰爭之（全部近戰技能的等級 +5，lvl 81）</code>。先以 <code>lvl 75+</code> 雙核心詞起手保留重骰通道，<span class="curr-inline" data-curr="Bloodvial_of_Komaki" tabindex="0"></span> 留到<b>階段 3</b> 手動指定替換垃圾後綴（<b>0% 風險保 +5 近戰</b>）。
             </div>
           </div>
         </div>
@@ -588,21 +590,25 @@
       <section class="stage-card">
         <div>
           <div class="stage-head">
-            <span class="stage-title">階段 3（可選）：滿 6 詞丟 完美迅捷精髓（Perfect Essence of Haste）洗後綴</span>
-            <span class="cost-pill">保守線 0 D｜進階線 0.024 D（補救 3.0 D）</span>
+            <span class="stage-title">階段 3（可選後綴優化）：路線 3A 科馬凱血瓶（鮮血標記）vs. 路線 3B 完美迅捷精髓</span>
+            <span class="cost-pill">3A 0% 破 +5 風險｜3B 66.7% 賭猛攻</span>
           </div>
           <div class="curr-row">
+            <div class="curr-chip" data-curr="Bloodvial_of_Komaki" tabindex="0">
+              <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/KaruiBossBloodVial.webp" alt="科馬凱的血瓶" loading="lazy" />
+              <span><code>科馬凱的血瓶（Bloodvial of Komaki）</code><br /><span class="curr-price">推薦 3A｜手動選替垃圾後綴（0% 傷 +5）</span></span>
+            </div>
             <div class="curr-chip" data-curr="Perfect_Essence_of_Haste" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssencePerfect.webp" alt="完美迅捷精髓" loading="lazy" />
-              <span><code>完美迅捷精髓（Perfect Essence of Haste）</code><br /><span class="curr-price">0.024 D（滿 6 詞只頂後綴）</span></span>
+              <span><code>完美迅捷精髓（Perfect Essence of Haste）</code><br /><span class="curr-price">進階 3B｜0.024 D（滿 6 詞只頂後綴）</span></span>
             </div>
             <div class="curr-chip" data-curr="Omen_of_Dextral_Annulment" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Omens/VoodooOmens3Purple.webp" alt="右旋廢止之兆" loading="lazy" />
-              <span><code>右旋廢止之兆（Omen of Dextral Annulment）</code><br /><span class="curr-price">2.45 D（失敗補救）</span></span>
+              <span><code>右旋廢止之兆（Omen of Dextral Annulment）</code><br /><span class="curr-price">2.45 D（3B 失敗補救）</span></span>
             </div>
             <div class="curr-chip" data-curr="Perfect_Essence_of_Battle" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssencePerfect.webp" alt="完美戰鬥精髓" loading="lazy" />
-              <span><code>完美戰鬥精髓（Perfect Essence of Battle）</code><br /><span class="curr-price">0.35 D（拿回 +3 攻擊等級）</span></span>
+              <span><code>完美戰鬥精髓（Perfect Essence of Battle）</code><br /><span class="curr-price">0.35 D（3B 拿回 +3 攻擊等級）</span></span>
             </div>
             <div class="curr-chip" data-curr="Astrids_Creativity" tabindex="0">
               <img src="https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune1.webp" alt="阿斯垂德的創造" loading="lazy" />
@@ -610,26 +616,56 @@
             </div>
           </div>
           <div class="branches">
-            <div class="branch b-gamb">
-              <span class="b-title">🟦 賭狗步驟（可跳過，保守直接進階段 4）</span>
-              確認 <b>6 詞全滿</b> 後直接丟 <span class="curr-inline" data-curr="Perfect_Essence_of_Haste" tabindex="0"></span>（省 <span class="curr-inline" data-curr="Omen_of_Dextral_Crystallisation" tabindex="0"></span>，100% 只頂後綴，<b>66.7% 機率不傷 +5 近戰</b>）。
-            </div>
             <div class="branch b-hit">
-              <span class="b-title">🟩 中獎（66.7%）</span>
-              頂掉 2 條隨機後綴之一，保留 <code>+5 全部近戰技能等級</code> ＋ 獲得 <code>以此武器擊中且為最後一擊時，有 20–25% 機率獲得猛攻</code>。
+              <span class="b-title">🟩 路線 3A（推薦・流血 BD 必看｜0% 風險保 +5 近戰）</span>
+              使用 <span class="curr-inline" data-curr="Bloodvial_of_Komaki" tabindex="0"></span>，<b>手動點選階段 2 補出的 1 條垃圾後綴</b>替換為 <code>鮮血標記（Bloodmark）</code> 後綴（雙手劍共 4 種等權重，<b>流血 BD 2/4 = 50% 中大獎</b>）：<br />
+              • <b>1/4 (25%)</b>：<code>你的沙盤會被吸血強化，當你的沙盤消逝時觸發血池</code><br />
+              • <b>1/4 (25%)</b>：<code>打擊造成擴散傷害（Melee Splash）</code><br />
+              • <b>2/4 (50%)</b>：<code>擊殺時觸發血肉塊</code> / <code>沉重暈眩時觸發穿刺利刃</code>（依然 <b>100% 保住 +5 近戰</b>，若已滿意可直接進階段 4）
+            </div>
+            <div class="branch b-gamb">
+              <span class="b-title">🟦 路線 3B（賭狗猛攻線｜可跳過）</span>
+              確認 <b>6 詞全滿</b> 後直接丟 <span class="curr-inline" data-curr="Perfect_Essence_of_Haste" tabindex="0"></span>（省 <span class="curr-inline" data-curr="Omen_of_Dextral_Crystallisation" tabindex="0"></span>，100% 只頂後綴）：<b>66.7% 中獎</b>保留 <code>+5 近戰</code> ＋ 獲得 <code>擊殺 20–25% 猛攻</code>。
             </div>
             <div class="branch b-salv">
-              <span class="b-title">🟧 殘血挽救（33.3% 頂掉 +5 近戰）</span>
+              <span class="b-title">🟧 3B 殘血挽救（33.3% 頂掉 +5 近戰）</span>
               開 <span class="curr-inline" data-curr="Omen_of_Dextral_Annulment" tabindex="0"></span> ＋ <span class="curr-inline" data-curr="Orb_of_Annulment" tabindex="0"></span> 洗掉精髓詞 → 補滿 6 詞 → 改丟 <span class="curr-inline" data-curr="Perfect_Essence_of_Battle" tabindex="0"></span> 拿回 <code>+3 全部攻擊技能等級</code> 降級止血。
             </div>
             <div class="branch b-brick">
               <span class="b-title">🟥 變廢件（致命陷阱）</span>
-              頂掉 <code>+5 近戰</code> 後硬插 <span class="curr-inline" data-curr="Astrids_Creativity" tabindex="0"></span> 拼雙精髓 → <b>永久綁死 1 個符文槽（少 20% 物理）且雙精髓來回互頂燒乾預算！</b>
+              1. <b>3A 手滑點錯後綴</b>：用 <span class="curr-inline" data-curr="Bloodvial_of_Komaki" tabindex="0"></span> 時務必看清楚，<b>誤選 <code>+5 近戰</code> 替換就不可逆報廢！</b><br />
+              2. <b>3B 硬拼雙精髓</b>：頂掉 <code>+5</code> 後硬插 <span class="curr-inline" data-curr="Astrids_Creativity" tabindex="0"></span> 永久綁死 1 個符文槽（少 20% 物理）且來回互頂燒乾預算。
             </div>
           </div>
         </div>
         <div class="tooltip-col">
-          <div class="poe-tooltip">
+          <div class="toggle-bar" data-group="s3">
+            <button type="button" class="tbtn active" onclick="switchTip('s3','a',this)">🟩 路線 3A：科馬凱血瓶（鮮血標記）</button>
+            <button type="button" class="tbtn" onclick="switchTip('s3','b',this)">🟦 路線 3B：完美迅捷精髓（猛攻）</button>
+          </div>
+          <div id="s3-a" class="poe-tooltip">
+            <div class="poe-head">
+              <div class="poe-name">鮮血・冥淵戰刃（稀有・6 詞滿）</div>
+              <div class="poe-base">焰形巨劍（Flamberge）</div>
+            </div>
+            <div class="poe-body">
+              <div><span class="poe-lbl">物理傷害：</span><span class="poe-aug">293 到 599</span></div>
+              <div><span class="poe-lbl">暴擊率：</span><span class="poe-val">8.00%</span><span class="poe-lbl"> ｜ 攻速：</span><span class="poe-val">1.25</span></div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 P1</span>附加 34 至 68 物理傷害（T1）</div>
+              <div class="poe-mod"><span class="tag-src">階段1 P2</span>增加 162% 物理傷害（T2）</div>
+              <div class="poe-mod-desec"><span class="tag-src tag-desec">褻瀆 P3</span>增加 60% 物理傷害 + 135 命中值（T2）</div>
+              <div class="poe-div"></div>
+              <div class="poe-mod"><span class="tag-src">既有 S1</span>全部近戰技能的等級 +5（T1）</div>
+              <div class="poe-mod-blood"><span class="tag-src tag-blood">鮮血標記 S2</span>打擊造成擴散傷害（或 沙盤吸血強化／血池）</div>
+              <div class="poe-mod"><span class="tag-src">崇高 S3</span>隨機後綴（攻速／暴擊／力量）</div>
+              <div class="poe-art-row">
+                <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
+                <span class="pdps-banner">0% 風險保 +5 近戰｜50% 流血大獎</span>
+              </div>
+            </div>
+          </div>
+          <div id="s3-b" class="poe-tooltip hidden">
             <div class="poe-head">
               <div class="poe-name">迅捷・冥淵戰刃（稀有・6 詞滿）</div>
               <div class="poe-base">焰形巨劍（Flamberge）</div>
@@ -647,7 +683,7 @@
               <div class="poe-mod"><span class="tag-src">崇高 S3</span>隨機後綴（暴擊／攻速／力量）</div>
               <div class="poe-art-row">
                 <img class="poe-sword-art" src="https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp" alt="Flamberge" loading="lazy" />
-                <span class="pdps-banner">後綴保 +5 近戰 ＋ 擊殺猛攻</span>
+                <span class="pdps-banner">66.7% 保 +5 近戰 ＋ 擊殺猛攻</span>
               </div>
             </div>
           </div>
@@ -793,7 +829,8 @@
           <tr><td><code>完美富豪石（Perfect Regal Orb）</code> / <code>削切之兆（Omen of Whittling）</code> / <code>完美混沌石（Perfect Chaos Orb）</code></td><td>✅</td><td>✅</td><td>階段 1 保底 ≥ 50 級起手與 0% 風險重骰 <code>lvl 50–74</code> 歪詞</td></tr>
           <tr><td><code>右旋提升之兆</code> ＋ <code>大幅提升之兆</code> ＋ <code>高階崇高石</code></td><td>✅</td><td>✅</td><td>階段 2 前置一次補滿 3 後綴（省 <code>左旋死靈術之兆</code>）</td></tr>
           <tr><td><code>古老的顎骨（Ancient Jawbone）</code> ＋ <code>深淵迴響之兆</code> ＋ <code>光明之兆</code> ＋ <code>無效石</code></td><td>✅</td><td>✅</td><td>階段 2 最後 1 前綴 6 選 1 褻瀆與 0% 炸裝安全重置</td></tr>
-          <tr><td><code>完美迅捷精髓</code> / <code>右旋無效之兆</code> / <code>完美戰鬥精髓</code></td><td>✅</td><td>✅</td><td>階段 3 滿 6 詞同側頂後綴賭猛攻與頂掉 +5 的降級補救</td></tr>
+          <tr><td><code>完美迅捷精髓</code> / <code>右旋廢止之兆</code> / <code>完美戰鬥精髓</code></td><td>✅</td><td>✅</td><td>階段 3B 滿 6 詞同側頂後綴賭猛攻與頂掉 +5 的降級補救</td></tr>
+          <tr><td><code>科馬凱的血瓶（Bloodvial of Komaki）</code></td><td>✅</td><td><b>未支援豁免</b></td><td><code>poe2db.tw ✅ / CoE2 未支援豁免</code>；階段 3A 自選替換垃圾後綴為鮮血標記（0% 傷 +5）</td></tr>
           <tr><td><code>匠鍛符文（Masterwork Rune）</code> ＋ <code>高階鍛鐵符文（Greater Iron Rune）</code></td><td>✅</td><td>✅</td><td>階段 4 自合 <code>完美鍛鐵符文</code>（2 顆省 0.93 D）</td></tr>
           <tr><td><code>瓦爾鐵匠的灌注器（Vaal Blacksmith's Infuser）</code>（選配）</td><td>✅</td><td><b>未支援豁免</b></td><td><code>poe2db.tw ✅ / CoE2 未支援豁免</code>；定型後可衝 21–30% 品質</td></tr>
         </tbody>
@@ -811,10 +848,13 @@
     const CURR_DATA = {
       Bloodvial_of_Komaki: {
         icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/KaruiBossBloodVial.webp",
-        name: "科馬凱的血瓶", en: "Bloodvial of Komaki", cat: "可堆疊通貨", stack: "1 / 20", ilvl: "65",
-        eff: ["為一件魔法物品賦予 1 條柯馬凱鮮血詞綴（雙手劍全為後綴）"],
-        use: "右鍵點擊此物品，再左鍵點擊一件空後綴的魔法物品來使用（本底材後綴已佔，故跳過）。",
-        price: "雙手劍 4 種鮮血後綴"
+        name: "科馬凱的血瓶", en: "Bloodvial of Komaki", cat: "可堆疊通貨（poe2db ✅ / CoE2 豁免）", stack: "1 / 20", ilvl: "65",
+        eff: [
+          "在一件武器上，將你選擇的一條後綴詞綴替換為鮮血標記",
+          "雙手劍 4 種等權重：沙盤吸血強化+血池 / 打擊造成擴散傷害 / 擊殺觸發血肉塊 / 沉重暈眩觸發穿刺利刃"
+        ],
+        use: "右鍵點擊此物品，再左鍵點擊一件武器或箭袋來使用（可手動指定替換垃圾後綴，0% 傷 +5 近戰）。",
+        price: "1.0 賽季機制道具（建議於階段 3A 使用）"
       },
       Perfect_Regal_Orb: {
         icon: "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
