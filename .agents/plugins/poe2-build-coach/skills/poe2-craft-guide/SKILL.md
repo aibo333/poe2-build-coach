@@ -14,7 +14,7 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
 1. **Four Authoritative Data Sources**:
    - **`poe2db.tw/tw/` & `poe2db.tw/tw/Modifiers`**: Traditional Chinese translations, modifier tiers, minimum modifier levels, and current 1.0 league currencies.
    - **`Craft of Exile 2` (`https://www.craftofexile.com/?game=poe2`)**: Authoritative modifier weights (`poec_data.json`) and simulator-verified crafting rules.
-   - **PoE2 Trade (via `poe2-trade` skill)**: Live `Instant Buyout (securable)` listings for high-priced / top-DPS finished items on the same base, used to reverse-engineer real crafting fingerprints and compare craft-vs-buy value.
+   - **PoE2 Trade (via `poe2-trade` skill)**: Live `Instant Buyout (securable)` listings for both (a) high-priced / top-DPS finished items on the same base (to reverse-engineer real crafting fingerprints and compare craft-vs-buy value) and (b) **pre-rolled `魔法（Magic）` starting bases** carrying the lowest-weight core affix (to price Stage 0 base acquisition accurately).
    - **`poe.ninja` Currency Exchange (`/poe2/api/economy/exchange/current/overview`)**: Live league prices in `神聖石（Divine Orb）` across `Currency`, `Essences`, `Ritual`, `Abyss`, `Expedition`, `Runes`, and `SoulCores`.
 
 2. **Local Currency Patch Registry & Pre-Flight `poe2db.tw` Check（通貨版號紀錄與行前求證・每日最多一次）**:
@@ -29,16 +29,21 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **No Mental Estimation**: Always extract exact modifier weights (`權重`) directly from `poe2db.tw` modifier tables (cross-checked with `Craft of Exile 2` where supported) and compute target-stage hit probabilities by script.
    - **Synthesize Before Calculating**: Before running any crafting probability or cost calculation, synthesize the exact **目標詞綴組（Target Affix Set）** by combining **`poe2db.tw` modifier database** (valid families, ilvl caps, weights, mutual exclusions — **and explicitly check non-sheet-DPS functional/league pools such as `鮮血標記（Bloodmark）` suffixes**) and **PoE2 Trade finished items** (not just `pDPS`-sorted top listings, so high-value utility/archetype affixes that do not show up on weapon sheet DPS are never missed).
 
-5. **Mandatory Reference Target Cost & Directional Compass（必備參考目標成本與方向引導）**:
+5. **Pre-Rolled Magic Base & Lowest-Weight Affix First（優質藍裝底材起手與最低權重關鍵詞優先原則）**:
+   - **Secure the Lowest-Weight Key Affix First（先拿權重最低的關鍵詞）**: After synthesizing the Target Affix Set and extracting `poe2db.tw` weights, rank all core affixes by weight (`權重`). Real PoE2 crafting starts from a **優質 `魔法（Magic／藍裝）` 底材** that **already has the lowest-weight / hardest-to-roll key affix** (e.g., `T1 物理傷害%（% increased Physical Damage）`, `+5 全部近戰技能等級（+5 to Level of all Melee Skills）`, `T1 暴擊率（Critical Hit Chance）`) — **never design a Stage 1 that gambles on low-weight affixes from a blank `普通（Normal／白裝）` base** when pre-rolled Magic bases exist on Trade.
+   - **Trade-Verify Magic Base Price & Count as Stage 0（查 Trade 藍裝底材市價並計入階段 0 總成本）**: A Magic base with a high-tier, low-weight affix has real market value. Query PoE2 Trade (`securable` only) for Magic bases matching the base type, required `物品等級（Item Level）`, and lowest-weight key affix (optionally comparing 1-mod Magic vs. 2-mod Magic vs. `破裂（Fractured）` bases). Compare `直購藍裝底材市價` vs. `白底自骰（完美蛻變石／增幅石／重鑄等）的 95% 信賴上限成本`, adopt the cheaper path, and **include Stage 0 base cost** in total expected cost and 95% confidence-cap cost (still subject to the `120%` finished-item reference cap).
+   - **User-Provided Base Audit（既有底材合理性健檢）**: When the user already owns a starting base, check whether it holds the lowest-weight core affix. If it only holds high-weight / cheap affixes and forces a low-probability gamble later, explicitly warn the user and compare continuing on their base vs. buying a Magic base with the lowest-weight affix directly on Trade.
+
+6. **Mandatory Reference Target Cost & Directional Compass（必備參考目標成本與方向引導）**:
    - **Mandatory Target Cost**: Every craft guide **must have at least one reference target cost** — derived from live PoE2 Trade equivalent finished-item buyouts (`securable`) and/or explicitly provided by the user. Never simulate without a cost anchor, and **never impose an arbitrary hardcoded cap** (such as `100 D`) without a market or user basis.
    - **120% Market Reference Cap（市場成品參考 120% 紅線）**: Whenever a PoE2 Trade equivalent finished-item reference exists, the craft's confidence-cap cost (default 95% confidence) **must not exceed `120%` of that market finished-item price** (`confidence-cap cost <= market_reference_price × 1.20`). If it exceeds `120%`, warn explicitly and recommend either buying the finished item directly or tuning the target affix tiers down until `≤ 120%`. If the user also specifies a hard budget, apply the stricter constraint (or follow the user's explicit override).
    - **Directional Guide (Not Rigid Copy)**: A reference target cost or Trade finished item is **not necessarily the exact final item to replicate** — it serves as a **directional crafting compass**. Inspect where `精髓（Essence）`, `破裂（Fractured）`, and `褻瀆（Desecrated）` modifiers appear on top Trade items to deduce whether the optimal path should start **Prefixes first（前綴起手）** or **Suffixes first（後綴起手）**, then tune the target tier/path to fit the budget.
 
-6. **Confidence-Level Budget Gate（統計預算硬上限）**:
+7. **Confidence-Level Budget Gate（統計預算硬上限）**:
    - Compute single-attempt hit probability `p` from extracted `poe2db.tw` / `Craft of Exile 2` weights, expected attempts `E[N] = 1 / p`, and confidence-level attempt cap (default 95% unless specified otherwise: `N_95 = ceil(ln(0.05) / ln(1 - p))`).
-   - Report both **expected cost** and **confidence-cap cost** per step and in total; enforce `total confidence-cap cost <= 120% × market_reference_price` (and `<= user_budget` if explicitly given) with explicit retry/stop-loss limits.
+   - Report both **expected cost** and **confidence-cap cost** per step and in total (including **Stage 0 Magic base acquisition cost**); enforce `total confidence-cap cost <= 120% × market_reference_price` (and `<= user_budget` if explicitly given) with explicit retry/stop-loss limits.
 
-7. **Concise Output + Per-Stage Target Panel（精簡輸出與階段面板）**:
+8. **Concise Output + Per-Stage Target Panel（精簡輸出與階段面板）**:
    - Present a tight, scannable guide (TL;DR table or compact stage cards), avoiding prose walls.
    - **Every stage must include 4 elements**:
      1. Exact currencies used (including `預兆（Omens）` and reset currencies).
@@ -52,7 +57,7 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
      5. **HTML Currency Hover Popup & Inline Box Units（HTML 通貨懸停彈窗與行內圖文方塊）**: When publishing a visual crafting HTML page, every currency, `預兆（Omen）`, `符文（Rune）`, or `顎骨（Jawbone）` icon badge **must provide a `poe2db.tw`-style hover tooltip popup** displaying its official Traditional Chinese & English name, item category (`可堆疊通貨` / `預兆` / `符文`), stack size, minimum modifier level (if any), exact `poe2db.tw` effect description, usage instruction, and live `poe.ninja` price. Inside step descriptions (`⬛ 操作步驟` / `🟧 可挽救` / `🟦 賭狗步驟` / `🟥 變廢件`), render mentioned currencies inline as compact **`[poe2db 圖示 + 中文名]` box units** wired to the same hover popup instead of plain text.
      6. **Full Crafting Rationale & Mid-Craft Pivot Rubric（完整做裝思路與中途變盤依據）**: Always preserve *why* the chosen stage order was picked, *why* alternative paths/currencies were rejected, and the decision rubric for mid-craft surprises (e.g., via a collapsible `<details>` block in HTML or a dedicated section in Markdown), so mid-craft consultations have full context without cluttering the stage cards.
 
-8. **Mandatory Miss & Reroll Decision Tree（出歪重骰與五色結果分支決策樹）**:
+9. **Mandatory Miss & Reroll Decision Tree（出歪重骰與五色結果分支決策樹）**:
    - Every random or risky crafting stage **must** explicitly output **color-coded outcome branches** following [`references/formulaic_guide_template.md`](references/formulaic_guide_template.md) (never present blind 1-shot slams without recovery or brick warnings):
      - **⬛ 操作步驟（Action Step）**: exact currencies, omens, and unit costs.
      - **🟩 中獎（Hit / Good Outcome）**: exact affix/tier hit condition → advance to next stage (with Tooltip-Style Target Panel).
@@ -61,10 +66,11 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
      - **🟥 變廢件／致命陷阱（Fatal / Brick）**: exact outcome or misplay that bricks the item, destroys a core mod permanently, or blows past the `120%` market cost cap → explicit hard stop warning.
    - **Preserve Cheap Reroll Channels（保留低價重骰通道）**: Check `詞綴等級（Modifier Level）` stratification before locking in low-level essences (e.g., `lvl 48` `高階迅捷精髓（Greater Essence of Haste）`) so `削切之兆（Omen of Whittling）` + `完美混沌石（Perfect Chaos Orb）` remains available to surgically reroll `lvl 50–74` misses without touching `lvl 75+` core mods.
    - **Reserve Desecration for the Final Open Slot（預留深淵褻瀆作為最後兜底）**: Fill the opposite affix side first (e.g., fill 3 suffixes before desecrating the final prefix, saving `左旋／右旋死靈術之兆（Omen of Sinistral / Dextral Necromancy）`) so `深淵褻瀆（Desecrate）` + `光明之兆（Omen of Light）` serves as a 0%-brick recovery loop.
+   - **1.0 Bloodvial ⇄ Desecration Suffix Infinite Reroll Loop（1.0 血瓶 ⇄ 深淵後綴無限重骰套利・省下光明之兆）**: For **Suffix（後綴）** `褻瀆詞綴（Desecrated Modifier）` rerolls, a 1.0 `血瓶（Bloodvial）` (`科馬凱的血瓶（Bloodvial of Komaki）` for Weapons, `艾爾德拉的血瓶（Bloodvial of Eldra）` for Armour, `瑞瑟瓦的血瓶（Bloodvial of Rithva）` for Amulets/Rings, `瑟薇拉的血瓶（Bloodvial of Sevira）` for Amulets/Belts) can manually overwrite a missed Desecrated suffix into an **unrevealed `鮮血標記（Bloodmark）`**, and applying an Abyss Bone (`顎骨（Jawbone）` / `肋骨（Rib）` / `鎖骨（Collarbone）`) can in turn **overwrite that unrevealed Bloodmark** back into a fresh Desecrated suffix — bypassing `光明之兆（Omen of Light）` + `無效石（Orb of Annulment）` entirely! Always compare `對應部位血瓶市價` vs. `光明之兆 + 無效石` cost, **explicitly warn never to reveal/reforge the Bloodmark mid-loop**, and note that this applies strictly to **Suffixes** (Prefix Desecration still requires `光明之兆（Omen of Light）` + `無效石（Orb of Annulment）`).
    - **6-Mod Full Perfect Essence Same-Side Targeting（滿 6 詞完美精髓必定只頂同側）**: When all 6 affix slots are full, applying a `完美精髓（Perfect Essence）` only replaces a modifier on the **same side** (prefix or suffix) as the essence mod, saving `左旋／右旋結晶之兆（Omen of Sinistral / Dextral Crystallisation）`. Always document the recovery branch if a core mod on that side is replaced (e.g., `右旋無效之兆（Omen of Dextral Annulment）` + `無效石（Orb of Annulment）` vs. `阿斯垂德的創造（Astrid's Creativity）` slot-lock trade-off).
    - **Rune-Upgrade Arbitrage（符文升階價差檢查）**: Compare direct `完美鍛鐵符文（Perfect Iron Rune）` cost against `匠鍛符文（Masterwork Rune）` + `高階鍛鐵符文（Greater Iron Rune）` upgrade cost on `poe.ninja` and recommend the cheaper option.
 
-9. **Bilingual & Trade Discipline**:
+10. **Bilingual & Trade Discipline**:
    - Follow `AGENTS.md` Rule 2: always write PoE2 in-game terms with Traditional Chinese and English (`中文（English）`).
    - Follow `AGENTS.md` Rules 3–4: all PoE2 Trade queries use `status: { option: "securable" }` with sequential rate-limit spacing.
 
@@ -91,19 +97,20 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - Flag expensive reset bottlenecks (e.g., `光明之兆（Omen of Light）` + `無效石（Orb of Annulment）`) that dominate retry cost.
    - **Done when**: every planned currency, omen, and base consumable has a live `Divine Orb` unit price.
 
-5. **Verify Currencies, Extract `poe2db.tw` Weights & Synthesize Target Affix Set**:
+5. **Verify Currencies, Extract `poe2db.tw` Weights, Synthesize Target Affix Set & Price-Check Stage 0 Magic Base**:
    - Cross-check supported currencies across `poe2db.tw` and `Craft of Exile 2`; for unsupported new-league currencies, apply the **Exemption Rule** and verify via `poe2db.tw` + PoE2 Trade finished items.
    - Extract exact modifier weights (`權重`), ilvl caps, and mutual exclusions directly from `poe2db.tw` (cross-checked with `Craft of Exile 2` where supported).
    - **Synthesize the Target Affix Set（雙邊綜合目標詞綴組）** from `poe2db.tw` modifier tables + PoE2 Trade finished items **before** running any probability/cost calculation.
-   - **Done when**: currency verification (with any 1.0 exemptions), extracted weight tables, and the synthesized target affix set are locked in.
+   - **Rank Affix Weights & Price-Check Stage 0 Magic Base（最低權重排序與藍裝底材查價）**: Identify the lowest-weight core affix in the synthesized set, query PoE2 Trade (`securable` only) for a `魔法（Magic）` starting base already carrying it (at the required `物品等級（Item Level）`), and compare `直購藍裝底材` vs. `白底自骰` (or user-provided base salvage cost) before locking Stage 0.
+   - **Done when**: currency verification (with any 1.0 exemptions), extracted weight tables, synthesized target affix set, and Stage 0 Magic base selection + Trade price are locked in.
 
 6. **Run Cost, Reroll Decision Tree & Stage-Panel Math**:
-   - Use a calculation script (never mental math) on the extracted `poe2db.tw` / `Craft of Exile 2` weights and synthesized target affix set to compute exact `p`, `E[N]`, `N_conf`, expected cost, confidence-cap cost (including Miss/Reroll retry branches and stop-loss caps), and exact post-stage item panel numbers for every step, confirming total `confidence-cap cost <= budget`.
-   - **Done when**: all probabilities, Hit/Miss/Reroll branches, costs, and stage panels are script-verified within budget.
+   - Use a calculation script (never mental math) on the extracted `poe2db.tw` / `Craft of Exile 2` weights and synthesized target affix set to compute exact `p`, `E[N]`, `N_conf`, expected cost, confidence-cap cost (including **Stage 0 Magic base cost**, Miss/Reroll retry branches, and stop-loss caps), and exact post-stage item panel numbers for every step, confirming total `confidence-cap cost <= budget`.
+   - **Done when**: all probabilities, Stage 0 base cost, Hit/Miss/Reroll branches, costs, and stage panels are script-verified within budget.
 
 7. **Deliver Concise Crafting Guide**:
-   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> Stage-by-Stage Table/Cards (Currencies, **🟩 中獎 / 🟧 可挽救 / 🟥 變廢件** Outcome Branches, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> **Full Crafting Rationale & Mid-Craft Pivot Rubric** -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
-   - **Done when**: all per-stage elements (including 5-color outcome branches and tooltip-style prefix/suffix target panels), full crafting rationale, verification/exemption tags, and budget compliance are present.
+   - Output in standard order: Starting Panel + Synthesized Target Affix Set -> **Stage 0（優質藍裝底材採購與市價／既有底材健檢）** -> Stage-by-Stage Table/Cards (Currencies, **🟩 中獎 / 🟧 可挽救 / 🟥 變廢件** Outcome Branches, Cost, **Tooltip-Style Target Panel**) -> Total Budget vs. Trade Benchmark -> **Full Crafting Rationale & Mid-Craft Pivot Rubric** -> Currency Verification Summary (noting any `poe2db.tw ✅ / CoE2 未支援豁免` items used).
+   - **Done when**: Stage 0 base pricing/audit, all per-stage elements (including 5-color outcome branches and tooltip-style prefix/suffix target panels), full crafting rationale, verification/exemption tags, and budget compliance are present.
 
 ---
 
@@ -115,4 +122,5 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
   - `均勻加冕之兆（Omen of Homogenising Coronation）` and `均勻喜悅之兆（Omen of Homogenising Exaltation）` no longer drop since 0.4.0.
   - `褻瀆詞綴（Desecrated Modifiers）` cannot be fractured by `破裂石（Fracturing Orb）`.
   - Verify current-patch essence effects on `poe2db.tw` before assuming legacy values (e.g., `高階探尋精髓（Greater Essence of Seeking）` grants `% increased Critical Hit Chance` at level 35 rather than flat base crit).
+- **Never Gamble Lowest-Weight Core Affixes on a Blank Base（禁止白底藍裝階段豪賭最低權重詞）**: Always check `poe2db.tw` weights first and price-check a pre-rolled `魔法（Magic）` base carrying the lowest-weight key affix on PoE2 Trade (`securable`). Never design a Stage 1 that spams `完美蛻變石（Perfect Orb of Transmutation）` / `完美增幅石（Perfect Orb of Augmentation）` chasing a low-weight T1 affix unless script math proves self-rolling beats Trade buyout at 95% confidence — and always include the Magic base price in Stage 0 total cost.
 - **Never Infer New-League Currency Rules From Video Clips**: Always read the exact `poe2db.tw` tooltip wording for 1.0 league currencies (e.g., `科馬凱的血瓶（Bloodvial of Komaki）` works on Rare weapons and lets you manually choose which suffix to replace into a `鮮血標記（Bloodmark）` suffix, rather than being Magic-only).

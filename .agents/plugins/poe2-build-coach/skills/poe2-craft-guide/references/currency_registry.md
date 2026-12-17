@@ -1,7 +1,7 @@
 # PoE2 Crafting Currency Patch Registry（通貨版號紀錄文件）
 
 - **Current League / Patch**: `Conquerors of Wraeclast (1.0)`
-- **Last Verified Date**: `2026-12-16`
+- **Last Verified Date**: `2026-12-17`
 - **Last Verified Currency Count (`poe2db.tw/tw/Stackable_Currency`)**: `278` total links (`167` crafting-related)
 - **Verification Sources**: `poe2db.tw/tw/` × `Craft of Exile 2 (poec_data.json)`
 
@@ -26,7 +26,7 @@
 | `破裂石（Fracturing Orb）` | ≥ 4 詞稀有物品隨機永久鎖定 1 詞綴 | ✅ | ✅ | `褻瀆詞綴` 不可破裂 |
 | `神聖石（Divine Orb）` | 重骰物品隨機詞綴數值 | ✅ | ✅ | — |
 | `瓦爾寶珠（Vaal Orb）` | 汙染物品，不可預測改動 | ✅ | ✅ | 高風險收尾 |
-| `科馬凱的血瓶（Bloodvial of Komaki）` | 在一件武器上，**將你選擇的一條後綴詞綴替換為鮮血標記**（雙手劍 4 種後綴各權重 1，流血 BD `2/4 = 50%` 中大獎；可自選替換垃圾後綴、0% 傷核心詞） | ✅ | 豁免（未支援） | 1.0 賽季機制道具（稀有裝可用） |
+| `科馬凱的血瓶（Bloodvial of Komaki）` | 在一件**武器**上，將你選擇的一條**後綴**替換為未揭露的 `鮮血標記（Bloodmark）`（可覆蓋已揭露的後綴 `褻瀆詞綴`，且未揭露狀態可再被深淵骸骨覆蓋，形成免 `光明之兆` 的後綴深淵詞無限重骰迴圈） | ✅ | 豁免（未支援） | 1.0 賽季機制道具（詳見第 4 節血瓶系列） |
 | `匠鍛符文（Masterwork Rune）` | 將高階符文升階為完美符文（例如 `高階鍛鐵符文` → `完美鍛鐵符文`） | ✅ | ✅ | 常與直接買完美符文存在價差 |
 | `阿斯垂德的創造（Astrid's Creativity）` | 鑲嵌於武器可允許同時存在 2 條精髓詞綴（但插槽綁定） | ✅ | ✅ | 雙精髓硬上成本高、慎用 |
 
@@ -78,6 +78,10 @@
 | `聖化之兆（Omen of Sanctification）` | 下次對稀有物品使用的 `神聖石` 會使其聖化 | ✅ | 豁免（未支援） | 不可逆 |
 | `完美熔劑（Perfect Flux）` | 將物品上的技能升級至 20 級 | ✅ | 豁免（未支援） | 非詞綴做裝通貨 |
 | `策匠石（Architect's Orb）` | 不可預測地改造一件已汙染的裝備或飾品，或摧毀它 | ✅ | 豁免（未支援） | 高風險汙染改造 |
+| `科馬凱的血瓶（Bloodvial of Komaki）` | 在一件**武器**上，將你選擇的一條**後綴**替換為 `鮮血標記（Bloodmark）` | ✅ | 豁免（未支援） | 可與深淵骸骨互蓋（後綴無限重骰深淵詞） |
+| `艾爾德拉的血瓶（Bloodvial of Eldra）` | 在一件**護甲**上，將你選擇的一條**後綴**替換為 `鮮血標記（Bloodmark）` | ✅ | 豁免（未支援） | 可與深淵骸骨互蓋（後綴無限重骰深淵詞） |
+| `瑞瑟瓦的血瓶（Bloodvial of Rithva）` | 在一件**項鍊或戒指**上，將你選擇的一條**後綴**替換為 `鮮血標記（Bloodmark）` | ✅ | 豁免（未支援） | 可與深淵骸骨互蓋（後綴無限重骰深淵詞） |
+| `瑟薇拉的血瓶（Bloodvial of Sevira）` | 在一件**項鍊或腰帶**上，將你選擇的一條**後綴**替換為 `鮮血標記（Bloodmark）` | ✅ | 豁免（未支援） | 可與深淵骸骨互蓋（後綴無限重骰深淵詞） |
 
 ---
 
