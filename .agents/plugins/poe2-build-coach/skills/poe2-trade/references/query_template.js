@@ -29,8 +29,13 @@ async () => {
       name: x.item?.name || x.item?.typeLine,
       base: x.item?.baseType,
       ilvl: x.item?.ilvl,
+      corrupted: !!x.item?.corrupted,
+      properties: (x.item?.properties || []).map(p => ({ name: clean(p.name), values: p.values })),
+      sockets: (x.item?.sockets || []).length,
       pdps: x.item?.extended?.pdps,
       evasion: x.item?.extended?.ev,
+      enchant: (x.item?.enchantMods || []).map(clean),
+      runeMods: (x.item?.runeMods || []).map(clean),
       implicit: (x.item?.implicitMods || []).map(clean),
       mods: (x.item?.explicitMods || []).map(clean)
     }));

@@ -19,11 +19,13 @@ Query `pathofexile.com/api/trade2` same-origin inside the user's already-logged-
 3. **Run batched searches with strict anti-ban rate-limit spacing.** Use the reusable helper in [`references/query_template.js`](references/query_template.js) inside `evaluate_script` (`waitForStableDom: false`) to:
    - Strictly **Concurrency = 1** (sequential `await` only; NEVER `Promise.all` on search/fetch endpoints).
    - `POST /api/trade2/search/poe2/<League>` with `status: { option: "securable" }` (Instant Buyout only) and `sort: { price: "asc" }`.
+   - Set `misc_filters.filters.corrupted: { option: "false" }` whenever the target slot still needs anointing, socketing, or re-catalyzing (Amulets, Rings, Armour/Boots/Weapons needing Rune swaps).
+   - Always extract and inspect `properties` (Catalyst quality type & `%`), `corrupted`, `sockets`, `runeMods`, `enchantMods`, `implicitMods`, and `explicitMods` from `/fetch`. **Never compare Jewelry/Armour rolls at face value without checking Catalyst Quality (`Quality (Life/Resistance/Attribute Modifiers)`) and `runeMods`** — e.g., `+20%` Life Quality on a `+226` Life amulet hides a `~189` base roll, whereas a `0%` quality `+221` Life amulet reaches `+265` after Flesh Catalysts; conversely, on an **uncorrupted** ring/amulet, an unwanted Catalyst quality can be overwritten by applying a different Catalyst.
    - Wait **`≥ 1000ms`**, then `GET /api/trade2/fetch/<first-4-ids>?query=<searchId>&realm=poe2`.
    - Wait **`≥ 3000ms`** between consecutive searches (safely under official `3:5:60` account limit).
    - Cap each batch to **at most 4 searches**, keep total searches **`≤ 10 / 60s`** (safely under `15:60:120` IP limit), and wait **≥ 15s** between batches.
    - **Immediate abort on `429`**: if any call returns HTTP `429`, stop the batch immediately (`break`), read `Retry-After`, and wait `Retry-After + 5s` before resuming.
-   - **Done when:** every requested item returns its live lowest buyout prices, key rolls, and direct `https://www.pathofexile.com/trade2/search/poe2/<League>/<searchId>` link.
+   - **Done when:** every requested item returns its live lowest buyout prices, verified base rolls (with Quality/Corrupted/Rune state), and direct `https://www.pathofexile.com/trade2/search/poe2/<League>/<searchId>` link.
 
 4. **Verify EHP & resistance math (when planning upgrades).** Before recommending gear swaps, diff every replaced slot's Life, Fire/Cold/Lightning/Chaos resistances, and available Rune sockets (`Greater` resistance rune = `+18%`, `Artificer's Orb` adds sockets) against the character's current panel so the final setup remains 75% ele-res capped with healthy EHP.
 

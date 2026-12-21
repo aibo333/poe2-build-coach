@@ -47,10 +47,11 @@ Use `chrome-devtools` MCP (or browser workflow) on `https://app.solvedexile.com/
 
 ### 4. Price-Check, Compute CP Score & Verify 75% Res / EHP
 Invoke the sibling `poe2-trade` skill to verify live buyouts for candidate slots on `pathofexile.com/trade2` (plus `poe.ninja` Economy for currency rates and uniques):
+- Always inspect `properties` (Catalyst quality type & `%`), `corrupted`, `sockets`, and `runeMods` on every Trade candidate, and filter `corrupted: false` on slots needing anoints, Rune swaps, or Catalysts so pre-catalyzed or corrupted rolls never mislead comparisons.
 - Paste top candidate listings back into Solved Exile (`交易 → 檢查掛賣物品 / 貼上要比較的物品`) to read exact `% DPS` and `% EHP` changes without guessing formulas.
 - Score each upgrade by **Gain per Chaos** (`Δ% ÷ Chaos Cost`), putting `0C` fixes (missing campaign points, respecs) at `#1`, then sorting strictly from highest CP value to lowest; defer low-CP marginal upgrades (e.g., 3–4D weapons or 6-link orbs) until budget allows.
 - Build a per-slot Resistance & Life delta table (including `Artificer's Orb` sockets and `Greater` resistance runes `+18%`) confirming 75% ele-res cap and healthy EHP within budget.
-- **Done when:** the output contains a CP-ranked shopping list (High → Low) with verified live prices, direct PoE2 Trade links, and passing Resistance/EHP math.
+- **Done when:** the output contains a CP-ranked shopping list (High → Low) with verified live prices, quality/corrupted state, direct PoE2 Trade links, and passing Resistance/EHP math.
 
 ### 5. Persist & Sync
 Save each coaching run into its own folder under `runs/<YYYY-MM>-<league>-<build>/`:
