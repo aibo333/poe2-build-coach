@@ -29,16 +29,17 @@ Follow [`references/poe_ninja_ingestion.md`](references/poe_ninja_ingestion.md) 
 - Inspect the reference `poe.ninja` character across its Time Machine dropdown (`hour-3`, `hour-6`, `hour-12`, `hour-18`, `day-1`, `day-2`, `latest`) and group snapshots into progression stages (Campaign → Entering Maps T1–T6 → Mid Maps T7–T12 → T15 Endgame → Post-T15) when building a full guide.
 - **Done when:** every required character snapshot or progression milestone has verified Ascendancy, Passive Tree (Solved Exile URL), Gear, Gem, and computed panel metrics.
 
-### 2. Audit the User's Current Character
-Inspect the user's `poe.ninja` character page and diff it against the matching progression stage:
-- Flag missing campaign passive points (`allocated / expected`), Ascendancy mismatches, weapon DPS/damage-type conflicts (e.g., elemental weapon with `Brutality`), uncapped resistances, low Chaos res, missing key skill gems, and empty Weapon Set II.
-- **Done when:** every P0/P1/P2 gap is quantified against the user's exact Life, ES, Evasion, Deflection, and Resistance totals.
+### 2. Refine the Build Goal via `/grill-me` (Pre-Execution Gate)
+Whenever the user supplies a build goal (a text requirement or a reference `poe.ninja` character), **do NOT assume universal one-size-fits-all rules or jump straight into recommendations**:
+- Ground yourself in the decoded snapshots from Step 1 (user's live character + optional reference character) and inspect the real structural differences (Ascendancy, Passive Tree / Weapon Sets, Core Uniques/Mechanics, Skills, Spirit, Attributes, Resistances, DPS/EHP).
+- Run a focused **`grilling` (`/grill-me`)** interview (one concrete, build-specific question at a time with a recommended option) to align on the exact build goal, which mechanics/slots to keep or pivot, acceptable trade-offs, and currency budget.
+- **Done when:** the user confirms a concrete, executable build target (so no off-target or paper-math waste proposals are generated).
 
-### 3. Rank Upgrades High → Low via Solved Exile
-Use `chrome-devtools` MCP on `https://app.solvedexile.com/poe2` following [`references/solvedexile_workflow.md`](references/solvedexile_workflow.md):
-- Import the user's character, verify the active skill and combat conditions (`條件設定`), and open the **`交易（Trade）`** tab.
-- Measure all 145 mod weights under `傷害` / `存活` / `均衡` to rank every gear slot (Main Hand, Offhand, Helm, Body, Gloves, Boots, Amulet, Rings, Belt) from **highest % DPS/EHP improvement to lowest**, and check **`天賦樹 → 節點評分`** for highest-value passive respecs.
-- **Done when:** you have an ordered upgrade priority list backed by Solved Exile's DPS/EHP delta and top weighted mods per slot.
+### 3. Verify & Rank Concrete Candidates in Solved Exile (Zero Paper Math)
+Use `chrome-devtools` MCP (or browser workflow) on `https://app.solvedexile.com/poe2` following [`references/solvedexile_workflow.md`](references/solvedexile_workflow.md):
+- Never recommend an upgrade or respec based on unverified paper math. Every proposed change—whether a single slot or an atomic coupled swap (items/passives that depend on each other)—must be verified in Solved Exile against the agreed goal.
+- Measure mod weights in **`交易（Trade）`** (`傷害` / `存活` / `均衡`) and check **`天賦樹 → 節點評分`** for high-value passive respecs, recording exact `% DPS`, `% EHP`, Resistances, Attributes, and Spirit deltas.
+- **Done when:** every surviving candidate is backed by Solved Exile's actual computed delta and satisfies the user's agreed build target without breaking resistances, attributes, or spirit.
 
 ### 4. Price-Check, Compute CP Score & Verify 75% Res / EHP
 Invoke the sibling `poe2-trade` skill to verify live buyouts for candidate slots on `pathofexile.com/trade2` (plus `poe.ninja` Economy for currency rates and uniques):

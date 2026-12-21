@@ -46,5 +46,7 @@
 - 寫入 `runs/<run-dir>/snapshot-<YYYY-MM-DD>-<slug>.md`（純客觀數據＋Solved Exile 連結，預設**不做改動推理**）。
 - 若使用者要求於本機個人 Chrome 檢視，直接以 `open -a "Google Chrome" "<https://app.solvedexile.com/b/...>"` 在個人 Chrome 開啟該 Solved Exile 分享頁。
 
-### Step 5｜（選用）進入改動推理與 CP 值試算
-- 僅在使用者明確要求分析差異或規劃升級時，才基於已產出的 Solved Exile 分享頁執行 `交易（Trade）` 145 項權重測量、`天賦樹 → 節點評分` 與 `poe2-trade` 查價。
+### Step 5｜（選用）進入目標釐清與方案搭建
+- 僅在使用者明確給出改動目標（一段文字或參考人物）後，才進入下游方案搭建：
+  1. 先依已解碼的真實角色快照，使用 **`grilling`（`/grill-me`）** 逐題釐清本次 Build 的具體目標、保留／轉型範圍、可接受取捨與預算，精煉到可執行程度。
+  2. 目標鎖定後，才基於已產出的 Solved Exile 分享頁實測候選改動（單部位或成套換裝）、執行 `交易（Trade）` 145 項權重測量、`天賦樹 → 節點評分` 與 `poe2-trade` 即時直購查價，杜絕未經驗算的紙上談兵廢案。
