@@ -51,6 +51,8 @@ You do **not** need PoE OAuth login to inject a character into Solved Exile. Eve
    - **`Balanced / 均衡`**: combined DPS + EHP weighting
 4. Wait for the 145-mod measurement (`正在測量第 X 項，共 145 項`) to finish and record the top-weighted mods.
 5. Use **`檢查掛賣物品` / `貼上要比較的物品`** to paste any candidate item from PoE2 Trade and read Solved Exile's exact **`% DPS`** and **`% EHP`** change (never hand-calculate formulas).
+   - **Gotcha — Rune / Soul Core Socketing (CRITICAL):** Never rely on `(rune)` lines pasted into item text—Solved Exile parses them as raw text while leaving the socket icon (`◇`) empty and dropping `Bonded:` effects. Always strip `(rune)` lines before pasting, then open the **`Items / 物品`** tab and insert the actual Rune / Soul Core into each socket (`◇`) so both the socket UI and `Bonded:` Ascendancy bonuses compute accurately.
+   - **Gotcha — Pre-Share Zero-Red-Warning Gate:** Before clicking `分享` to deliver any Solved Exile link, rely directly on Solved Exile's computed left sidebar (do not waste effort hand-calculating) to confirm **zero** attribute deficits (`能力值`: `力量 / 敏捷 / 智慧 >= 需求`), **all three elemental resistances `>= 75%`**, **Chaos Res on target**, and **Spirit `>= 0`**. If any item is red, fix it inside Solved Exile and re-check the sidebar before sharing.
 6. Compute **`CP Score = Δ% (DPS / EHP / Balanced) ÷ Live Chaos Cost`** and sort upgrades from **highest CP value to lowest**.
 
 ## Ranking Passive Tree Respecs (`Tree / 天賦樹` → `Node power / 節點評分`)

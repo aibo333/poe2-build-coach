@@ -14,7 +14,11 @@ End-to-end pipeline that turns a reference `poe.ninja` character into a mileston
 - **Tool-First, Never Default to Computer Use / Vision / Chrome Remote Control.** Do not reach for visual recognition or repetitive browser remote control when an API, script, or build-code export exists. Whenever a task appears to require repetitive browser/UI operations, **stop and ask the user whether a better workflow or data source exists** before proceeding.
 - **Rank every upgrade by CP Value (High → Low):**
   $$\text{CP Score} = \frac{\text{Solved Exile } \Delta\% \text{ (DPS / EHP / Balanced)}}{\text{Live PoE2 Trade Cost in Chaos}}$$
-- **Hard Guardrails (must hold after each swap):** Fire / Cold / Lightning resistances stay `≥ 75%` (accounting for `Artificer's Orb` sockets + `Greater` `+18%` runes), Chaos resistance trends upward, and total EHP stays healthy.
+- **Hard Guardrails (Zero-Red-Warning Pre-Delivery Gate — read directly from Solved Exile's computed sidebar BEFORE sharing any build link or recommendation; never hand-calculate):**
+  1. **Attributes (`三圍全達標`)**: Verify directly from Solved Exile's `能力值` panel that `力量 >= 需求`, `敏捷 >= 需求`, `智慧 >= 需求` (**ZERO deficits**). If any attribute is short, fix it inside Solved Exile (travel nodes or gear) and re-check the sidebar.
+  2. **Resistances (`抗性實測達標`)**: Verify directly from Solved Exile's `抗性` panel that Fire / Cold / Lightning are **each `>= 75%`** and Chaos resistance meets the agreed target.
+  3. **Spirit (`精魂無赤字`)**: Verify directly from Solved Exile's sidebar that unreserved Spirit is `>= 0`.
+  4. **Real Rune / Soul Core Socketing (`真實插槽鑲嵌`)**: Never fake runes by pasting `(rune)` text lines into Solved Exile's item-checker (which leaves socket icons `◇` empty and drops `Bonded:` mods or double-counts). Strip `(rune)` lines on paste and socket actual Runes / Soul Cores via Solved Exile's Items socket UI so `Bonded:` effects and visuals are 100% authentic.
 
 ## Inputs
 
