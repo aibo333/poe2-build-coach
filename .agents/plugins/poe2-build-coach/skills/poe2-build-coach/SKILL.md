@@ -7,9 +7,11 @@ description: Turn any poe.ninja character URL into a stage-by-stage PoE2 build p
 
 End-to-end pipeline that turns a reference `poe.ninja` character into a milestone build guide, delegates all DPS/EHP math to Solved Exile, and ranks every recommended upgrade strictly by **CP Value (Gain per Chaos)** within budget.
 
-## Core Design Invariant: Oracle-Driven CP Ranking
+## Core Design Invariant: Oracle-Driven CP Ranking & Tool-First Acquisition
 
 - **Delegate all damage & EHP math to Solved Exile.** Never hand-derive PoE2 damage or EHP formulas. Treat `app.solvedexile.com/poe2` as the authoritative Rust/PoB calculation oracle for exact `% DPS` and `% EHP` deltas.
+- **Prefer Build Planner / PoB2 Code → Solved Exile Export/Analysis over Brute-Force Scraping.** Fetch character data via programmatic APIs (`poe.ninja` API / PoB2 Base64 code) and inject the build code into Solved Exile for structured export or analysis, rather than brute-forcing DOM/vision scraping.
+- **Tool-First, Never Default to Computer Use / Vision / Chrome Remote Control.** Do not reach for visual recognition or repetitive browser remote control when an API, script, or build-code export exists. Whenever a task appears to require repetitive browser/UI operations, **stop and ask the user whether a better workflow or data source exists** before proceeding.
 - **Rank every upgrade by CP Value (High → Low):**
   $$\text{CP Score} = \frac{\text{Solved Exile } \Delta\% \text{ (DPS / EHP / Balanced)}}{\text{Live PoE2 Trade Cost in Chaos}}$$
 - **Hard Guardrails (must hold after each swap):** Fire / Cold / Lightning resistances stay `≥ 75%` (accounting for `Artificer's Orb` sockets + `Greater` `+18%` runes), Chaos resistance trends upward, and total EHP stays healthy.
@@ -21,10 +23,11 @@ End-to-end pipeline that turns a reference `poe.ninja` character into a mileston
 
 ## Pipeline
 
-### 1. Build Stage-by-Stage Planner from `poe.ninja` Snapshots
-Inspect the reference `poe.ninja` character across its Time Machine dropdown (`hour-3`, `hour-6`, `hour-12`, `hour-18`, `day-1`, `day-2`, `latest`) and group snapshots into progression stages (Campaign → Entering Maps T1–T6 → Mid Maps T7–T12 → T15 Endgame → Post-T15).
-- Record per stage: Character Level, Ascendancy nodes, Passive Tree pivots & WS1/WS2 split, key Uniques/Rares, Skill Gem link upgrades, and Combat Rotation (cross-referencing any linked YouTube transcript for mechanics).
-- **Done when:** every progression milestone has concrete Ascendancy, Passive Tree, Gear, Gem, and Rotation targets.
+### 1. Ingest Any `poe.ninja` Character via the Solidified 5-Step Pipeline
+Follow [`references/poe_ninja_ingestion.md`](references/poe_ninja_ingestion.md) and [`scripts/decode_pob2.py`](scripts/decode_pob2.py) for every `poe.ninja` character extraction (reference or user):
+- Extract only the PoB2 Base64 code (`eN...`), decode passive tree/gear/skills losslessly via `decode_pob2.py` (with `tree_1_0.json` + `poe2db.tw/tw/` cache), and inject the same PoB2 code into Solved Exile once to obtain the share URL (`https://app.solvedexile.com/b/...`) and computed stat panel.
+- Inspect the reference `poe.ninja` character across its Time Machine dropdown (`hour-3`, `hour-6`, `hour-12`, `hour-18`, `day-1`, `day-2`, `latest`) and group snapshots into progression stages (Campaign → Entering Maps T1–T6 → Mid Maps T7–T12 → T15 Endgame → Post-T15) when building a full guide.
+- **Done when:** every required character snapshot or progression milestone has verified Ascendancy, Passive Tree (Solved Exile URL), Gear, Gem, and computed panel metrics.
 
 ### 2. Audit the User's Current Character
 Inspect the user's `poe.ninja` character page and diff it against the matching progression stage:

@@ -35,3 +35,9 @@
 - **禁止用大段敘述取代天賦盤**：指南與網頁的「天賦樹」區塊應直接按各階段／小節提供對應的 **Solved Exile 連結**讓使用者照抄，只保留極簡關鍵動作，不要寫成冗長文字說明。
 - **不另行生成或維護本機 `.build` 靜態檔**：除非使用者明確要求，否則不額外產出或堆積本機 `.build` 檔案；所有核准產出直接同步提交並推送至 remote repo（及 `dist/` 公開發佈區）。
 - **原始參考文件集中收納於附錄**：原始外部連結（如 `poe.ninja` 熱力圖、B 站影片、騰訊文檔原稿）一律收進「附錄／參考文件」區，不混入提煉後的實戰指引頁面。
+
+## 6. Tool-First Data Acquisition & Solved Exile Build-Code Workflow (No Brute-Force Browser / Vision)
+
+- **優先透過 Build Planner / PoB2 Code 注入 Solved Exile 再匯出或分析**：抓取角色資訊（天賦盤、裝備、技能、數值面板）時，優先透過程式化 API 取得 PoB2 / Build Planner Code，或將其注入 **Solved Exile** 後進行結構化匯出（分享連結 / `.build` / 數值面板）與資料分析，不要手刻解析或硬幹。
+- **善用結構化工具與 API，禁止預設依賴 Computer Use / 視覺辨識 / Chrome Remote Control**：能用 HTTP API、CLI 腳本或結構化編解碼（如 `poe.ninja` API、PoB2 Base64/zlib 解碼、Solved Exile 匯入/匯出介面）完成的作業，一律優先走程式化工具；切勿動輒開啟瀏覽器截圖、視覺辨識或用 Chrome Remote Control 逐一硬點。
+- **遇大量重複 UI 操作時先停下詢問使用者**：若遇到沒有現成 API、可能需要大量重複操作瀏覽器／視覺辨識／遙控點擊的場景，**必須先停下來詢問使用者是否有更好的做法或替代來源**，不可自行硬幹。
