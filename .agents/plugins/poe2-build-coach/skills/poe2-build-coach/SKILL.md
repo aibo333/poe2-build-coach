@@ -18,7 +18,7 @@ End-to-end pipeline that turns a reference `poe.ninja` character into a mileston
   1. **Attributes (`三圍全達標`)**: Verify directly from Solved Exile's `能力值` panel that `力量 >= 需求`, `敏捷 >= 需求`, `智慧 >= 需求` (**ZERO deficits**). If any attribute is short, fix it inside Solved Exile (travel nodes or gear) and re-check the sidebar.
   2. **Resistances (`抗性實測達標`)**: Verify directly from Solved Exile's `抗性` panel that Fire / Cold / Lightning are **each `>= 75%`** and Chaos resistance meets the agreed target.
   3. **Spirit (`精魂無赤字`)**: Verify directly from Solved Exile's sidebar that unreserved Spirit is `>= 0`.
-  4. **Real Rune / Soul Core Socketing (`真實插槽鑲嵌`)**: Never fake runes by pasting `(rune)` text lines into Solved Exile's item-checker (which leaves socket icons `◇` empty and drops `Bonded:` mods or double-counts). Strip `(rune)` lines on paste and socket actual Runes / Soul Cores via Solved Exile's Items socket UI so `Bonded:` effects and visuals are 100% authentic.
+  4. **Real Rune / Soul Core Socketing (`真實插槽鑲嵌`)**: Never fake runes by pasting `(rune)` text lines into Solved Exile's item-checker (which leaves socket icons `◇` empty and risks double-counting or dropping conditional mods). Strip `(rune)` lines on paste and socket actual Runes / Soul Cores via Solved Exile's Items socket UI so rune effects (and `Bonded:` for Shaman builds) and visuals are 100% authentic.
 
 ## Inputs
 
