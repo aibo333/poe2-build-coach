@@ -91,3 +91,36 @@
 - **`+3` 近戰＋生命＋精魂項鍊（未汙染，`15` 神聖石起）**：[直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WP0QrCMAxF_yXPMrY5nPNXREbsMgl0trSpKOK_m6rghkgf2iT33JveIQpKirC7g_PC7gw7iGRSwKMleKxgZCsUXgK5eepn9expUOjkwm3hg8ZQjNotcEqWJNsFDCxLmbY06aHDiaP5F-BCSF5oWKAj2vhiFc4fUen-vWeOPw8w218HrDTQ1Vs2LEUG-q7atk1Xq_CCNlF2n1it12r5AXykNLjiffXiBG1veaQfpirLL7WMWXfbqm7Ktt38ULVCBz1Pk6znYYsBAAA)
 - **`+2` 近戰＋生命＋閃避項鍊（未汙染過渡，`10` 混沌石起）**：[直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WP6wrCMAyF3yW_Zezi_VVERuwyCXS2tKk4xHc3VcENkf5ok5zvnPQOUVBShP0dnBd2F9hDJJMCnizBYwE9W6HwEsjoqZ3Uk6dBobML48wHjaEYtVvgkCxJtgsYWOYybWnSQ4cDR_MvwIWQvFA3Q3u08cUqnD-i0sN7zxx_6WCyvw5YaaCbt2xYigy0u2q7We5qFV7RJsruA6t1rZYfwEdKnSveVytO0LaWe_phqrL8UvOYuirXzXq1arY_VKPQUc8TVnhVfYsBAAA)
 - **稀有高血＋力量＋火冰腰帶（方案 A / B 用，`5` 混沌石起）**：[直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6WPwQqDMAyG3yXnMeZ281XGkFqjC1QrSToQ8d0X9aLItsPooU3yf_-fjiDqNAnkI8ReKXaQg6BP7MqAMJ2gpqDIi0CHHotNvXl6p9hEHnY-znsUse65xKCzGTsm3YusZTmTDVsS_8k-MqdesdqhtQuysAbP3zDpfd1yDu8q2GxvAzIaesFUxfN6FRrVhSJQjaZ9uZBwDmjJ3LPsYr5fqJoYC0Yhi-780eD2g_cxVP_wooxdo88DeDXwYecN1Ru1GNwBAAA)
+
+---
+
+## 四、項鍊與鞋子深度調查（2026-12-22 追加實測）
+
+### 1. 項鍊價格階梯（`+2` vs `+3` 近戰 × 精魂 × 力敏總和，皆未汙染、`securable`）
+
+- **Solved Exile 實測**：在 [`hh974rr`](https://app.solvedexile.com/b/hh974rr) 上，`+3` 近戰（`152,123` DPS）比 `+2` 近戰（`139,101` DPS）高 **`+9.36%` 總 DPS**。
+- **搜尋重點**：因天賦樹過路屬性點可自由在力量／敏捷／智慧間切換，採購項鍊時改用 **`(力量 + 敏捷) 總和` 權重搜尋**（刻意排除智慧，避免未來不需高智慧時浪費詞綴），並需手動核對**真實顯式生命**（因 `pseudo_total_life` 會把力量當 `×2` 生命計算，但 **巨人之血 Giant's Blood** 實際減半）。
+
+| 檔位組合（未汙染、`securable`） | 起跳實價 | 代表實品與直購連結 |
+| :--- | :--- | :--- |
+| **`+2` 近戰 ＋ 精魂 `>=30` ＋ 生命 `>=80`** | `3–5D` | `Horror Clasp`（`3D`）— [直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOyw6DIBBF_2XWjVFr6uNXmsZQHBsSFAJDU2P89w51UY1tWMDAPYc7gydBwUMzg7GkzAgNeJTBibtGWE7QK03oPgGaLLabeXOUgvBh3LTzCCnRe75NxBA0EiwLCwfl5T-LcS5Ywm6n6YX2GFmGY1uOXtcy8Y-xg01JflBMA76sVlJREoG2zqqyqHMOPoUOGO2DYvWZlT-Bc11leZGW5eXIpF_IegydSdatJUNCt1r1eIAqhm683tecr3NvAQAA) |
+| **`+3` 近戰 ＋ 無精魂 ＋ 生命 `>=80` ＋ 抗性 `>=25%`** | `5–6D` | `Victory Medallion`（`6D`，`+122` 生命）— [直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32O0U7DMAxF_8XPqIIBYtuvIFSF9BZZcpsodhDTlH_HYTx0mkB5iJ34HN8zqQWrSsczpWycVjqSItYS3gXU7mhmMZSfATtljJt-U8Zg-EjldOUJMULVX4ewVIFRay5cWONfllRKzYbpSjMHUXTW4Z7WR18vYfqOdaJNSP9gpwlfWTiyDR0YDw_7l6fDzgc_g1R0-8KufnTlL5AVdUrD5RotWZBReMYNs7__H4JgwdqrAmVfv8Zbye65tTc_386pUvh_AQAA) |
+| **`+3` 近戰 ＋ 精魂 `>=30`（無生命）** | `10–12D` | `Carrion Braid`（`11D`，`+25` 力量、`+32%` 電抗）— [直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WO0Y7CIBBF_2WeTaNVt9Zf2Wwall4NCS2EGTZrDP_usD5YoxseGOCew70Si5HMdLxSiOLCTEdi2JzMtweVFZ2cF6S_gFwihsV5MVojOId0efIYa8Gst42ZsodQKSqcHNv_LCGlHAXjk-ZkPKOyCte2Gv28l6l_zCMtSuqDU5rwG72zTpoKDP3m0O36VoM_xmdU--RUvVXlW2DbHzbtbt11H6_M-gFFRh5Dc98GCWL8AI8Jc50S2KlttniRtPtSvnTdAN4Taht_AQAA) |
+| **`+3` 近戰 ＋ 精魂 `>=30` ＋ 生命 `>=80`** | `15–20D` | `Dusk Locket`（`17D`，`+102` 生命、`44%` 閃避、`5%` 技能速度，無力敏）— [直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOyw6DIBBF_2XWjVFr6uNXmsZQHBsSFAJDU2P89w51UY1tWMDAPYc7gydBwUMzg7GkzAgNeJTBibtGWE7QK03oPgGaLLabeXOUgvBh3LTzCCnRe75NxBA0EiwLCwfl5T-LcS5Ywm6n6YX2GFmGY1uOXtcy8Y-xg01JflBMA76sVlJREoG2zqqyqHMOPoUOGO2DYvWZlT-Bc11leZGW5eXIpF_IegydSdatJUNCt1r1eIAqhm683tecr3NvAQAA) |
+| **準畢業：`+3` 近戰 ＋ 精魂 `>=30` ＋ 生命 `>=60` ＋ 力敏和 `>=25`** | `19–25D` | `Armageddon Torc`（`20D`，`+62` 力敏和、`0` 顯式血）— [直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32PW26DMBBF9zLfFQokDYGtVBFyzUBGMtiyx21QxN47biKVCFL5w697jq9vEFhxDFDfwDomO0INAXX06tMgzG_QkWH0vwGeHDaL_WKpFWNv_fTkUVpjCHKaqSEaZJhnEQ4U9CuL9T46xvZJ0ykTMLECp7YS_biXSW-MLSxKygUJDXh1hjRxloCmyk_loSok-KVMxGQfSNR7UW4C--qUF4ddWR7XzO4PcgFja7P71LBlZRpDHa6go0DnhD1afyP1F17Fivd54y9brwT2OPZ8WSoe0jr_v2CLV_ETTy_Ys4wfRttrmRcCAAA) |
+| **🏆 準畢業首選：`+3` 近戰 ＋ 精魂 `>=30` ＋ 生命 `>=80` ＋ 力敏和 `>=20`** | **`25–27D`** | **`Skull Torc`（`25D`：`+118` 顯式生命、`+39` 精魂、`+31` 敏捷、零智慧）**、`Victory Collar`（`27D`：`+48` 力敏、`43%` 閃避）— [直購連結](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32PW26DMBBF9zLfFQIShcdWqgg5ZiAjGYzscRsUsfeOm0glglT-8Oue4-s7eFYcPNR3sBOTHaEGjzo4dTEIywd0ZBjdb4DnCZvVfrXUirG3bn7xKK3RezlN1BAMMiyLCAfy-p3FOhcmxvZF0ynjMbICx7YS_XyUiW-MLaxKygUJDXibDGniJAJNlZXFscol-KVMwGgfSNQHUe4Ch6rM8mNaFKctk_5Bk8fQ2uQxNWxZmcZQhxuoFOgcsWfrb6T-yptYni47f9l7xbPDsefrWvGU1tn_BVu8iZ94fsOeZfwAcH1I4RcCAAA) |
+
+### 2. 鞋子實測比較（`poe2db.tw` 詞綴上限 ＋ Solved Exile EHP ＋ `1C` 實價）
+
+- **`poe2db.tw` 核實**：稀有純閃避鞋（`Boots_dex`）T1 偏斜上限僅 **`21–23%`**；**阿茲里的金履（Atziri's Step）** 高達 **`40–60%`**（`2.5x`）且防偏斜輕微暈眩，但帶 **`(-12—-6)%` 偏斜抵禦傷害量懲罰**。
+- **Solved Exile（`hh974rr` 基準）實測**：
+  - 2 槽 **阿茲里的金履（`-12%` 懲罰）**：偏斜 `95%`、EHP `27,134`
+  - 2 槽 **阿茲里的金履（`-6%` 低懲罰，`1C` 起）**：偏斜 **`95%`**、EHP **`29,786`（`+9.8%`！）** — [2 槽 30% 跑速阿茲里直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WOwYrCQAyGX0Vy8VKKOixbvPkMHpdlmG1_IdjOjDMZUYvvvml3kYLJIckf_nwZKYuTkmk_UojCwdOeMtqS3E8Pelbk3QDVDvLgxOu8OgoiVXTiXpBmHy6F4wAvdiEu2lQ8bA7tGTLPAytk99SoZrqKXyPJPU4c57vldV1wp3LMKF2o_4pl3ya4jM4O4YoZnSMwOa-uL3hRzEYh_ydwiz23LPXEtGZjjPncNs32zfShv31r_gIRb4UQHAEAAA)
+  - **T1 稀有閃避偏斜鞋（`21–23%` 偏斜、`400+` EV、`30%` 跑速、`+70+` 生命、`30%+` 抗，`1C` 起）**：偏斜掉至 `88%`（`-7%`），但因無偏斜減傷懲罰且閃避率 `+2%`，**總 EHP 反而高達 `33,516`（`+23.5%`）** — [T1 稀有偏斜鞋直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32O4YrDIBCE38XfJSRnoaWvchxizbQsGPV0DS0l715Ny11KaBHWdddvZm4iseacxOEmfGDyThxEgslRHy3EtBEnsow4f-BrgFq8F63RjLOP1xcdHQefY3P0npOYpiKG30xhgOM3MhhrHajQ27adZqYGLMvvh3-Vdb1Y5CoL6ss4JOTeN49LkTMROqFXgx8xW6YAVHLUNuPPRxabzVMCl2DJEDfVU8lWSrnr9vtuBX11_9CrL3vWVlk6YQXt2s8Q7JyzdBGJSgRn1iI17k85d8q3jFu5AQAA)
+- **結論**：兩雙皆僅 `1–20` 混沌石（不佔神聖石預算），可一次兩雙都買：刷圖穿稀有偏斜鞋吃最高 EHP，打高壓王換穿 `-6%～-7%` 2 槽 **阿茲里的金履** 鎖死 `95%` 偏斜＋防輕微暈眩。
+
+### 3. 後續終局升級路線（依 CP 與階段預算）
+
+1. **現在（預算 `32D + 300C` 內）**：低懲罰 2 槽 **阿茲里的金履**（`1–20C`）＋ 準畢業項鍊（`Skull Torc` `25D` 搭 `3–6D` 胸甲，或 `10D` `Plague Coat` ＋ `11D` `Carrion Braid` 留 `~10D` 現金）。
+2. **中期（數十神聖石級距）**：優先存錢直上 **`850–950+ pDPS ＋ +3~+4 技能` 終局大劍**（對照 `8n9su54` 的 `965 pDPS` **暴君重劍 Tyrant's Greatsword**；切勿買 `15–20D` `700 pDPS` 過渡劍），或刷圖向 **獵首（Headhunter）**。
+3. **超大後期（`370D+` 級距）**：**魔血 實用腰帶（Mageblood Utility Belt）**（經 [`poe2db.tw/tw/Mageblood`](https://poe2db.tw/tw/Mageblood) 與 PoE2 Trade 核實，PoE2 1.0 實價約 `370D` 起，含 4 條魔遺與重複魔遺增幅）。
