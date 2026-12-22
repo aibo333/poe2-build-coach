@@ -41,3 +41,16 @@
 - **優先透過 Build Planner / PoB2 Code 注入 Solved Exile 再匯出或分析**：抓取角色資訊（天賦盤、裝備、技能、數值面板）時，優先透過程式化 API 取得 PoB2 / Build Planner Code，或將其注入 **Solved Exile** 後進行結構化匯出（分享連結 / `.build` / 數值面板）與資料分析，不要手刻解析或硬幹。
 - **善用結構化工具與 API，禁止預設依賴 Computer Use / 視覺辨識 / Chrome Remote Control**：能用 HTTP API、CLI 腳本或結構化編解碼（如 `poe.ninja` API、PoB2 Base64/zlib 解碼、Solved Exile 匯入/匯出介面）完成的作業，一律優先走程式化工具；切勿動輒開啟瀏覽器截圖、視覺辨識或用 Chrome Remote Control 逐一硬點。
 - **遇大量重複 UI 操作時先停下詢問使用者**：若遇到沒有現成 API、可能需要大量重複操作瀏覽器／視覺辨識／遙控點擊的場景，**必須先停下來詢問使用者是否有更好的做法或替代來源**，不可自行硬幹。
+
+## 7. Mandatory `poe2db.tw` & PoE2 Trade Cross-Check Before Any Gear Simulation or Feasibility Claim（配裝試運行必查詞綴庫與市集；前期規劃禁隨意宣稱可行）
+
+- **嚴禁虛構不存在的裝備、珠寶或詞綴（Zero Fabricated Gear / Affixes）**：
+  - Solved Exile 的物品貼上介面**不會驗證 PoE2 詞綴池合法性**（例如手寫帶火／冰／電抗性的 `綠寶石（Emerald）` 珠寶，Solved Exile 仍會照算並亮綠燈，實則該詞綴在 PoE2 根本不存在）。
+  - 凡是放入 Solved Exile 進行配裝試運行（dry-run）或寫入配裝方案的裝備、珠寶、符文、觸媒與詞綴組合，**必須優先貼入真實 PoE2 Trade（`securable`）掛單**；若必須使用模擬配裝詞綴，**事前必須強制完成雙重複查**：
+    1. **`poe2db.tw` 詞綴庫核實**：至 `https://poe2db.tw/tw/` 對應底材／物品分類頁確認每一條詞綴確實存在於該底材詞綴池、符合前／後綴上限、物品等級與數值區間。
+    2. **PoE2 Trade（`securable`）實品與市價核實**：確認市場上確實存在可即時直購的同級貨源，且總價落在使用者預算內。
+- **前期規劃階段嚴禁隨意宣稱 Build 可行（No Premature Feasibility Claims）**：
+  - 在前期規劃、`/grill-me` 對齊、方向發想或尚未完成實品查價的試運行階段，**一律禁止宣稱**「此 Build 可行」「已驗證成型」「抗性／三圍已補滿」「預算內可達成」等結論性斷言。
+  - 在所有關鍵槽位同時通過 **(1) `poe2db.tw` 詞綴池複查**、**(2) PoE2 Trade（`securable`）實品貨源與預算複查**、**(3) Solved Exile 實品零紅字驗算（三圍／抗性／精魂／DPS／EHP）** 之前，任何方案都**必須明確標註為 `【假設性草案／尚未通過詞綴庫與市集複查】`**，並逐項揭露尚未驗證的假設與缺口，防止失控誤導。
+- **裝備與天賦盤必一體共構（Holistic Tree + Gear Co-Optimization — Never Split）**：
+  - 天賦盤與裝備同為 Build 成立的核心支柱。進行 Build 轉型、可行性驗證或參考他人天賦盤時，**必須直接將天賦樹路線／核心天賦／過路點與裝備／符文／珠寶一體連動重構與驗算**，嚴禁「只換裝備不動天賦盤」或把天賦重構推給「以後升等再點」；亦不得再詢問使用者「要不要把天賦盤一起考慮」，直接聯動實測並給出同基準對照結果。

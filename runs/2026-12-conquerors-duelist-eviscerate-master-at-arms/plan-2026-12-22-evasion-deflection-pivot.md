@@ -27,9 +27,46 @@
 > 每個 Solved Exile 連結皆支援右上 **「分享 → 下載 `.build` / 複製檔案內容」**，可直接匯入遊戲內建構規劃器（Lv 94 `118 / 118` 點）。
 
 > [!WARNING]
-> **勘誤（經 `https://poe2db.tw/tw/Emerald` 詞綴庫核實）**：PoE2 的 **綠寶石珠寶（Emerald）** 合法詞綴包含 `增加 (12—18)% 閃避值`，但**完全沒有一般元素抗性（火／冰／電抗）詞綴**！上述 `6zysece`、`enraktc`、`vp2k3y7` 三份快照中，我誤在兩顆模擬綠寶石上填入了不存在的抗性詞綴。扣除假珠寶抗性後的**真實抗性缺口**如下：
-> - **方案 A（`6zysece`）／方案 B（`enraktc`）**：火抗 `73%`（缺 `2%`）、冰抗 `75%(+1%)`、電抗 `71%`（缺 `4%`）、混抗 `17%` → 只需將腰帶換成火抗 `>=39%` 或項鍊電抗 `>=29%` 即可真實補滿。
-> - **方案 C（`vp2k3y7`，懦夫腰帶版）**：火抗 `66%`（缺 `9%`）、冰抗 `64%`（缺 `11%`）、電抗 `46%`（缺 `29%`）、混抗 `5%` → 實際採購時需改由 **胸甲／項鍊／換戒指／符文** 補足這 `49%` 總元素抗性（絕不可指望珠寶補抗），並於買前重新在 Solved Exile 實品驗證。
+> **舊草案（`6zysece` / `enraktc` / `vp2k3y7`）虛構產物審計與勘誤（經 `https://poe2db.tw/tw/` 詞綴庫核實）**：
+> 1. **`綠寶石（Emerald）` 珠寶非法詞綴**：PoE2 的 `綠寶石（Emerald）` 合法顯式詞綴包含 `增加 (12—18)% 閃避值`，但**完全沒有一般顯式元素抗性（火／冰／電抗）**，僅能透過**瓦爾腐化附魔基底（Corrupted Enchant）**取得單條 `+(5—10)%` 單元素抗性。舊版 `6zysece`、`enraktc`、`vp2k3y7` 中的兩顆模擬綠寶石為虛構產物，已全數作廢。
+> 2. **`Solar Medallion`（日耀項鍊）5 後綴非法結構**：舊版 `vp2k3y7` 的模擬項鍊同時塞入了 `+3 近戰技能`、`+10 全能力`、`+25 力量`、`+30% 火抗`、`+20% 冰抗` 共 **5 條後綴**（PoE2 稀有項鍊上限為 3 前 3 後），亦為虛構產物，已全數作廢。
+
+---
+
+## 一之二、【已驗證可行方案】天賦盤＋實品一體共構零紅字版（首選 [`hh974rr`](https://app.solvedexile.com/b/hh974rr) vs 舊盤對照 [`c3hgqnp`](https://app.solvedexile.com/b/c3hgqnp)）
+
+已嚴格依循 Repo 工作流三道閘門（**`poe2db.tw` 詞綴池複查 → PoE2 Trade `securable` 即時直購實品核實 → Solved Exile 天賦盤＋實品＋真實符文插槽零紅字驗算**）完成重建，**並將 [`8n9su54`](https://app.solvedexile.com/preview#b=8n9su54) 偏斜天賦盤一體重構至 Lv 94 `118/118` 點**（移除流血／夥伴限定點，就近直點 **野獸之皮 Beastial Skin** 解放項鍊塗油給 **持久偏斜 Enduring Deflection**，並納入 **反抗 Defiance**、**訓練偏斜 Trained Deflection**、**傳導擁抱 Conductive Embrace**、**無痛之軀 Feel no Pain**）：
+
+| 指標 | **原機體（純血量流）** | **舊盤實品版**<br>[`c3hgqnp`](https://app.solvedexile.com/b/c3hgqnp) | **首選：`8n9su54` 偏斜盤共構版**<br>[`hh974rr`](https://app.solvedexile.com/b/hh974rr) | 達標判定 |
+| :--- | :--- | :--- | :--- | :--- |
+| **剔骨（Eviscerate）DPS** | `254,487`（命中 `94%`） | `162,369`（命中 `100%`） | **`152,123`**（命中 `100%`，另含稀傳傷／猛攻／擊殺攻速） | ✅ |
+| **最大生命（Life）** | `3,728` | `2,152` | **`2,252`（`+100`）** | ✅（`>= 2,000`） |
+| **有效生命值（EHP）** | `11,909` | `26,030` | **`27,134`（`+127.8%`，`2.28x`！）** | ✅ |
+| **元素單擊承受（火/冰/電）** | — | `7,686 / 7,686 / 7,686` | **`8,043 / 8,043 / 8,662`** | ✅ |
+| **閃避值／閃避率** | `798` / `8%` | `28,032` / `73%` | **`25,168` / `71%`** | ✅ |
+| **偏斜值／偏斜機率** | 幾乎無 | `34,411` / `95%`（扣 `-5%` 偏斜減傷） | **`30,956` / `95%`（站樁）＋ `+9%` 偏斜減傷補償** | ✅（`>= 95%`） |
+| **護甲／物理減免** | `1,663` / `15%` | `8,047` / `44%` | **`5,379` / `36%`** | ✅ |
+| **四抗（火／冰／電／混）** | `70% / 75% / 70% / 20%` | `75(+6)/75(+0)/75(+3)/2%` | **`75%(+2%) / 75%(+0%) / 77%(+22%) / 2%`** | ✅（電抗上限 `77%`） |
+| **移動速度** | — | `+31.0%` | **`+40.6%`（`+9.6%`！）** | ✅ |
+| **三圍（力／敏／智）** | `247 / 166 / 80` | `229/228` · `161/160` · `81/80` | **`230/228` · `161/160` · `83/80`** | ✅（全綠零紅字） |
+| **精魂（Spirit）** | `4 / 154` | `18 / 138` | **`18 / 138`**（風魔＋裂碎＋狂戰＋充能調節） | ✅（無赤字） |
+| **珠寶配置** | 3 顆 | 3 顆 | **2 顆（`水井之心` ＋ 1 顆 `2C` 腐化綠寶石）** | ✅ |
+| **總實品採購成本** | — | `21D + 5C + 5EX` | **`21` 神聖石 ＋ `5` 混沌石**（另加符文與塗油耗材約 `1–2D`） | ✅（預算 `32D + 300C`，尚餘 `~10D`） |
+
+### 實品採購與鑲嵌清單（[`hh974rr`](https://app.solvedexile.com/b/hh974rr) 全數通過 `poe2db.tw` 與 PoE2 Trade `securable` 雙複查）
+
+1. **胸甲（`10` 神聖石）**：`Plague Coat`（`Slipstrike Vest`，未汙染，`2,333` EV 含原符文、`23%` 偏斜、`+39%` 冰冷抗性、`+20%` 混沌抗性，`2` 槽）→ 改插 **1× 完美鍛鐵符文（Perfect Iron Rune，`20%` 閃避）＋ 1× 奎爾珊的守護符文（Craiceann's Rune of Warding，`-50%` 詛咒效果）**。
+   - [高閃避＋偏斜＋混抗＋元素抗胸甲直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32Q0WrDMAxF_0XPIyT1w0J_ZQzjOberwIk9Wy4rJf8-uR0sZbQYbAnrnivpQkWc1EL7C8UkHBfaU4Gv2X0E0PpCBw6CfC2Qc4Ld5JvQO8FnzOc7jstzrLnzRxShdVUYviqnGYs8wODU7plVvRv6_qqZufhHrjHnmgTTne3BhYLmp-I2nZa-3ZpvPS0TbYbSD1Y14TsF9ixdE1jTG2Neh3EctPbkQsVfWzvF_opSQZ1id3usRHHB-qOLxWYUVtLi8Q8wjM8BCGgL0ugJxOhq3vX8AK4iANa_AQAA)
+2. **項鍊（`11` 神聖石）**：`Carrion Braid`（**緋紅項鍊 Crimson Amulet**，未汙染，3 前 3 後合法：`+3` 全部近戰技能、`+38` 精魂、`+25` 力量、`+32%` 閃電抗性）→ 因天賦盤已就近直點 **野獸之皮（Beastial Skin）**，項鍊塗油改塗 **持久偏斜（Enduring Deflection，`+20%` 閃避＋`+3%` 偏斜抵禦傷害量）**！
+   - [`+3` 近戰＋精魂 `>=30`＋元素抗性未汙染項鍊直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WO0Y7CIBBF_2WeTaNVt9Zf2Wwall4NCS2EGTZrDP_usD5YoxseGOCew70Si5HMdLxSiOLCTEdi2JzMtweVFZ2cF6S_gFwihsV5MVojOId0efIYa8Gst42ZsodQKSqcHNv_LCGlHAXjk-ZkPKOyCte2Gv28l6l_zCMtSuqDU5rwG72zTpoKDP3m0O36VoM_xmdU--RUvVXlW2DbHzbtbt11H6_M-gFFRh5Dc98GCWL8AI8Jc50S2KlttniRtPtSvnTdAN4Taht_AQAA)
+3. **鞋子（`1` 混沌石）**：**阿茲里的金履（Atziri's Step，2 槽已汙染）**（`30%` 移動速度、`+79` 生命、`55%` 偏斜、`-12%` 偏斜抵禦傷害量，`+127` 閃避值；若挑選 `-6%`～`-8%` 低懲罰數值，搭配天賦 `+9%` 偏斜減傷補償可讓偏斜抵禦傷害量直接轉正！）→ 實插 **2× 高階沙漠符文（Greater Desert Rune，`+36%` 火焰抗性）**。
+   - [2 槽阿茲里的金履直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NwQrCMAyGX0Vy8TLEWcGym8_gUWTULUKw67o2FXX03c16kCWX5Ev-_58hsuEUoZlh9EyjgwYidimYu0XIFTgzoLAzfynQNm4ujB4qeJBlDEWHUyI_oON2BVdjSA7bOHZP5LIPJCGHLFWVdIHXGfjjlxzj-rW7HKgXjG9vqSPeLYJW7ZVSp1rrWn5fxib8-x51zjfpH2URvV_ZAAAA)
+4. **腰帶（`2` 混沌石）**：**懦夫的遺產（Coward's Legacy，腐化附魔 `+11~14` 力量）**（附魔 `+14` 力量抵銷 `-18` 力量 → 淨 `-4` 力量、`+23` 敏捷）。
+   - [附魔力量懦夫的遺產直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAyWNwQrCMBBEf0X24qUKvfbq1T8QKWuz1kCaDdlNpYT8u1vLHAbezDAVRFGLwFCBk3qOMIDQVDK-AkHrIOJCxm78xezOcrrTjNMG3X9ou0cF3dJewegMv31QykfgneEkVBxfDxuVFcMominO-rH-iqHQfr94-770fWtP0w_9e2ysmQAAAA)
+5. **珠寶 2（`2` 混沌石）**：合法腐化附魔基底 **綠寶石（Emerald）**（`Damnation Joy` `2C`：`+10%` 冰冷抗性腐化附魔＋`18%` 閃避值）；珠寶 1 沿用既有 **水井之心（Heart of the Well）**。
+   - [`15%+` 閃避＋`10%+` 冰抗腐化綠寶石直購連結（`securable`）](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA2WNwQrCMBBE_2XPRVpLi_TuV4iEmKywsG1CshGl5N_dWj3JHgZm5u2skMVKyTCtEKJQWGCCjK4ke2OE2oC8Iqp3njFZ9tB8AO1f1l9kl82-EwumPSCvNj4jkyM5bIA5du3Yj8PQn7T7sFxwm5xJ97qh1uYLxYzFh8MuRoJYNi6wNwkz6aPF4T_f1nrVewMt9jA_zAAAAA)
+6. **天賦樹（直接照抄 [`hh974rr`](https://app.solvedexile.com/b/hh974rr)）**：
+   - 以 [`8n9su54`](https://app.solvedexile.com/preview#b=8n9su54) 為骨幹完成 Lv 94 `118/118` 共構：直點 **野獸之皮（Beastial Skin）**、**反抗（Defiance）**、**訓練偏斜（Trained Deflection，`+6%` 偏斜減傷）**、**強化反射（Enhanced Reflexes）**、**傳導擁抱（Conductive Embrace，`+10%` 電抗＋`+2%` 最大電抗）**、**無痛之軀（Feel no Pain）**、**寶石愛好者（Gem Enthusiast）** 與 `+5%` 火焰抗性小點，三圍與四抗全數零紅字。
 
 ---
 
