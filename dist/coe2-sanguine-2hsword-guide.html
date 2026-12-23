@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Craft of Exile 2（Beta）實戰圖解教學｜ilvl 82 雙手劍・緋紅鐵錠＋無效/完美增幅模擬</title>
+<style>
+  :root {
+    --bg: #0e1015;
+    --panel: #171b24;
+    --panel-alt: #1e2330;
+    --border: #2c3345;
+    --text: #e6ebf5;
+    --muted: #9aa5bd;
+    --gold: #f5c451;
+    --cyan: #38e8ff;
+    --pink: #ff5cc2;
+    --green: #44e687;
+    --red: #ff6161;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #161a26 0%, #241928 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 24px 26px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1 { margin: 0 0 10px; font-size: 26px; color: var(--gold); letter-spacing: 0.3px; }
+  .subtitle { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    font-size: 13px; color: var(--text);
+  }
+  .pill strong { color: var(--gold); }
+
+  .toc {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(14, 16, 21, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  .toc-inner { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .toc a {
+    white-space: nowrap; text-decoration: none;
+    color: var(--muted); font-size: 13px;
+    padding: 5px 11px; border-radius: 8px;
+    border: 1px solid transparent; transition: 0.15s;
+  }
+  .toc a:hover { color: var(--text); background: var(--panel); border-color: var(--border); }
+
+  main { padding: 28px 0 64px; }
+
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin-bottom: 28px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .card .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .card .v { font-size: 22px; font-weight: 700; margin: 6px 0 4px; color: var(--gold); }
+  .card .d { font-size: 13px; color: var(--muted); }
+
+  .callout {
+    border-radius: 12px; padding: 16px 18px; margin: 18px 0 28px;
+    border-left: 4px solid var(--gold); background: rgba(245, 196, 81, 0.08);
+  }
+  .callout.warn { border-left-color: var(--red); background: rgba(255, 97, 97, 0.09); }
+  .callout.tip { border-left-color: var(--cyan); background: rgba(56, 232, 255, 0.08); }
+  .callout h3 { margin: 0 0 6px; font-size: 16px; }
+  .callout p, .callout ul { margin: 4px 0 0; font-size: 14px; color: #dbe2f0; }
+
+  .step-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 26px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .step-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px; background: var(--panel-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--gold); color: #111; font-weight: 800; font-size: 16px; flex-shrink: 0;
+  }
+  .step-num.key { background: var(--pink); color: #fff; }
+  .step-num.warn { background: var(--red); color: #fff; }
+  .step-num.done { background: var(--green); color: #111; }
+  .step-head h2 { margin: 0; font-size: 18px; }
+  .step-body { padding: 18px 20px; }
+  .step-body p { margin: 0 0 12px; font-size: 14.5px; color: #dce3f2; }
+  .step-body ul { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: #cfd8ea; }
+  .step-body li { margin-bottom: 5px; }
+
+  .shot-wrap {
+    position: relative; border-radius: 10px; overflow: hidden;
+    border: 1px solid #353d54; background: #090b0f; cursor: zoom-in;
+  }
+  .shot-wrap img { display: block; width: 100%; height: auto; }
+  .shot-caption {
+    font-size: 12.5px; color: var(--muted); padding: 8px 12px;
+    background: #12151d; border-top: 1px solid #262c3d;
+  }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    font-size: 14px; background: var(--panel); border-radius: 10px; overflow: hidden;
+  }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel-alt); color: var(--gold); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag-y { color: #ffe600; font-weight: 700; }
+  .tag-c { color: #38e8ff; font-weight: 700; }
+  .tag-g { color: #44e687; font-weight: 700; }
+  .tag-p { color: #ff5cc2; font-weight: 700; }
+  .tag-r { color: #ff6161; font-weight: 700; }
+  code {
+    background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #f6d37b;
+  }
+
+  /* Lightbox modal for clicking any screenshot */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(5, 7, 11, 0.92); align-items: center; justify-content: center;
+    padding: 20px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 10px; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Craft of Exile 2（Beta）實戰圖解教學：雙手劍做裝模擬</h1>
+    <p class="subtitle">
+      全程透過 Chrome DevTools 實機操作 <code>https://beta.craftofexile.com/?game=poe2</code> 錄製截圖，每張圖皆附螢光筆標記（點擊圖片可放大檢視）
+    </p>
+    <div class="pill-row">
+      <span class="pill">底材：<strong>ilvl 82 雙手劍（Two Hand Sword）</strong></span>
+      <span class="pill">目標：<strong>前綴 T1 物理%傷（170–179%）＋破裂後綴攻擊速度</strong></span>
+      <span class="pill">工具：<strong>beta.craftofexile.com/?game=poe2</strong></span>
+      <span class="pill">即時匯率（poe.ninja）：<strong>1 神聖石 = 27.6 混沌石 = 312.4 崇高石</strong></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container toc-inner">
+    <a href="#summary">成本總覽</a>
+    <a href="#s1">1. 選雙手武器</a>
+    <a href="#s2">2. 選雙手劍</a>
+    <a href="#s3">3. 改 ilvl 82 進模擬器</a>
+    <a href="#s4">4. 新增 4 步驟</a>
+    <a href="#s5">5. 編輯通貨方法</a>
+    <a href="#s6">6. 拖進畫布（關鍵）</a>
+    <a href="#s7">7. 卡片連線</a>
+    <a href="#s8">8. 點箭頭與旗子</a>
+    <a href="#s9">9. 設 T1 條件</a>
+    <a href="#s10">10. 緋紅鐵錠限制</a>
+    <a href="#s11">11. 實測結果總表</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="summary">
+    <div class="summary-grid">
+      <div class="card">
+        <div class="k">階段 A：緋紅鐵錠賭破裂攻速</div>
+        <div class="v">23.0 D ~ 299 D</div>
+        <div class="d">任意階攻速期望 25.4 顆（23.0 D）；若只收 T1 攻速期望 330.5 顆（299.0 D）</div>
+      </div>
+      <div class="card">
+        <div class="k">階段 B：CoE2 實測 100 把平均</div>
+        <div class="v">42.0 Divine</div>
+        <div class="d">74 顆無效石（26.8 D）＋ 74 顆完美增幅石（15.2 D）；理論期望 51.1 D</div>
+      </div>
+      <div class="card">
+        <div class="k">階段 B：最歐 vs 最衰（100 把實測）</div>
+        <div class="v">0.57 D ~ 203 D</div>
+        <div class="d">最歐 1 輪就中（0.568 D）；最衰單把燒掉 203 Divine（95% 上限約 152 D）</div>
+      </div>
+      <div class="card">
+        <div class="k">兩階段合計期望成本（不含底材費）</div>
+        <div class="v">65 ~ 74 Divine</div>
+        <div class="d">以「任意階破裂攻速＋T1 物理%傷」計；若要 T1 攻速則飆至 341~350 D</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h3>⚠️ 實測發現的兩個重要坑（避開就不會白忙）</h3>
+      <ul>
+        <li><strong>請務必使用 Beta 站（<code>beta.craftofexile.com/?game=poe2</code>）</strong>：舊主站 <code>www.craftofexile.com</code> 沒有 <code>緋紅鐵錠（Sanguine Iron）</code>，而且雙手劍權重全都是佔位值 <code>1</code>。</li>
+        <li><strong><code>緋紅鐵錠（Sanguine Iron）</code> 目前在 Beta 模擬器按執行會報錯（<code>Current unsupported in the simulator!</code>）</strong>：所以在 Beta 模擬器裡，<strong>階段 A（緋紅鐵錠賭破裂攻速）</strong>要用後綴權重直接算，<strong>階段 B（無效石 ⇄ 完美增幅石洗 T1 物理%傷）</strong>則可以直接讓 Beta 模擬器全自動跑 100 把看真實分布！（下方步驟 10–11 有完整示範）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <article class="step-card" id="s1">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <h2>進入 Beta 站，點選「Two-Handed Weapon（雙手武器）」</h2>
+    </div>
+    <div class="step-body">
+      <p>打開 <code>https://beta.craftofexile.com/?game=poe2</code>，確認右上角亮起的是 <code>POE 2</code>，然後點 <span class="tag-y">黃框 1</span> 的 <code>Two-Handed Weapon</code>。</p>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/01_select_group.webp" alt="Step 1" />
+        <div class="shot-caption">點擊圖片放大｜步驟 1：選擇雙手武器分類</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 2 -->
+  <article class="step-card" id="s2">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <h2>點選「Two Hand Swords（雙手劍）」</h2>
+    </div>
+    <div class="step-body">
+      <p>下方展開武器細項後，點 <span class="tag-y">黃框 1</span> 的 <code>Two Hand Swords</code>，系統會自動帶入一把雙手劍底材並進入做裝畫面。</p>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/02_select_class.webp" alt="Step 2" />
+        <div class="shot-caption">點擊圖片放大｜步驟 2：選擇雙手劍</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 3 -->
+  <article class="step-card" id="s3">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h2>將物品等級改為 82、做成 2 詞魔法底材，再點「Simulator」</h2>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li><span class="tag-y">黃框 1</span>：把 <code>ILvl</code> 從預設 <code>100</code> 改成 <strong><code>82</code></strong>（確保詞綴池上限鎖定在 ilvl 82）。</li>
+        <li><span class="tag-c">藍框 3</span>：點左側 <code>Orb of Transmutation（蛻變石）</code> 再點右邊裝備，接著點 <code>Orb of Augmentation（增幅石）</code> 再點右邊裝備，把白裝變成任意 2 詞 <code>魔法（Magic）</code> 雙手劍。</li>
+        <li><span class="tag-g">綠框 2</span>：點上方棕色按鈕 <strong><code>Simulator</code></strong> 進入多步驟模擬器（若裡面已有舊紀錄，點 <code>New Simulation</code> → <code>Use crafting setup</code> 即可匯入這把劍）。</li>
+      </ul>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/03_ilvl82_and_simulator.webp" alt="Step 3" />
+        <div class="shot-caption">點擊圖片放大｜步驟 3：設定 ilvl 82 魔法雙手劍並進入 Simulator</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 4 -->
+  <article class="step-card" id="s4">
+    <div class="step-head">
+      <span class="step-num">4</span>
+      <h2>連點 4 次「Add a step」建立四個步驟方塊</h2>
+    </div>
+    <div class="step-body">
+      <p>進入模擬器後，點左邊 <span class="tag-y">黃框 1</span> 的 <strong><code>Add a step</code></strong> 連點 4 下，建立 <code>Step 1</code> ～ <code>Step 4</code>。</p>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/04_add_steps.webp" alt="Step 4" />
+        <div class="shot-caption">點擊圖片放大｜步驟 4：建立 4 個空白步驟</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 5 -->
+  <article class="step-card" id="s5">
+    <div class="step-head">
+      <span class="step-num">5</span>
+      <h2>依序點開 Step 1～4 設定每個步驟要用的通貨</h2>
+    </div>
+    <div class="step-body">
+      <p>點左邊的 <code>Step 1</code> 標題列會展開 <code>Step edition</code>（上圖示範 Step 1）：</p>
+      <ul>
+        <li><strong>Step 1</strong>：<code>Action mode</code> 選 <code>Crafting Method</code> → <span class="tag-y">黃框 1</span> 選 <code>Marking</code> → <span class="tag-c">藍框 2</span> 選 <strong><code>Sanguine Iron（緋紅鐵錠）</code></strong> → <span class="tag-g">綠框 3</span> 按 <strong><code>✓ Apply changes</code></strong>。</li>
+        <li><strong>Step 2</strong>：同樣進 <code>Marking</code> → 選 <strong><code>Reforge（重鑄台揭露）</code></strong> → 按 <code>✓ Apply changes</code>。</li>
+        <li><strong>Step 3</strong>：選 <code>Currencies</code> → <strong><code>Orb of Annulment（無效石）</code></strong> → 按 <code>✓ Apply changes</code>。</li>
+        <li><strong>Step 4</strong>：選 <code>Currencies</code> → <code>Orb of Augmentation</code> → 下方展開選 <strong><code>Perfect Orb of Augmentation（完美增幅石）</code></strong> → 按 <code>✓ Apply changes</code>。</li>
+      </ul>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/05_edit_step1.webp" alt="Step 5" />
+        <div class="shot-caption">點擊圖片放大｜步驟 5：在 Step edition 裡幫每一關指定通貨</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 6 -->
+  <article class="step-card" id="s6">
+    <div class="step-head">
+      <span class="step-num key">6</span>
+      <h2>★最容易卡關的關鍵一步★ 把左邊步驟「拖進」黑色畫布！</h2>
+    </div>
+    <div class="step-body">
+      <p><strong>剛才你看到中間 <code>Simulator flow</code> 一整片全黑，就是因為還沒把步驟拖進去！</strong></p>
+      <p>用滑鼠左鍵按住 <span class="tag-y">黃框 1</span> 每個步驟右側的<strong>六點拖曳把手</strong>，直接往右拖進 <span class="tag-p">粉框 2</span> 的黑色 <code>Simulator flow</code> 畫布裡放開。把 Step 1～4 四張卡片都拖進去排好！</p>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/06_drag_to_canvas.webp" alt="Step 6" />
+        <div class="shot-caption">點擊圖片放大｜步驟 6：按住右側六點把手拖進黑色畫布</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 7 -->
+  <article class="step-card" id="s7">
+    <div class="step-head">
+      <span class="step-num key">7</span>
+      <h2>用卡片底部的「鎖鏈圖示」把 4 張卡片連成流程圖</h2>
+    </div>
+    <div class="step-body">
+      <p>拖進畫布後，每張卡片底部都會出現 3 個小圖示（<span class="tag-y">黃框 1</span>）：</p>
+      <ul>
+        <li>左邊 <strong>房子圖示</strong>：重來條件（Restart condition）</li>
+        <li>中間 <strong>鎖鏈圖示（<span class="tag-c">藍框 2</span>）</strong>：點它一下，再點下一張卡片上出現的目標圖示，就能畫出連線！</li>
+        <li>右邊 <strong>旗子圖示</strong>：完成條件（End condition）</li>
+      </ul>
+      <p>依序建立 4 條連線：<strong><code>Step 1 → Step 2</code></strong>、<strong><code>Step 2 → Step 3</code></strong>、<strong><code>Step 3 → Step 4</code></strong>，以及 <strong><code>Step 4 → Step 3</code></strong>（代表洗失敗就跳回 Step 3 用無效石刪掉重來！）。</p>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/07_link_nodes.webp" alt="Step 7" />
+        <div class="shot-caption">點擊圖片放大｜步驟 7：利用卡片底部的鎖鏈圖示串起流程</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 8 -->
+  <article class="step-card" id="s8">
+    <div class="step-head">
+      <span class="step-num key">8</span>
+      <h2>點「箭頭中間的圓鈕」與「Step 4 旗子」設定過關條件</h2>
+    </div>
+    <div class="step-body">
+      <p>連好線之後，預設都是無條件通過（Passthrough）。我們要設定兩個過關檢查點：</p>
+      <ul>
+        <li><span class="tag-y">黃框 1</span>：點 <code>Step 2 → Step 3</code> <strong>箭頭正中央的圓形圖示</strong>，設定「揭露後綴為 <code>攻擊速度（Attack Speed）</code>」才進 Step 3（沒出就自動觸發 Step 2 預設的 <code>Restart</code> 丟棄重來）。</li>
+        <li><span class="tag-g">綠框 2</span>：點 <code>Step 4</code> 卡片底下的 <strong>旗子圖示（End condition）</strong>，設定「前綴出 <code>T1 物理%傷</code> 就完成結束」（沒出就會自動走 <code>Step 4 → Step 3</code> 繼續循環洗）。</li>
+      </ul>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/08_set_conditions.webp" alt="Step 8" />
+        <div class="shot-caption">點擊圖片放大｜步驟 8：箭頭中央設路線條件、旗子設完成條件</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 9 -->
+  <article class="step-card" id="s9">
+    <div class="step-head">
+      <span class="step-num">9</span>
+      <h2>條件設定視窗示範：設定「T1 物理%傷（170–179%）」完成條件</h2>
+    </div>
+    <div class="step-body">
+      <p>點開 <code>Step 4</code> 的旗子後，上方把 <code>Active</code> 改為 <strong><code>Yes</code></strong>、<code>Evaluation mode</code> 選 <strong><code>Conditions</code></strong>，接著：</p>
+      <ul>
+        <li><span class="tag-y">黃框 1</span>：在 <code>Requirement</code> 下拉選單選 <strong><code>PREFIX #% increased Physical Damage</code></strong>（注意別選到帶命中值的複合詞）。</li>
+        <li><span class="tag-c">藍框 2</span>：右邊 <code>Tier</code> 的 <code>Min</code> 與 <code>Max</code> 都填 <strong><code>1</code></strong>（代表只收 T1）。</li>
+        <li><span class="tag-g">綠框 3</span>：按右上角 <strong><code>✓ Apply changes</code></strong> 儲存。</li>
+      </ul>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/09_condition_t1_phys.webp" alt="Step 9" />
+        <div class="shot-caption">點擊圖片放大｜步驟 9：設定 Step 4 完成條件為前綴 T1 物理%傷</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 10 -->
+  <article class="step-card" id="s10">
+    <div class="step-head">
+      <span class="step-num warn">10</span>
+      <h2>實測按「Run simulation」會遇到什麼？（緋紅鐵錠目前限制與解法）</h2>
+    </div>
+    <div class="step-body">
+      <p>把上方 <code>Generation Type</code> 切成 <code>Fixed</code> → <code>Items: 100</code>，按下綠色 <code>Run simulation</code> 後，畫面上會跳出 <span class="tag-r">紅框 1</span> 的錯誤視窗：<strong><code>Current unsupported in the simulator!</code></strong>——這證實 Beta 站雖然在選單裡放了 <code>緋紅鐵錠（Sanguine Iron）</code>，但後端模擬引擎尚未實作它的執行器。</p>
+      <div class="callout tip">
+        <h3>💡 立即解法（讓階段 B 直接在模擬器跑出 100 把真實結果）</h3>
+        <p>
+          1. 按右上角 <code>Change Item</code> → <code>Import an item</code>，把起手劍改成已通過階段 A 的<strong>「ilvl 82 魔法雙手劍＋破裂後綴攻擊速度（fractured）」</strong>。<br />
+          2. 把左上角的 <code>Starting step</code> 從 <code>[ AUTO-DETECT ]</code> 改成 <strong><code>Step 3</code></strong>（直接從無效石 ⇄ 完美增幅石開始跑）。<br />
+          3. 再按一次 <strong><code>Run simulation</code></strong>，2 秒就會跑完 100 把成品！
+        </p>
+      </div>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/10_sanguine_unsupported.webp" alt="Step 10" />
+        <div class="shot-caption">點擊圖片放大｜步驟 10：實測證明 Sanguine Iron 目前尚未支援模擬器</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 11 -->
+  <article class="step-card" id="s11">
+    <div class="step-head">
+      <span class="step-num done">11</span>
+      <h2>實測完成！Craft of Exile 2（Beta）跑 100 把雙手劍的真實結果</h2>
+    </div>
+    <div class="step-body">
+      <ul>
+        <li><span class="tag-c">藍框 1（Results per step）</span>：總共執行 <code>14,702</code> 步（<code>7,351</code> 次無效石＋<code>7,351</code> 次完美增幅石）產出 <code>100</code> 把成品，<code>完美增幅石（Perfect Orb of Augmentation）</code> 單次出 T1 物理%傷實測命中率 <strong><code>1.36%</code></strong>（理論值 <code>25/2155 = 1.16%</code>）。</li>
+        <li><span class="tag-y">黃框 2（Costs per success）</span>：平均每把消耗 <strong><code>74</code> 顆無效石（26.8 D）＋ <code>74</code> 顆完美增幅石（15.2 D）＝ <code>42 Divine</code></strong>（<code>1,196 混沌石</code>）。最歐 1 輪就中（<code>0.568 D</code>），最衰那把花了 <strong><code>203 Divine</code></strong>！</li>
+        <li><span class="tag-g">綠框 3（成品預覽）</span>：右側可按 <code>Back / Next</code> 逐一檢視模擬出來的 100 把成品（前綴 <code>Merciless T1 170–179% 物理%傷</code> ＋ 後綴破裂 <code>of Celebration T1 28% 攻擊速度</code>）。</li>
+      </ul>
+      <div class="shot-wrap" onclick="openLightbox(this)">
+        <img src="./assets/coe2-sanguine-2hsword-guide/11_simulator_results.webp" alt="Step 11" />
+        <div class="shot-caption">點擊圖片放大｜步驟 11：Beta 模擬器跑出 100 把雙手劍的真實成本與成品</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FULL COST TABLE -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num done">總</span>
+      <h2>完整流程總成本表（階段 A 權重精算 ＋ 階段 B Beta 模擬器實測）</h2>
+    </div>
+    <div class="step-body">
+      <p>
+        結合 <strong><code>beta.craftofexile.com</code> 真實推算權重</strong> 與今日 <strong><code>poe.ninja（Conquerors of Wraeclast）</code> 即時市價</strong>（<code>緋紅鐵錠 0.905 D</code>、<code>無效石 0.365 D</code>、<code>完美增幅石 0.227 D</code>），以下為達成 <strong>ilvl 82 雙手劍「前綴 T1 物理%傷＋破裂後綴攻速」</strong> 的完整花費（未計入每把白／藍 82 底材購買費）：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>攻速目標規格</th>
+            <th>階段 A：緋紅鐵錠賭破裂攻速<br><small>（期望顆數 / 期望成本 / 95%上限）</small></th>
+            <th>階段 B：無效＋完美增幅洗 T1 物理%傷<br><small>（Beta 100 把實測 / 理論期望 / 95%上限）</small></th>
+            <th class="num">合計期望成本</th>
+            <th class="num">合計 95% 上限</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>任意階破裂攻速</strong><br>（T1–T4, 17–28%）</td>
+            <td>25.4 顆｜<strong>23.0 D</strong>｜95% 上限 67.9 D</td>
+            <td>實測 <strong>42.0 D</strong>（74 輪）<br>理論 51.1 D（86.2 輪）｜95% 上限 152.3 D</td>
+            <td class="num"><strong>65.0 ~ 74.1 D</strong></td>
+            <td class="num"><strong>220.1 D</strong></td>
+          </tr>
+          <tr>
+            <td><strong>T1–T2 破裂攻速</strong><br>（23–28%）</td>
+            <td>110.2 顆｜<strong>99.7 D</strong>｜95% 上限 297.7 D</td>
+            <td>實測 <strong>42.0 D</strong>（74 輪）<br>理論 51.1 D（86.2 輪）｜95% 上限 152.3 D</td>
+            <td class="num"><strong>141.7 ~ 150.7 D</strong></td>
+            <td class="num"><strong>449.9 D</strong></td>
+          </tr>
+          <tr>
+            <td><strong>僅 T1 破裂攻速</strong><br>（26–28%）</td>
+            <td>330.5 顆｜<strong>299.0 D</strong>｜95% 上限 894.9 D</td>
+            <td>實測 <strong>42.0 D</strong>（74 輪）<br>理論 51.1 D（86.2 輪）｜95% 上限 152.3 D</td>
+            <td class="num"><strong>341.0 ~ 350.1 D</strong></td>
+            <td class="num"><strong>1,047.1 D</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <h3>🎯 結論建議</h3>
+        <p>
+          這套做法<strong>階段 B（洗前綴 T1 物理%傷，實測均價 42 D、理論 51 D）</strong>本身很穩，但<strong>階段 A（用 0.905 D 的緋紅鐵錠盲賭破裂攻速）</strong>若追求 T1–T2 攻速會直接暴走（期望 100~299 D 還要燒上百把底材）。建議先到 PoE2 Trade（僅限即時直購 <code>Instant Buyout</code>）查一下「已破裂 T1/T2 攻速的 ilvl 82 雙手劍」現貨價，通常直接買破裂底材再接階段 B 會省非常多！
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Zoomed screenshot" />
+</div>
+
+<script>
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  if (!img) return;
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+});
+</script>
+</body>
+</html>
