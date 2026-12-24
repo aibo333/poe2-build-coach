@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.0 斷罪驍騎（Knight）千力刺客大哥 — 65D 無魔血 Budget 版 vs 參考目標版 完整採購與 Solved Exile 指南</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0e1117;
+      --card: #161b24;
+      --surface: #11151d;
+      --border: #283042;
+      --border-soft: #1f2534;
+      --fg: #eef2f8;
+      --muted: #98a4bc;
+      --primary: #e09f3e;
+      --primary-fg: #14110b;
+      --accent: #202737;
+      --link: #6cb4ff;
+      --green: #3ddc97;
+      --green-bg: rgba(61, 220, 151, 0.12);
+      --amber: #f5b942;
+      --amber-bg: rgba(245, 185, 66, 0.12);
+      --red: #ff6b6b;
+      --red-bg: rgba(255, 107, 107, 0.12);
+      --purple: #b794f4;
+      --purple-bg: rgba(183, 148, 244, 0.12);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --surface: #f8f9fc;
+      --border: #d5dce8;
+      --border-soft: #e6ebf3;
+      --fg: #161b26;
+      --muted: #5a657a;
+      --primary: #c07814;
+      --primary-fg: #ffffff;
+      --accent: #edf1f8;
+      --link: #1d64c2;
+      --green: #0f8a57;
+      --green-bg: rgba(15, 138, 87, 0.1);
+      --amber: #b36b00;
+      --amber-bg: rgba(179, 107, 0, 0.1);
+      --red: #c53030;
+      --red-bg: rgba(197, 48, 48, 0.1);
+      --purple: #6b46c1;
+      --purple-bg: rgba(107, 70, 193, 0.1);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 18px 48px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; line-height: 1.3; }
+    h2 { margin: 0 0 12px; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--primary); color: var(--primary-fg); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-budget { border-top: 3px solid var(--green); }
+    .card-ref { border-top: 3px solid var(--purple); }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-green { color: var(--green); background: var(--green-bg); border-color: rgba(61,220,151,0.3); }
+    .pill-amber { color: var(--amber); background: var(--amber-bg); border-color: rgba(245,185,66,0.3); }
+    .pill-red { color: var(--red); background: var(--red-bg); border-color: rgba(255,107,107,0.3); }
+    .pill-purple { color: var(--purple); background: var(--purple-bg); border-color: rgba(183,148,244,0.3); }
+    .pill-muted { color: var(--muted); background: var(--surface); border-color: var(--border); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); display: block; }
+    .kpi-val { font-size: 15px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .res-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { background: var(--surface); font-weight: 700; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr.total-row td { background: var(--accent); font-weight: 800; font-size: 14px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+    .callout {
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin: 12px 0;
+    }
+    .callout-warn { border-left-color: var(--amber); }
+    .callout-ok { border-left-color: var(--green); }
+    ul.compact { margin: 6px 0 0; padding-left: 18px; }
+    ul.compact li { margin-bottom: 5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="badge">PoE 2 · Conquerors of Wraeclast (1.0) · 2026-12-24 實測</span>
+        <h1>決鬥者・斷罪驍騎（Knight）千力刺客大哥 — 雙版本採購清單與 Solved Exile 驗算</h1>
+        <p class="sub">
+          全數採用 PoE2 Trade <strong>即時直購（<code>securable</code>）</strong>實品行情，逐件揭露「插槽數／未汙染或已汙染／已鑑定狀態」，並完成 Solved Exile 側邊欄零紅字實測。
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a class="btn" href="./index.html">← 回發佈總覽</a>
+        <button id="themeToggle" type="button" class="btn">☀ 淺色</button>
+      </div>
+    </header>
+
+    <!-- 雙版本總覽 + Solved Exile 分享連結 -->
+    <section class="grid-2">
+      <div class="card card-budget">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3>Budget 版（65D + 300C 無魔血啟動版）</h3>
+          <span class="pill pill-green">Solved Exile 三圍／三抗／精魂 零紅字</span>
+        </div>
+        <p class="sub" style="margin-top:4px;">
+          移除 <code>魔血（Mageblood）</code> 與 <code>卡蘭德之觸（Kalandra's Touch）</code>，改用 20C 未汙染抗性腰帶、雙高力抗性戒與 2 詞 <code>% 力量＋召喚傷</code> 珠寶，完整保留千力轉傷＋噬魂者＋大哥版獵首核心。
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label">預估總成本（標準 450+ 匕首）</span>
+            <span class="kpi-val" style="color:var(--green);">57–64 D + ~350 C</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">精省下探（400+ 匕首＋1孔瓦手）</span>
+            <span class="kpi-val" style="color:var(--green);">47–52 D + ~350 C</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">力量（反超作者）／生命</span>
+            <span class="kpi-val">808 / 3,460</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">精魂（未保留／總量）</span>
+            <span class="kpi-val">135 / 260</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">幸運格擋／有效生命 EHP</span>
+            <span class="kpi-val">74% / 27,099</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">移動速度（35% 跑速鞋）</span>
+            <span class="kpi-val">+43.0%</span>
+          </div>
+        </div>
+        <div class="res-bar">
+          <span class="pill pill-green">火抗 75% (+1%)</span>
+          <span class="pill pill-green">冰抗 75% (+17%)</span>
+          <span class="pill pill-green">電抗 75% (+5%)</span>
+          <span class="pill pill-amber">混抗 27%</span>
+          <span class="pill pill-muted">力 808/96 · 敏 243/64 · 智 265/141</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://app.solvedexile.com/b/d8fm8cc" target="_blank" rel="noopener">開啟 Budget 版 Solved Exile（含 .build 下載）↗</a>
+        </div>
+      </div>
+
+      <div class="card card-ref">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3>參考目標版（巴哈 4804 作者原版全配）</h3>
+          <span class="pill pill-purple">Lv.96 終局頂配對照</span>
+        </div>
+        <p class="sub" style="margin-top:4px;">
+          作者「有什麼話跟我大哥說」完整復刻：<code>魔血（Mageblood）</code> 雙水銀＋鉍＋黃金、<code>卡蘭德之觸（Kalandra's Touch）</code>、2 孔瓦 <code>主宰之觸（The Master's Reach）</code>、雙 3 詞畢業珠寶。
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label">實測總成本（全頂配對標）</span>
+            <span class="kpi-val" style="color:var(--purple);">470–520+ D</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">與 Budget 版價差</span>
+            <span class="kpi-val" style="color:var(--amber);">+410 D 以上</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">力量／生命</span>
+            <span class="kpi-val">775 / 3,743</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">精魂（未保留／總量）</span>
+            <span class="kpi-val">0 / 320</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">幸運格擋／有效生命 EHP</span>
+            <span class="kpi-val">74% / 35,035</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">移動速度（雙水銀魔血）</span>
+            <span class="kpi-val">+108.0%</span>
+          </div>
+        </div>
+        <div class="res-bar">
+          <span class="pill pill-green">火抗 78% (+33%)</span>
+          <span class="pill pill-green">冰抗 78% (+7%)</span>
+          <span class="pill pill-green">電抗 78% (+7%)</span>
+          <span class="pill pill-green">混抗 71%</span>
+          <span class="pill pill-muted">力 775/103 · 敏 251/76 · 智 256/141</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://app.solvedexile.com/b/9e73fps" target="_blank" rel="noopener">開啟 參考目標版 Solved Exile（含 .build 下載）↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout callout-ok">
+      <strong>如何使用 Solved Exile 檔案（Build Planner Ready）：</strong> 點擊上方任一 Solved Exile 連結 → 右上角按 <strong>「分享（Share）」→「下載 .build（Download .build）」</strong>，把檔案放進 <code>Documents &gt; My Games &gt; Path of Exile 2 &gt; BuildPlanner</code>，進遊戲即可直接套用完整天賦盤、昇華與裝備配置。
+    </div>
+
+    <!-- 雙版本採購清單 Tabs -->
+    <section class="card">
+      <h2>採購清單、插槽／汙染／鑑定狀態與即時直購連結</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="budget">① Budget 版（65D + 300C 無魔血啟動版）</button>
+        <button class="tab-btn" data-tab="reference">② 參考目標版（作者全配 470–520+ D）</button>
+        <button class="tab-btn" data-tab="skills">③ 技能串法與關鍵避坑提醒</button>
+      </div>
+
+      <!-- TAB 1: BUDGET -->
+      <div id="tab-budget" class="tab-panel active">
+        <div class="callout callout-warn">
+          <strong>插槽與汙染避坑重點：</strong>
+          ① <code>主宰之觸（The Master's Reach）</code> 瓦出 <strong>2 孔</strong>要 <code>45–47D</code>，Budget 版買 <strong>未汙染 0 孔（27–28D，自打 1 孔）</strong>或 <strong>已汙染 1 孔（24–25D）</strong>立刻省 17–21D；
+          ② <code>務實主義（Pragmatism）</code> 330C 是<strong>未鑑定賭博件</strong>，已鑑定 <strong>+3 護符欄＋2 孔</strong>真實市價為 <code>15–16D</code>；
+          ③ <code>受祈聖君（The Hallowed Monarch）</code> <strong>必買未汙染（30C）</strong>，因為需要塗油 <code>無情殞落者（Relentless Fallen）</code>。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>歸屬／部位</th>
+                <th>裝備名稱（繁中／英文）</th>
+                <th>必核規格（插槽／汙染／鑑定）</th>
+                <th>實測單價（即時直購）</th>
+                <th>購買連結</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-red">啟動必備</span><br>大哥手套</td>
+                <td><strong>主宰之觸（The Master's Reach）</strong><br><span class="sub">解脫纏帶（Tethering Bands）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">0 孔（自打 1 孔）</span><br><span class="sub">省錢備案：已汙染 1 孔 24–25D</span></td>
+                <td class="mono">27–28 D<br><span class="sub">(備案 24D)</span></td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12NsQ6EMAxDfwV5YeEL-Idb0O2nXElFpNKiJJ3Q_fsVJsCT_SzLO8zJq2HcUTaXkjHCOFSlb2L8BmRaubH3wt2LzFl76yamsGBAlNTAOV7FwueSLzYU1bo5z7eTSMnOA5k5u0R59K611Yf-C_ll-KQAAAA" target="_blank" rel="noopener">未汙染直購 ↗</a><br><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYqFZKQq-CYWl6QWqRcrBKUmJmco1QIA67AQiz0AAAA" target="_blank" rel="noopener">1孔已汙染 ↗</a></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-red">啟動必備</span><br>本體頭盔</td>
+                <td><strong>受祈聖君（The Hallowed Monarch）</strong><br><span class="sub">奢華之冠（Lavish Crown）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">0 孔（塗油＋自打 1 孔）</span><br><span class="sub">必塗油：無情殞落者（Relentless Fallen）</span></td>
+                <td class="mono">30 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12NsQ6DQAxDfwVl5gv4gi5s3VF6lxORwgUlOTGg_nspE-DJ9pPlHTwwmsOwg67BWmEAp9QMP0Lw7aHiQkf3nql7oYhulLtRK1qaoYfCEmTnfGFP0yVfbFKztgbl201B8fOCM9Xgwg8e1g781w-lAzmgpgAAAA" target="_blank" rel="noopener">未汙染直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-red">啟動必備</span><br>大哥胸甲</td>
+                <td><strong>鐵握（Irongrasp）</strong><br><span class="sub">騎士護甲（Knight Armour）</span></td>
+                <td><span class="pill pill-amber">已汙染</span> <span class="pill pill-purple">3 孔（瓦孔）</span><br><span class="sub">+100 滿力＋插 3 顆力量符文</span></td>
+                <td class="mono">100 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NMQ6AIBAE_7K1nR0_8BUGzWmIcODdURn-LlK51ewkm32g5q0q3INcLGSGg9JexW-R0CawT9TdIplP8Vow4QjRSMaG7hpKIrb1J38olWnVvF9ko6fQD-b25QVVtg3CewAAAA" target="_blank" rel="noopener">3孔直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-red">啟動必備</span><br>大哥頭盔</td>
+                <td><strong>邪眼之冠（Crown of Eyes）</strong><br><span class="sub">鍍金頭環（Vermeil Circlet）</span></td>
+                <td><span class="pill pill-amber">已汙染</span> <span class="pill pill-purple">2 孔（瓦孔）</span><br><span class="sub">2 孔插 2 顆力量符文</span></td>
+                <td class="mono">65–68 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NsQrDMBBDfyVozpTRa-l3GNcoYBrfpb4zpYT8e5NM0fT0QGiDefJuCBt09aKCAGPuLb0WYh8hqfJwj6ZfGXQenj8aRsxlcbZrx08va6V4vMkbti6MpvlNv3otx8m0n_kDeq1fz38AAAA" target="_blank" rel="noopener">2孔直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>大哥鞋子</td>
+                <td><strong>踐踏之鞋（Trampletoe）</strong><br><span class="sub">鑲邊脛甲（Trimmed Greaves）</span></td>
+                <td><span class="pill pill-amber">已汙染</span> <span class="pill pill-purple">2 孔（瓦孔）</span><br><span class="sub">30% 溢出傷害炸怪＋2 孔力符文</span></td>
+                <td class="mono">35–37 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NPQ6AIBhD79KZyZFzuBMkNSHyJ3xMhLuLTnZ6fUnTgSZWeoMeyEV8TtBodL3aIxBTIdnI5fZqYwmUTCicPgjrN-LdfYlMYn7yh7UnmpbdRfl69Othm28e0rCaPHwAAAA" target="_blank" rel="noopener">2孔直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>大哥主／副手</td>
+                <td><strong>高元素點傷＋攻速匕首 × 2</strong><br><span class="sub">新月匕首（Crescent Dagger）／風暴匕首（Storm Dagger）等</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">1–2 孔 · eDPS ≥ 450</span><br><span class="sub">省錢備案：eDPS ≥ 400 約 100ex–1D／把</span></td>
+                <td class="mono">8–10 D<br><span class="sub">(備案 1–2D)</span></td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WNSwrDMAxE76J1KV20m1ymqPbEGPyrLFNC8N2beJUsstIIZt5bqSprqzStlIv6nGiiCtOEPwHUbzT7oJBR0KXgffgP0bDCZVlOnB-45HS37ByEet9o-DZfIpJecGDLuNFvgOfrMUbRV3PlzSKtKOxJPHOo2IW9_wGuufGy4QAAAA" target="_blank" rel="noopener">eDPS≥450 ↗</a><br><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3XMvQqAMAwE4HfJLOLg5MtI1LMUahvbFBHpu_sz6WCWy8HxHZSUNSfqDgqiNnjqKGHMkQcHKhXN1iniM9Bd0L_66x1ZYULcP84GluDriY1BpFIuDWu2ssDrj4NJnlzsBbRNU-47ARcpoJWlAAAA" target="_blank" rel="noopener">eDPS≥400 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體胸甲</td>
+                <td><strong>務實主義（Pragmatism）</strong><br><span class="sub">聖賢重鎧（Maji Platemail）</span></td>
+                <td><span class="pill pill-green">已鑑定</span> <span class="pill pill-amber">已汙染</span> <span class="pill pill-purple">2 孔 · +3 護符欄</span><br><span class="sub">作者實測已取代殞落衣；過渡可用黃衣省 14D</span></td>
+                <td class="mono">15–16 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA1WOwQrCMAyG3yXn4kGduD2F9yEjrpkE2m606VBG392sp5lckvD_358NkqDkBN0G8yI8B-gg0ZgjvhxBMRDQk94eEd8ehZMHAxM7oVhNntM4HPbDyJaC8MRk_-gSs4K1TM1Wab-BfJc9BYM94vsdomf6LI5HltNuGJrmem_bW3tW6YpOafUPZV9KeWr_AMO8IbXVAAAA" target="_blank" rel="noopener">+3欄直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體項鍊</td>
+                <td><strong>均衡之符（Astramentis）</strong><br><span class="sub">恆星項鍊（Stellar Amulet）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">總全屬 ≥ 90（+84~86 明詞）</span><br><span class="sub">必塗油：巨大追隨者（Gigantic Following）</span></td>
+                <td class="mono">70–75 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12O0QrCMAxF_yXPQ3x1b36HyMjWFAJdW5JUkLF_N6sv04aStJd7cjdQQ2sK4walGpcMIygtTXBOBPsAGVfyv7ua-JSNFQaInIyku1bWZTq9T-NSRFo1Cj_0iEk7mcOBi_ynmzSX_Qw9m5MeG9i7Hikwh_N2F9jNUJVaKJdvm6wYpgmTXzPhuRkdmV-YHNwT-5rbdd-fXh_HlpFIAQEAAA" target="_blank" rel="noopener">高Roll直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體盾牌</td>
+                <td><strong>史瓦林（Svalinn）</strong><br><span class="sub">磨煉塔盾（Crucible Tower Shield）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">0 孔（自打 1 孔上公牛魔偶）</span><br><span class="sub">挑受格擋傷害 ≤ 10%</span></td>
+                <td class="mono">7 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA12Myw2AMAxDd_GZCViDAVAoqRSppChJuSB253MCfLL9ZO_woGiOfkddQ6qih3NqRlNhHB2UFr66YaMiquiQpQTbs1jE0_jKL5uqWVuD589zpuLPq8ysIVl-PKxd-NYJ5CUpz5kAAAA" target="_blank" rel="noopener">未汙染直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體主手</td>
+                <td><strong>徵兆權杖（Omen Sceptre）</strong></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">0–1 孔 · 精魂 ≥ 135</span><br><span class="sub">友方傷 ≥ 60%＋友方攻速 ≥ 10%（加力量/暴傷約 1–2D）</span></td>
+                <td class="mono">2 C – 2 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WOywrCQAxFf0WyLmKttY-fcOFSpIzTFALTdpzJiFL676YFpaKSzSXJuZwBPCsOHsoBesvUd1CCRx2cuhiEMQJ-WJTdocVuddRo2SFE0JBhdDOG10BWrlwtlovoLTniKbUk7XGyGUfpbcnrP4TunQuWsf6wapTxYjTDk7S8noaXnurqpZUcSGjAuzWkidcTUMVZkW_TLM938ntTJuDbai9S0W-oKPIijZPsG4oFOss8AUqSjRJFAQAA" target="_blank" rel="noopener">權杖直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體腰帶<br><span class="pill pill-green">取代魔血</span></td>
+                <td><strong>高血＋高雙／三抗稀有腰帶</strong><br><span class="sub">實測範例：Plague Locket（+108血/+45冰/+49火）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">血 ≥ 100 · 總元素抗 ≥ 90%</span></td>
+                <td class="mono">20 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32N0QqDMAxF_yXPIu5x_soYUut1FGIrTToQ8d8X9cUxWPvQJL05ZyVRp0WoXSnNGlKklgS-ZNczaKtoDKzIR0CXGd2lv5TeKV4pL18c5z1EbFr3YKXNTnX4bOVx4vZUHOiisY8w2HgWlCHV59NpUscdhxGWfTsu2E1TMM2taYz7ZwuMCXGvMiSYP_pfyt0gT7sf9zbonBEBAAA" target="_blank" rel="noopener">抗性腰帶 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體手套</td>
+                <td><strong>高血＋力量＋雙抗稀有手套</strong><br><span class="sub">實測範例：Pandemonium Paw（+129血/+29力/+33火/+18電）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">自打 1 孔上完美堅實符文</span></td>
+                <td class="mono">1–10 C</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32O3QqDMAxG3yXXQ9zAG19lDOk0ukJ_JEkFEd996bxRZNKLpjTnfN8CLEYSQ71AHMXGADUwtonM2yGsN-itE6TfgswjNrv3bmyN4BBpPngM-ZioGFyckGFd1eYtt_8UkSiNgt3B0RvHmFmFc1VdfW5NckDoYNdQP6zSMDKmLhbb1UgU4xpne9TdybiEOcBbtd_LUr0XFAthGORzIh_VNYgOPYY8EbLV4qE9x1ea_tLzBQ62cVKFAQAA" target="_blank" rel="noopener">力抗手套 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體鞋子</td>
+                <td><strong>35% 移速＋力量＋抗性稀有鞋</strong><br><span class="sub">實測範例：Vortex Trail（35%速/+84血/+29力/+33電，插高階冰川符文 +18% 冰抗）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">1 孔 · 35% 移速</span></td>
+                <td class="mono">15 C – 1 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WP3WoDIRCF38XrEtKW3ORVShHjnk0FdWRmDISw794xudmw_cELFef7zvHmRIN2ccebo6aJqjs6QewcThlueXFzygq-D-i1wa_uq2MMijPx9ckTuFDn3YlIxS2LyUqS-JuBmHtTTE-KOWTBYA0eTW3041Fk-OvkVgXtIRntmqBPtHtsPtXICILJF7qgoKqXBgzyEnLHiCvJst4PFvKjQklD9jnN2ECv-_3flCijnvVrQ779E4d8L2snhiT7e43b-IOlf9r6BpG_SHLHAQAA" target="_blank" rel="noopener">35%跑速鞋 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體雙戒指<br><span class="pill pill-green">取代卡蘭德</span></td>
+                <td><strong>高力量＋全元素抗／混沌抗雙戒</strong><br><span class="sub">實測範例：Skull Loop（+33力/+47冰抗）＋ Chimeric Hold（紫晶 +10混/+33力/+41電抗）</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">力量 ≥ 25 · 高抗補滿 75%</span></td>
+                <td class="mono">10–20 C<br><span class="sub">(2 顆合計)</span></td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WO0QrCMAxF_yXPIuKLsl8RGbXLZqBrR5IKY-zfTd3LxlDpQ5P23nPvBKJOs0A1QRqUUoQKBH1m9wgI8wFaCor8Eeg4YL3aV6N3il3iccNx3qOIvR6ZYgfzbLiexH9jJOY8KDYbSOuCYPGauXQ16W2pUhJiA6uK9kHmhkEwN-m4XLUmdaEO1KJpXy5kLAE9Gf16MuwPEwbsMZaJUcjio99DLn8gooyx0-fOeDbj3c4bxbNqCoUBAAA" target="_blank" rel="noopener">力量全抗戒 ↗</a><br><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WOwQrCMAyGX0VyHiKCHnbzFbyKjNplW6BrS5MOxvDdjRvCZKDtoUmb7_s7AYuRzFBOEKJQ8FACo83JPBzCswAZI-rdpUfpRpbdlXwLBTTkBNPM9cS2WvWr0oaUchSsv_yNcaxuXcUcr6O36RNkfL3W6wMpDZEx12G_HJUEMa5y1KDODsZlXD6i9vNBtT8gdNijf1cJmTTe263k9EfCktC30m3Ao4J33S9L2cKLWAEAAA" target="_blank" rel="noopener">紫晶混抗戒 ↗</a></td>
+              </tr>
+              <tr>
+                <td>天賦珠寶 × 2</td>
+                <td><strong>2 詞千力召喚珠寶 × 2</strong><br><span class="sub"><code>2% increased Strength</code> + <code>Minions deal ≥ 8% increased Damage</code></span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">實測 3–4D／顆（省去 3 詞 28D）</span></td>
+                <td class="mono">6–8 D<br><span class="sub">(2 顆合計)</span></td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WO0Q6CMAxF_6XPxoigA37FGDJHMTODLVunErJ_t-gLRE1f2vSekztBIEkxQD2BdaTtADUEVNHLi0FIG-i0IfTvAI0Om8W9WJUkvFo_rjw3fKCBlNjS66D-odb76AjbFdtJE3BmGZ4rcvT0acBPObSwaMYPzTTg0xmtNG1noBF5ccyKXFQcvUsTcfb3muV7lv5EskNZVZkQu_yLKVM687wAJNsL2jABAAA" target="_blank" rel="noopener">2詞珠寶直購 ↗</a></td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3">Budget 版（全實品零紅字）成本總計<br><span class="sub" style="font-weight:400;">含 450+ 雙匕首＋未汙染主宰之觸＋3 欄務實主義＋雙 2 詞珠寶；若採精省備案（400+ 匕首＋1 孔瓦手）總計僅 47–52 D + ~350 C</span></td>
+                <td class="mono" style="color:var(--green);">57–64 D<br>+ ~350 C</td>
+                <td><span class="pill pill-green">符合 65D+300C</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: REFERENCE -->
+      <div id="tab-reference" class="tab-panel">
+        <div class="callout">
+          <strong>參考目標版說明：</strong> 完全對標巴哈 4804 作者 <code>poe.ninja</code> 角色「有什麼話跟我大哥說」的終局頂配。兩版本最大價差集中在 <strong>魔血（314–350D）＋卡蘭德之觸（59–60D）＋2 孔瓦主宰之觸（+18D）＋雙 3 詞畢業珠寶（+22D）</strong>，合計高出 <code>410 D</code> 以上。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>歸屬／部位</th>
+                <th>裝備名稱（繁中／英文）</th>
+                <th>目標規格（插槽／汙染／鑑定）</th>
+                <th>實測單價（即時直購）</th>
+                <th>購買連結</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>本體腰帶</td>
+                <td><strong>魔血（Mageblood）</strong><br><span class="sub">實用腰帶（Utility Belt）雙水銀＋鉍＋黃金</span></td>
+                <td><span class="pill pill-green">已鑑定</span> <span class="pill pill-amber">已汙染</span> <span class="pill pill-muted">0 孔</span></td>
+                <td class="mono">314–350+ D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA1WMwQ2AIBAEe9k3FdCDNRiEw1wCnIHjRexd9IX72p1kZ6Cp095gB-RSlgKLRr5XdyTCbVBcpsk2d9KRRAIMIiel-n0yN78ve6kcqChHpvCTa-3T--YB5r94m3wAAAA" target="_blank" rel="noopener">魔血直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體戒指 2</td>
+                <td><strong>卡蘭德之觸（Kalandra's Touch）</strong><br><span class="sub">鏡像複製對面 40% 品質召喚戒</span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">鏡像</span></td>
+                <td class="mono">59–60 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYp5J-Yk5qUUJaoXK4TklyZnKNUCADFvtu07AAAA" target="_blank" rel="noopener">卡蘭德直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>大哥手套</td>
+                <td><strong>主宰之觸（The Master's Reach）</strong></td>
+                <td><span class="pill pill-amber">已汙染</span> <span class="pill pill-purple">2 孔（瓦出額外插槽）</span></td>
+                <td class="mono">45–47 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NMQ6EMBADv4Lc0FBR8geaEz3ai4yIjiRcdlMh_k6gwtV4JMsH1MSKYjiQdvMpYoDSlSzfjTg7RAmsblrZjKLG3GrzobgVHRa_VfGM-S9-D4w2v-QLc4mcNbkf7enB16f-vHMBqB0cpIQAAAA" target="_blank" rel="noopener">2孔瓦品直購 ↗</a></td>
+              </tr>
+              <tr>
+                <td>天賦珠寶 × 2</td>
+                <td><strong>3 詞畢業珠寶 × 2</strong><br><span class="sub"><code>2% 力量</code> + <code>召喚傷</code> + <code>召喚攻速</code></span></td>
+                <td><span class="pill pill-green">未汙染</span> <span class="pill pill-muted">14–15D／顆</span></td>
+                <td class="mono">28–30 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3XOTQ6CMBAF4LvM2hiwYIGrGEMqDKam0KY_KiG9u4NuIEi6aTPve50JnBc-OKgm0MZLPUAFDptgxU0hxAN0Unm034AfDdaL9-LaCI93bcdVzwNfqCBGaumla_aotjYYj-3KdkI5nC3heUWKXn4b0FAMLSw2o4EkDfg2SjbSH2dQp3lRlinnCaPsU6iA8we9pPaCWv8alpRpzos8yTaG7RnOsnOaMV5uyCnGK50P2YyoyWQBAAA" target="_blank" rel="noopener">3詞畢業珠寶 ↗</a></td>
+              </tr>
+              <tr>
+                <td>本體胸甲</td>
+                <td><strong>務實主義（Pragmatism）</strong>（或 <strong>殞落之形（The Fallen Formation）</strong>）</td>
+                <td><span class="pill pill-green">已鑑定</span> <span class="pill pill-amber">已汙染</span> <span class="pill pill-purple">2 孔 · +3 護符欄</span></td>
+                <td class="mono">15–18 D</td>
+                <td><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA1WOwQrCMAyG3yXn4kGduD2F9yEjrpkE2m606VBG392sp5lckvD_358NkqDkBN0G8yI8B-gg0ZgjvhxBMRDQk94eEd8ehZMHAxM7oVhNntM4HPbDyJaC8MRk_-gSs4K1TM1Wab-BfJc9BYM94vsdomf6LI5HltNuGJrmem_bW3tW6YpOafUPZV9KeWr_AMO8IbXVAAAA" target="_blank" rel="noopener">務實主義 ↗</a><br><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYqFZKQquCXm5KTmKbjlF-UmgpXWAgB2YNXJPwAAAA" target="_blank" rel="noopener">殞落之形 ↗</a></td>
+              </tr>
+              <tr>
+                <td>大哥雙匕首＋其餘部位</td>
+                <td><strong>雙 450–515 eDPS 自製匕首＋3 孔鐵握＋2 孔邪眼／踐踏＋高 roll 均衡之符＋40% 品質召喚紫晶戒＋渡鴉碎片頭盔＋徵兆權杖</strong></td>
+                <td><span class="pill pill-purple">對標作者瓦孔與高 roll 頂配</span></td>
+                <td class="mono">~15–25 D</td>
+                <td>見 Budget 頁各對應連結</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3">參考目標版（作者全配）實測總計</td>
+                <td class="mono" style="color:var(--purple);">476–530+ D</td>
+                <td><span class="pill pill-purple">終局追求目標</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: SKILLS -->
+      <div id="tab-skills" class="tab-panel">
+        <div class="grid-2">
+          <div class="card" style="box-shadow:none;">
+            <h3>大哥技能串（召喚侍從 Summon Squire）</h3>
+            <ul class="compact">
+              <li><strong>暗影斗篷（Shroud）</strong>（21/20，位移＋致盲＋清圖）</li>
+              <li><strong>夜刃（Blade of Night）</strong>（21/20，核心範圍近戰）</li>
+              <li><strong>毒蛇打擊（Viper Strike）</strong>（21/20，位移突進＋觸發）</li>
+              <li><strong>毒蛇噬咬（Viper's Bite）</strong>（21/20，單體爆發）</li>
+              <li><strong>沃拉娜的圍攻（Vorana's Siege）</strong>（打王增傷＋範圍；<em>作者回覆：買不到直接改串 <strong>豢養狂熱 II（Feeding Frenzy II）</strong></em>）</li>
+            </ul>
+          </div>
+          <div class="card" style="box-shadow:none;">
+            <h3>本體關鍵技能與操作注意</h3>
+            <ul class="compact">
+              <li><strong>連結：聖焰（Holyflame Link）</strong>（來自 <code>受祈聖君</code>）：<strong>必串 <code>活栓（Lifetap）</code></strong> 避免缺魔斷連，其餘配 <code>疾速施法 II（Rapid Casting II）</code>＋<code>效率 II（Efficiency II）</code>＋<code>火焰專精（Fire Mastery）</code>。</li>
+              <li><strong>格擋時施放（Cast on Block）</strong>（來自 <code>史瓦林</code>）：串 <code>寒霜爆（Frost Bomb）</code>＋<code>強力曝曬（Potent Exposure）</code> 自動降抗。</li>
+              <li><strong>瀆神（Blasphemy）</strong>：串 <code>時空鎖鏈（Temporal Chains）</code>＋<code>咒術綻放（Hex Bloom）</code>＋<code>緩速強度（Slow Potency）</code>。</li>
+              <li><strong>關於 <code>魔血（Mageblood）</code> 跑速</strong>：雙 <code>水銀之遺（Legacy of Quicksilver）</code> 只影響玩家本人跑速，<strong>不會影響大哥的移速或攻速</strong>；實戰需要撿地板時，35% 跑速鞋即可順暢運作。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 附錄：原始參考來源 -->
+    <section class="card">
+      <h2>附錄：原始參考來源</h2>
+      <ul class="compact">
+        <li>巴哈姆特原帖：<a href="https://forum.gamer.com.tw/C.php?bsn=82273&snA=4804" target="_blank" rel="noopener">【心得】刺客很難玩?沒關係，交給大哥來 1.0斷罪驍騎 BD分享 ↗</a></li>
+        <li>作者 <code>poe.ninja</code> 角色頁：<a href="https://poe.ninja/zh-tw/poe2/profile/%E5%86%AC%E5%87%9D%E9%9C%9C-4974/conquerorsofwraeclast/character/%E6%9C%89%E4%BB%80%E9%BA%BC%E8%A9%B1%E8%B7%9F%E6%88%91%E5%A4%A7%E5%93%A5%E8%AA%AA" target="_blank" rel="noopener">冬凝霜-4974 / 有什麼話跟我大哥說（Lv.96 斷罪驍騎）↗</a></li>
+        <li>B 站原作參考（牙醫召喚）：<a href="https://www.bilibili.com/video/BV1NrUjzFEtg/" target="_blank" rel="noopener">BV1NrUjzFEtg ↗</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      PoE2 Build Coach · 2026-12-24 · All prices verified via live PoE2 Trade Instant Buyout (<code>securable</code>) &amp; Solved Exile zero-red-warning gate
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? '☀ 淺色' : '☾ 深色';
+    });
+    document.querySelectorAll('.tab-btn').forEach(tb => {
+      tb.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tb.classList.add('active');
+        document.getElementById('tab-' + tb.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

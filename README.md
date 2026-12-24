@@ -65,6 +65,7 @@
 
 | 賽季／流派 | 階段性指南 | 角色健檢與 CP 值採購清單 |
 | :--- | :--- | :--- |
+| **2026-12 Conquerors of Wraeclast — 決鬥者・斷罪驍騎（Knight）千力刺客大哥（65D 無魔血 Budget 版 vs 參考目標版）** | [guide.md](./runs/2026-12-conquerors-duelist-knight-dagger-squire/guide.md) | [公開互動採購指南（HTML）](./dist/knight-dagger-squire-guide.html)（含雙 Solved Exile 零紅字連結） |
 | **2026-12 Conquerors of Wraeclast — 毒蛇噬咬毒刺客** | [guide.md](./runs/2026-12-conquerors-viper-bite-assassin/guide.md) | [SIgismund_OWO.md](./runs/2026-12-conquerors-viper-bite-assassin/SIgismund_OWO.md) |
 | **2026-12 Conquerors of Wraeclast — 決鬥者斷罪驍騎（治倫・有資金加速重練）** | [guide.md](./runs/2026-12-conquerors-duelist-convict-knight-twink/guide.md) | *(待建立角色後補充)* |
 | **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（雙手錘大地震擊 → 碎地重擊 Earthshatter，雙 B 站攻略整合）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/guide.md) | [Sigismund_OmO.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/Sigismund_OmO.md)（Lv 55 破浪者大錘現況健檢 → 碎地重擊絲滑轉型指南） |

@@ -15,10 +15,13 @@
 - Use **`https://poe2db.tw/tw/`** (流亡2編年史繁中站) as the authoritative source for Traditional Chinese translations; verify any unfamiliar term against `poe2db.tw/tw/` instead of guessing or machine-translating.
 - When exact English strings are required by technical syntax (e.g., PoE2 Trade API queries or `.build` JSON `id` fields), keep the technical field exact while still providing the Traditional Chinese translation in the surrounding prose, table, or labels.
 
-## 3. Only Use Instant Buyout (`securable`) for All PoE2 Trade Queries & Links
+## 3. Only Use Instant Buyout (`securable`) & Verify Sockets / Corruption / Identification for All PoE2 Trade Queries & Links
 
 - Every PoE2 Trade API query and generated PoE2 Trade search link **must** set `status: { option: "securable" }` (`Instant Buyout` / 僅限即時直購).
 - **Never** use `"available"` (`Instant Buyout and In Person`), `"online"`, `"onlineleague"`, or `"any"`.
+- **Mandatory Sockets, Corruption & Identification Disclosure（查價必核對並揭露插槽數、是否已汙染與是否已鑑定）**：
+  - 裝備的**插槽數量（`equipment_filters.filters.rune_sockets` / `sockets`）**、**是否已汙染（`misc_filters.filters.corrupted`）**與**是否已鑑定（`misc_filters.filters.identified`）**會劇烈影響真實成交價（例如：已汙染少孔殘次品 vs 未汙染可打孔塗油品 vs 瓦出額外插槽的滿孔品，價差可達數倍至數十倍）。
+  - 凡進行裝備詢價、預算估算或列出市集價格時，**必須依實際需求分別篩選並明確標示每一件商品的「插槽數」、「未汙染／已汙染」與「已鑑定狀態」**；嚴禁拿低價已汙染少孔品或未鑑定商品充當正常可用／目標孔數裝備的價格來誤導預算。
 
 ## 4. Strict PoE2 Trade Rate-Limit & Anti-Ban Discipline
 
