@@ -70,6 +70,7 @@
 | **2026-12 Conquerors of Wraeclast — 決鬥者斷罪驍騎（治倫・有資金加速重練）** | [guide.md](./runs/2026-12-conquerors-duelist-convict-knight-twink/guide.md) | *(待建立角色後補充)* |
 | **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主（雙手錘大地震擊 → 碎地重擊 Earthshatter，雙 B 站攻略整合）** | [guide.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/guide.md) | [Sigismund_OmO.md](./runs/2026-12-conquerors-duelist-master-of-arms-mace/Sigismund_OmO.md)（Lv 55 破浪者大錘現況健檢 → 碎地重擊絲滑轉型指南） |
 | **2026-12 Conquerors of Wraeclast — 決鬥者萬兵之主・剔骨（Eviscerate）** *(暫緩，待存夠資金再啟)* | [guide.md](./runs/2026-12-conquerors-duelist-eviscerate-master-at-arms/guide.md) | [Sigismund_OmO.md](./runs/2026-12-conquerors-duelist-eviscerate-master-at-arms/Sigismund_OmO.md) |
+| **2026-12 Conquerors of Wraeclast — 決鬥者斷罪驍騎・侍從粉碎之掌（Shattering Palm Squire）** | [plan.md](./runs/2026-12-conquerors-knight-shattering-palm-squire/plan.md) | Phase 1（`~1.5D`）vs Phase 2A（`~4.5D`）硬度對照與即時直購清單（Solved Exile 雙存檔已驗算） |
 
 ### 已封存（Archived）
 
