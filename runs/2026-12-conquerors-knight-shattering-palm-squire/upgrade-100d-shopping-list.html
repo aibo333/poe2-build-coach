@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>斷罪驍騎｜侍從粉碎之掌 100D 零代價採購清單與 CP 斷點</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #151923;
+      --surface-2: #1c2230;
+      --border: #2a3142;
+      --gold: #d8b26e;
+      --gold-dim: #9c7d48;
+      --text: #e6e9ef;
+      --muted: #98a2b3;
+      --green: #3ddc97;
+      --red: #ff6b6b;
+      --amber: #ffb84d;
+      --blue: #6cb4ff;
+      --purple: #b388ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 6px 0 10px;
+      font-size: 26px;
+      color: #fff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Sticky Budget Bar */
+    .budget-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 15, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .budget-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .budget-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .budget-stats span strong { color: var(--gold); font-size: 16px; }
+    .budget-stats .remain strong { color: var(--green); }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 300px;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #27996e, var(--green));
+      transition: width 0.25s ease;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-reset:hover { color: #fff; border-color: var(--gold-dim); }
+
+    /* Callout */
+    .callout {
+      background: rgba(61, 220, 151, 0.07);
+      border: 1px solid rgba(61, 220, 151, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: #d9f7ea;
+    }
+    .callout strong { color: var(--green); }
+
+    /* Baseline Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+    .kv-list div { color: var(--muted); }
+    .kv-list strong { color: #fff; font-weight: 600; }
+
+    /* Section Titles */
+    h2 {
+      font-size: 19px;
+      color: var(--gold);
+      margin: 28px 0 14px;
+      padding-left: 10px;
+      border-left: 3px solid var(--gold);
+    }
+
+    /* Shopping Item Card */
+    .item-card {
+      background: var(--surface);
+      border: 1px solid rgba(61, 220, 151, 0.32);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .item-card:hover { border-color: var(--green); }
+    .item-card.bought {
+      opacity: 0.58;
+      border-color: #25443a;
+      background: #121a18;
+    }
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .item-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .step-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(61, 220, 151, 0.14);
+      border: 1px solid rgba(61, 220, 151, 0.45);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .item-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .item-slot {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .price-pill {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(216, 178, 110, 0.1);
+      border: 1px solid rgba(216, 178, 110, 0.35);
+      padding: 5px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.good { color: var(--green); border-color: rgba(61, 220, 151, 0.35); background: rgba(61, 220, 151, 0.08); }
+    .tag.warn { color: var(--amber); border-color: rgba(255, 184, 77, 0.35); background: rgba(255, 184, 77, 0.08); }
+    .tag.info { color: var(--blue); border-color: rgba(108, 180, 255, 0.35); background: rgba(108, 180, 255, 0.08); }
+
+    /* Metrics Row */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .metric-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .val-pos { color: var(--green); }
+    .val-neg { color: var(--red); }
+    .val-warn { color: var(--amber); }
+    .val-gold { color: var(--gold); }
+
+    .item-note {
+      font-size: 13.5px;
+      color: #cfd5e2;
+      margin: 0 0 12px;
+    }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .trade-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #2b4d7e, #1d3557);
+      border: 1px solid #457b9d;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .trade-btn:hover {
+      background: linear-gradient(135deg, #355e99, #24436e);
+      text-decoration: none;
+    }
+
+    /* Alert / Traps */
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .trap-card {
+      background: rgba(255, 107, 107, 0.05);
+      border: 1px solid rgba(255, 107, 107, 0.28);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .trap-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--red);
+    }
+    .trap-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #cfd5e2;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 13px;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-pure { background: rgba(61, 220, 151, 0.06); }
+    .badge-pure {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(61, 220, 151, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(61, 220, 151, 0.35);
+      white-space: nowrap;
+    }
+    .badge-tradeoff {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 184, 77, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(255, 184, 77, 0.35);
+      white-space: nowrap;
+    }
+    .badge-kill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 107, 107, 0.14);
+      color: var(--red);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      white-space: nowrap;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 16px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    summary:hover { color: #fff; }
+    .ref-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #cfd5e2;
+    }
+    .ref-list li { margin-bottom: 6px; }
+
+    .footer-links {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="budget-bar">
+    <div class="budget-inner">
+      <div class="budget-stats">
+        <span>總預算：<strong>100D</strong></span>
+        <span>零代價必買：<strong>5D + 1C (~5.04D)</strong></span>
+        <span>已勾選花費：<strong id="spentVal">0.00D</strong></span>
+        <span class="remain">剩餘保留：<strong id="remainVal">100.00D</strong></span>
+      </div>
+      <div class="progress-wrap" title="已勾選預算使用率">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <button class="btn-reset" id="resetBtn" type="button">重設勾選</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">PoE 2 · Conquerors of Wraeclast · 2026-12-28 零代價修正版（v2）</div>
+      <h1>斷罪驍騎（Knight）侍從粉碎之掌 — 100D 零代價採購清單與 CP 斷點</h1>
+      <p class="subtitle">
+        依 <strong>Solved Exile Rust 引擎（武器組 II，204 組三槽位聯動遍歷＋0D→100D 實測）</strong> 與 <strong>PoE2 Trade（僅限即時直購 securable）</strong> 校正。嚴格區分<strong>「零代價純升級（Pure Upgrade）」</strong>與<strong>「左手倒右手權衡（Trade-off）」</strong>：不動天賦盤前僅推薦花 <strong>5D + 1C</strong>，留存 <strong>~95D</strong> 供後續轉型。
+      </p>
+    </header>
+
+    <div class="callout">
+      <strong>核心結論（零代價精省版）：</strong>
+      在現行天賦盤與「不掉 EHP、不掉 <code>6.8m</code> 存在範圍（Presence AoE）、不掉 <code>2.79/s</code> 攻速手感」的前提下，100D 內真正零副作用的純升級只有兩件：<strong><code>5D</code> <code>粉碎之掌（Shattering Palm）</code> Lv.21 / 20%</strong> 與 <strong><code>1C</code> <code>踐踏之鞋（Trampletoe）</code></strong>。原舊版清單中的 <code>Sol Star 權杖</code>、<code>3C 爆傷小圈</code> 與 <code>4D–25D 雙爆戒</code> 皆屬拿存在範圍、攻速或 EHP 換紙面 DPS 的權衡項目，已移出必買區並於下方完整揭露。
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>基準面板：僕從（仕紳 Squire／粉碎之掌 Shattering Palm 20/20%）</h3>
+        <div class="kv-list">
+          <div>命中 DPS：<strong>54,988.1</strong></div>
+          <div>合併 DPS：<strong>55,474.5</strong></div>
+          <div>攻擊速度：<strong>2.79 / s</strong></div>
+          <div>暴擊率／倍率：<strong>12% / 200%</strong></div>
+          <div>力量／敏捷／智慧：<strong>835 / 270 / 159</strong></div>
+          <div>現持武器：<strong>囚神杵（Pillar of the Caged God，3洞已汙染）</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>基準面板：本人（Sigismund_OmO Lv.96 · 武器組 II）</h3>
+        <div class="kv-list">
+          <div>有效生命值（EHP）：<strong>22,392</strong></div>
+          <div>生命／魔力：<strong>2,989 / 945</strong></div>
+          <div>存在範圍（Presence AoE）：<strong>6.8 m</strong></div>
+          <div>元素抗性（火/冰/電）：<strong>78 / 78 / 78%</strong></div>
+          <div>混沌抗性：<strong>40%</strong></div>
+          <div>武器組 II：<strong>仁（Benevolence）＋ Brood Smasher 魔道權杖</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>一、零代價純升級必買清單（總計 5D + 1C，剩餘 ~95D）</h2>
+
+    <!-- #1 -->
+    <div class="item-card" data-id="pure1" data-cost="5">
+      <div class="item-top">
+        <div class="item-title-wrap">
+          <input class="step-check" type="checkbox" aria-label="標記已完成 #1" />
+          <span class="step-badge">#1</span>
+          <div>
+            <p class="item-name">粉碎之掌（Shattering Palm）技能寶石 — Lv.21 / 20% 品質</p>
+            <div class="item-slot">僕從主技能 · 取代現有 Lv.20 / 20% 粉碎之掌</div>
+          </div>
+        </div>
+        <div class="price-pill">5D</div>
+      </div>
+      <div class="tags">
+        <span class="tag good">必買 · 唯一零代價純增傷</span>
+        <span class="tag">已汙染（Lv.21 寶石固定狀態）· 20% 品質</span>
+        <span class="tag info">僅限即時直購 securable</span>
+      </div>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-label">僕從 DPS 提升</div>
+          <div class="metric-val val-pos">+5.52%（純乘算）</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">本人 EHP / 抗性</div>
+          <div class="metric-val val-pos">±0%（78/78/78/40%）</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">存在範圍 / 攻速</div>
+          <div class="metric-val val-pos">維持 6.8m / 2.79/s</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">邊際 CP 值</div>
+          <div class="metric-val val-gold">+1.10% / D</div>
+        </div>
+      </div>
+      <p class="item-note">
+        全場唯一<strong>零副作用、不犧牲任何防禦／範圍／手感維度</strong>的純乘算增傷。購買時請於 PoE2 Trade 選擇 <code>Instant Buyout（僅限即時直購）</code>，篩選 <code>粉碎之掌（Shattering Palm）</code> 寶石等級 <code>21</code>、品質 <code>≥ 20%</code>（無需額外插槽，確認技能寶石孔數符合需求）。
+      </p>
+      <div class="item-actions">
+        <a class="trade-btn" target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast">前往 PoE2 Trade 搜尋 Lv.21 / 20% 粉碎之掌（securable）↗</a>
+      </div>
+    </div>
+
+    <!-- #2 -->
+    <div class="item-card" data-id="pure2" data-cost="0.04">
+      <div class="item-top">
+        <div class="item-title-wrap">
+          <input class="step-check" type="checkbox" aria-label="標記已完成 #2" />
+          <span class="step-badge">#2</span>
+          <div>
+            <p class="item-name">踐踏之鞋（Trampletoe）</p>
+            <div class="item-slot">僕從鞋子 · 取代「覆滅之兆（Wake of Destruction）」</div>
+          </div>
+        </div>
+        <div class="price-pill">1C (~0.04D)</div>
+      </div>
+      <div class="tags">
+        <span class="tag good">必買 · 清圖質變（幾乎免費）</span>
+        <span class="tag">0洞未汙染（可巧匠石打 1 洞）或 1洞已汙染</span>
+        <span class="tag info">已鑑定 · 僅限即時直購 securable</span>
+      </div>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-label">僕從清圖 / 單體影響</div>
+          <div class="metric-val val-pos">清圖爆炸質變（單體 -3.0%）</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">本人 EHP / 抗性</div>
+          <div class="metric-val val-pos">±0%（78/78/78/40%）</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">存在範圍 / 攻速</div>
+          <div class="metric-val val-pos">維持 6.8m / 2.79/s</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">CP 值</div>
+          <div class="metric-val val-gold">清圖 CP #1（1C）</div>
+        </div>
+      </div>
+      <p class="item-note">
+        核心詞綴為「<strong>對擊殺敵人 2 公尺內敵人造成 30% 過度擊殺（Overkill）傷害</strong>」。單體面板僅略降 3%（少了 1–46 閃電點傷），但刷圖連鎖爆炸與打王配合 <code>冰牆（Frost Wall）</code> 二次引爆體感質變，且完全不影響本人 EHP 與存在範圍；1 洞插 <code>高階堅實符文（Greater Iron Rune / 力量符文，+12 力量）</code> 即可。
+      </p>
+      <div class="item-actions">
+        <a class="trade-btn" target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA1WMOw7AIAxD7-KZE3CO7hWFIEXiJxIm1LuXdqKe7Cf5TYg6HQI7UZtyLbAQ8qO7KxFug-IyLXZ0l1sirQSDyEmpf6fM4s9tb5UDFeXIFH527WOJ3zxOIJPJfQAAAA">前往 PoE2 Trade 直購 踐踏之鞋（securable）↗</a>
+      </div>
+    </div>
+
+    <h2>二、0D → 100D 精省至全額花完 CP 斷點階梯（Solved Exile 實測）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>預算階層</th>
+            <th>分類</th>
+            <th>配置摘要</th>
+            <th>總花費</th>
+            <th>命中 DPS（累積 ΔDPS）</th>
+            <th>邊際 ΔDPS（邊際 CP）</th>
+            <th>本人 EHP (ΔEHP)</th>
+            <th>存在範圍 / 攻速</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0D 基準</strong></td>
+            <td><span class="badge-pure">基準</span></td>
+            <td>原 <code>Brood Smasher</code>＋<code>囚神杵</code>＋<code>Wrath Palm</code>＋<code>命運 靈環</code>＋<code>骷髏馬克的掌握（Grip of Kulemak）</code>＋Lv.20 冰掌</td>
+            <td><code>0D</code></td>
+            <td><code>54,988</code> (+0.00%)</td>
+            <td>—</td>
+            <td><code>22,392</code> (0%)</td>
+            <td><code>6.8m</code> / <code>2.79/s</code></td>
+          </tr>
+          <tr class="row-pure">
+            <td><strong>5D 零代價精省（本清單）</strong></td>
+            <td><span class="badge-pure">零代價純升級</span></td>
+            <td><strong><code>5D</code> Lv.21/20% <code>粉碎之掌</code></strong>＋<strong><code>1C</code> <code>踐踏之鞋</code></strong>（保留全部原裝與存在範圍／EHP）</td>
+            <td><strong><code>5.04D</code></strong></td>
+            <td><strong><code>58,023</code> (+5.52%)</strong><br><span style="color:var(--muted);font-size:11.5px">（不含踐踏鞋單體 -3%）</span></td>
+            <td><strong><code>+5.52%</code></strong><br><strong style="color:var(--green)">+1.10% / D</strong></td>
+            <td><strong style="color:var(--green)"><code>22,392</code> (±0%)</strong></td>
+            <td><strong style="color:var(--green)"><code>6.8m</code> / <code>2.79/s</code></strong></td>
+          </tr>
+          <tr>
+            <td><strong>19D 權衡甜蜜點</strong></td>
+            <td><span class="badge-tradeoff">權衡取捨</span></td>
+            <td><code>4D Gloom 紫晶雙爆戒</code>＋<code>10D Sol Star 權杖</code>＋<code>5D Lv.21 冰掌</code>＋<code>3C 爆傷小圈</code></td>
+            <td><code>19.1D</code></td>
+            <td><code>67,396</code> (+22.57%)</td>
+            <td><code>+17.05%</code> (+14.1D)<br><code>+1.21% / D</code></td>
+            <td><span class="val-warn"><code>20,564</code> (-8.2%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.53/s</code></span></td>
+          </tr>
+          <tr>
+            <td><strong>22D 輕升級</strong></td>
+            <td><span class="badge-tradeoff">權衡取捨</span></td>
+            <td>19D 基礎 ＋ <code>3D Viper Claw</code>（2洞未汙染高點傷+14%攻速手套）</td>
+            <td><code>22.1D</code></td>
+            <td><code>67,958</code> (+23.59%)</td>
+            <td><code>+1.02%</code> (+3D)<br><code>+0.34% / D</code>（第1斷點）</td>
+            <td><span class="val-warn"><code>20,564</code> (-8.2%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.45/s</code></span></td>
+          </tr>
+          <tr>
+            <td><strong>34D 中預算</strong></td>
+            <td><span class="badge-tradeoff">權衡取捨</span></td>
+            <td>19D 基礎 ＋ <code>15D Brood Knuckle</code>（2洞已汙染 +2近戰+11%攻速手套）</td>
+            <td><code>34.1D</code></td>
+            <td><code>68,454</code> (+24.49%)</td>
+            <td><code>+0.90%</code> (+12D)<br><code>+0.08% / D</code></td>
+            <td><span class="val-warn"><code>20,564</code> (-8.2%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.45/s</code></span></td>
+          </tr>
+          <tr>
+            <td><strong>55D 中高預算</strong></td>
+            <td><span class="badge-tradeoff">權衡取捨</span></td>
+            <td>34D 基礎，左戒換 <code>25D Miracle Gyre</code>（+40%Q 稜光雙爆戒）</td>
+            <td><code>55.1D</code></td>
+            <td><code>70,298</code> (+27.84%)</td>
+            <td><code>+3.35%</code> (+21D)<br><code>+0.16% / D</code></td>
+            <td><span class="val-warn"><code>20,564</code> (-8.2%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.45/s</code></span></td>
+          </tr>
+          <tr>
+            <td><strong>59D 雙雙爆戒</strong></td>
+            <td><span class="badge-tradeoff">權衡取捨</span></td>
+            <td>55D 基礎 ＋ 右戒 <code>骷髏馬克的掌握</code> 換 <code>4D Gloom 雙爆戒</code></td>
+            <td><code>59.1D</code></td>
+            <td><code>71,627</code> (+30.26%)</td>
+            <td><code>+2.42%</code> (+4D)<br><code>+0.60% / D</code>（反彈點）</td>
+            <td><span class="val-neg"><code>18,473</code> (-17.5%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.33/s</code></span></td>
+          </tr>
+          <tr>
+            <td><strong>95D 百D衝頂</strong></td>
+            <td><span class="badge-tradeoff">重度權衡</span></td>
+            <td><code>69D Grim Spire</code>（18.2%暴,+3 細杖）＋雙雙爆戒＋<code>10D Sol Star</code>＋<code>5D Lv.21</code>＋<code>3C 小圈</code></td>
+            <td><code>95.1D</code></td>
+            <td><code>73,908</code> (+34.41%)</td>
+            <td><code>+4.15%</code> (+36D)<br><code>+0.12% / D</code>（第2斷點）</td>
+            <td><span class="val-neg"><code>18,141</code> (-19.0%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.29/s</code></span></td>
+          </tr>
+          <tr>
+            <td><strong>97D 對照</strong></td>
+            <td><span class="badge-kill">嚴格支配淘汰</span></td>
+            <td><code>50D Honour Cut</code>（中圈雙爆）＋<code>25D Miracle</code>＋<code>4D Gloom</code>＋<code>10D Sol</code>＋<code>5D Lv.21</code>＋<code>3D Viper</code>＋<code>囚神杵</code></td>
+            <td><code>97.0D</code></td>
+            <td><code>71,970</code> (+30.88%)</td>
+            <td>輸 95D 方案 <code>-1,938</code></td>
+            <td><span class="val-neg"><code>18,473</code> (-17.5%)</span></td>
+            <td><span class="val-neg"><code>&lt;5.8m</code> / <code>2.30/s</code></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>三、已排除之「左手倒右手」權衡陷阱（不列為必買）</h2>
+    <div class="trap-grid">
+      <div class="trap-card">
+        <h4>排除 1：10D Sol Star 權杖（2洞已汙染）</h4>
+        <p>單換取代 <code>Brood Smasher</code> 僅 <strong>+3.16% DPS</strong>，卻直接犧牲 <strong>-1.0m 存在範圍（6.8m → 5.8m）</strong> 與 <strong>-6.1% 攻速（2.79/s → 2.62/s）</strong>；不掉存在範圍的 2 洞高階權杖起跳 <code>135D</code>。</p>
+      </div>
+      <div class="trap-card">
+        <h4>排除 2：3C 單詞爆傷小圈 時迭藍寶石（Time-Lost Sapphire）</h4>
+        <p>取代 <code>鮮明 之眼（Luminous Eye）</code> 單換僅 <strong>+0.5% ~ +1.8% DPS</strong>，卻直接失去 4 個核心點的 <strong>+40% 存在範圍與 +8% 僕從攻速</strong>。</p>
+      </div>
+      <div class="trap-card">
+        <h4>排除 3：4D–25D 左／右召喚雙爆戒（Gloom / Tempest / Miracle）</h4>
+        <p>雖可維持全元素抗 <code>78%</code>，但本質為拿本人 <strong>-8.2% ~ -19.0% EHP</strong>（生命、混沌抗性、<code>骷髏馬克的掌握</code> 魔力承傷）換輸出；不掉血抗的四全雙爆戒單顆起跳 <code>100D</code>。</p>
+      </div>
+      <div class="trap-card">
+        <h4>排除 4：69D Grim Spire（2洞未汙染 18.2%暴擊 +3 攻擊細杖）</h4>
+        <p>不動天賦盤且不犧牲 EHP 換雙爆戒時為<strong>負收益（-1.60%）</strong>；僅在 <code>95.1D</code> 重度權衡配置（EHP -19%）下反超，且最後 <code>36D</code> 邊際 CP 僅 <code>+0.12%/D</code>。</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>展開查看：已驗證之權衡方案 PoE2 Trade（securable）歷史參考連結（僅供備查，未授權不建議購買）</summary>
+      <ul class="ref-list">
+        <li>左戒（召喚雙爆＋冰抗 ≥ 18%＋混抗 ≥ 13%，未汙染，4D 起；-9.1% EHP）：<a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WR227DIAyG38XXUZSj1vVVpgoxcDpLDCIw1aqId5_TXCxdd-DG4J_vxzYLJNacExwXCDNT8HCEhCZH_eoQSnXTRX5ZgK8ziqq9hQomcoxxE8hKGj9mR4a4XgE1PLfD2HRtL1cv2mVcH3gnce-bUqofmfYwDkI8jc0D1HVf0Jww21BvQXFg7ZQJzqqIicTIG3zg28M__JsO6U-DvpRTOe363uahdufd1mjGc4jXu7FqYzAlydaR_BmKlCTmyfzmEWLMM6O9M5m0S7d_IYueaaJvOkepuqzrE04mwkLbAQAA">PoE2 Trade 連結 ↗</a></li>
+        <li>左戒（召喚雙爆＋冰抗 ≥ 18%＋生命 ≥ 60，未汙染，7D 起；-10.8% EHP）：<a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32R0W7DIAxF_8XPUZSkSdf1V6YKMXAqSwwiMNOqiH-f0zw0XbbxAvhyLhczQ2LNOcF5hjAxBQ9nSGhy1O8OoVR3XeS3Gfg2oajaW6hgJMcYV4GslPFrcmSI6wVQ_WvbD03XHuTop3YZlws-SNwPTSnVr0x7GnohXoZmB3XdA5oSZhvqdVIcWDtlgrMqYiIx8gZ3fHv6n3c07qGjJL2Uy-ataw_UZr9ZGs14DfH21EptDKYk1TqSv0KRGGKezF8eIcY8Mdonk1G7dP8LsuiZRvqhc5TUZRnfMc1qrM8BAAA">PoE2 Trade 連結 ↗</a></li>
+        <li>本人權杖（2洞、友軍雙爆＋高點傷 weight2 ≥ 40；掉 -1.0m 存在範圍與 -6.1% 攻速）：<a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WR626DMAyF38W_URVCQqCvMlUoA7ezxiXLZV2F8u4LdNKoOrR_Sc459hd7Bue1Dw6OM0zG0zTCERy2werXHiFmq57klxn8zWBS9dhBBmfqPdq7QF16xi_TU0v-sASanEumcq5ylryfug-4dBgolecyxuzPUMGkYjkXTD6HWIynJfYDcUW6vHn-5BMs_s8mlZA1K0UNOyCVqOtKCV7uGXghFCvKsuK7jkoKJfOaCUjgpw3U_Q_N5r45ttrjZbK3h31cUZtpPLgWjbdpKWl-gB-BzICj3ylkw4iNm9p39O53imt0INfupKhLFelM2D0AeBvWtjF-AwXDyPwwAgAA">PoE2 Trade 連結 ↗</a></li>
+        <li>僕從手套（2洞、高點傷 weight2 ≥ 50＋攻速 ≥ 14%，1–3D 起）：<a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4VQWW6DMBC9y3yjyHiD5ipVhFyY0FEBUy9pI-S71yRSRNSi-sv222beAj6YED0cF7BzIDvBETy20Zm3ASEVNzzDrwuE64wZNVMHBZxpCOjuAHX5G7_ngVoKh1XQ6LoUgjNZZerFDBHXgJGyeylTOqXiYfeF1L8H_ounWPo3RTDB1QvTdQ2r4x-MUlWiFKzSco8hma6Y5pLvMspKSSmVUhry5KfNVPclms17c21NwN6661O1xo02ukM_2At6SCnviJ-R5hGnsOPj4oSNt-0HBv9oh9-kI_l2R0VddqQzYfeUH1yuOK3nB52h_I36AQAA">PoE2 Trade 連結 ↗</a></li>
+        <li>僕從手套（2洞、+2 近戰＋攻速 ≥ 10%，7–15D 起）：<a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WP3Q6CMAyF36XXhPBjRH0VQ8gcxTQOhltnJGTvbpEbjLqrrqff6ekMnhUHD6cZ7MhkBziBRx2cuhiEmLx1kc8z8DSiqGpoIYGODKNbBWqljc_RkCZOF6A55odqdyxk8KFMwMW-J_EuYkx-AvtDXpZFtqu-kDyLsY71ZuUapdn8N6VWjFfrpo-LlOttcOnV2Ad6iBIC8B5o7HHgPz4uDNh4q2_Ifhtf0J68_kNRK47UEbYf-9nJQXF5L8CAqRBxAQAA">PoE2 Trade 連結 ↗</a></li>
+        <li>時迭藍寶石（單詞召喚暴擊／爆傷 ≥ 7%，2–3C 起；掉 40% 存在範圍與 8% 攻速）：<a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA22Q0QqCMBSGXyV2bYEzTX2G7uouRNY80gF1YzuLQvbubUVg5Lna_v3fNzgzsyTIWVbPTGlCNbGaWZDOiOsAzCeMnhpCdsYRtkdlaXMSWt_QAEvebEAv87cllZsoPNzF4CA6RwzCNGh6HAjMp4xdqMJDDyiRdlHSZgUvqyznZfFHH7xPVpm8yvg-LVO-hjS-WXwacyvbxX1xxA4mwh6h-9kCmWD0cV6PIWgYJQEAAA">PoE2 Trade 連結 ↗</a></li>
+      </ul>
+    </details>
+
+    <h2>四、剩餘 ~95D 預算保留方向</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>路線 A：轉「史瓦林（Svalinn）」防禦／大改裝</h3>
+        <p class="item-note" style="margin:0;">先執行 <code>5D + 1C</code> 零代價升級，將剩餘 <strong>~95D</strong> 留存為 <code>史瓦林（Svalinn）</code> 格擋防禦體系與大改裝基金。</p>
+      </div>
+      <div class="card">
+        <h3>路線 B：天賦盤全暴擊路線一體共構驗算</h3>
+        <p class="item-note" style="margin:0;">日後於 Solved Exile 進行「全暴擊天賦盤＋8 核心點珠寶位」與裝備一體共構實測，確認是否能在不掉存在範圍與 EHP 的前提下打開新上限。</p>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <strong>附錄／參考文件：</strong>
+      <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1N7SgzLEEb/">Bilibili 參考影片（白衣染橋 × 純玩_）</a> ·
+      <a target="_blank" rel="noopener" href="https://app.solvedexile.com/poe2">Solved Exile 計算機</a> ·
+      Markdown 完整實測報告：<code>upgrade-100d-analysis.md</code>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'squire_100d_shopping_checked_v2_pure';
+    const BUDGET = 100;
+    const cards = Array.from(document.querySelectorAll('.item-card'));
+    const spentEl = document.getElementById('spentVal');
+    const remainEl = document.getElementById('remainVal');
+    const fillEl = document.getElementById('progressFill');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveState(st) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    }
+    function updateUI() {
+      const st = loadState();
+      let spent = 0;
+      cards.forEach(card => {
+        const id = card.dataset.id;
+        const cost = parseFloat(card.dataset.cost) || 0;
+        const cb = card.querySelector('.step-check');
+        const checked = !!st[id];
+        cb.checked = checked;
+        card.classList.toggle('bought', checked);
+        if (checked) spent += cost;
+      });
+      const remain = Math.max(0, BUDGET - spent);
+      spentEl.textContent = spent.toFixed(2) + 'D';
+      remainEl.textContent = remain.toFixed(2) + 'D';
+      fillEl.style.width = Math.min(100, (spent / BUDGET) * 100) + '%';
+    }
+
+    cards.forEach(card => {
+      const cb = card.querySelector('.step-check');
+      cb.addEventListener('change', () => {
+        const st = loadState();
+        st[card.dataset.id] = cb.checked;
+        saveState(st);
+        updateUI();
+      });
+    });
+    resetBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      updateUI();
+    });
+    updateUI();
+  </script>
+</body>
+</html>
