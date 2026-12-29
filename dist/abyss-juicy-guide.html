@@ -496,6 +496,30 @@
       background: var(--border);
     }
 
+    /* Conquest Formation Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .form-cell {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .form-cell small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+    .form-cell.tank { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--surface)); color: var(--gold); }
+    .form-cell.buff { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--surface)); color: var(--green); }
+    .form-cell.siphon { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 14%, var(--surface)); color: var(--purple); }
+    .form-cell.enemy { border-color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--surface)); color: var(--red); }
+    .form-arrow { text-align: center; font-size: 12px; font-weight: 800; color: var(--purple); margin: 4px 0; }
+
     footer {
       text-align: center;
       font-size: 12.5px;
@@ -536,6 +560,7 @@
       <a href="#regex">一鍵複製正則</a>
       <a href="#setup">換界石 / 碑牌 / 天賦 / 大師</a>
       <a href="#decision-tree">跑圖決策樹</a>
+      <a href="#conquest">賽季國戰：兵種／陣型</a>
       <a href="#loop">雙牌組與速查表</a>
       <a href="#combat">實戰與烏拉曼分身</a>
       <a href="#well-kulemak">水井之心 &amp; 骷髏馬克</a>
@@ -1249,6 +1274,127 @@
               <td>一般層 <code>05 寬鬆雙高</code><br>尾王層 <code>03 ★嚴格雙高</code></td>
               <td>一般層／蔓延：<strong>組 A</strong><br>尾王層：<strong>組 B</strong>（不塞機率牌）</td>
               <td>滿詞神牌切<strong>賈多</strong>（<strong>尾王層務必拔掉 <code>突發任務</code>！</strong>）；碑牌普通切<strong>多里亞尼</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4C. Seasonal Conquest Mechanic: Units, Formations, Maps & Tablets -->
+    <section id="conquest">
+      <h2 class="section-title"><span class="section-num">4C</span>賽季機制（國戰）專區：優質兵種 × 陣型排法 × 地圖與碑牌</h2>
+
+      <div class="callout ok" style="margin-bottom: 14px;">
+        <strong class="head">國戰核心操作節奏（先壓戰力 → 進核平區收割）</strong>
+        先在輿圖非核心區域打掉外圍把敵方兵力壓到 <strong>2～4 萬</strong>（兵力過低掉落變差，過高損兵太傷），再進<strong>核平區（自帶 100% 更多怪物效用）</strong>一口氣清光國戰！影片實測 1.6 萬兵打 2.4 萬敵軍僅損約 1,000 兵，單把結算即噴 <strong>3 神聖石 ＋ 1 鐵砧</strong>。
+      </div>
+
+      <!-- Units -->
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="card">
+          <h3>① 血符弓箭手 <span class="tag purple">虹吸減損神兵</span></h3>
+          <ul>
+            <li><strong>核心詞條「虹吸」</strong>：與此部隊<strong>直線對齊的敵方單位受到虹吸，直接減少 50% 更多生命</strong>！</li>
+            <li><strong>實戰優勢</strong>：不限陣營都能靠高效率招募囤積（惡魔貓用 130%+ 換界石＋3 滿碑牌囤了 400+ 隻），每場僅需擺約 <strong>4 隻</strong>對齊敵軍關鍵列即可讓對面血量腰斬、大幅降低戰損。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>② 法里登行屍者 <span class="tag gold">高戰力不死主力</span></h3>
+          <ul>
+            <li><strong>核心優勢</strong>：屬於「不死兵」定位，本身<strong>坦度極硬</strong>且<strong>自帶超高基礎戰力</strong>。</li>
+            <li><strong>定位</strong>：作為陣型中心吸收火力與拉高出戰戰力，搭配相鄰增血單位可實現高戰力近乎無損清場。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>③ 艾茲麥冒險者 <span class="tag green">相鄰 +50% 更多生命</span></h3>
+          <ul>
+            <li><strong>核心機制</strong>：只要相鄰格有友方單位就會觸發效果，為其提供 <strong>+50% 更多生命</strong>；多隻相鄰可疊加放大。</li>
+            <li><strong>取得方式</strong>：若原陣營非艾茲麥，可於陣營介面點擊<strong>「背叛陣營」轉為艾茲麥</strong>後，用滿配招募前哨量產。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>④ 輔助手 ／ 天使 <span class="tag cyan">進階拉高戰力上限</span></h3>
+          <ul>
+            <li><strong>輔助手</strong>：搭配艾茲麥冒險者一起貼在核心行屍者旁，進一步放大生存與生命乘區。</li>
+            <li><strong>天使</strong>：影片指出熟練運用冒險家與天使組合，可將可打戰力上限一路拉高（10 萬戰力普通圖／壁壘近似無損）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Formations -->
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="card">
+          <h3>陣型 A：血符弓箭手「對齊虹吸」低損陣（通用推薦）</h3>
+          <p style="font-size: 12.8px; color: var(--muted); margin-bottom: 6px;">
+            適合尚未轉艾茲麥的玩家：前排擺不死兵／坦克吃傷，後排把 <strong>血符弓箭手</strong> 對準敵方高血量主力欄位，每場只花約 4 隻即可秒融對面。
+          </p>
+          <div class="form-grid">
+            <div class="form-cell enemy">敵軍主力列<small>-50% 更多生命</small></div>
+            <div class="form-cell enemy">敵軍主力列<small>-50% 更多生命</small></div>
+            <div class="form-cell enemy">敵軍主力列<small>-50% 更多生命</small></div>
+          </div>
+          <div class="form-arrow">▲ 直線對齊觸發「虹吸」▲</div>
+          <div class="form-grid">
+            <div class="form-cell tank">前排坦克／不死兵<small>扛線吸傷</small></div>
+            <div class="form-cell tank">前排坦克／不死兵<small>扛線吸傷</small></div>
+            <div class="form-cell tank">前排坦克／不死兵<small>扛線吸傷</small></div>
+            <div class="form-cell siphon">血符弓箭手<small>對齊虹吸</small></div>
+            <div class="form-cell siphon">血符弓箭手<small>對齊虹吸</small></div>
+            <div class="form-cell siphon">血符弓箭手<small>對齊虹吸</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>陣型 B：行屍者 × 艾茲麥冒險者「包圍疊血」無損陣（進階）</h3>
+          <p style="font-size: 12.8px; color: var(--muted); margin-bottom: 6px;">
+            NGA／老 P 分享流派：將<strong>法里登行屍者</strong>擺在中心，四周緊貼擺滿<strong>3 隻以上艾茲麥冒險者</strong>＋<strong>輔助手</strong>，疊出超高血量（普通戰力圖／壁壘近乎無損，火圈僅損約 1k～1w）。
+          </p>
+          <div class="form-grid">
+            <div class="form-cell buff">艾茲麥冒險者<small>相鄰 +50% 生命</small></div>
+            <div class="form-cell buff">艾茲麥冒險者<small>相鄰 +50% 生命</small></div>
+            <div class="form-cell buff">輔助手<small>輔助增幅</small></div>
+            <div class="form-cell buff">艾茲麥冒險者<small>相鄰 +50% 生命</small></div>
+            <div class="form-cell tank">法里登行屍者<small>核心高戰力主坦</small></div>
+            <div class="form-cell buff">艾茲麥冒險者<small>相鄰 +50% 生命</small></div>
+          </div>
+          <p style="font-size: 12px; color: var(--muted); margin: 6px 0 0;">
+            💡 若場次壓力高，同樣可在對應敵方主力列補上<strong>血符弓箭手</strong>雙重壓低敵方血線。
+          </p>
+        </div>
+      </div>
+
+      <!-- Conquest Map & Tablet Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>國戰情境</th>
+              <th>換界石（該用什麼地圖）</th>
+              <th>碑牌（該插什麼碑牌）</th>
+              <th>大師與實戰重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag red">① 招募前哨／詛咒兵團</span><br><span style="font-size:12px;color:var(--muted);">詛咒黎明教團・囤主力兵</span></td>
+              <td><strong>必放 <code>04 換界石掉落 135%+</code></strong><br>（門檻 <code>130%+</code> 才能招滿上限 <strong>1,000 單位</strong>；絕不丟 T5/T6！）</td>
+              <td><strong>3 塊碑牌全部塞滿！</strong><br>推薦「便宜邊角料 ＋ 至少 1 張<strong>照耀碑牌（輻照碑牌）</strong>」（招滿 1,000 兵同時靠照耀生機制順噴深淵等高價碑牌）</td>
+              <td><strong>多里亞尼</strong>（<code>進階校準</code>＋<code>血肉縫補</code>；⚠️ <strong>勿點賈多 <code>突發任務</code></strong> 避免換圖）</td>
+            </tr>
+            <tr>
+              <td><span class="tag gold">② 核平區・清國戰收割</span><br><span style="font-size:12px;color:var(--muted);">敵方兵力控制 2～4 萬</span></td>
+              <td><strong><code>02 T16</code></strong> 或 <strong><code>06 單項頂級怪物效能 30%+</code></strong><br>（國戰結算本身不吃部分詞綴，但吃核平區 100% 效用與高物等掉落）</td>
+              <td>塞滿<strong>怪物效用</strong>碑牌 ＋ 搭<strong>照耀碑牌（輻照碑牌）</strong><br>（照耀強制給額外機制高機率噴碑牌，12/27 深淵白牌約 16C）</td>
+              <td><strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>謹慎採購</code>魔法怪多詞綴＋<code>解除安全鎖</code>）；善用陣型 A／B 控損</td>
+            </tr>
+            <tr>
+              <td><span class="tag">③ 外圍降戰力過路</span><br><span style="font-size:12px;color:var(--muted);">把敵軍壓至 2～4 萬再進核平</span></td>
+              <td><code>09 過路圖倉</code>（中庸邊角料圖）</td>
+              <td><strong>不放碑牌</strong>（零耗材快速壓戰力，保留碑牌給核平區）</td>
+              <td><strong>多里亞尼</strong>（<code>隱藏規律</code>＋<code>血肉縫補</code>）</td>
             </tr>
           </tbody>
         </table>
