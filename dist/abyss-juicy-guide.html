@@ -310,6 +310,192 @@
       display: inline-block;
     }
 
+    /* Interactive Decision Wizard & Visual Decision Tree */
+    .dt-wizard {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .dt-step-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dt-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .dt-choice {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .dt-choice:hover { border-color: var(--gold); color: var(--gold); }
+    .dt-choice.active {
+      background: color-mix(in srgb, var(--gold) 18%, var(--surface));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent);
+    }
+    .dt-sub-wrap {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--panel-alt);
+      border: 1px dashed var(--border);
+    }
+    .dt-result {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 760px) { .dt-result { grid-template-columns: 1fr; } }
+    .dt-res-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .dt-res-box .k {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .dt-res-box .v {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .dt-alert {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      border: 1px solid color-mix(in srgb, var(--red) 45%, var(--border));
+      background: color-mix(in srgb, var(--red) 10%, var(--surface));
+      color: var(--text);
+    }
+    .dt-alert.ok {
+      border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+      background: color-mix(in srgb, var(--green) 9%, var(--surface));
+    }
+
+    /* Visual Branching Tree */
+    .dtree {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .dtree-root {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 20%, var(--panel-alt)), var(--panel-alt));
+      border: 1px solid var(--gold);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    .dtree-list {
+      list-style: none;
+      margin: 0 0 0 18px;
+      padding: 12px 0 0 22px;
+      border-left: 2px solid var(--border);
+      position: relative;
+    }
+    .dtree-item {
+      position: relative;
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .dtree-item:last-child { margin-bottom: 0; }
+    .dtree-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 20px;
+      width: 22px;
+      height: 2px;
+      background: var(--border);
+    }
+    .dtree-item.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+    }
+    .dtree-item.is-active::before { background: var(--gold); }
+    .dtree-cond {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .dtree-branch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12.8px;
+    }
+    @media (max-width: 780px) { .dtree-branch-grid { grid-template-columns: 1fr; } }
+    .dtree-leaf {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .dtree-leaf b { color: var(--cyan); display: block; font-size: 11.5px; margin-bottom: 2px; }
+    .dtree-sub-list {
+      list-style: none;
+      margin: 8px 0 0 8px;
+      padding: 6px 0 0 16px;
+      border-left: 2px dashed var(--border);
+    }
+    .dtree-sub-list li {
+      position: relative;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .dtree-sub-list li:last-child { margin-bottom: 0; }
+    .dtree-sub-list li::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 10px;
+      width: 12px;
+      height: 1px;
+      background: var(--border);
+    }
+
     footer {
       text-align: center;
       font-size: 12.5px;
@@ -349,7 +535,8 @@
       <a href="#tldr">30 秒速記</a>
       <a href="#regex">一鍵複製正則</a>
       <a href="#setup">換界石 / 碑牌 / 天賦 / 大師</a>
-      <a href="#loop">全輿圖循環與雙牌組</a>
+      <a href="#decision-tree">跑圖決策樹</a>
+      <a href="#loop">雙牌組與速查表</a>
       <a href="#combat">實戰與烏拉曼分身</a>
       <a href="#well-kulemak">水井之心 &amp; 骷髏馬克</a>
       <a href="#warnings">避雷與 Bug 提醒</a>
@@ -779,9 +966,177 @@
 
     </section>
 
-    <!-- 4. Full Endgame Loop & 2-Deck Strategy -->
+    <!-- 4. World Map & In-Map Decision Tree + Full Endgame Loop -->
+    <section id="decision-tree">
+      <h2 class="section-title"><span class="section-num">4</span>世界地圖跑圖決策樹（進輿圖直接照點）</h2>
+
+      <!-- Interactive 1-second Wizard -->
+      <div class="dt-wizard">
+        <div class="dt-step-label">STEP 1 · 點選你現在世界地圖（輿圖）上要開的節點：</div>
+        <div class="dt-btn-row" id="dtNodeButtons">
+          <button type="button" class="dt-choice active" data-node="abyss_boss">深淵裂隙・尾王層／脊椎頭目圖</button>
+          <button type="button" class="dt-choice" data-node="abyss_normal">深淵裂隙（一般層）／深淵蔓延</button>
+          <button type="button" class="dt-choice" data-node="city">城市地圖（4 槽碑牌）</button>
+          <button type="button" class="dt-choice" data-node="lineage">族裔奇點圖（萊基亞塔／卡洛漢等）</button>
+          <button type="button" class="dt-choice" data-node="citadel">聖祖殿／聖母殿／三城塞</button>
+          <button type="button" class="dt-choice" data-node="travel">過路開視野／往東方找深淵</button>
+        </div>
+
+        <div class="dt-sub-wrap" id="dtSubWrap">
+          <div class="dt-step-label" id="dtSubLabel">STEP 2 · 判斷目前深淵碑牌強度：</div>
+          <div class="dt-btn-row" id="dtSubButtons" style="margin-bottom: 0;"></div>
+        </div>
+
+        <div class="dt-result">
+          <div class="dt-res-box">
+            <div class="k">換界石（倉庫分箱編號）</div>
+            <div class="v" id="dtOutWaystone"></div>
+          </div>
+          <div class="dt-res-box">
+            <div class="k">碑牌配置</div>
+            <div class="v" id="dtOutTablet"></div>
+          </div>
+          <div class="dt-res-box">
+            <div class="k">開圖前大師切換</div>
+            <div class="v" id="dtOutMaster"></div>
+          </div>
+        </div>
+        <div class="dt-alert" id="dtOutNote"></div>
+      </div>
+
+      <!-- Visual Tree 1: World Map Node Selection -->
+      <div class="dtree">
+        <div class="dtree-root">🗺️ 樹 ① · 進入世界地圖（輿圖）→ 優先朝「東方」找深淵節點</div>
+        <ul class="dtree-list">
+          <li class="dtree-item is-active" data-tree-node="abyss_boss">
+            <div class="dtree-cond">
+              <span class="tag red">分支 1</span>
+              <span>深淵裂隙・尾王層（寫明必通往深淵頭目）或 脊椎洗出的深淵頭目圖</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石</b><code>03 ★深淵嚴格雙高</code>（效能 25%+ 且 稀有 40%+）</div>
+              <div class="dtree-leaf"><b>碑牌（組 B）</b><strong>0 張無盡深淵</strong>，全塞 <code>03</code> 層純地底增幅牌（最多 1 張 <code>已關閉</code>）</div>
+              <div class="dtree-leaf"><b>大師切換</b>滿詞神牌 → <strong>賈多（⚠️ 必拔突發任務！）</strong>；普通牌 → <strong>多里亞尼</strong></div>
+            </div>
+          </li>
+
+          <li class="dtree-item" data-tree-node="abyss_normal">
+            <div class="dtree-cond">
+              <span class="tag gold">分支 2</span>
+              <span>天然深淵裂隙（一般層）或 深淵蔓延（被深淵佔據）</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石</b>一般用 <code>05 寬鬆雙高</code>；滿詞神牌配 <code>03 ★嚴格雙高</code></div>
+              <div class="dtree-leaf"><b>碑牌（組 A）</b>2～3 張「前往無盡深淵」＋地底詞；若是<strong>深淵蔓延</strong>，其中 1 張微調成 <code>已關閉</code>（1 張即滿 100%）或 <code>外盜</code> 刷水井之心</div>
+              <div class="dtree-leaf"><b>大師切換</b>3 張皆 4 詞神牌 → <strong>賈多</strong>；普通牌 → <strong>多里亞尼</strong>（進階機體可旁擺宏偉之鏡疊譫妄）</div>
+            </div>
+          </li>
+
+          <li class="dtree-item" data-tree-node="city">
+            <div class="dtree-cond">
+              <span class="tag purple">分支 3</span>
+              <span>城市地圖（4 槽碑牌）→ 必切 <strong>賈多（殘缺譯本）</strong>放大 4 張碑牌</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><span class="tag gold">人造深淵城</span> 換界石 <code>03/06</code> ＋ 1 張傳奇碑牌<strong>始料未及的後果</strong> ＋ <strong>組 A（3 張）</strong></li>
+              <li><span class="tag cyan">專刷祭祀</span> 換界石 <code>07 怪群規模 30%+</code> ＋ <strong>4 張祭祀碑牌</strong></li>
+              <li><span class="tag green">裂痕金幣車</span> 換界石 <code>03/06</code> ＋ <strong>4 張裂痕碑牌</strong></li>
+            </ul>
+          </li>
+
+          <li class="dtree-item" data-tree-node="lineage">
+            <div class="dtree-cond">
+              <span class="tag cyan">分支 4</span>
+              <span>族裔奇點圖（萊基亞塔／卡洛漢決心／風暴之心等）</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石</b><code>04 換界石掉落 135%+</code></div>
+              <div class="dtree-leaf"><b>碑牌</b>便宜總督（物品數量）或輻照碑牌</div>
+              <div class="dtree-leaf"><b>大師切換</b><strong>必切賈多</strong>（<code>未述歷史</code>＋<code>落入敵手</code>＋<code>敏銳鑑定</code>，⚠️ 勿點突發任務）</div>
+            </div>
+          </li>
+
+          <li class="dtree-item" data-tree-node="citadel">
+            <div class="dtree-cond">
+              <span class="tag green">分支 5</span>
+              <span>聖祖殿／聖母殿／三城塞（王戰門票與危機碎片）</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石</b><code>04 換界石掉落 135%+</code></div>
+              <div class="dtree-leaf"><b>碑牌</b>便宜總督（頭目掉落／數量）或邊角料</div>
+              <div class="dtree-leaf"><b>大師切換</b><strong>多里亞尼</strong>（<code>進階校準</code>＋<code>血肉縫補</code>＋<code>演化壓力</code>＋<code>解除安全鎖</code>）</div>
+            </div>
+          </li>
+
+          <li class="dtree-item" data-tree-node="travel">
+            <div class="dtree-cond">
+              <span class="tag">分支 6（預設）</span>
+              <span>過路開視野／清藏身處周圍／往東方推進找深淵</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石</b><code>09 過路圖倉</code>（邊角料）</div>
+              <div class="dtree-leaf"><b>碑牌</b>不放碑牌</div>
+              <div class="dtree-leaf"><b>大師切換</b><strong>多里亞尼</strong>（<code>隱藏規律</code>＋<code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>，⚠️ 勿點突發任務）</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual Tree 2: In-Map Execution -->
+      <div class="dtree">
+        <div class="dtree-root">⚔️ 樹 ② · 進圖後實戰事件決策樹（地表 → 無盡深淵 → 離圖）</div>
+        <ul class="dtree-list">
+          <li class="dtree-item">
+            <div class="dtree-cond">
+              <span class="tag cyan">進圖第一步</span>
+              <span>開啟光環／連結技能 → 快速清地表深淵裂縫與坑洞（地表小怪不戀戰）</span>
+            </div>
+          </li>
+          <li class="dtree-item">
+            <div class="dtree-cond">
+              <span class="tag purple">事件分支 A</span>
+              <span>深淵蔓延圖中遇到「流亡者」，擊殺後<strong>沒有立刻噴裝備</strong>？</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><strong>是 →</strong> 留在原地等它復活變身<strong>巫妖之裔</strong> → 擊殺必掉傳奇珠寶<strong>水井之心</strong>（揭露順序：第 1、4 次必開前綴額外元素傷，第 2、3 次必開後綴）。</li>
+            </ul>
+          </li>
+          <li class="dtree-item">
+            <div class="dtree-cond">
+              <span class="tag gold">事件分支 B</span>
+              <span>開啟<strong>無盡深淵（地底）</strong>入口？</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><strong>是 →</strong> 立刻下地底，<strong>小怪與寶箱全清</strong>（黑霧怪拉出擊殺）→ 左上角遇到<strong>烏拉曼的軍團</strong>務必停手（召喚／侍從按 <code>~</code> 拉開）→ <strong>等分身成 3 隻再集火擊殺</strong> → 清完點「<strong>重返地表</strong>」。</li>
+            </ul>
+          </li>
+          <li class="dtree-item">
+            <div class="dtree-cond">
+              <span class="tag red">離圖紅線檢查</span>
+              <span>右上角是否已顯示「<strong>完成所有深淵</strong>」？</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><strong>否 →</strong> <strong>絕對不要離圖！</strong>無盡深淵入口常出在最後一個坑洞，繼續把坑洞清完。</li>
+              <li><strong>是 →</strong> 直接衝地圖王結束（不必清光地表殘餘小怪）。</li>
+            </ul>
+          </li>
+          <li class="dtree-item">
+            <div class="dtree-cond">
+              <span class="tag green">王戰收益分支</span>
+              <span>拿到「<strong>骷髏馬克的邀請</strong>」（深淵裂隙最深處頭目必掉）？</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><strong>爆發夠一波秒殺 →</strong> 帶邀請去靈魂之井跳坑（勢力固定選<strong>烏拉曼</strong>），拼古老顎骨／主宰之觸。</li>
+              <li><strong>秒不掉 →</strong> 直接賣掉門票，避免機制拖時間。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4B. Full Endgame Loop & 2-Deck Reference -->
     <section id="loop">
-      <h2 class="section-title"><span class="section-num">4</span>全輿圖實戰循環：2 組深淵牌 × 城市分流 × 大師口訣</h2>
+      <h2 class="section-title"><span class="section-num">4B</span>雙碑牌組與全輿圖對照表</h2>
 
       <div class="callout ok" style="margin-bottom: 14px;">
         <strong class="head">核心觀念：不需要乾等深淵蔓延，也只需要準備「2 組深淵碑牌」</strong>
@@ -1021,6 +1376,195 @@
         }, 1500);
       });
     });
+
+    // Interactive World Map Decision Tree Wizard
+    const dtConfig = {
+      abyss_boss: {
+        subLabel: 'STEP 2 · 判斷目前 3 塊深淵碑牌是否皆為「4 條有效神詞」：',
+        subs: [
+          {
+            id: 'god',
+            label: '是：3 塊皆 4 詞神牌',
+            waystone: '<code>03 ★深淵嚴格雙高</code>（怪物效能 25%+ 且 物品稀有度 40%+）',
+            tablet: '<strong>組 B（保底地底純收益組）</strong>：0 張「前往無盡深淵」，全塞分箱 <code>03</code> 層純地底增幅牌（深淵詞／褻瀆通貨／效用／變動詞，最多 1 張 <code>已關閉</code>）',
+            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>／<code>秘寶探求者</code>',
+            note: '⚠️ <strong>致命紅線：深淵尾王層務必拔掉賈多「突發任務」！</strong>否則換圖可能觸發無盡深淵入口未開啟的 Bug。',
+            ok: false
+          },
+          {
+            id: 'normal',
+            label: '否：一般過渡碑牌（1～2 有效詞）',
+            waystone: '<code>03 ★深淵嚴格雙高</code>（怪物效能 25%+ 且 物品稀有度 40%+）',
+            tablet: '<strong>組 B（保底地底純收益組）</strong>：0 張「前往無盡深淵」，全塞分箱 <code>03</code> 層純地底增幅牌（最多 1 張 <code>已關閉</code>）',
+            master: '<strong>多里亞尼</strong>：<code>演化壓力</code> ＋ <code>進階校準</code> ＋ <code>解除安全鎖</code> ＋ <code>血肉縫補</code>／<code>謹慎採購</code>',
+            note: '✅ 尾王層已 100% 保底進地底，塞「前往無盡深淵」等於浪費詞綴；用多里亞尼直接放大頂級換界石收益最穩。',
+            ok: true
+          }
+        ]
+      },
+      abyss_normal: {
+        subLabel: 'STEP 2 · 選擇節點細項與碑牌強度：',
+        subs: [
+          {
+            id: 'spread_god',
+            label: '深淵蔓延 ＋ 滿詞神牌',
+            waystone: '<code>03 ★深淵嚴格雙高</code>（若圖量少可用 <code>05 寬鬆雙高</code>）',
+            tablet: '<strong>組 A（主力拼地底組）</strong>：2～3 張「前往無盡深淵」，其中 1 張微調成帶 <code>已關閉</code>（1 張即滿 100%）或 <code>外盜</code>（流亡者→巫妖之裔→水井之心）',
+            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>突發任務</code> ＋ <code>漫長時日</code> ＋ 第 4 點彈性（進階機體可旁擺宏偉之鏡疊譫妄）',
+            note: '✅ 深淵蔓延內遇到流亡者死後沒立刻噴裝，務必原地等它復活變身「巫妖之裔」拿必掉水井之心！',
+            ok: true
+          },
+          {
+            id: 'spread_normal',
+            label: '深淵裂隙一般層／蔓延 ＋ 普通碑牌',
+            waystone: '<code>05 深淵寬鬆雙高</code>（怪物效能 25%+ 且 物品稀有度 25%+）',
+            tablet: '<strong>組 A（主力拼地底組）</strong>：2～3 張「前往無盡深淵」（分箱 <code>01/02</code> 層）＋ 地底有效詞；若為蔓延可微調 1 張 <code>已關閉</code>',
+            master: '<strong>多里亞尼</strong>：<code>演化壓力</code> ＋ <code>進階校準</code> ＋ <code>解除安全鎖</code> ＋ <code>血肉縫補</code>／<code>謹慎採購</code>',
+            note: '✅ 記得等右上角顯示「完成所有深淵」才離圖；地底烏拉曼的軍團等分身成 3 隻再集火擊殺。',
+            ok: true
+          }
+        ]
+      },
+      city: {
+        subLabel: 'STEP 2 · 選擇這座 4 槽城市要刷的機制：',
+        subs: [
+          {
+            id: 'city_abyss',
+            label: '人造頂級深淵蔓延城',
+            waystone: '<code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
+            tablet: '1 張傳奇深淵碑牌 <strong>始料未及的後果</strong>（區域被深淵佔據＋14～18 道深淵）＋ <strong>組 A（3 張）</strong>',
+            master: '<strong>賈多</strong>：<code>殘缺譯本</code>（放大 4 張碑牌）＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>',
+            note: '✅ 善用 4 槽城市直接人造頂級深淵蔓延，不必乾等被動擴散；其中 1 張組 A 建議帶「已關閉」。',
+            ok: true
+          },
+          {
+            id: 'city_ritual',
+            label: '專刷祭祀（4 槽）',
+            waystone: '<code>07 專打祭祀</code>（怪群規模 30%+）',
+            tablet: '<strong>4 張祭祀碑牌</strong>（優先放分箱高價交集：額外重骰＋預兆／額外變動）',
+            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>',
+            note: '✅ 祭祀不吃稀有度與怪物效能，專挑怪群規模 30%+ 換界石最省神圖。',
+            ok: true
+          },
+          {
+            id: 'city_breach',
+            label: '裂痕金幣車（4 槽）',
+            waystone: '<code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
+            tablet: '<strong>4 張裂痕碑牌</strong>（優先放金幣＋效用／穩定高價交集）',
+            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>',
+            note: '✅ 4 槽城市配合賈多「殘缺譯本」能最大化裂痕金幣與效用收益。',
+            ok: true
+          }
+        ]
+      },
+      lineage: {
+        subLabel: null,
+        subs: [
+          {
+            id: 'default',
+            label: '',
+            waystone: '<code>04 換界石掉落 135%+</code>（專農流動血脈寶石）',
+            tablet: '便宜總督碑牌（物品數量）或輻照碑牌即可（1.0 換界石碑牌已無效）',
+            master: '<strong>必切賈多</strong>：<code>未述歷史（T4）</code> ＋ <code>落入敵手</code> ＋ <code>敏銳鑑定</code>',
+            note: '⚠️ <strong>勿點賈多「突發任務」</strong>，避免把奇點圖換成隨機圖！',
+            ok: false
+          }
+        ]
+      },
+      citadel: {
+        subLabel: null,
+        subs: [
+          {
+            id: 'default',
+            label: '',
+            waystone: '<code>04 換界石掉落 135%+</code>（換界石數量詞仍會影響王戰門票／碎片雙倍掉落）',
+            tablet: '便宜總督碑牌（頭目掉落／數量）或邊角料效用碑牌',
+            master: '<strong>多里亞尼</strong>：<code>進階校準</code>（賭放大換界石數量）＋ <code>血肉縫補</code> ＋ <code>演化壓力</code> ＋ <code>解除安全鎖</code>',
+            note: '✅ 多里亞尼「血肉縫補」提供額外復活容錯，避免王戰翻車浪費節點。',
+            ok: true
+          }
+        ]
+      },
+      travel: {
+        subLabel: null,
+        subs: [
+          {
+            id: 'default',
+            label: '',
+            waystone: '<code>09 過路圖倉</code>（分箱完剩下的中庸邊角料圖）',
+            tablet: '<strong>不放碑牌</strong>（零耗材快速推進）',
+            master: '<strong>多里亞尼</strong>（<code>隱藏規律</code> 解鎖鄰圖 ＋ <code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>）',
+            note: '⚠️ <strong>勿點賈多「突發任務」</strong>；同時優先往輿圖<strong>東方</strong>推進尋找天然深淵裂隙，並避開 8 張吃獎勵新圖放藏身處。',
+            ok: false
+          }
+        ]
+      }
+    };
+
+    let activeNodeKey = 'abyss_boss';
+    let activeSubIdx = 0;
+
+    const dtNodeBtns = document.querySelectorAll('#dtNodeButtons .dt-choice');
+    const dtSubWrap = document.getElementById('dtSubWrap');
+    const dtSubLabel = document.getElementById('dtSubLabel');
+    const dtSubButtons = document.getElementById('dtSubButtons');
+    const dtOutWaystone = document.getElementById('dtOutWaystone');
+    const dtOutTablet = document.getElementById('dtOutTablet');
+    const dtOutMaster = document.getElementById('dtOutMaster');
+    const dtOutNote = document.getElementById('dtOutNote');
+    const treeItems = document.querySelectorAll('.dtree-item[data-tree-node]');
+
+    function renderDecisionWizard() {
+      const cfg = dtConfig[activeNodeKey];
+      const sub = cfg.subs[activeSubIdx] || cfg.subs[0];
+
+      dtNodeBtns.forEach((b) => b.classList.toggle('active', b.dataset.node === activeNodeKey));
+      treeItems.forEach((el) => el.classList.toggle('is-active', el.dataset.treeNode === activeNodeKey));
+
+      if (cfg.subLabel && cfg.subs.length > 1) {
+        dtSubWrap.style.display = 'block';
+        dtSubLabel.textContent = cfg.subLabel;
+        dtSubButtons.innerHTML = '';
+        cfg.subs.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dt-choice' + (idx === activeSubIdx ? ' active' : '');
+          btn.textContent = s.label;
+          btn.addEventListener('click', () => {
+            activeSubIdx = idx;
+            renderDecisionWizard();
+          });
+          dtSubButtons.appendChild(btn);
+        });
+      } else {
+        dtSubWrap.style.display = 'none';
+      }
+
+      dtOutWaystone.innerHTML = sub.waystone;
+      dtOutTablet.innerHTML = sub.tablet;
+      dtOutMaster.innerHTML = sub.master;
+      dtOutNote.innerHTML = sub.note;
+      dtOutNote.className = 'dt-alert' + (sub.ok ? ' ok' : '');
+    }
+
+    dtNodeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeNodeKey = btn.dataset.node;
+        activeSubIdx = 0;
+        renderDecisionWizard();
+      });
+    });
+
+    treeItems.forEach((item) => {
+      item.style.cursor = 'pointer';
+      item.addEventListener('click', () => {
+        activeNodeKey = item.dataset.treeNode;
+        activeSubIdx = 0;
+        renderDecisionWizard();
+      });
+    });
+
+    renderDecisionWizard();
   </script>
 </body>
 </html>
