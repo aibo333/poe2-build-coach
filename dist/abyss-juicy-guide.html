@@ -513,13 +513,13 @@
           <span class="badge">Path of Exile 2 · 1.0 瓦爾克拉斯征服者</span>
           <h1>深淵機制手把手攻略與正則速查</h1>
           <p class="subtitle">
-            整理自惡魔貓影片《從0教你深淵的一切》與《流亡者典籍》1.0 正則／深淵攻略（含一鍵複製倉庫正則與 Windows Exile Appraiser 注入腳本）
+            整理自惡魔貓《從0教你深淵的一切》、《如何讓核平區最肥？》與《流亡者典籍》1.0 正則／深淵攻略（含互動式跑圖決策樹與 Windows Exile Appraiser 注入腳本）
           </p>
           <div class="pill-row">
-            <span class="pill">核心目標：<strong>進入無盡深淵（地底）</strong></span>
+            <span class="pill">宏觀首選：<strong>直奔核平區（200+ 圖自帶 100% 效用）</strong></span>
+            <span class="pill">深淵核心：<strong>進入無盡深淵（地底）</strong></span>
             <span class="pill">主流勢力：<strong>烏拉曼（等 3 分身再殺）</strong></span>
-            <span class="pill">核心大獎：<strong>光明之兆 / 深淵迴響之兆 / 主宰之觸</strong></span>
-            <span class="pill">行情基準：<strong>2026-12-26</strong></span>
+            <span class="pill">招募前哨：<strong>換界石 130%+ ＋ 3 滿碑牌</strong></span>
           </div>
         </div>
         <div class="header-actions">
@@ -972,14 +972,23 @@
 
       <!-- Interactive 1-second Wizard -->
       <div class="dt-wizard">
+        <div class="callout ok" style="margin-bottom: 14px;">
+          <strong class="head">宏觀鐵則：先直奔「核平區」，比在輿圖亂逛找城市更有意義！</strong>
+          <p style="margin: 4px 0 0; font-size: 13.5px;">
+            被核彈轟炸過的<strong>核平區</strong>多達 <strong>200+ 張地圖</strong>，全部自帶 <strong>100% 更多怪物效用</strong>。開圖前先用 <a href="https://exalted.gg/poe2/zh-hant/castles" target="_blank" rel="noopener">城堡查詢站（exalted.gg）↗</a> 找最弱城堡與核平位置，並在遊戲內開啟<strong>「陣營戰力影響」</strong>，從自己陣營最近的據點一路用 <code>09 過路圖</code> 直推過去即可（不想人擠人也可逆向去右下角<strong>出海</strong>，阿德爾符文已漲至 ~220D、維礦變便宜）。
+          </p>
+        </div>
+
         <div class="dt-step-label">STEP 1 · 點選你現在世界地圖（輿圖）上要開的節點：</div>
         <div class="dt-btn-row" id="dtNodeButtons">
-          <button type="button" class="dt-choice active" data-node="abyss_boss">深淵裂隙・尾王層／脊椎頭目圖</button>
+          <button type="button" class="dt-choice active" data-node="nuke_zone">★核平區（100% 更多效用）</button>
+          <button type="button" class="dt-choice" data-node="abyss_boss">深淵裂隙・尾王層／脊椎頭目圖</button>
           <button type="button" class="dt-choice" data-node="abyss_normal">深淵裂隙（一般層）／深淵蔓延</button>
+          <button type="button" class="dt-choice" data-node="outpost">招募前哨／詛咒兵團</button>
           <button type="button" class="dt-choice" data-node="city">城市地圖（4 槽碑牌）</button>
           <button type="button" class="dt-choice" data-node="lineage">族裔奇點圖（萊基亞塔／卡洛漢等）</button>
           <button type="button" class="dt-choice" data-node="citadel">聖祖殿／聖母殿／三城塞</button>
-          <button type="button" class="dt-choice" data-node="travel">過路開視野／往東方找深淵</button>
+          <button type="button" class="dt-choice" data-node="travel">過路推去核平區／往東方找深淵</button>
         </div>
 
         <div class="dt-sub-wrap" id="dtSubWrap">
@@ -1006,9 +1015,23 @@
 
       <!-- Visual Tree 1: World Map Node Selection -->
       <div class="dtree">
-        <div class="dtree-root">🗺️ 樹 ① · 進入世界地圖（輿圖）→ 優先朝「東方」找深淵節點</div>
+        <div class="dtree-root">🗺️ 樹 ① · 進入世界地圖（輿圖）→ 優先直奔「核平區」或朝「東方」找深淵</div>
         <ul class="dtree-list">
-          <li class="dtree-item is-active" data-tree-node="abyss_boss">
+          <li class="dtree-item is-active" data-tree-node="nuke_zone">
+            <div class="dtree-cond">
+              <span class="tag gold">★宏觀最優先</span>
+              <span>核平區（200+ 張圖自帶 100% 更多怪物效用）→ 進駐後 4 步整備＋挑策略開刷</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><span class="tag red">必打大紅點</span> 先打掉核平區內的<strong>大紅點</strong> → 實測<strong>保留 100% 更多效用</strong>，同時轉成<strong>淨化區域</strong>（附「貪婪加劇」+100% 稀有度）且淨化金怪掉<strong>破裂石（~4.4D）</strong>！</li>
+              <li><span class="tag purple">進階整備</span> 把輿圖其他地方的<strong>宏偉之鏡</strong>集中擺進核平區疊 200% 譫妄（機體吃力可略過）；順查核平區內有無<strong>城市</strong>與<strong>裂痕稀有怪</strong>節點。</li>
+              <li><span class="tag green">最強頂配：探險養遺物</span> 符文＋金怪雙重加成（神牌：怪物效用＋額外變動＋滿溢額外維里西姆遺物，~63D）。</li>
+              <li><span class="tag cyan">高收益國戰</span> 先去別處降戰力，把敵方兵力控制在 <strong>2～4 萬</strong>清光（用<strong>血符弓箭手虹吸</strong>少 50% 敵血，或<strong>行屍者＋冒險者</strong>無損疊血；實測 2 萬兵掉 3D＋1 鐵砧）。</li>
+              <li><span class="tag gold">核平區深淵／刷碑牌</span> 照原組 A／組 B 直接開刷；順放<strong>照耀碑牌</strong>可強制生額外機制高機率噴碑牌（深淵白牌漲至 ~16C）。</li>
+            </ul>
+          </li>
+
+          <li class="dtree-item" data-tree-node="abyss_boss">
             <div class="dtree-cond">
               <span class="tag red">分支 1</span>
               <span>深淵裂隙・尾王層（寫明必通往深淵頭目）或 脊椎洗出的深淵頭目圖</span>
@@ -1032,10 +1055,22 @@
             </div>
           </li>
 
+          <li class="dtree-item" data-tree-node="outpost">
+            <div class="dtree-cond">
+              <span class="tag red">分支 3（招募必看）</span>
+              <span>招募前哨／詛咒兵團／詛咒黎明教團 → 絕不丟低階圖！</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石</b><strong>必放 <code>04 換界石掉落 135%+</code></strong>（門檻 <code>130%+</code> 才能招滿上限 1,000 單位）</div>
+              <div class="dtree-leaf"><b>碑牌</b><strong>3 塊碑牌全部塞滿</strong>（缺碑牌就招不滿！）</div>
+              <div class="dtree-leaf"><b>備註</b>補齊血符弓箭手／冒險者／主力兵團必走流程，招完直接去核平區清國戰</div>
+            </div>
+          </li>
+
           <li class="dtree-item" data-tree-node="city">
             <div class="dtree-cond">
-              <span class="tag purple">分支 3</span>
-              <span>城市地圖（4 槽碑牌）→ 必切 <strong>賈多（殘缺譯本）</strong>放大 4 張碑牌</span>
+              <span class="tag purple">分支 4</span>
+              <span>城市地圖（4 槽碑牌）→ 核平區內順遇優先，必切 <strong>賈多（殘缺譯本）</strong></span>
             </div>
             <ul class="dtree-sub-list">
               <li><span class="tag gold">人造深淵城</span> 換界石 <code>03/06</code> ＋ 1 張傳奇碑牌<strong>始料未及的後果</strong> ＋ <strong>組 A（3 張）</strong></li>
@@ -1329,6 +1364,8 @@
       <div class="card">
         <ul>
           <li>原始教學影片（YouTube）：<a href="https://youtu.be/WxV3es2zUY4" target="_blank" rel="noopener">惡魔貓《從0教你深淵的一切》 ↗</a></li>
+          <li>核平區與國戰／探險／招募前哨攻略（YouTube）：<a href="https://youtu.be/pnhxo6SDjzo" target="_blank" rel="noopener">惡魔貓《如何讓核平區最肥？各種策略分享和應用》 ↗</a></li>
+          <li>即時城堡與核平區查詢工具：<a href="https://exalted.gg/poe2/zh-hant/castles" target="_blank" rel="noopener">exalted.gg — PoE 2 Castles ↗</a></li>
           <li>延伸換界石分箱參考（YouTube，<strong>0.5 舊版影片，僅參考換界石做法；其餘機制與物價可能已過時</strong>）：<a href="https://youtu.be/gBMLsDf4Z3g" target="_blank" rel="noopener">惡魔貓《如何製作後期地圖最大化？》 ↗</a></li>
           <li>流亡者典籍 — 1.0 深淵手把手攻略：<a href="https://devilcatpoe.com/leagues/abyss-juicy-1-0" target="_blank" rel="noopener">https://devilcatpoe.com/leagues/abyss-juicy-1-0 ↗</a></li>
           <li>流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">https://devilcatpoe.com/leagues/tablet-regex-1-0 ↗</a></li>
@@ -1379,6 +1416,61 @@
 
     // Interactive World Map Decision Tree Wizard
     const dtConfig = {
+      nuke_zone: {
+        subLabel: 'STEP 2 · 選擇核平區（200+ 圖自帶 100% 更多效用）目前要執行的動作：',
+        subs: [
+          {
+            id: 'nuke_reddot',
+            label: '① 先打大紅點轉淨化（必做！）',
+            waystone: '打紅點本身用一般 T15；轉成淨化區後上 <code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
+            tablet: '放滿目標策略碑牌（深淵組 A／探險／照耀碑牌順噴碑牌）；有餘力再把<strong>宏偉之鏡</strong>集中鋪 200% 譫妄',
+            master: '滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般碑牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>）',
+            note: '✅ 實測打掉核平區內的大紅點後，<strong>原本 100% 更多效用依然保留</strong>，且額外獲得淨化區「貪婪加劇 +100% 稀有度」與淨化金怪噴<strong>破裂石（~4.4D）</strong>！',
+            ok: true
+          },
+          {
+            id: 'nuke_war',
+            label: '② 核平區清國戰（控制 2～4 萬兵力）',
+            waystone: '高階 T16（分箱 <code>02</code>）或高怪物效用圖（<code>06</code>）',
+            tablet: '塞滿<strong>怪物效用</strong>碑牌（亦可搭<strong>照耀碑牌</strong>強制生額外機制順噴碑牌，深淵白牌已漲至 ~16C）',
+            master: '<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>謹慎採購</code>魔法怪多詞綴＋<code>解除安全鎖</code>）',
+            note: '✅ 先去別處把敵方兵力降到 <strong>2～4 萬</strong>再來核平區清光（太低掉得差）；用<strong>血符弓箭手虹吸（對齊敵軍少 50% 血）</strong>或<strong>行屍者＋冒險者</strong>可近乎無損，實測 2 萬兵單把噴 3D＋1 鐵砧！',
+            ok: true
+          },
+          {
+            id: 'nuke_exp',
+            label: '③ 最強頂配：探險養遺物',
+            waystone: '<code>03 ★深淵嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
+            tablet: '頂級探險碑牌：<strong>怪物效用 ＋ 地圖額外變動 ＋ 探險滿溢機率額外維里西姆遺物</strong>（單張約 63D；預算有限用一般效用＋遺物牌）',
+            master: '滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般牌切<strong>多里亞尼</strong>',
+            note: '✅ 探險同時吃符文＋金怪雙重加成，是核平區 100% 更多效用下的最強天花板策略。',
+            ok: true
+          },
+          {
+            id: 'nuke_abyss',
+            label: '④ 核平區刷深淵（順查有無城市／裂痕稀有）',
+            waystone: '<code>05 寬鬆雙高</code>（滿詞神牌或淨化區上 <code>03 ★嚴格雙高</code>）',
+            tablet: '直接套用深淵<strong>組 A（主力拼地底）</strong>；若核平區內剛好有 4 槽城市可插 <code>始料未及的後果</code>＋3 張組 A',
+            master: '3 塊皆 4 詞神牌切<strong>賈多</strong>；普通碑牌切<strong>多里亞尼</strong>',
+            note: '✅ 核平區地圖多到季末都打不完，放滿碑牌輕鬆逛即可，完全不必焦慮找城市！',
+            ok: true
+          }
+        ]
+      },
+      outpost: {
+        subLabel: null,
+        subs: [
+          {
+            id: 'default',
+            label: '',
+            waystone: '<strong>必放 <code>04 換界石掉落 135%+</code></strong>（實測門檻需 <code>130%+</code> 才能把兵力招滿至上限 1,000 單位）',
+            tablet: '<strong>3 塊碑牌全部放滿</strong>（隨便滿 3 塊即可，沒放滿絕對招不滿 1,000 單位！）',
+            master: '<strong>多里亞尼</strong>（<code>進階校準</code> 賭放大換界石數量＋<code>血肉縫補</code>）',
+            note: '⚠️ <strong>絕對不要丟低階 T5/T6 或無碑牌去打招募前哨／詛咒兵團！</strong>換界石 130%+ ＋ 3 塊滿碑牌才能招滿 1,000 單位（例如血符弓箭手／冒險者）。',
+            ok: false
+          }
+        ]
+      },
       abyss_boss: {
         subLabel: 'STEP 2 · 判斷目前 3 塊深淵碑牌是否皆為「4 條有效神詞」：',
         subs: [
@@ -1494,14 +1586,14 @@
             waystone: '<code>09 過路圖倉</code>（分箱完剩下的中庸邊角料圖）',
             tablet: '<strong>不放碑牌</strong>（零耗材快速推進）',
             master: '<strong>多里亞尼</strong>（<code>隱藏規律</code> 解鎖鄰圖 ＋ <code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>）',
-            note: '⚠️ <strong>勿點賈多「突發任務」</strong>；同時優先往輿圖<strong>東方</strong>推進尋找天然深淵裂隙，並避開 8 張吃獎勵新圖放藏身處。',
+            note: '⚠️ <strong>先開 exalted.gg 查核平區＋遊戲內開「陣營戰力影響」找最近據點直推！</strong>勿點賈多「突發任務」，並避開 8 張吃獎勵新圖放藏身處。',
             ok: false
           }
         ]
       }
     };
 
-    let activeNodeKey = 'abyss_boss';
+    let activeNodeKey = 'nuke_zone';
     let activeSubIdx = 0;
 
     const dtNodeBtns = document.querySelectorAll('#dtNodeButtons .dt-choice');
