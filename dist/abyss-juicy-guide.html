@@ -414,10 +414,59 @@
           </div>
         </div>
 
+        <div class="callout tip" style="margin: 6px 0 2px;">
+          <strong class="head">換界石（Waystone）篩選方式（影片 08:35 實戰配置）</strong>
+          在遊戲中按 <code>Shift + Space</code> 叫出 <strong>Exile Appraiser</strong> 懸浮選單 → 進「設定 → 正則產生器」勾選物品稀有度／怪物效能（或直接複製下方 4 組實戰正則／使用上方注入腳本），貼進<strong>已汙染換界石倉庫</strong>即可快速篩出可打的圖：
+        </div>
+
         <div class="grid-2">
+          <div class="regex-box featured">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag gold">深淵嚴格圖</span> 怪物效能 25%+ 且 物品稀有度 40%+</span>
+              <span class="regex-note">作者自用高標（整倉常只過 3 張），完整帶入無盡深淵</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot; &quot;物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})&quot;">複製</button>
+            </div>
+          </div>
+
           <div class="regex-box">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag cyan">換界石</span> 物品稀有度 40%+</span>
+              <span class="regex-label"><span class="tag green">深淵寬鬆圖</span> 怪物效能 25%+ 且 物品稀有度 25%+</span>
+              <span class="regex-note">過渡期或換界石存量較少時使用</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot; &quot;物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot;">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag purple">專打祭祀</span> 怪群規模 30%+</span>
+              <span class="regex-note">祭祀不看稀有度與效用，只看圖內怪群數量</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">怪群規模.*([3-9][0-9]|[1-9][0-9]{2})</div>
+              <button type="button" class="copy-btn" data-copy="怪群規模.*([3-9][0-9]|[1-9][0-9]{2})">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag cyan">聖祖殿／聖母殿／萊基亞塔</span> 換界石掉落 135%+</span>
+              <span class="regex-note">刷流動血脈寶石等；換界石本身數量仍影響雙倍掉落</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">換界石掉落.*(13[5-9]|1[4-9][0-9]|[2-9][0-9]{2})</div>
+              <button type="button" class="copy-btn" data-copy="換界石掉落.*(13[5-9]|1[4-9][0-9]|[2-9][0-9]{2})">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag">單詞通用</span> 物品稀有度 40%+</span>
               <span class="regex-note">放寬至 30%+：將 <code>[4-9]</code> 改為 <code>[3-9]</code></span>
             </div>
             <div class="regex-code-row">
@@ -428,7 +477,7 @@
 
           <div class="regex-box">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag cyan">換界石</span> 怪物效能 30%+</span>
+              <span class="regex-label"><span class="tag">單詞通用</span> 怪物效能 30%+</span>
               <span class="regex-note">放寬至 20%+：將 <code>[3-9]</code> 改為 <code>[2-9]</code></span>
             </div>
             <div class="regex-code-row">
@@ -439,8 +488,8 @@
 
           <div class="regex-box">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag cyan">換界石</span> 換界石掉落 120%+</span>
-              <span class="regex-note">聖母殿／聖祖殿／萊基亞塔專用</span>
+              <span class="regex-label"><span class="tag">單詞通用</span> 換界石掉落 120%+</span>
+              <span class="regex-note">流亡者典籍通用寬鬆版門檻</span>
             </div>
             <div class="regex-code-row">
               <div class="regex-code">換界石掉落.*(1[2-9][0-9])</div>
@@ -450,7 +499,7 @@
 
           <div class="regex-box">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag cyan">換界石</span> 挑出 T14 地圖</span>
+              <span class="regex-label"><span class="tag">單詞通用</span> 挑出 T14 地圖</span>
               <span class="regex-note">含雙引號保留空格精準匹配</span>
             </div>
             <div class="regex-code-row">
@@ -525,6 +574,40 @@
         <table>
           <thead>
             <tr>
+              <th>換界石（Waystone）篩選用途</th>
+              <th>數值門檻</th>
+              <th>操作方式與機制原因（影片 08:35）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>深淵高標圖（作者自用）</strong></td>
+              <td><span class="tag gold">怪物效用 25%+</span> ＋ <span class="tag gold">物品稀有度 40%+</span></td>
+              <td>將換界石批量汙染後，用 <strong>Exile Appraiser</strong>（<code>Shift + Space</code> → 設定 → 正則產生器）或上方書籤篩整倉；條件嚴苛常只過約 3 張，搭配「接近地表」會完整繼承進無盡深淵。</td>
+            </tr>
+            <tr>
+              <td><strong>深淵寬鬆圖（過渡／存圖少）</strong></td>
+              <td><span class="tag green">怪物效用 25%+</span> ＋ <span class="tag green">物品稀有度 25%+</span></td>
+              <td>放寬物品稀有度門檻，適合剛開始累積深淵圖庫時使用。</td>
+            </tr>
+            <tr>
+              <td><strong>專打祭祀圖</strong></td>
+              <td><span class="tag purple">怪群規模 30%+</span></td>
+              <td>祭祀不在乎物品稀有度與怪物效用，只看祭祀圈內怪物數量。</td>
+            </tr>
+            <tr>
+              <td><strong>聖祖殿／聖母殿／萊基亞塔</strong></td>
+              <td><span class="tag cyan">換界石數量 135%+</span></td>
+              <td>專農流動血脈寶石等；雖然換界石碑牌不再影響，但<strong>換界石地圖本身的數量詞綴仍會影響雙倍掉落</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 16px;">
+        <table>
+          <thead>
+            <tr>
               <th>深淵碑牌詞綴</th>
               <th>評級與 12/26 行情</th>
               <th>機制解析與配置建議</th>
@@ -562,16 +645,6 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>換界石篩選門檻（可用 Exile Appraiser 正則產生器／書籤）</h3>
-          <ul>
-            <li><strong>高標準深淵圖（作者自用）</strong>：怪物效用 <code>25%+</code> 且 物品稀有度 <code>40%+</code>（極嚴，整倉常僅 3 張過關）。</li>
-            <li><strong>寬鬆深淵圖</strong>：怪物效用 <code>25%+</code> 且 物品稀有度 <code>25%+</code>。</li>
-            <li><strong>祭祀專用圖</strong>：改篩怪群規模 <code>30%+</code>（不看稀有度／效用）。</li>
-            <li><strong>聖祖殿／聖母殿／萊基亞塔</strong>：換界石數量 <code>135%+</code>（換界石本身數量仍會影響雙倍掉落）。</li>
-          </ul>
-        </div>
-
-        <div class="card">
           <h3>深淵輿圖天賦核心點法</h3>
           <ul>
             <li><strong>力量平衡</strong>：固定選 <strong>烏拉曼</strong>（阿姆納姆黑霧拉怪已改為機率掉預兆，不再必掉）。</li>
@@ -579,6 +652,14 @@
             <li><strong>坑洞之主</strong>：每關 1 個坑洞 <code>+10%</code> 深淵怪物效用（上限 <code>1000%</code>，可與碑牌疊加）。</li>
             <li><strong>邪惡軍備</strong>：深淵怪掉的 T5 稀有裝加 1 條褻瀆詞（<code>10%</code> 機率 2 條）；獎勵分支選<strong>徵兆</strong>。</li>
             <li><strong>拿滿天賦點</strong>：每次擊殺深淵頭目可得 <strong>3 點</strong>深淵天賦點（遊戲內文字有翻譯錯誤）。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>進階放大收益：宏偉之鏡 ＋ 200% 譫妄</h3>
+          <ul>
+            <li>把<strong>宏偉之鏡</strong>擺在深淵裂隙旁，幫地圖疊加<strong>譫妄迷霧（最高 200% 譫妄）</strong>進一步拉高整體掉落。</li>
+            <li>屬於進階高強度玩法，若機體生存不足可先略過，把重點放在穩定進無盡深淵與烏拉曼 3 分身。</li>
           </ul>
         </div>
 
@@ -605,10 +686,6 @@
         </div>
       </div>
 
-      <div class="callout tip">
-        <strong class="head">進階放大收益：宏偉之鏡 ＋ 200% 譫妄</strong>
-        把「宏偉之鏡」擺在深淵裂隙旁，幫地圖疊加譫妄迷霧（最高 200% 譫妄），可進一步拉高整體掉落。屬進階操作，機體扛不住可先跳過。
-      </div>
     </section>
 
     <!-- 4. Combat -->
