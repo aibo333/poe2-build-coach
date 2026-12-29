@@ -327,7 +327,7 @@
           <span class="badge">Path of Exile 2 · 1.0 瓦爾克拉斯征服者</span>
           <h1>深淵機制手把手攻略與正則速查</h1>
           <p class="subtitle">
-            整理自惡魔貓影片《從0教你深淵的一切》與《流亡者典籍》1.0 正則／深淵攻略（含一鍵複製倉庫正則與 25 章節時間軸）
+            整理自惡魔貓影片《從0教你深淵的一切》與《流亡者典籍》1.0 正則／深淵攻略（含一鍵複製倉庫正則與 Windows Exile Appraiser 注入腳本）
           </p>
           <div class="pill-row">
             <span class="pill">核心目標：<strong>進入無盡深淵（地底）</strong></span>
@@ -352,7 +352,6 @@
       <a href="#combat">實戰與烏拉曼分身</a>
       <a href="#well-kulemak">水井之心 &amp; 骷髏馬克</a>
       <a href="#warnings">避雷與 Bug 提醒</a>
-      <a href="#chapters">25 章節時間軸</a>
       <a href="#appendix">附錄參考</a>
     </div>
   </nav>
@@ -391,6 +390,17 @@
       <p style="margin: 0 0 12px; color: var(--muted);">
         來源：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達 ↗</a>。貼進遊戲倉庫搜尋框後，亮起代表帶有效詞綴；未亮起的碑牌可用點金石、富豪石、崇高石繼續洗詞。
       </p>
+
+      <div class="callout ok" style="margin-bottom: 14px;">
+        <strong class="head">Windows 一鍵注入 Exile Appraiser（流亡鑑價）正則書籤腳本</strong>
+        <p style="margin: 4px 0 8px;">
+          已依 <strong>Exile Appraiser</strong> 官方書籤包規格（<code>--regex-bookmarks-file</code> 與 <code>regex_state.json</code> schema 5）封裝下方全 16 筆正則（自動分裝進「<code>1.0 碑牌正則（惡魔貓）</code>」與「<code>1.0 換界石正則（惡魔貓）</code>」兩個 PoE2 資料夾）。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <a class="btn" href="./assets/inject-exile-appraiser-regex.ps1" download="inject-exile-appraiser-regex.ps1" style="border-color: var(--green); color: var(--green);">⬇ 下載 Windows PowerShell 腳本（inject-exile-appraiser-regex.ps1）</a>
+          <span style="font-size: 12.5px; color: var(--muted);">預設呼叫 Exile Appraiser 原生匯入視窗（開著也能安全匯入）；亦支援 <code>-Mode DirectJson</code> 離線備份直寫。</span>
+        </div>
+      </div>
 
       <div class="regex-list">
         <div class="regex-box featured">
@@ -552,7 +562,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>換界石篩選門檻（可用宅小熊查價器生成正則）</h3>
+          <h3>換界石篩選門檻（可用 Exile Appraiser 正則產生器／書籤）</h3>
           <ul>
             <li><strong>高標準深淵圖（作者自用）</strong>：怪物效用 <code>25%+</code> 且 物品稀有度 <code>40%+</code>（極嚴，整倉常僅 3 張過關）。</li>
             <li><strong>寬鬆深淵圖</strong>：怪物效用 <code>25%+</code> 且 物品稀有度 <code>25%+</code>。</li>
@@ -573,19 +583,24 @@
         </div>
 
         <div class="card">
-          <h3>大師選擇：賈多 vs 多里亞尼</h3>
+          <h3>大師點法 ①：賈多（極致 4 詞深淵碑牌流・任選 4 點）</h3>
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 6px;">適用：<strong>3 塊深淵碑牌皆已洗出 4 條有效好詞</strong>（大師規則：12 節點任選 4 個，不限每排 1 個）</p>
           <ul>
-            <li><strong>選賈多</strong>：當 <strong>3 塊碑牌皆為 4 條有效好詞</strong>時，利用「殘缺譯本」讓碑牌固定效果隨機提升 <code>0～40%</code>，把收益集中放大。</li>
-            <li><strong>選多里亞尼</strong>：碑牌普通（僅 1～2 條有用詞）時，直接放大地圖本身詞綴與怪物效用更划算。</li>
+            <li><strong>① 殘缺譯本（T3・必點）</strong>：隨機增加 <code>0～40%</code> 碑牌固定詞綴效果（核心收益來源）。</li>
+            <li><strong>② 突發任務（T1・必點）</strong>：汙染換界石開隨機地圖並多 <code>1</code> 條變動詞綴；可刷出<strong>停屍間</strong>裝最多 4 個<strong>超凡肢體</strong>補親和度（死亡即全消失，站穩再裝；最後一張深淵頭目圖避免換圖）。</li>
+            <li><strong>③ 漫長時日（T3・推薦）</strong>：<code>20%</code> 更多隨機額外內容機率。</li>
+            <li><strong>④ 第 4 點彈性（3 選 1）</strong>：<strong>敏銳鑑定（T4）</strong><code>+50%</code> 卓越物品、<strong>秘寶探求者（T1）</strong>強化寶箱／保險箱，或打族裔奇點時改點<strong>未述歷史（T4）</strong><code>+35%</code> 族裔輔助機率。</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>停屍間任務與超凡肢體（賈多突發任務）</h3>
+          <h3>大師點法 ②：多里亞尼（放大地圖詞綴／過渡碑牌流・任選 4 點）</h3>
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 6px;">適用：<strong>碑牌尚未畢業（僅 1～2 條有用詞）</strong>，直接放大高收益換界石本身</p>
           <ul>
-            <li>隨機刷出「停屍間」可進行類似神廟手術房的 4 選 1 肢體改造（最多裝左／右手、左／右腳共 4 個）。</li>
-            <li><strong>隱藏亮點</strong>：超凡肢體可拿來<strong>湊親和度</strong>（如生命、光環親和度）。</li>
-            <li><strong>風險提醒</strong>：角色只要死亡，身上超凡肢體會<strong>全部消失</strong>，機體夠穩再裝。</li>
+            <li><strong>① 演化壓力（T1・必點）</strong>：地圖每 1 條固定詞綴提供 <code>+1%</code> 物品稀有度、<code>+2%</code> 怪物效用、<code>+3%</code> 稀有怪物詞綴（完整繼承進無盡深淵）。</li>
+            <li><strong>② 進階校準（T2・必點）</strong>：開啟地圖時，換界石對前綴或後綴有 <code>25%</code> 更多效果。</li>
+            <li><strong>③ 解除安全鎖（T2・必點）</strong>：地圖區域必定被照耀（穩定提升區域等級與掉落）。</li>
+            <li><strong>④ 第 4 點彈性（3 選 1）</strong>：怕死／打 200% 譫妄選<strong>血肉縫補（T1）</strong>額外 1 次復活；純刷圖選<strong>謹慎採購（T2）</strong>魔法怪群 <code>35%</code> 機率多 1 詞綴，或<strong>不穩定連結（T3）</strong><code>15%</code> 機率淨化／汙染。</li>
           </ul>
         </div>
       </div>
@@ -703,57 +718,16 @@
       </div>
     </section>
 
-    <!-- 7. Chapters -->
-    <section id="chapters">
-      <h2 class="section-title"><span class="section-num">7</span>影片完整 25 章節時間軸索引</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>時間</th>
-              <th>章節名稱</th>
-              <th>重點內容</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=0" target="_blank" rel="noopener">00:00</a></td><td>烏拉曼大人</td><td>開場擊殺烏拉曼噴光明之兆花絮</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=24" target="_blank" rel="noopener">00:24</a></td><td>找藏身處方法</td><td>推薦韓國貓找藏身處法，示範勢力圖逐頁搜尋</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=48" target="_blank" rel="noopener">00:48</a></td><td>藏身處別放這幾張地圖</td><td>點名 8 張 1.0 新圖有吃藏身處獎勵風險</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=132" target="_blank" rel="noopener">02:12</a></td><td>深淵裂隙是什麼</td><td>深淵詞綴決定褻瀆通貨掉落、尾王必給骷髏馬克邀請與古老系列</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=259" target="_blank" rel="noopener">04:19</a></td><td>大獎：主宰之觸</td><td>主宰之觸瓦壞賣 40 神聖石、骷髏馬克戒指勢力選擇</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=314" target="_blank" rel="noopener">05:14</a></td><td>深淵輿圖天賦</td><td>邪惡軍備、坑洞之主（最多 1000% 效用可疊碑牌）、徵兆分支</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=352" target="_blank" rel="noopener">05:52</a></td><td>為什麼主流選烏拉曼</td><td>阿姆納姆改為機率掉預兆，烏拉曼分身成 3 隻每隻高機率掉預兆</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=398" target="_blank" rel="noopener">06:38</a></td><td>大師點法：賈多</td><td>碑牌洗好時用賈多拉高 0～40% 固定碑牌效果</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=410" target="_blank" rel="noopener">06:50</a></td><td>停屍間任務與超凡肢體</td><td>突發任務改造 4 肢體補親和度，角色死亡即消失</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=476" target="_blank" rel="noopener">07:56</a></td><td>賈多還是多里亞尼？</td><td>滿詞好碑牌選賈多；普通碑牌想放大地圖詞選多里亞尼</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=515" target="_blank" rel="noopener">08:35</a></td><td>換界石怎麼篩</td><td>宅小熊正則篩法：深淵圖、祭祀怪群 30%、聖母殿 135% 數量</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=613" target="_blank" rel="noopener">10:13</a></td><td>碑牌正則</td><td>流亡者典籍碑牌正則用法與點金洗詞示範</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=664" target="_blank" rel="noopener">11:04</a></td><td>深淵碑牌最好的詞</td><td>介紹深淵碑牌核心詞綴架構</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=686" target="_blank" rel="noopener">11:26</a></td><td>必備詞：前往無盡深淵</td><td>單詞值 1～1.2 神聖石、收益集中於地底與乘算機率說明</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=769" target="_blank" rel="noopener">12:49</a></td><td>額外稀有怪為什麼沒料了</td><td>只影響地表稀有怪、地底不吃，行情跌至 3 混沌石</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=801" target="_blank" rel="noopener">13:21</a></td><td>現在大家要的碑牌詞</td><td>深淵詞綴、褻瀆通貨、關閉坑洞效用（放 1 張即滿上限 100%）</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=839" target="_blank" rel="noopener">13:59</a></td><td>最貴的碑牌詞組合</td><td>地圖額外變動詞綴＋前往無盡深淵（十幾神聖石起）</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=870" target="_blank" rel="noopener">14:30</a></td><td>宏偉之鏡與 200% 譫妄</td><td>宏偉之鏡貼深淵疊 200% 譫妄進階放大法</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=900" target="_blank" rel="noopener">15:00</a></td><td>實戰示範</td><td>進圖開連結、崇高點箱子、必看右上角「完成所有深淵」</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1031" target="_blank" rel="noopener">17:11</a></td><td>進入無盡深淵</td><td>繼承地圖詞綴、清光地底、點「重返地表」省 3 秒</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1088" target="_blank" rel="noopener">18:08</a></td><td>烏拉曼分身打法</td><td>波浪鍵拉開召喚物等 3 分身，實戰雙噴深淵迴響之兆</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1283" target="_blank" rel="noopener">21:23</a></td><td>巫妖之裔與水井之心</td><td>深淵蔓延圖流亡者轉化巫妖必掉水井之心＋賈多換圖 Bug 提醒</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1447" target="_blank" rel="noopener">24:07</a></td><td>水井之心開法</td><td>前→後→後→前開詞順序、重骰容易虧錢實測</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1517" target="_blank" rel="noopener">25:17</a></td><td>骷髏馬克實戰</td><td>跳坑進王戰、選領主勢力、秒殺要領與虧錢小教室</td></tr>
-            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1603" target="_blank" rel="noopener">26:43</a></td><td>深淵天賦點與結語</td><td>每次擊殺深淵頭目得 3 點天賦點，下集預告祭祀機制</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 8. Appendix -->
+    <!-- 7. Appendix -->
     <section id="appendix">
-      <h2 class="section-title"><span class="section-num">8</span>附錄：原始參考資料</h2>
+      <h2 class="section-title"><span class="section-num">7</span>附錄：原始參考資料</h2>
       <div class="card">
         <ul>
           <li>原始教學影片（YouTube）：<a href="https://youtu.be/WxV3es2zUY4" target="_blank" rel="noopener">惡魔貓《從0教你深淵的一切》 ↗</a></li>
           <li>流亡者典籍 — 1.0 深淵手把手攻略：<a href="https://devilcatpoe.com/leagues/abyss-juicy-1-0" target="_blank" rel="noopener">https://devilcatpoe.com/leagues/abyss-juicy-1-0 ↗</a></li>
           <li>流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">https://devilcatpoe.com/leagues/tablet-regex-1-0 ↗</a></li>
+          <li>Exile Appraiser（流亡鑑價）GitHub：<a href="https://github.com/Hsiung-Shao/exile-appraiser" target="_blank" rel="noopener">https://github.com/Hsiung-Shao/exile-appraiser ↗</a></li>
+          <li>流亡 2 編年史（繁中）輿圖大師：<a href="https://poe2db.tw/tw/Atlas_Masters" target="_blank" rel="noopener">https://poe2db.tw/tw/Atlas_Masters ↗</a></li>
           <li>流亡 2 編年史（繁中）深淵：<a href="https://poe2db.tw/tw/Abyss" target="_blank" rel="noopener">https://poe2db.tw/tw/Abyss ↗</a></li>
           <li>流亡 2 編年史（繁中）水井之心：<a href="https://poe2db.tw/tw/Heart_of_the_Well" target="_blank" rel="noopener">https://poe2db.tw/tw/Heart_of_the_Well ↗</a></li>
         </ul>
