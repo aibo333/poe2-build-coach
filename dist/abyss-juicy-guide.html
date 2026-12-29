@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 2（1.0）深淵機制手把手攻略與正則速查｜惡魔貓影片摘要</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0e1015;
+      --panel: #161a24;
+      --panel-alt: #1d2230;
+      --surface: #11141c;
+      --border: #2a3144;
+      --border-soft: #212737;
+      --text: #e9eef7;
+      --muted: #9aa5be;
+      --gold: #f0b84b;
+      --cyan: #38d9f5;
+      --green: #42e088;
+      --red: #ff6b6b;
+      --purple: #b88cff;
+      --link: #6cb8ff;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --panel: #ffffff;
+      --panel-alt: #f2f5fb;
+      --surface: #f8f9fc;
+      --border: #d5dce8;
+      --border-soft: #e5eaf3;
+      --text: #171c27;
+      --muted: #58647a;
+      --gold: #b9730e;
+      --cyan: #0b7fa3;
+      --green: #14844a;
+      --red: #c93232;
+      --purple: #6b3fd1;
+      --link: #1c62c4;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: linear-gradient(135deg, var(--panel) 0%, var(--panel-alt) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 24px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #14110b;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 25px; font-weight: 800; line-height: 1.3; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .pill strong { color: var(--gold); }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { border-color: var(--gold); }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .toc-inner { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .toc a {
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .toc a:hover { color: var(--text); background: var(--panel); border-color: var(--border); }
+
+    main { padding: 26px 0 64px; display: flex; flex-direction: column; gap: 28px; }
+
+    section { scroll-margin-top: 64px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #14110b;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--gold); }
+    .card p { margin: 0 0 8px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul, .card ol { margin: 6px 0 0; padding-left: 20px; }
+    .card li { margin-bottom: 5px; }
+
+    .kpi-card .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-card .v { font-size: 18px; font-weight: 800; margin: 5px 0 4px; color: var(--gold); }
+    .kpi-card .d { font-size: 13px; color: var(--muted); }
+
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      background: var(--panel);
+    }
+    .callout.warn { border-left-color: var(--red); background: color-mix(in srgb, var(--red) 8%, var(--panel)); }
+    .callout.tip { border-left-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 7%, var(--panel)); }
+    .callout.ok { border-left-color: var(--green); background: color-mix(in srgb, var(--green) 7%, var(--panel)); }
+    .callout strong.head { display: block; margin-bottom: 4px; font-size: 14.5px; }
+
+    /* Regex copy box */
+    .regex-list { display: flex; flex-direction: column; gap: 10px; }
+    .regex-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .regex-box.featured { border-color: var(--gold); }
+    .regex-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .regex-label { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .regex-note { font-size: 12.5px; color: var(--muted); }
+    .regex-code-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .regex-code {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .copy-btn.copied { background: var(--green); color: #0c1710; border-color: var(--green); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 13px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+    th { background: var(--panel-alt); color: var(--gold); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .tag.gold { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
+    .tag.green { color: var(--green); border-color: color-mix(in srgb, var(--green) 50%, var(--border)); }
+    .tag.red { color: var(--red); border-color: color-mix(in srgb, var(--red) 50%, var(--border)); }
+    .tag.cyan { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 50%, var(--border)); }
+    .tag.purple { color: var(--purple); border-color: color-mix(in srgb, var(--purple) 50%, var(--border)); }
+
+    /* Unveiling sequence diagram */
+    .seq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .seq-node {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .seq-node.prefix { border-color: var(--gold); color: var(--gold); }
+    .seq-node.suffix { color: var(--muted); }
+    .seq-arrow { color: var(--muted); font-weight: 800; }
+
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    summary { cursor: pointer; font-weight: 700; font-size: 14.5px; color: var(--gold); }
+    details[open] summary { margin-bottom: 12px; }
+
+    .ts-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 18px 0 36px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="badge">Path of Exile 2 · 1.0 瓦爾克拉斯征服者</span>
+          <h1>深淵機制手把手攻略與正則速查</h1>
+          <p class="subtitle">
+            整理自惡魔貓影片《從0教你深淵的一切》與《流亡者典籍》1.0 正則／深淵攻略（含一鍵複製倉庫正則與 25 章節時間軸）
+          </p>
+          <div class="pill-row">
+            <span class="pill">核心目標：<strong>進入無盡深淵（地底）</strong></span>
+            <span class="pill">主流勢力：<strong>烏拉曼（等 3 分身再殺）</strong></span>
+            <span class="pill">核心大獎：<strong>光明之兆 / 深淵迴響之兆 / 主宰之觸</strong></span>
+            <span class="pill">行情基準：<strong>2026-12-26</strong></span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="btn" href="./index.html">← 回總覽</a>
+          <button id="themeToggle" type="button" class="btn">☀ 淺色</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="container toc-inner">
+      <a href="#tldr">30 秒速記</a>
+      <a href="#regex">一鍵複製正則</a>
+      <a href="#setup">換界石 / 碑牌 / 天賦 / 大師</a>
+      <a href="#combat">實戰與烏拉曼分身</a>
+      <a href="#well-kulemak">水井之心 &amp; 骷髏馬克</a>
+      <a href="#warnings">避雷與 Bug 提醒</a>
+      <a href="#chapters">25 章節時間軸</a>
+      <a href="#appendix">附錄參考</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. TLDR -->
+    <section id="tldr">
+      <h2 class="section-title"><span class="section-num">1</span>30 秒核心速記</h2>
+      <div class="grid-4">
+        <div class="card kpi-card">
+          <div class="k">收益重心</div>
+          <div class="v">全在無盡深淵</div>
+          <div class="d">1.0 地表深淵掉落極少，所有褻瀆通貨與高價預兆幾乎都在地底無盡深淵產出。</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="k">碑牌第一優先詞</div>
+          <div class="v">前往無盡深淵</div>
+          <div class="d">單詞即值 25～30 混沌石（約 1～1.2 神聖石），採乘算基礎機率，必須盡量堆高。</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="k">勢力與頭目技巧</div>
+          <div class="v">固定選烏拉曼</div>
+          <div class="d">地底「烏拉曼的軍團」切勿秒殺，<strong>等分身成 3 隻再擊殺</strong>，每隻分身都高機率掉預兆。</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="k">離圖紅線</div>
+          <div class="v">完成所有深淵</div>
+          <div class="d">務必確認右上角顯示「完成所有深淵」再離圖，無盡深淵入口常出在最後一個坑洞。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Regex -->
+    <section id="regex">
+      <h2 class="section-title"><span class="section-num">2</span>倉庫搜尋正則（一鍵複製）</h2>
+      <p style="margin: 0 0 12px; color: var(--muted);">
+        來源：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達 ↗</a>。貼進遊戲倉庫搜尋框後，亮起代表帶有效詞綴；未亮起的碑牌可用點金石、富豪石、崇高石繼續洗詞。
+      </p>
+
+      <div class="regex-list">
+        <div class="regex-box featured">
+          <div class="regex-head">
+            <span class="regex-label"><span class="tag gold">本篇核心</span> 深淵碑牌正則</span>
+            <span class="regex-note">涵蓋無盡深淵、褻瀆通貨、關閉坑洞、深淵詞綴、效用與額外變動詞</span>
+          </div>
+          <div class="regex-code-row">
+            <div class="regex-code">效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪</div>
+            <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪">複製</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag cyan">換界石</span> 物品稀有度 40%+</span>
+              <span class="regex-note">放寬至 30%+：將 <code>[4-9]</code> 改為 <code>[3-9]</code></span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})</div>
+              <button type="button" class="copy-btn" data-copy="物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag cyan">換界石</span> 怪物效能 30%+</span>
+              <span class="regex-note">放寬至 20%+：將 <code>[3-9]</code> 改為 <code>[2-9]</code></span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">怪物效能.*([3-9][0-9]|[1-9][0-9]{2})</div>
+              <button type="button" class="copy-btn" data-copy="怪物效能.*([3-9][0-9]|[1-9][0-9]{2})">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag cyan">換界石</span> 換界石掉落 120%+</span>
+              <span class="regex-note">聖母殿／聖祖殿／萊基亞塔專用</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">換界石掉落.*(1[2-9][0-9])</div>
+              <button type="button" class="copy-btn" data-copy="換界石掉落.*(1[2-9][0-9])">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag cyan">換界石</span> 挑出 T14 地圖</span>
+              <span class="regex-note">含雙引號保留空格精準匹配</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">"階級 14"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;階級 14&quot;">複製</button>
+            </div>
+          </div>
+        </div>
+
+        <details>
+          <summary>展開：其他 7 種機制碑牌正則（總督／輻照／探險／神廟／裂痕／祭祀／譫妄）</summary>
+          <div class="regex-list">
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">總督碑牌</span><span class="regex-note">效用／額外變動詞／物品數量</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">效用|變動詞|奇額|外盜|物品數量</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|物品數量">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">輻照碑牌</span><span class="regex-note">通用增幅詞</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">效用|變動詞|奇額|外盜</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">探險碑牌</span><span class="regex-note">日誌／符文詞／符文怪物</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">"效用|變動詞|奇額|外盜|個維|日誌|符文詞|符文怪物會"</div>
+                <button type="button" class="copy-btn" data-copy="&quot;效用|變動詞|奇額|外盜|個維|日誌|符文詞|符文怪物會&quot;">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">神廟碑牌</span><span class="regex-note">水晶／機率／效用</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">水晶|機率|效用|變動詞|奇額|外盜</div>
+                <button type="button" class="copy-btn" data-copy="水晶|機率|效用|變動詞|奇額|外盜">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">裂痕碑牌</span><span class="regex-note">1.0 金幣車主力（效用／金幣／穩定出三金怪極貴）</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">祭祀碑牌</span><span class="regex-note">額外重骰／預兆／傳奇怪物</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">額外變動|傳奇怪物|額外重骰|預兆</div>
+                <button type="button" class="copy-btn" data-copy="額外變動|傳奇怪物|額外重骰|預兆">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">譫妄碑牌</span><span class="regex-note">生成傳奇／破碎／斷片／譫妄程度</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度">複製</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3. Setup -->
+    <section id="setup">
+      <h2 class="section-title"><span class="section-num">3</span>刷圖前配置：換界石、碑牌、輿圖天賦、大師</h2>
+
+      <div class="table-wrap" style="margin-bottom: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>深淵碑牌詞綴</th>
+              <th>評級與 12/26 行情</th>
+              <th>機制解析與配置建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>前往無盡深淵機率（10%～20%）</strong></td>
+              <td><span class="tag gold">必備</span> 25～30 混沌石（約 1～1.2 神聖石）</td>
+              <td>乘算基礎機率（例：基礎 10% 疊 +100% → 20%）。沒有這條下不了地底就幾乎沒收益；若已確定必進地底，碑牌可改塞深淵效用。</td>
+            </tr>
+            <tr>
+              <td><strong>無盡深淵額外變動詞綴 ＋ 前往無盡深淵／稀有怪效用</strong></td>
+              <td><span class="tag purple">最貴頂級</span> 十幾神聖石起</td>
+              <td>市場上單價最高的組合詞，整理碑牌倉務必單獨查價。</td>
+            </tr>
+            <tr>
+              <td><strong>深淵詞綴機率 / 褻瀆通貨掉落機率</strong></td>
+              <td><span class="tag green">優質</span> 約 4 混沌石起（高 Roll 更貴）</td>
+              <td>怪物必須帶有深淵詞綴才會掉落褻瀆通貨，地底完整受益。</td>
+            </tr>
+            <tr>
+              <td><strong>每關閉一個坑洞增加深淵怪物效用</strong></td>
+              <td><span class="tag green">優質（放 1 張）</span></td>
+              <td>搭配深淵蔓延地圖可穩定疊滿上限 100%，全組碑牌中<strong>放 1 張即可</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>深淵生成額外稀有怪</strong></td>
+              <td><span class="tag red">已過氣</span> 約 3 混沌石</td>
+              <td>只加強地表深淵怪，無盡深淵地底不吃這條，價值已大幅下跌。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>換界石篩選門檻（可用宅小熊查價器生成正則）</h3>
+          <ul>
+            <li><strong>高標準深淵圖（作者自用）</strong>：怪物效用 <code>25%+</code> 且 物品稀有度 <code>40%+</code>（極嚴，整倉常僅 3 張過關）。</li>
+            <li><strong>寬鬆深淵圖</strong>：怪物效用 <code>25%+</code> 且 物品稀有度 <code>25%+</code>。</li>
+            <li><strong>祭祀專用圖</strong>：改篩怪群規模 <code>30%+</code>（不看稀有度／效用）。</li>
+            <li><strong>聖祖殿／聖母殿／萊基亞塔</strong>：換界石數量 <code>135%+</code>（換界石本身數量仍會影響雙倍掉落）。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>深淵輿圖天賦核心點法</h3>
+          <ul>
+            <li><strong>力量平衡</strong>：固定選 <strong>烏拉曼</strong>（阿姆納姆黑霧拉怪已改為機率掉預兆，不再必掉）。</li>
+            <li><strong>接近地表</strong>：換界石的變動詞綴與怪物效用會完整套用到無盡深淵。</li>
+            <li><strong>坑洞之主</strong>：每關 1 個坑洞 <code>+10%</code> 深淵怪物效用（上限 <code>1000%</code>，可與碑牌疊加）。</li>
+            <li><strong>邪惡軍備</strong>：深淵怪掉的 T5 稀有裝加 1 條褻瀆詞（<code>10%</code> 機率 2 條）；獎勵分支選<strong>徵兆</strong>。</li>
+            <li><strong>拿滿天賦點</strong>：每次擊殺深淵頭目可得 <strong>3 點</strong>深淵天賦點（遊戲內文字有翻譯錯誤）。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>大師選擇：賈多 vs 多里亞尼</h3>
+          <ul>
+            <li><strong>選賈多</strong>：當 <strong>3 塊碑牌皆為 4 條有效好詞</strong>時，利用「殘缺譯本」讓碑牌固定效果隨機提升 <code>0～40%</code>，把收益集中放大。</li>
+            <li><strong>選多里亞尼</strong>：碑牌普通（僅 1～2 條有用詞）時，直接放大地圖本身詞綴與怪物效用更划算。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>停屍間任務與超凡肢體（賈多突發任務）</h3>
+          <ul>
+            <li>隨機刷出「停屍間」可進行類似神廟手術房的 4 選 1 肢體改造（最多裝左／右手、左／右腳共 4 個）。</li>
+            <li><strong>隱藏亮點</strong>：超凡肢體可拿來<strong>湊親和度</strong>（如生命、光環親和度）。</li>
+            <li><strong>風險提醒</strong>：角色只要死亡，身上超凡肢體會<strong>全部消失</strong>，機體夠穩再裝。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong class="head">進階放大收益：宏偉之鏡 ＋ 200% 譫妄</strong>
+        把「宏偉之鏡」擺在深淵裂隙旁，幫地圖疊加譫妄迷霧（最高 200% 譫妄），可進一步拉高整體掉落。屬進階操作，機體扛不住可先跳過。
+      </div>
+    </section>
+
+    <!-- 4. Combat -->
+    <section id="combat">
+      <h2 class="section-title"><span class="section-num">4</span>實戰打法與烏拉曼分身 SOP</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>地表流程重點</h3>
+          <ol>
+            <li>進圖先開連結／狀態技能（作者最常忘）。</li>
+            <li>地表深淵怪幾乎不掉值錢物，快清快推；路邊可升級寶箱因崇高石便宜，可帶崇高石／點金石順手點滿。</li>
+            <li>一般地圖王不保證掉情緒；遇到兩隻譫妄特殊王則必掉情緒。</li>
+            <li><strong>確認右上角出現「完成所有深淵」才離圖</strong>；打完無盡深淵後若只農深淵可直接衝王，不必清光地表。</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>無盡深淵（地底）與烏拉曼分身打法</h3>
+          <ol>
+            <li><strong>地底全部清乾淨</strong>：旁邊小怪與箱子偶爾會直接噴出光明之兆；黑霧裡的怪一樣要拉出來打。</li>
+            <li>固定位置（左上角）必出「烏拉曼的軍團」。<strong>高傷流派務必停手</strong>；召喚／侍從流用指揮鍵（預設 <code>~</code> 波浪鍵）先將召喚物拉到一旁。</li>
+            <li><strong>等王分身成 3 隻後再集火擊殺</strong>，每隻分身都高機率掉落預兆（影片實戰直接雙噴 2 顆深淵迴響之兆）。</li>
+            <li>打完直接點「<strong>重返地表</strong>」出圖，比按開門鍵（F2）省約 3 秒。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>無盡深淵重點掉落</th>
+              <th>12/26 參考行情</th>
+              <th>實測體感</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>光明之兆</strong></td>
+              <td>約 14～15 神聖石</td>
+              <td>非常難掉（作者約打十幾顆深淵迴響之兆才掉 2～3 顆）</td>
+            </tr>
+            <tr>
+              <td><strong>深淵迴響之兆</strong></td>
+              <td>約 2.4 神聖石</td>
+              <td>烏拉曼 3 分身主力收益來源之一</td>
+            </tr>
+            <tr>
+              <td><strong>左旋死靈術之兆</strong></td>
+              <td>約 65 崇高石</td>
+              <td>穩定小額補貼</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Heart of the Well & Kulemak -->
+    <section id="well-kulemak">
+      <h2 class="section-title"><span class="section-num">5</span>水井之心開法 &amp; 骷髏馬克實戰</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>巫妖之裔與「水井之心」揭露規律</h3>
+          <p>
+            在<strong>被深淵佔據（深淵蔓延）</strong>的地圖中，流亡者（可用碑牌流亡者詞提高機率）死亡後若<strong>沒有噴裝備</strong>，即會復活轉化為<strong>巫妖之裔</strong>，擊殺<strong>必定掉落傳奇珠寶「水井之心」</strong>。
+          </p>
+          <p style="margin-top: 8px;"><strong>4 詞褻瀆固定揭露順序（額外傷害全在前綴，最多 2 條）：</strong></p>
+          <div class="seq-row">
+            <span class="seq-node prefix">① 必開前綴</span>
+            <span class="seq-arrow">→</span>
+            <span class="seq-node suffix">② 後綴</span>
+            <span class="seq-arrow">→</span>
+            <span class="seq-node suffix">③ 後綴</span>
+            <span class="seq-arrow">→</span>
+            <span class="seq-node prefix">④ 回到前綴</span>
+          </div>
+          <ul>
+            <li>前綴只要開到額外元素傷害即可直接收下。</li>
+            <li>目前水井之心市價較開季便宜許多，拿深淵迴響之兆重骰很容易虧錢，操作前先算成本。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>骷髏馬克實戰與收益帳（12/26 參考）</h3>
+          <ul>
+            <li><strong>門票</strong>：深淵頭目必掉「骷髏馬克的邀請」（約 3～3.3 神聖石），帶去靈魂之井跳坑開打。</li>
+            <li><strong>開打前選領主（影響戒指詞池）</strong>：作者固定選<strong>烏拉曼</strong>（友方增加攻速、敏捷相關）；阿姆納姆則偏向力量百分比／魔力相關，建議對照詞綴表。</li>
+            <li><strong>戰鬥要領</strong>：拖久了機制極度煩人，務必確保爆發足以直接秒殺。</li>
+            <li><strong>保底古老骨頭（各約 1/3 機率）</strong>：古老顎骨（約 5.6 神聖石，賺）／古老肋骨、古老鎖骨（約 2.4 神聖石，小虧）。</li>
+            <li><strong>超級大獎</strong>：<strong>主宰之觸</strong>（作者瓦壞仍賣 40 神聖石，侍從流派愛用）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Warnings -->
+    <section id="warnings">
+      <h2 class="section-title"><span class="section-num">6</span>重要避雷與 Bug 提醒</h2>
+      <div class="callout warn">
+        <strong class="head">警告 1：藏身處別放在這 8 張 1.0 新地圖（可能吃獎勵）</strong>
+        有玩家回報以下地圖可能導致藏身處獎勵領不到（魔血／獵首有被吃風險），建議完全避開：<br />
+        <strong>樓中樓、修道院、赤貧居所、歌舞廳、腐敗之地、城市公園、碼頭、群集聚落</strong>。
+      </div>
+      <div class="callout warn">
+        <strong class="head">警告 2：深淵最後一張頭目圖避免用賈多換圖</strong>
+        作者實測在深淵裂隙最後一張「必通往深淵頭目」的地圖，透過賈多突發任務換圖後，遭遇<strong>無盡深淵入口沒有開啟</strong>的 Bug。保險起見，最後一張頭目圖請直接照原圖打完。
+      </div>
+    </section>
+
+    <!-- 7. Chapters -->
+    <section id="chapters">
+      <h2 class="section-title"><span class="section-num">7</span>影片完整 25 章節時間軸索引</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>時間</th>
+              <th>章節名稱</th>
+              <th>重點內容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=0" target="_blank" rel="noopener">00:00</a></td><td>烏拉曼大人</td><td>開場擊殺烏拉曼噴光明之兆花絮</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=24" target="_blank" rel="noopener">00:24</a></td><td>找藏身處方法</td><td>推薦韓國貓找藏身處法，示範勢力圖逐頁搜尋</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=48" target="_blank" rel="noopener">00:48</a></td><td>藏身處別放這幾張地圖</td><td>點名 8 張 1.0 新圖有吃藏身處獎勵風險</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=132" target="_blank" rel="noopener">02:12</a></td><td>深淵裂隙是什麼</td><td>深淵詞綴決定褻瀆通貨掉落、尾王必給骷髏馬克邀請與古老系列</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=259" target="_blank" rel="noopener">04:19</a></td><td>大獎：主宰之觸</td><td>主宰之觸瓦壞賣 40 神聖石、骷髏馬克戒指勢力選擇</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=314" target="_blank" rel="noopener">05:14</a></td><td>深淵輿圖天賦</td><td>邪惡軍備、坑洞之主（最多 1000% 效用可疊碑牌）、徵兆分支</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=352" target="_blank" rel="noopener">05:52</a></td><td>為什麼主流選烏拉曼</td><td>阿姆納姆改為機率掉預兆，烏拉曼分身成 3 隻每隻高機率掉預兆</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=398" target="_blank" rel="noopener">06:38</a></td><td>大師點法：賈多</td><td>碑牌洗好時用賈多拉高 0～40% 固定碑牌效果</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=410" target="_blank" rel="noopener">06:50</a></td><td>停屍間任務與超凡肢體</td><td>突發任務改造 4 肢體補親和度，角色死亡即消失</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=476" target="_blank" rel="noopener">07:56</a></td><td>賈多還是多里亞尼？</td><td>滿詞好碑牌選賈多；普通碑牌想放大地圖詞選多里亞尼</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=515" target="_blank" rel="noopener">08:35</a></td><td>換界石怎麼篩</td><td>宅小熊正則篩法：深淵圖、祭祀怪群 30%、聖母殿 135% 數量</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=613" target="_blank" rel="noopener">10:13</a></td><td>碑牌正則</td><td>流亡者典籍碑牌正則用法與點金洗詞示範</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=664" target="_blank" rel="noopener">11:04</a></td><td>深淵碑牌最好的詞</td><td>介紹深淵碑牌核心詞綴架構</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=686" target="_blank" rel="noopener">11:26</a></td><td>必備詞：前往無盡深淵</td><td>單詞值 1～1.2 神聖石、收益集中於地底與乘算機率說明</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=769" target="_blank" rel="noopener">12:49</a></td><td>額外稀有怪為什麼沒料了</td><td>只影響地表稀有怪、地底不吃，行情跌至 3 混沌石</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=801" target="_blank" rel="noopener">13:21</a></td><td>現在大家要的碑牌詞</td><td>深淵詞綴、褻瀆通貨、關閉坑洞效用（放 1 張即滿上限 100%）</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=839" target="_blank" rel="noopener">13:59</a></td><td>最貴的碑牌詞組合</td><td>地圖額外變動詞綴＋前往無盡深淵（十幾神聖石起）</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=870" target="_blank" rel="noopener">14:30</a></td><td>宏偉之鏡與 200% 譫妄</td><td>宏偉之鏡貼深淵疊 200% 譫妄進階放大法</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=900" target="_blank" rel="noopener">15:00</a></td><td>實戰示範</td><td>進圖開連結、崇高點箱子、必看右上角「完成所有深淵」</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1031" target="_blank" rel="noopener">17:11</a></td><td>進入無盡深淵</td><td>繼承地圖詞綴、清光地底、點「重返地表」省 3 秒</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1088" target="_blank" rel="noopener">18:08</a></td><td>烏拉曼分身打法</td><td>波浪鍵拉開召喚物等 3 分身，實戰雙噴深淵迴響之兆</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1283" target="_blank" rel="noopener">21:23</a></td><td>巫妖之裔與水井之心</td><td>深淵蔓延圖流亡者轉化巫妖必掉水井之心＋賈多換圖 Bug 提醒</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1447" target="_blank" rel="noopener">24:07</a></td><td>水井之心開法</td><td>前→後→後→前開詞順序、重骰容易虧錢實測</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1517" target="_blank" rel="noopener">25:17</a></td><td>骷髏馬克實戰</td><td>跳坑進王戰、選領主勢力、秒殺要領與虧錢小教室</td></tr>
+            <tr><td><a class="ts-link" href="https://youtu.be/WxV3es2zUY4?t=1603" target="_blank" rel="noopener">26:43</a></td><td>深淵天賦點與結語</td><td>每次擊殺深淵頭目得 3 點天賦點，下集預告祭祀機制</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Appendix -->
+    <section id="appendix">
+      <h2 class="section-title"><span class="section-num">8</span>附錄：原始參考資料</h2>
+      <div class="card">
+        <ul>
+          <li>原始教學影片（YouTube）：<a href="https://youtu.be/WxV3es2zUY4" target="_blank" rel="noopener">惡魔貓《從0教你深淵的一切》 ↗</a></li>
+          <li>流亡者典籍 — 1.0 深淵手把手攻略：<a href="https://devilcatpoe.com/leagues/abyss-juicy-1-0" target="_blank" rel="noopener">https://devilcatpoe.com/leagues/abyss-juicy-1-0 ↗</a></li>
+          <li>流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">https://devilcatpoe.com/leagues/tablet-regex-1-0 ↗</a></li>
+          <li>流亡 2 編年史（繁中）深淵：<a href="https://poe2db.tw/tw/Abyss" target="_blank" rel="noopener">https://poe2db.tw/tw/Abyss ↗</a></li>
+          <li>流亡 2 編年史（繁中）水井之心：<a href="https://poe2db.tw/tw/Heart_of_the_Well" target="_blank" rel="noopener">https://poe2db.tw/tw/Heart_of_the_Well ↗</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PoE 2 Build Coach · 整理自惡魔貓影片與流亡者典籍 · Published via GitHub Pages
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀ 淺色' : '☾ 深色';
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
