@@ -79,7 +79,7 @@ $TargetBookmarks = @(
     (New-CustomBookmark "04 招募前哨／聖母殿／萊基亞塔（換界石掉落130%+）" '換界石掉落.*(1[3-9][0-9]|[2-9][0-9]{2})' $FolderWaystones),
     (New-CustomBookmark "05 深淵寬鬆雙高（效能25%+ 稀有25%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
     (New-CustomBookmark "06 單項頂級怪物效能（30%+）" '怪物效能.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
-    (New-CustomBookmark "07 專打祭祀（怪群規模30%+）" '怪群規模.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
+    (New-CustomBookmark "07 專打祭祀（怪群大小30%+）" '怪群大小.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
     (New-CustomBookmark "08 單項高物品稀有度（40%+）" '物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
     (New-CustomBookmark "09 寬鬆換界石掉落（120%+）" '換界石掉落.*(1[2-9][0-9])' $FolderWaystones),
 
