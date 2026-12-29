@@ -979,30 +979,30 @@
           </p>
         </div>
 
-        <div class="dt-step-label">STEP 1 · 點選你現在世界地圖（輿圖）上要開的節點：</div>
+        <div class="dt-step-label">STEP 1 · 核平區主軸：點選你現在處於哪一個階段／遇到哪種節點：</div>
         <div class="dt-btn-row" id="dtNodeButtons">
-          <button type="button" class="dt-choice active" data-node="nuke_zone">★核平區（100% 更多效用）</button>
-          <button type="button" class="dt-choice" data-node="abyss_boss">深淵裂隙・尾王層／脊椎頭目圖</button>
-          <button type="button" class="dt-choice" data-node="abyss_normal">深淵裂隙（一般層）／深淵蔓延</button>
-          <button type="button" class="dt-choice" data-node="outpost">招募前哨／詛咒兵團</button>
-          <button type="button" class="dt-choice" data-node="city">城市地圖（4 槽碑牌）</button>
-          <button type="button" class="dt-choice" data-node="lineage">族裔奇點圖（萊基亞塔／卡洛漢等）</button>
-          <button type="button" class="dt-choice" data-node="citadel">聖祖殿／聖母殿／三城塞</button>
-          <button type="button" class="dt-choice" data-node="travel">過路推去核平區／往東方找深淵</button>
+          <button type="button" class="dt-choice" data-node="to_nuke">① 還沒到核平區（直奔推圖）</button>
+          <button type="button" class="dt-choice active" data-node="purify">② ★核平區・淨化策略（大紅點→淨化區）</button>
+          <button type="button" class="dt-choice" data-node="outpost">③ ★遇到招募點（前哨／詛咒兵團）</button>
+          <button type="button" class="dt-choice" data-node="nuke_war">④ 核平區・清國戰（2～4 萬兵）</button>
+          <button type="button" class="dt-choice" data-node="nuke_abyss">⑤ 核平區・深淵裂隙／蔓延</button>
+          <button type="button" class="dt-choice" data-node="nuke_exp">⑥ 核平區・探險養遺物（頂配）</button>
+          <button type="button" class="dt-choice" data-node="city">⑦ 核平區順遇 4 槽城市／裂痕</button>
+          <button type="button" class="dt-choice" data-node="special">⑧ 順路吃奇點／聖祖殿三城塞</button>
         </div>
 
         <div class="dt-sub-wrap" id="dtSubWrap">
-          <div class="dt-step-label" id="dtSubLabel">STEP 2 · 判斷目前深淵碑牌強度：</div>
+          <div class="dt-step-label" id="dtSubLabel">STEP 2 · 選擇細項步驟：</div>
           <div class="dt-btn-row" id="dtSubButtons" style="margin-bottom: 0;"></div>
         </div>
 
         <div class="dt-result">
           <div class="dt-res-box">
-            <div class="k">換界石（倉庫分箱編號）</div>
+            <div class="k">換界石（該用什麼地圖）</div>
             <div class="v" id="dtOutWaystone"></div>
           </div>
           <div class="dt-res-box">
-            <div class="k">碑牌配置</div>
+            <div class="k">碑牌（該插什麼碑牌）</div>
             <div class="v" id="dtOutTablet"></div>
           </div>
           <div class="dt-res-box">
@@ -1013,106 +1013,110 @@
         <div class="dt-alert" id="dtOutNote"></div>
       </div>
 
-      <!-- Visual Tree 1: World Map Node Selection -->
+      <!-- Visual Tree 1: Nuclear Zone Main-Trunk Decision Tree -->
       <div class="dtree">
-        <div class="dtree-root">🗺️ 樹 ① · 進入世界地圖（輿圖）→ 優先直奔「核平區」或朝「東方」找深淵</div>
+        <div class="dtree-root">🗺️ 樹 ① · 核平區主軸決策樹：先問「抵達核平區了嗎？」（不亂逛找城市）</div>
         <ul class="dtree-list">
-          <li class="dtree-item is-active" data-tree-node="nuke_zone">
+          <li class="dtree-item" data-tree-node="to_nuke">
             <div class="dtree-cond">
-              <span class="tag gold">★宏觀最優先</span>
-              <span>核平區（200+ 張圖自帶 100% 更多怪物效用）→ 進駐後 4 步整備＋挑策略開刷</span>
+              <span class="tag">階段 A · 還沒到核平區</span>
+              <span>開 <a href="https://exalted.gg/poe2/zh-hant/castles" target="_blank" rel="noopener">exalted.gg ↗</a> ＋ 遊戲內「陣營戰力影響」找最近據點，一路直推核平區！</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石（地圖）</b><code>09 過路圖倉</code>（邊角料快速推圖；避開 8 張吃獎勵新圖放藏身處）</div>
+              <div class="dtree-leaf"><b>碑牌</b><strong>不放碑牌</strong>（零耗材趕路；若想避人潮亦可逆向去右下角<strong>出海</strong>）</div>
+              <div class="dtree-leaf"><b>大師切換</b><strong>多里亞尼</strong>（<code>隱藏規律</code> 解鎖鄰圖＋<code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>，⚠️ 勿點突發任務）</div>
+            </div>
+          </li>
+
+          <li class="dtree-item is-active" data-tree-node="purify">
+            <div class="dtree-cond">
+              <span class="tag red">階段 B · 分支 ①（核平區最優先）</span>
+              <span>淨化策略：先打「大紅點」→ 再全力刷爆「淨化區域」（保留 100% 效用＋貪婪加劇 +100% 稀有＋掉破裂石 ~4.4D）</span>
             </div>
             <ul class="dtree-sub-list">
-              <li><span class="tag red">必打大紅點</span> 先打掉核平區內的<strong>大紅點</strong> → 實測<strong>保留 100% 更多效用</strong>，同時轉成<strong>淨化區域</strong>（附「貪婪加劇」+100% 稀有度）且淨化金怪掉<strong>破裂石（~4.4D）</strong>！</li>
-              <li><span class="tag purple">進階整備</span> 把輿圖其他地方的<strong>宏偉之鏡</strong>集中擺進核平區疊 200% 譫妄（機體吃力可略過）；順查核平區內有無<strong>城市</strong>與<strong>裂痕稀有怪</strong>節點。</li>
-              <li><span class="tag green">最強頂配：探險養遺物</span> 符文＋金怪雙重加成（神牌：怪物效用＋額外變動＋滿溢額外維里西姆遺物，~63D）。</li>
-              <li><span class="tag cyan">高收益國戰</span> 先去別處降戰力，把敵方兵力控制在 <strong>2～4 萬</strong>清光（用<strong>血符弓箭手虹吸</strong>少 50% 敵血，或<strong>行屍者＋冒險者</strong>無損疊血；實測 2 萬兵掉 3D＋1 鐵砧）。</li>
-              <li><span class="tag gold">核平區深淵／刷碑牌</span> 照原組 A／組 B 直接開刷；順放<strong>照耀碑牌</strong>可強制生額外機制高機率噴碑牌（深淵白牌漲至 ~16C）。</li>
+              <li>
+                <span class="tag">步驟 A · 打大紅點本人</span>
+                <strong>地圖</strong>：<code>09 過路圖</code> 或一般穩過 T15（<code>05</code>）｜
+                <strong>碑牌</strong>：<strong>不放高價神牌</strong>（不放或放便宜邊角料／照耀牌）｜
+                <strong>大師</strong>：<strong>多里亞尼</strong>（<code>血肉縫補</code>，⚠️ 勿點賈多突發任務）。目標是先把大紅點打掉解鎖淨化區！
+              </li>
+              <li>
+                <span class="tag gold">步驟 B · 刷淨化區域</span>
+                <strong>地圖</strong>：<strong>頂級神圖全丟這！</strong>首選 <code>03 ★深淵嚴格雙高</code>（效能 25%+ 且 稀有 40%+），次選 <code>06 頂級怪物效能 30%+</code> 或 <code>02 T16</code>（夠硬再搬<strong>宏偉之鏡</strong>鋪 200% 譫妄）｜
+                <strong>碑牌（3 選 1）</strong>：① 頂配<strong>探險</strong>（怪物效用＋額外變動＋滿溢額外維里西姆遺物）；② <strong>深淵組 A</strong>（2～3 張前往無盡深淵＋地底詞）；③ <strong>總督＋照耀碑牌</strong>（效用＋變動詞＋數量，照耀額外機制順噴深淵白牌 ~16C）｜
+                <strong>大師</strong>：滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>）。
+              </li>
             </ul>
-          </li>
-
-          <li class="dtree-item" data-tree-node="abyss_boss">
-            <div class="dtree-cond">
-              <span class="tag red">分支 1</span>
-              <span>深淵裂隙・尾王層（寫明必通往深淵頭目）或 脊椎洗出的深淵頭目圖</span>
-            </div>
-            <div class="dtree-branch-grid">
-              <div class="dtree-leaf"><b>換界石</b><code>03 ★深淵嚴格雙高</code>（效能 25%+ 且 稀有 40%+）</div>
-              <div class="dtree-leaf"><b>碑牌（組 B）</b><strong>0 張無盡深淵</strong>，全塞 <code>03</code> 層純地底增幅牌（最多 1 張 <code>已關閉</code>）</div>
-              <div class="dtree-leaf"><b>大師切換</b>滿詞神牌 → <strong>賈多（⚠️ 必拔突發任務！）</strong>；普通牌 → <strong>多里亞尼</strong></div>
-            </div>
-          </li>
-
-          <li class="dtree-item" data-tree-node="abyss_normal">
-            <div class="dtree-cond">
-              <span class="tag gold">分支 2</span>
-              <span>天然深淵裂隙（一般層）或 深淵蔓延（被深淵佔據）</span>
-            </div>
-            <div class="dtree-branch-grid">
-              <div class="dtree-leaf"><b>換界石</b>一般用 <code>05 寬鬆雙高</code>；滿詞神牌配 <code>03 ★嚴格雙高</code></div>
-              <div class="dtree-leaf"><b>碑牌（組 A）</b>2～3 張「前往無盡深淵」＋地底詞；若是<strong>深淵蔓延</strong>，其中 1 張微調成 <code>已關閉</code>（1 張即滿 100%）或 <code>外盜</code> 刷水井之心</div>
-              <div class="dtree-leaf"><b>大師切換</b>3 張皆 4 詞神牌 → <strong>賈多</strong>；普通牌 → <strong>多里亞尼</strong>（進階機體可旁擺宏偉之鏡疊譫妄）</div>
-            </div>
           </li>
 
           <li class="dtree-item" data-tree-node="outpost">
             <div class="dtree-cond">
-              <span class="tag red">分支 3（招募必看）</span>
-              <span>招募前哨／詛咒兵團／詛咒黎明教團 → 絕不丟低階圖！</span>
+              <span class="tag red">階段 B · 分支 ②（遇到必照做）</span>
+              <span>遇到招募點（招募前哨／詛咒兵團／詛咒黎明教團）→ 絕不丟低階圖！</span>
             </div>
             <div class="dtree-branch-grid">
-              <div class="dtree-leaf"><b>換界石</b><strong>必放 <code>04 換界石掉落 135%+</code></strong>（門檻 <code>130%+</code> 才能招滿上限 1,000 單位）</div>
-              <div class="dtree-leaf"><b>碑牌</b><strong>3 塊碑牌全部塞滿</strong>（缺碑牌就招不滿！）</div>
-              <div class="dtree-leaf"><b>備註</b>補齊血符弓箭手／冒險者／主力兵團必走流程，招完直接去核平區清國戰</div>
+              <div class="dtree-leaf"><b>換界石（地圖）</b><strong>必放 <code>04 換界石掉落 135%+</code></strong>（實測門檻 <code>130%+</code> 才能招滿上限 <strong>1,000 單位</strong>，低於門檻必招不滿！）</div>
+              <div class="dtree-leaf"><b>碑牌</b><strong>3 塊碑牌全部塞滿！</strong>推薦「便宜邊角料碑牌 ＋ 至少 1 張<strong>照耀碑牌（輻照碑牌）</strong>」（招滿 1,000 兵同時靠照耀強制生機制順噴深淵等高價碑牌）</div>
+              <div class="dtree-leaf"><b>大師切換</b><strong>多里亞尼</strong>（<code>進階校準</code> 賭放大換界石掉落＋<code>血肉縫補</code>；⚠️ 勿點賈多突發任務）</div>
+            </div>
+          </li>
+
+          <li class="dtree-item" data-tree-node="nuke_war">
+            <div class="dtree-cond">
+              <span class="tag cyan">階段 B · 分支 ③</span>
+              <span>核平區・清國戰（先去別處降戰力，把敵方兵力控制在 2～4 萬再清光）</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石（地圖）</b><code>02 T16</code> 或 <code>06 頂級怪物效能 30%+</code>（高物等＋效用放大掉落）</div>
+              <div class="dtree-leaf"><b>碑牌</b>塞滿<strong>怪物效用</strong>碑牌，搭<strong>照耀碑牌</strong>順噴深淵等高價碑牌（~16C）</div>
+              <div class="dtree-leaf"><b>大師與減損</b><strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>謹慎採購</code>）；用<strong>血符弓箭手虹吸</strong>（敵少 50% 血）或<strong>行屍者＋冒險者</strong>近乎無損（實測 2 萬兵掉 3D＋1 鐵砧）</div>
+            </div>
+          </li>
+
+          <li class="dtree-item" data-tree-node="nuke_abyss">
+            <div class="dtree-cond">
+              <span class="tag gold">階段 B · 分支 ④</span>
+              <span>核平區・深淵裂隙／深淵蔓延（吃 100% 更多效用基底直接刷）</span>
+            </div>
+            <ul class="dtree-sub-list">
+              <li><span class="tag gold">一般層／深淵蔓延</span> <strong>地圖</strong>：<code>05 寬鬆雙高</code>（神牌上 <code>03</code>）｜<strong>碑牌</strong>：<strong>組 A</strong>（2～3 張前往無盡深淵；蔓延微調 1 張 <code>已關閉</code> 或 <code>外盜</code> 刷水井之心）｜<strong>大師</strong>：神牌<strong>賈多</strong>／普通<strong>多里亞尼</strong>。</li>
+              <li><span class="tag red">深淵尾王層／脊椎頭目圖</span> <strong>地圖</strong>：<code>03 ★嚴格雙高</code>｜<strong>碑牌</strong>：<strong>組 B</strong>（<strong>0 張無盡深淵</strong>，全塞 <code>03</code> 層純地底詞）｜<strong>大師</strong>：神牌<strong>賈多（⚠️ 必拔突發任務！）</strong>／普通<strong>多里亞尼</strong>。</li>
+            </ul>
+          </li>
+
+          <li class="dtree-item" data-tree-node="nuke_exp">
+            <div class="dtree-cond">
+              <span class="tag green">階段 B · 分支 ⑤（最強頂配）</span>
+              <span>核平區・探險養遺物（符文＋金怪雙重加成，100% 效用下天花板）</span>
+            </div>
+            <div class="dtree-branch-grid">
+              <div class="dtree-leaf"><b>換界石（地圖）</b><code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code></div>
+              <div class="dtree-leaf"><b>碑牌</b><strong>探險碑牌</strong>（頂配：怪物效用＋地圖額外變動＋探險滿溢機率額外維里西姆遺物，~63D；過渡用效用＋遺物詞）</div>
+              <div class="dtree-leaf"><b>大師切換</b>滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>）</div>
             </div>
           </li>
 
           <li class="dtree-item" data-tree-node="city">
             <div class="dtree-cond">
-              <span class="tag purple">分支 4</span>
-              <span>城市地圖（4 槽碑牌）→ 核平區內順遇優先，必切 <strong>賈多（殘缺譯本）</strong></span>
+              <span class="tag purple">階段 B · 分支 ⑥</span>
+              <span>核平區內順遇 4 槽城市／裂痕稀有怪（有就賺，沒有絕不強求）</span>
             </div>
             <ul class="dtree-sub-list">
-              <li><span class="tag gold">人造深淵城</span> 換界石 <code>03/06</code> ＋ 1 張傳奇碑牌<strong>始料未及的後果</strong> ＋ <strong>組 A（3 張）</strong></li>
-              <li><span class="tag cyan">專刷祭祀</span> 換界石 <code>07 怪群規模 30%+</code> ＋ <strong>4 張祭祀碑牌</strong></li>
-              <li><span class="tag green">裂痕金幣車</span> 換界石 <code>03/06</code> ＋ <strong>4 張裂痕碑牌</strong></li>
+              <li><span class="tag gold">核平區 4 槽城市</span> 必切<strong>賈多（<code>殘缺譯本</code>）</strong>：人造深淵城用 <code>03/06</code>＋<strong>始料未及的後果</strong>＋組 A（3 張）；祭祀用 <code>07 怪群 30%+</code>＋4 祭祀牌；裂痕金幣車用 <code>03/06</code>＋4 裂痕牌。</li>
+              <li><span class="tag cyan">裂痕稀有怪節點</span> 核平區旁若有加稀有怪的裂痕節點，用一般 T15 順手清掉即可。</li>
             </ul>
           </li>
 
-          <li class="dtree-item" data-tree-node="lineage">
+          <li class="dtree-item" data-tree-node="special">
             <div class="dtree-cond">
-              <span class="tag cyan">分支 4</span>
-              <span>族裔奇點圖（萊基亞塔／卡洛漢決心／風暴之心等）</span>
+              <span class="tag">順路分支 ⑦</span>
+              <span>推圖路上或核平區旁順遇：族裔奇點圖 ／ 聖祖殿・聖母殿・三城塞</span>
             </div>
-            <div class="dtree-branch-grid">
-              <div class="dtree-leaf"><b>換界石</b><code>04 換界石掉落 135%+</code></div>
-              <div class="dtree-leaf"><b>碑牌</b>便宜總督（物品數量）或輻照碑牌</div>
-              <div class="dtree-leaf"><b>大師切換</b><strong>必切賈多</strong>（<code>未述歷史</code>＋<code>落入敵手</code>＋<code>敏銳鑑定</code>，⚠️ 勿點突發任務）</div>
-            </div>
-          </li>
-
-          <li class="dtree-item" data-tree-node="citadel">
-            <div class="dtree-cond">
-              <span class="tag green">分支 5</span>
-              <span>聖祖殿／聖母殿／三城塞（王戰門票與危機碎片）</span>
-            </div>
-            <div class="dtree-branch-grid">
-              <div class="dtree-leaf"><b>換界石</b><code>04 換界石掉落 135%+</code></div>
-              <div class="dtree-leaf"><b>碑牌</b>便宜總督（頭目掉落／數量）或邊角料</div>
-              <div class="dtree-leaf"><b>大師切換</b><strong>多里亞尼</strong>（<code>進階校準</code>＋<code>血肉縫補</code>＋<code>演化壓力</code>＋<code>解除安全鎖</code>）</div>
-            </div>
-          </li>
-
-          <li class="dtree-item" data-tree-node="travel">
-            <div class="dtree-cond">
-              <span class="tag">分支 6（預設）</span>
-              <span>過路開視野／清藏身處周圍／往東方推進找深淵</span>
-            </div>
-            <div class="dtree-branch-grid">
-              <div class="dtree-leaf"><b>換界石</b><code>09 過路圖倉</code>（邊角料）</div>
-              <div class="dtree-leaf"><b>碑牌</b>不放碑牌</div>
-              <div class="dtree-leaf"><b>大師切換</b><strong>多里亞尼</strong>（<code>隱藏規律</code>＋<code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>，⚠️ 勿點突發任務）</div>
-            </div>
+            <ul class="dtree-sub-list">
+              <li><span class="tag cyan">族裔奇點（萊基亞塔／卡洛漢等）</span> <strong>地圖</strong>：<code>04 換界石掉落 135%+</code>｜<strong>碑牌</strong>：便宜總督（物品數量）或照耀碑牌｜<strong>大師</strong>：<strong>必切賈多</strong>（<code>未述歷史</code>＋<code>落入敵手</code>＋<code>敏銳鑑定</code>，⚠️ 勿點突發任務）。</li>
+              <li><span class="tag green">聖祖殿／聖母殿／三城塞</span> <strong>地圖</strong>：<code>04 換界石掉落 135%+</code>｜<strong>碑牌</strong>：便宜總督（頭目掉落／數量）或邊角料｜<strong>大師</strong>：<strong>多里亞尼</strong>（<code>進階校準</code>＋<code>血肉縫補</code>＋<code>演化壓力</code>＋<code>解除安全鎖</code>）。</li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -1414,45 +1418,50 @@
       });
     });
 
-    // Interactive World Map Decision Tree Wizard
+    // Interactive World Map Decision Tree Wizard (Nuclear Zone Main Trunk)
     const dtConfig = {
-      nuke_zone: {
-        subLabel: 'STEP 2 · 選擇核平區（200+ 圖自帶 100% 更多效用）目前要執行的動作：',
+      to_nuke: {
+        subLabel: null,
         subs: [
           {
-            id: 'nuke_reddot',
-            label: '① 先打大紅點轉淨化（必做！）',
-            waystone: '打紅點本身用一般 T15；轉成淨化區後上 <code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
-            tablet: '放滿目標策略碑牌（深淵組 A／探險／照耀碑牌順噴碑牌）；有餘力再把<strong>宏偉之鏡</strong>集中鋪 200% 譫妄',
+            id: 'default',
+            label: '',
+            waystone: '<code>09 過路圖倉</code>（中庸邊角料圖，快速開路直推）',
+            tablet: '<strong>不放碑牌</strong>（零耗材趕路，把碑牌全留給核平區！）',
+            master: '<strong>多里亞尼</strong>（<code>隱藏規律</code> 解鎖鄰圖＋<code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>）',
+            note: '⚠️ 先開 exalted.gg 查最弱城堡與核平區＋遊戲內開「陣營戰力影響」找最近據點直推；<strong>勿點賈多「突發任務」</strong>，並避開 8 張吃獎勵新圖放藏身處（若想避人潮也可逆向去右下角<strong>出海</strong>）。',
+            ok: false
+          }
+        ]
+      },
+      purify: {
+        subLabel: 'STEP 2 · 核平區淨化策略（必分兩步，地圖與碑牌完全不同）：',
+        subs: [
+          {
+            id: 'purify_reddot',
+            label: '步驟 A：先打「大紅點」本人（解鎖淨化區）',
+            waystone: '<code>09 過路圖倉</code> 或一般能穩過的 T15（<code>05 寬鬆雙高</code>）— 目標是先安全清掉大紅點！',
+            tablet: '<strong>不放高價神牌！</strong>（不放碑牌，或只放便宜邊角料／照耀碑牌，把高價碑牌留給轉淨化後的區域）',
+            master: '<strong>多里亞尼</strong>（<code>血肉縫補</code> 穩過防翻車）',
+            note: '⚠️ <strong>勿點賈多「突發任務」</strong>避免換圖！實測打掉大紅點後，<strong>原本 100% 更多怪物效用依然保留</strong>，且周圍立刻轉成高收益淨化區域。',
+            ok: false
+          },
+          {
+            id: 'purify_farm_abyss',
+            label: '步驟 B：開刷「淨化區」— 深淵／萬用打寶版',
+            waystone: '<strong>頂級神圖全丟這！</strong>首選 <code>03 ★深淵嚴格雙高</code>（效能 25%+ 且 稀有 40%+），次選 <code>06 頂級怪物效能 30%+</code> 或 <code>02 T16</code>（夠硬再搬宏偉之鏡鋪 200% 譫妄）',
+            tablet: '<strong>二選一</strong>：① <strong>深淵組 A</strong>（2～3 張前往無盡深淵＋地底詞）；② <strong>總督＋照耀碑牌</strong>（挑怪物效用、額外變動詞綴、物品數量；照耀碑牌會強制生額外機制順噴深淵白牌 ~16C）',
+            master: '滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>＋<code>漫長時日</code>＋<code>敏銳鑑定</code>）；一般牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>＋<code>解除安全鎖</code>＋<code>謹慎採購</code>）',
+            note: '✅ 核平區淨化圖同時疊滿 <strong>100% 更多效用 ＋ 貪婪加劇（擊殺 +100% 稀有度）＋ 淨化金怪噴破裂石（~4.4D）</strong>，是最值得砸頂級換界石的黃金區！',
+            ok: true
+          },
+          {
+            id: 'purify_farm_exp',
+            label: '步驟 B：開刷「淨化區」— 探險養遺物頂配版',
+            waystone: '<strong>頂級神圖全丟這！</strong>首選 <code>03 ★深淵嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>（有餘力集中搬宏偉之鏡鋪 200% 譫妄）',
+            tablet: '<strong>頂級探險碑牌</strong>：<code>怪物效用</code> ＋ <code>地圖額外變動</code> ＋ <code>探險滿溢機率額外維里西姆遺物</code>（單張 ~63D；預算有限用一般效用＋遺物牌）',
             master: '滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般碑牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>）',
-            note: '✅ 實測打掉核平區內的大紅點後，<strong>原本 100% 更多效用依然保留</strong>，且額外獲得淨化區「貪婪加劇 +100% 稀有度」與淨化金怪噴<strong>破裂石（~4.4D）</strong>！',
-            ok: true
-          },
-          {
-            id: 'nuke_war',
-            label: '② 核平區清國戰（控制 2～4 萬兵力）',
-            waystone: '高階 T16（分箱 <code>02</code>）或高怪物效用圖（<code>06</code>）',
-            tablet: '塞滿<strong>怪物效用</strong>碑牌（亦可搭<strong>照耀碑牌</strong>強制生額外機制順噴碑牌，深淵白牌已漲至 ~16C）',
-            master: '<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>謹慎採購</code>魔法怪多詞綴＋<code>解除安全鎖</code>）',
-            note: '✅ 先去別處把敵方兵力降到 <strong>2～4 萬</strong>再來核平區清光（太低掉得差）；用<strong>血符弓箭手虹吸（對齊敵軍少 50% 血）</strong>或<strong>行屍者＋冒險者</strong>可近乎無損，實測 2 萬兵單把噴 3D＋1 鐵砧！',
-            ok: true
-          },
-          {
-            id: 'nuke_exp',
-            label: '③ 最強頂配：探險養遺物',
-            waystone: '<code>03 ★深淵嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
-            tablet: '頂級探險碑牌：<strong>怪物效用 ＋ 地圖額外變動 ＋ 探險滿溢機率額外維里西姆遺物</strong>（單張約 63D；預算有限用一般效用＋遺物牌）',
-            master: '滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般牌切<strong>多里亞尼</strong>',
-            note: '✅ 探險同時吃符文＋金怪雙重加成，是核平區 100% 更多效用下的最強天花板策略。',
-            ok: true
-          },
-          {
-            id: 'nuke_abyss',
-            label: '④ 核平區刷深淵（順查有無城市／裂痕稀有）',
-            waystone: '<code>05 寬鬆雙高</code>（滿詞神牌或淨化區上 <code>03 ★嚴格雙高</code>）',
-            tablet: '直接套用深淵<strong>組 A（主力拼地底）</strong>；若核平區內剛好有 4 槽城市可插 <code>始料未及的後果</code>＋3 張組 A',
-            master: '3 塊皆 4 詞神牌切<strong>賈多</strong>；普通碑牌切<strong>多里亞尼</strong>',
-            note: '✅ 核平區地圖多到季末都打不完，放滿碑牌輕鬆逛即可，完全不必焦慮找城市！',
+            note: '✅ 同時吃符文＋淨化金怪＋100% 效用＋貪婪加劇 +100% 稀有度四重加成，破裂石與遺物雙噴！',
             ok: true
           }
         ]
@@ -1463,137 +1472,123 @@
           {
             id: 'default',
             label: '',
-            waystone: '<strong>必放 <code>04 換界石掉落 135%+</code></strong>（實測門檻需 <code>130%+</code> 才能把兵力招滿至上限 1,000 單位）',
-            tablet: '<strong>3 塊碑牌全部放滿</strong>（隨便滿 3 塊即可，沒放滿絕對招不滿 1,000 單位！）',
-            master: '<strong>多里亞尼</strong>（<code>進階校準</code> 賭放大換界石數量＋<code>血肉縫補</code>）',
-            note: '⚠️ <strong>絕對不要丟低階 T5/T6 或無碑牌去打招募前哨／詛咒兵團！</strong>換界石 130%+ ＋ 3 塊滿碑牌才能招滿 1,000 單位（例如血符弓箭手／冒險者）。',
+            waystone: '<strong>必放 <code>04 換界石掉落 135%+</code></strong>（實測門檻需 <strong>130%+</strong> 才能招滿上限 <strong>1,000 單位</strong>；低於門檻必招不滿！）',
+            tablet: '<strong>3 塊碑牌全部塞滿！</strong>推薦「便宜邊角料碑牌 ＋ 至少 1 張<strong>照耀碑牌（輻照碑牌）</strong>」（招滿 1,000 兵同時靠照耀強制生機制高機率噴深淵等高價碑牌，白牌 ~16C）',
+            master: '<strong>多里亞尼</strong>（<code>進階校準</code> 賭放大換界石掉落數量 ＋ <code>血肉縫補</code> 穩過）',
+            note: '⚠️ <strong>絕對不要丟低階 T5/T6 或少放碑牌打招募前哨／詛咒兵團／詛咒黎明教團！</strong>也<strong>勿點賈多「突發任務」</strong>避免換圖。',
             ok: false
           }
         ]
       },
-      abyss_boss: {
-        subLabel: 'STEP 2 · 判斷目前 3 塊深淵碑牌是否皆為「4 條有效神詞」：',
+      nuke_war: {
+        subLabel: null,
         subs: [
           {
-            id: 'god',
-            label: '是：3 塊皆 4 詞神牌',
-            waystone: '<code>03 ★深淵嚴格雙高</code>（怪物效能 25%+ 且 物品稀有度 40%+）',
-            tablet: '<strong>組 B（保底地底純收益組）</strong>：0 張「前往無盡深淵」，全塞分箱 <code>03</code> 層純地底增幅牌（深淵詞／褻瀆通貨／效用／變動詞，最多 1 張 <code>已關閉</code>）',
-            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>／<code>秘寶探求者</code>',
-            note: '⚠️ <strong>致命紅線：深淵尾王層務必拔掉賈多「突發任務」！</strong>否則換圖可能觸發無盡深淵入口未開啟的 Bug。',
-            ok: false
-          },
-          {
-            id: 'normal',
-            label: '否：一般過渡碑牌（1～2 有效詞）',
-            waystone: '<code>03 ★深淵嚴格雙高</code>（怪物效能 25%+ 且 物品稀有度 40%+）',
-            tablet: '<strong>組 B（保底地底純收益組）</strong>：0 張「前往無盡深淵」，全塞分箱 <code>03</code> 層純地底增幅牌（最多 1 張 <code>已關閉</code>）',
-            master: '<strong>多里亞尼</strong>：<code>演化壓力</code> ＋ <code>進階校準</code> ＋ <code>解除安全鎖</code> ＋ <code>血肉縫補</code>／<code>謹慎採購</code>',
-            note: '✅ 尾王層已 100% 保底進地底，塞「前往無盡深淵」等於浪費詞綴；用多里亞尼直接放大頂級換界石收益最穩。',
+            id: 'default',
+            label: '',
+            waystone: '<code>02 T16</code> 或 <code>06 頂級怪物效能 30%+</code>（先去別處把敵方兵力降到 <strong>2～4 萬</strong>再來核平區清光！）',
+            tablet: '塞滿<strong>怪物效用</strong>碑牌，並可搭<strong>照耀碑牌</strong>順噴深淵等高價碑牌（白牌 ~16C）',
+            master: '<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>謹慎採購</code>魔法怪多詞綴＋<code>解除安全鎖</code>）',
+            note: '✅ 兵力過低掉得差，控制在 2～4 萬最肥；用<strong>血符弓箭手虹吸（對齊敵軍少 50% 血）</strong>或<strong>行屍者＋冒險者</strong>可近乎無損（實測 2 萬兵單把噴 3D＋1 鐵砧）。',
             ok: true
           }
         ]
       },
-      abyss_normal: {
-        subLabel: 'STEP 2 · 選擇節點細項與碑牌強度：',
+      nuke_abyss: {
+        subLabel: 'STEP 2 · 判斷是否為「100% 保底進地底」的尾王層：',
         subs: [
           {
-            id: 'spread_god',
-            label: '深淵蔓延 ＋ 滿詞神牌',
-            waystone: '<code>03 ★深淵嚴格雙高</code>（若圖量少可用 <code>05 寬鬆雙高</code>）',
-            tablet: '<strong>組 A（主力拼地底組）</strong>：2～3 張「前往無盡深淵」，其中 1 張微調成帶 <code>已關閉</code>（1 張即滿 100%）或 <code>外盜</code>（流亡者→巫妖之裔→水井之心）',
-            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>突發任務</code> ＋ <code>漫長時日</code> ＋ 第 4 點彈性（進階機體可旁擺宏偉之鏡疊譫妄）',
-            note: '✅ 深淵蔓延內遇到流亡者死後沒立刻噴裝，務必原地等它復活變身「巫妖之裔」拿必掉水井之心！',
+            id: 'abyss_spread',
+            label: '一般層／深淵蔓延（拼地底）',
+            waystone: '一般用 <code>05 深淵寬鬆雙高</code>；若位於淨化區或配滿詞神牌上 <code>03 ★嚴格雙高</code>',
+            tablet: '<strong>組 A（主力拼地底組）</strong>：2～3 張「前往無盡深淵」（分箱 <code>01/02</code> 層）＋ 地底有效詞；若為深淵蔓延，其中 1 張微調成 <code>已關閉</code>（1 張即滿 100%）或 <code>外盜</code> 刷水井之心',
+            master: '3 塊皆 4 詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>＋<code>突發任務</code>＋<code>漫長時日</code>）；普通牌切<strong>多里亞尼</strong>',
+            note: '✅ 記得等右上角顯示「完成所有深淵」才離圖；地底烏拉曼的軍團務必等分身成 3 隻再集火擊殺！',
             ok: true
           },
           {
-            id: 'spread_normal',
-            label: '深淵裂隙一般層／蔓延 ＋ 普通碑牌',
-            waystone: '<code>05 深淵寬鬆雙高</code>（怪物效能 25%+ 且 物品稀有度 25%+）',
-            tablet: '<strong>組 A（主力拼地底組）</strong>：2～3 張「前往無盡深淵」（分箱 <code>01/02</code> 層）＋ 地底有效詞；若為蔓延可微調 1 張 <code>已關閉</code>',
-            master: '<strong>多里亞尼</strong>：<code>演化壓力</code> ＋ <code>進階校準</code> ＋ <code>解除安全鎖</code> ＋ <code>血肉縫補</code>／<code>謹慎採購</code>',
-            note: '✅ 記得等右上角顯示「完成所有深淵」才離圖；地底烏拉曼的軍團等分身成 3 隻再集火擊殺。',
+            id: 'abyss_boss_god',
+            label: '深淵尾王層／脊椎頭目圖（100% 保底進地底）',
+            waystone: '<code>03 ★深淵嚴格雙高</code>（怪物效能 25%+ 且 物品稀有度 40%+）',
+            tablet: '<strong>組 B（保底地底純收益組）</strong>：<strong>0 張「前往無盡深淵」</strong>，全塞分箱 <code>03</code> 層純地底增幅牌（深淵詞／褻瀆通貨／效用／變動詞，最多 1 張 <code>已關閉</code>）',
+            master: '滿詞神牌切<strong>賈多（⚠️ 必拔「突發任務」！）</strong>；普通碑牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>＋<code>解除安全鎖</code>）',
+            note: '⚠️ <strong>致命紅線：深淵尾王層絕對不要點賈多「突發任務」</strong>，否則換圖可能觸發無盡深淵入口未開啟的 Bug！',
+            ok: false
+          }
+        ]
+      },
+      nuke_exp: {
+        subLabel: null,
+        subs: [
+          {
+            id: 'default',
+            label: '',
+            waystone: '<code>03 ★深淵嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
+            tablet: '<strong>探險碑牌</strong>（頂配：<code>怪物效用</code> ＋ <code>地圖額外變動</code> ＋ <code>探險滿溢機率額外維里西姆遺物</code>，~63D；過渡用一般效用＋遺物牌）',
+            master: '滿詞神牌切<strong>賈多</strong>（<code>殘缺譯本</code>）；一般牌切<strong>多里亞尼</strong>（<code>演化壓力</code>＋<code>進階校準</code>）',
+            note: '✅ 探險同時吃符文＋金怪雙重加成，搭配核平區 100% 更多效用是全策略天花板。',
             ok: true
           }
         ]
       },
       city: {
-        subLabel: 'STEP 2 · 選擇這座 4 槽城市要刷的機制：',
+        subLabel: 'STEP 2 · 核平區內順遇 4 槽城市／裂痕節點：',
         subs: [
           {
             id: 'city_abyss',
-            label: '人造頂級深淵蔓延城',
+            label: '4 槽城市：人造頂級深淵蔓延',
             waystone: '<code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
             tablet: '1 張傳奇深淵碑牌 <strong>始料未及的後果</strong>（區域被深淵佔據＋14～18 道深淵）＋ <strong>組 A（3 張）</strong>',
-            master: '<strong>賈多</strong>：<code>殘缺譯本</code>（放大 4 張碑牌）＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>',
-            note: '✅ 善用 4 槽城市直接人造頂級深淵蔓延，不必乾等被動擴散；其中 1 張組 A 建議帶「已關閉」。',
+            master: '<strong>賈多</strong>（<code>殘缺譯本</code> 放大 4 槽碑牌 ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>）',
+            note: '✅ 核平區內有城市算額外大獎，沒有完全不必焦慮亂找！',
             ok: true
           },
           {
             id: 'city_ritual',
-            label: '專刷祭祀（4 槽）',
+            label: '4 槽城市：專刷祭祀',
             waystone: '<code>07 專打祭祀</code>（怪群規模 30%+）',
-            tablet: '<strong>4 張祭祀碑牌</strong>（優先放分箱高價交集：額外重骰＋預兆／額外變動）',
-            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>',
-            note: '✅ 祭祀不吃稀有度與怪物效能，專挑怪群規模 30%+ 換界石最省神圖。',
+            tablet: '<strong>4 張祭祀碑牌</strong>（優先放額外重骰＋預兆／額外變動高價交集）',
+            master: '<strong>賈多</strong>（<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>）',
+            note: '✅ 祭祀只看怪群規模，不浪費高稀有／高效能神圖。',
             ok: true
           },
           {
             id: 'city_breach',
-            label: '裂痕金幣車（4 槽）',
-            waystone: '<code>03 ★嚴格雙高</code> 或 <code>06 頂級怪物效能 30%+</code>',
-            tablet: '<strong>4 張裂痕碑牌</strong>（優先放金幣＋效用／穩定高價交集）',
-            master: '<strong>賈多</strong>：<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>',
-            note: '✅ 4 槽城市配合賈多「殘缺譯本」能最大化裂痕金幣與效用收益。',
+            label: '4 槽城市：裂痕金幣車 ／ 裂痕稀有怪',
+            waystone: '4 槽金幣車用 <code>03/06</code>；順清裂痕稀有怪用一般 T15 即可',
+            tablet: '4 槽金幣車放 <strong>4 張裂痕碑牌</strong>（金幣＋效用／穩定）；順清裂痕稀有怪放邊角料即可',
+            master: '<strong>賈多</strong>（<code>殘缺譯本</code> ＋ <code>漫長時日</code> ＋ <code>敏銳鑑定</code>）',
+            note: '✅ 核平區旁邊若有帶稀有怪加成的裂痕區可順手清掉。',
             ok: true
           }
         ]
       },
-      lineage: {
-        subLabel: null,
+      special: {
+        subLabel: 'STEP 2 · 選擇路上順遇的特殊節點：',
         subs: [
           {
-            id: 'default',
-            label: '',
+            id: 'lineage',
+            label: '族裔奇點圖（萊基亞塔／卡洛漢決心等）',
             waystone: '<code>04 換界石掉落 135%+</code>（專農流動血脈寶石）',
-            tablet: '便宜總督碑牌（物品數量）或輻照碑牌即可（1.0 換界石碑牌已無效）',
+            tablet: '便宜總督碑牌（物品數量）或<strong>照耀碑牌</strong>（1.0 換界石碑牌已無效）',
             master: '<strong>必切賈多</strong>：<code>未述歷史（T4）</code> ＋ <code>落入敵手</code> ＋ <code>敏銳鑑定</code>',
             note: '⚠️ <strong>勿點賈多「突發任務」</strong>，避免把奇點圖換成隨機圖！',
             ok: false
-          }
-        ]
-      },
-      citadel: {
-        subLabel: null,
-        subs: [
+          },
           {
-            id: 'default',
-            label: '',
-            waystone: '<code>04 換界石掉落 135%+</code>（換界石數量詞仍會影響王戰門票／碎片雙倍掉落）',
+            id: 'citadel',
+            label: '聖祖殿／聖母殿／三城塞',
+            waystone: '<code>04 換界石掉落 135%+</code>（換界石數量詞仍會影響門票／碎片雙倍掉落）',
             tablet: '便宜總督碑牌（頭目掉落／數量）或邊角料效用碑牌',
-            master: '<strong>多里亞尼</strong>：<code>進階校準</code>（賭放大換界石數量）＋ <code>血肉縫補</code> ＋ <code>演化壓力</code> ＋ <code>解除安全鎖</code>',
-            note: '✅ 多里亞尼「血肉縫補」提供額外復活容錯，避免王戰翻車浪費節點。',
+            master: '<strong>多里亞尼</strong>：<code>進階校準</code> ＋ <code>血肉縫補</code> ＋ <code>演化壓力</code> ＋ <code>解除安全鎖</code>',
+            note: '✅ 多里亞尼「血肉縫補」提供額外復活容錯，避免王戰翻車。',
             ok: true
-          }
-        ]
-      },
-      travel: {
-        subLabel: null,
-        subs: [
-          {
-            id: 'default',
-            label: '',
-            waystone: '<code>09 過路圖倉</code>（分箱完剩下的中庸邊角料圖）',
-            tablet: '<strong>不放碑牌</strong>（零耗材快速推進）',
-            master: '<strong>多里亞尼</strong>（<code>隱藏規律</code> 解鎖鄰圖 ＋ <code>血肉縫補</code>）或 <strong>賈多</strong>（<code>未知威脅</code>）',
-            note: '⚠️ <strong>先開 exalted.gg 查核平區＋遊戲內開「陣營戰力影響」找最近據點直推！</strong>勿點賈多「突發任務」，並避開 8 張吃獎勵新圖放藏身處。',
-            ok: false
           }
         ]
       }
     };
 
-    let activeNodeKey = 'nuke_zone';
+    let activeNodeKey = 'purify';
     let activeSubIdx = 0;
 
     const dtNodeBtns = document.querySelectorAll('#dtNodeButtons .dt-choice');
