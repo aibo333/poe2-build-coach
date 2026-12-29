@@ -1,6 +1,6 @@
 ﻿﻿<#
 .SYNOPSIS
-    將惡魔貓《1.0 深淵／碑牌／換界石》正則書籤批次注入 Exile Appraiser（流亡鑑價，Windows 版）。
+    將惡魔貓《1.0 深淵／碑牌／換界石》倉庫大整理分箱順序正則（3 資料夾・23 筆書籤）批次注入 Exile Appraiser（流亡鑑價，Windows 版）。
 
 .DESCRIPTION
     依據 Hsiung-Shao/exile-appraiser 官方規格（regex_state.json schema 5 與 --regex-bookmarks-file CLI）：
@@ -9,13 +9,18 @@
     - 離線直寫模式（-Mode DirectJson）：直接備份並合併寫入 %APPDATA%\exile-appraiser\regex_state.json
       （建議先關閉 Exile Appraiser 再執行此模式）。
 
+    注入後的 3 個 PoE2 書籤資料夾皆已依「倉庫大整理最佳過濾順序」編號，整理時由上往下依序點擊抽出移倉即可：
+    1. 1.0 換界石分箱順序（由上往下點） — 9 筆
+    2. 1.0 深淵碑牌分層（由貴到便宜）   — 5 筆
+    3. 1.0 其他碑牌正則（惡魔貓）       — 9 筆
+
 .EXAMPLE
     # 預設（推薦）：呼叫 Exile Appraiser 原生匯入確認視窗
-    & "C:\path\to\inject-exile-appraiser-regex.ps1"
+    & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1"
 
 .EXAMPLE
     # 離線直寫模式（先關閉 Exile Appraiser）
-    & "C:\path\to\inject-exile-appraiser-regex.ps1" -Mode DirectJson
+    & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1" -Mode DirectJson
 #>
 
 [CmdletBinding()]
@@ -31,9 +36,10 @@ param(
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
-# 1. 定義要注入的 PoE2 書籤資料夾與自訂正則清單（來源：devilcatpoe.com/leagues/tablet-regex-1-0 與深淵攻略）
-$FolderTablets   = "1.0 碑牌正則（惡魔貓）"
-$FolderWaystones = "1.0 換界石正則（惡魔貓）"
+# 1. 定義要注入的 3 個 PoE2 書籤資料夾與依序正則（共 23 筆）
+$FolderWaystones    = "1.0 換界石分箱順序（由上往下點）"
+$FolderAbyssTablets = "1.0 深淵碑牌分層（由貴到便宜）"
+$FolderOtherTablets = "1.0 其他碑牌正則（惡魔貓）"
 
 function New-CustomBookmark {
     param(
@@ -54,30 +60,40 @@ function New-CustomBookmark {
 }
 
 $TargetFolders = @(
-    [ordered]@{ name = $FolderTablets;   collapsed = $false },
-    [ordered]@{ name = $FolderWaystones; collapsed = $false }
+    [ordered]@{ name = $FolderWaystones;    collapsed = $false },
+    [ordered]@{ name = $FolderAbyssTablets; collapsed = $false },
+    [ordered]@{ name = $FolderOtherTablets; collapsed = $true  }
 )
 
 $TargetBookmarks = @(
-    # --- 1.0 碑牌正則（全 8 種機制） ---
-    (New-CustomBookmark "深淵碑牌" '效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪' $FolderTablets),
-    (New-CustomBookmark "總督碑牌" '效用|變動詞|奇額|外盜|物品數量' $FolderTablets),
-    (New-CustomBookmark "輻照碑牌" '效用|變動詞|奇額|外盜' $FolderTablets),
-    (New-CustomBookmark "探險碑牌" '"效用|變動詞|奇額|外盜|個維|日誌|符文詞|符文怪物會"' $FolderTablets),
-    (New-CustomBookmark "神廟碑牌" '水晶|機率|效用|變動詞|奇額|外盜' $FolderTablets),
-    (New-CustomBookmark "裂痕碑牌" '效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣' $FolderTablets),
-    (New-CustomBookmark "祭祀碑牌" '額外變動|傳奇怪物|額外重骰|預兆' $FolderTablets),
-    (New-CustomBookmark "譫妄碑牌" '效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度' $FolderTablets),
+    # --- 資料夾 1：換界石分箱順序（批量瓦完 T15 後由上往下依序抽出移倉） ---
+    (New-CustomBookmark "01 剔除 T14（瓦降級）" '"階級 14"' $FolderWaystones),
+    (New-CustomBookmark "02 抽出 T16（瓦升級）" '"階級 16"' $FolderWaystones),
+    (New-CustomBookmark "03 ★深淵嚴格雙高（效能25%+ 稀有40%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
+    (New-CustomBookmark "04 聖母殿／萊基亞塔（換界石掉落135%+）" '換界石掉落.*(13[5-9]|1[4-9][0-9]|[2-9][0-9]{2})' $FolderWaystones),
+    (New-CustomBookmark "05 深淵寬鬆雙高（效能25%+ 稀有25%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
+    (New-CustomBookmark "06 單項頂級怪物效能（30%+）" '怪物效能.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
+    (New-CustomBookmark "07 專打祭祀（怪群規模30%+）" '怪群規模.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
+    (New-CustomBookmark "08 單項高物品稀有度（40%+）" '物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
+    (New-CustomBookmark "09 寬鬆換界石掉落（120%+）" '換界石掉落.*(1[2-9][0-9])' $FolderWaystones),
 
-    # --- 1.0 換界石／地圖正則 ---
-    (New-CustomBookmark "深淵嚴格圖（效能25%+ 稀有40%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
-    (New-CustomBookmark "深淵寬鬆圖（效能25%+ 稀有25%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
-    (New-CustomBookmark "物品稀有度 40%+" '物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
-    (New-CustomBookmark "怪物效能 30%+" '怪物效能.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
-    (New-CustomBookmark "換界石掉落 120%+" '換界石掉落.*(1[2-9][0-9])' $FolderWaystones),
-    (New-CustomBookmark "換界石掉落 135%+（聖母殿／萊基亞塔）" '換界石掉落.*(13[5-9]|1[4-9][0-9]|[2-9][0-9]{2})' $FolderWaystones),
-    (New-CustomBookmark "祭祀專用（怪群規模 30%+）" '怪群規模.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
-    (New-CustomBookmark "T14 地圖" '"階級 14"' $FolderWaystones)
+    # --- 資料夾 2：深淵碑牌分層（點滿 4 詞後由貴到便宜依序抽出） ---
+    (New-CustomBookmark "01 ★★★天價（無盡深淵＋變動詞／效用）" '"無盡深淵" "變動詞|效用"' $FolderAbyssTablets),
+    (New-CustomBookmark "02 ★★核心必留（單詞：無盡深淵）" '無盡深淵' $FolderAbyssTablets),
+    (New-CustomBookmark "03 ★地底輔助（褻瀆／深淵詞／已關閉／效用／變動）" '褻瀆通貨|深淵詞|已關閉|效用|變動詞' $FolderAbyssTablets),
+    (New-CustomBookmark "04 特殊／過氣分流（流亡者／奇額／道深淵／額外稀有怪）" '外盜|奇額|道深淵|額外稀有怪' $FolderAbyssTablets),
+    (New-CustomBookmark "05 深淵總正則（全抓快掃）" '效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪' $FolderAbyssTablets),
+
+    # --- 資料夾 3：其他 7 種機制碑牌正則（含裂痕／祭祀高價雙詞交集） ---
+    (New-CustomBookmark "裂痕天價交集（金幣＋效用／穩定）" '"金幣" "效用|穩定"' $FolderOtherTablets),
+    (New-CustomBookmark "裂痕碑牌（總正則）" '效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣' $FolderOtherTablets),
+    (New-CustomBookmark "祭祀高價交集（額外重骰＋預兆／變動）" '"額外重骰" "預兆|額外變動"' $FolderOtherTablets),
+    (New-CustomBookmark "祭祀碑牌（總正則）" '額外變動|傳奇怪物|額外重骰|預兆' $FolderOtherTablets),
+    (New-CustomBookmark "譫妄碑牌" '效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度' $FolderOtherTablets),
+    (New-CustomBookmark "探險碑牌" '"效用|變動詞|奇額|外盜|個維|日誌|符文詞|符文怪物會"' $FolderOtherTablets),
+    (New-CustomBookmark "神廟碑牌" '水晶|機率|效用|變動詞|奇額|外盜' $FolderOtherTablets),
+    (New-CustomBookmark "總督碑牌" '效用|變動詞|奇額|外盜|物品數量' $FolderOtherTablets),
+    (New-CustomBookmark "輻照碑牌" '效用|變動詞|奇額|外盜' $FolderOtherTablets)
 )
 
 function Find-ExileAppraiserExe {
@@ -137,7 +153,7 @@ if ($Mode -eq "Cli") {
     [System.IO.File]::WriteAllText($tmpFile, $shareCode, $utf8NoBom)
 
     Write-Host "[Exile Appraiser] 找到執行檔：$resolvedExe" -ForegroundColor Cyan
-    Write-Host "[Exile Appraiser] 已打包 $($TargetBookmarks.Count) 筆 PoE2 正則書籤至暫存檔：$tmpFile" -ForegroundColor Cyan
+    Write-Host "[Exile Appraiser] 已打包 $($TargetBookmarks.Count) 筆 PoE2 依序分箱書籤至暫存檔：$tmpFile" -ForegroundColor Cyan
     Write-Host "[Exile Appraiser] 正在呼叫 Exile Appraiser 匯入確認視窗，請在彈出視窗按下「套用」..." -ForegroundColor Green
 
     Start-Process -FilePath $resolvedExe -ArgumentList "--regex-bookmarks-file=$tmpFile"
@@ -188,7 +204,6 @@ if (Test-Path -LiteralPath $StatePath) {
     }
 }
 
-# 確保 schema / folders / bookmarks 欄位存在
 if (-not ($state.PSObject.Properties.Name -contains "schema")) {
     $state | Add-Member -NotePropertyName "schema" -NotePropertyValue 5
 } elseif ($state.schema -lt 5) {
@@ -204,7 +219,6 @@ if (-not ($state.PSObject.Properties.Name -contains "bookmarks") -or $null -eq $
     $state | Add-Member -NotePropertyName "bookmarks" -NotePropertyValue @() -Force
 }
 
-# 合併資料夾（不重複新增）
 $poe2Folders = New-Object System.Collections.ArrayList
 foreach ($f in @($state.folders.poe2)) { [void]$poe2Folders.Add($f) }
 foreach ($tf in $TargetFolders) {
@@ -213,7 +227,6 @@ foreach ($tf in $TargetFolders) {
 }
 $state.folders.poe2 = @($poe2Folders)
 
-# 合併書籤（同遊戲 + 同資料夾 + 同名稱則就地更新，否則新增）
 $bmList = New-Object System.Collections.ArrayList
 foreach ($b in @($state.bookmarks)) { [void]$bmList.Add($b) }
 
@@ -239,7 +252,6 @@ foreach ($tb in $TargetBookmarks) {
 }
 $state.bookmarks = @($bmList)
 
-# 原子寫入（UTF-8 無 BOM）
 $outJson = $state | ConvertTo-Json -Depth 12
 $tmpState = "$StatePath.tmp"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)

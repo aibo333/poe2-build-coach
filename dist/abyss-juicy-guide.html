@@ -384,17 +384,17 @@
       </div>
     </section>
 
-    <!-- 2. Regex -->
+    <!-- 2. Regex & Stash Cleanup Funnel -->
     <section id="regex">
-      <h2 class="section-title"><span class="section-num">2</span>倉庫搜尋正則（一鍵複製）</h2>
+      <h2 class="section-title"><span class="section-num">2</span>倉庫大整理：工藝流程與依序過濾正則（一鍵複製）</h2>
       <p style="margin: 0 0 12px; color: var(--muted);">
-        來源：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達 ↗</a>。貼進遊戲倉庫搜尋框後，亮起代表帶有效詞綴；未亮起的碑牌可用點金石、富豪石、崇高石繼續洗詞。
+        來源：<a href="https://devilcatpoe.com/leagues/tablet-regex-1-0" target="_blank" rel="noopener">流亡者典籍 — 1.0 所有碑牌／地圖用的正則表達 ↗</a>。因同一張地圖／碑牌常同時符合多條正則，<strong>整理時務必「由上往下依序搜尋 → 把亮起的全部移出原倉 → 再點下一條」</strong>，才能確保高價神圖與天價碑牌不被誤抽浪費。
       </p>
 
-      <div class="callout ok" style="margin-bottom: 14px;">
-        <strong class="head">Windows 一鍵注入 Exile Appraiser（流亡鑑價）正則書籤腳本</strong>
+      <div class="callout ok" style="margin-bottom: 16px;">
+        <strong class="head">Windows 一鍵注入 Exile Appraiser（流亡鑑價）正則書籤腳本（3 資料夾・23 筆依序編號）</strong>
         <p style="margin: 4px 0 8px;">
-          已依 <strong>Exile Appraiser</strong> 官方書籤包規格（<code>--regex-bookmarks-file</code> 與 <code>regex_state.json</code> schema 5）封裝下方全 16 筆正則（自動分裝進「<code>1.0 碑牌正則（惡魔貓）</code>」與「<code>1.0 換界石正則（惡魔貓）</code>」兩個 PoE2 資料夾）。
+          已依 <strong>Exile Appraiser</strong> 官方書籤包規格（<code>--regex-bookmarks-file</code> 與 <code>regex_state.json</code> schema 5）封裝全套依序編號書籤：<code>1.0 換界石分箱順序（由上往下點）</code>（9 筆）、<code>1.0 深淵碑牌分層（由貴到便宜）</code>（5 筆）與 <code>1.0 其他碑牌正則（惡魔貓）</code>（9 筆）。
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
           <a class="btn" href="./assets/inject-exile-appraiser-regex.ps1" download="inject-exile-appraiser-regex.ps1" style="border-color: var(--green); color: var(--green);">⬇ 下載 Windows PowerShell 腳本（inject-exile-appraiser-regex.ps1）</a>
@@ -402,28 +402,39 @@
         </div>
       </div>
 
-      <div class="regex-list">
-        <div class="regex-box featured">
-          <div class="regex-head">
-            <span class="regex-label"><span class="tag gold">本篇核心</span> 深淵碑牌正則</span>
-            <span class="regex-note">涵蓋無盡深淵、褻瀆通貨、關閉坑洞、深淵詞綴、效用與額外變動詞</span>
+      <!-- 2A: Waystone Batch Craft & Funnel -->
+      <div class="card" style="margin-bottom: 14px;">
+        <h3>A. 換界石（Waystone）批量工藝 ＋ 01～09 依序分箱漏斗</h3>
+        <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 10px;">
+          <strong>工藝步驟（只做階級 15）</strong>：準備一整倉 T15 → 白圖上<code>點金石</code>（或<code>蛻變＋增幅＋富豪</code>）→ <code>崇高石</code>全部補滿 6 詞 →（選配：<code>液態情緒</code>塗油）→ 整倉上<code>瓦爾寶珠</code>批量汙染 → <strong>按下方 01→09 順序逐條抽出移倉</strong>：
+        </p>
+        <div class="regex-list">
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag red">01 最優先剔除</span> 瓦降級的 T14 地圖</span>
+              <span class="regex-note">T14 與 T15 外觀難分，必先抽走避免混進 T15 好圖倉（抽完亦可再挑極高效能的）</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">"階級 14"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;階級 14&quot;">複製</button>
+            </div>
           </div>
-          <div class="regex-code-row">
-            <div class="regex-code">效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪</div>
-            <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪">複製</button>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag purple">02 選配抽出</span> 瓦升級的 T16 地圖（＋順手剔除自身流派死詞）</span>
+              <span class="regex-note">T16 單獨收一排配頂級深淵或高物等圖；若有不能打的死詞也在此步先踢掉</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">"階級 16"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;階級 16&quot;">複製</button>
+            </div>
           </div>
-        </div>
 
-        <div class="callout tip" style="margin: 6px 0 2px;">
-          <strong class="head">換界石（Waystone）篩選方式（影片 08:35 實戰配置）</strong>
-          在遊戲中按 <code>Shift + Space</code> 叫出 <strong>Exile Appraiser</strong> 懸浮選單 → 進「設定 → 正則產生器」勾選物品稀有度／怪物效能（或直接複製下方 4 組實戰正則／使用上方注入腳本），貼進<strong>已汙染換界石倉庫</strong>即可快速篩出可打的圖：
-        </div>
-
-        <div class="grid-2">
           <div class="regex-box featured">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag gold">深淵嚴格圖</span> 怪物效能 25%+ 且 物品稀有度 40%+</span>
-              <span class="regex-note">作者自用高標（整倉常只過 3 張），完整帶入無盡深淵</span>
+              <span class="regex-label"><span class="tag gold">03 ★最稀缺先抽</span> 深淵嚴格雙高圖（怪物效能 25%+ 且 物品稀有度 40%+）</span>
+              <span class="regex-note">整倉常只出 2～3 張！必排第一避免被換界石 135% 或祭祀怪群誤抽浪費</span>
             </div>
             <div class="regex-code-row">
               <div class="regex-code">"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})"</div>
@@ -433,30 +444,8 @@
 
           <div class="regex-box">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag green">深淵寬鬆圖</span> 怪物效能 25%+ 且 物品稀有度 25%+</span>
-              <span class="regex-note">過渡期或換界石存量較少時使用</span>
-            </div>
-            <div class="regex-code-row">
-              <div class="regex-code">"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"</div>
-              <button type="button" class="copy-btn" data-copy="&quot;怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot; &quot;物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot;">複製</button>
-            </div>
-          </div>
-
-          <div class="regex-box">
-            <div class="regex-head">
-              <span class="regex-label"><span class="tag purple">專打祭祀</span> 怪群規模 30%+</span>
-              <span class="regex-note">祭祀不看稀有度與效用，只看圖內怪群數量</span>
-            </div>
-            <div class="regex-code-row">
-              <div class="regex-code">怪群規模.*([3-9][0-9]|[1-9][0-9]{2})</div>
-              <button type="button" class="copy-btn" data-copy="怪群規模.*([3-9][0-9]|[1-9][0-9]{2})">複製</button>
-            </div>
-          </div>
-
-          <div class="regex-box">
-            <div class="regex-head">
-              <span class="regex-label"><span class="tag cyan">聖祖殿／聖母殿／萊基亞塔</span> 換界石掉落 135%+</span>
-              <span class="regex-note">刷流動血脈寶石等；換界石本身數量仍影響雙倍掉落</span>
+              <span class="regex-label"><span class="tag cyan">04 專用高標</span> 聖祖殿／聖母殿／萊基亞塔（換界石掉落 135%+）</span>
+              <span class="regex-note">農流動血脈寶石等；換界石本身數量仍影響雙倍掉落（寬鬆版 120%+ 亦在注入腳本第 09 筆）</span>
             </div>
             <div class="regex-code-row">
               <div class="regex-code">換界石掉落.*(13[5-9]|1[4-9][0-9]|[2-9][0-9]{2})</div>
@@ -466,64 +455,160 @@
 
           <div class="regex-box">
             <div class="regex-head">
-              <span class="regex-label"><span class="tag">單詞通用</span> 物品稀有度 40%+</span>
-              <span class="regex-note">放寬至 30%+：將 <code>[4-9]</code> 改為 <code>[3-9]</code></span>
+              <span class="regex-label"><span class="tag green">05 深淵備用</span> 深淵寬鬆雙高圖（怪物效能 25%+ 且 物品稀有度 25%+）</span>
+              <span class="regex-note">收走剩餘所有可當深淵主力／過渡的雙高圖</span>
             </div>
             <div class="regex-code-row">
-              <div class="regex-code">物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})</div>
-              <button type="button" class="copy-btn" data-copy="物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})">複製</button>
+              <div class="regex-code">"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot; &quot;物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})&quot;">複製</button>
             </div>
           </div>
 
-          <div class="regex-box">
-            <div class="regex-head">
-              <span class="regex-label"><span class="tag">單詞通用</span> 怪物效能 30%+</span>
-              <span class="regex-note">放寬至 20%+：將 <code>[3-9]</code> 改為 <code>[2-9]</code></span>
+          <div class="grid-2">
+            <div class="regex-box">
+              <div class="regex-head">
+                <span class="regex-label"><span class="tag">06 獨立乘區</span> 單項頂級怪物效能 30%+</span>
+                <span class="regex-note">配堆效用碑牌吃「更多」獨立乘區</span>
+              </div>
+              <div class="regex-code-row">
+                <div class="regex-code">怪物效能.*([3-9][0-9]|[1-9][0-9]{2})</div>
+                <button type="button" class="copy-btn" data-copy="怪物效能.*([3-9][0-9]|[1-9][0-9]{2})">複製</button>
+              </div>
             </div>
-            <div class="regex-code-row">
-              <div class="regex-code">怪物效能.*([3-9][0-9]|[1-9][0-9]{2})</div>
-              <button type="button" class="copy-btn" data-copy="怪物效能.*([3-9][0-9]|[1-9][0-9]{2})">複製</button>
-            </div>
-          </div>
 
-          <div class="regex-box">
-            <div class="regex-head">
-              <span class="regex-label"><span class="tag">單詞通用</span> 換界石掉落 120%+</span>
-              <span class="regex-note">流亡者典籍通用寬鬆版門檻</span>
+            <div class="regex-box">
+              <div class="regex-head">
+                <span class="regex-label"><span class="tag purple">07 專打祭祀</span> 怪群規模 30%+</span>
+                <span class="regex-note">祭祀不看稀有度／效能，排此順位不浪費神圖</span>
+              </div>
+              <div class="regex-code-row">
+                <div class="regex-code">怪群規模.*([3-9][0-9]|[1-9][0-9]{2})</div>
+                <button type="button" class="copy-btn" data-copy="怪群規模.*([3-9][0-9]|[1-9][0-9]{2})">複製</button>
+              </div>
             </div>
-            <div class="regex-code-row">
-              <div class="regex-code">換界石掉落.*(1[2-9][0-9])</div>
-              <button type="button" class="copy-btn" data-copy="換界石掉落.*(1[2-9][0-9])">複製</button>
-            </div>
-          </div>
 
-          <div class="regex-box">
-            <div class="regex-head">
-              <span class="regex-label"><span class="tag">單詞通用</span> 挑出 T14 地圖</span>
-              <span class="regex-note">含雙引號保留空格精準匹配</span>
+            <div class="regex-box">
+              <div class="regex-head">
+                <span class="regex-label"><span class="tag">08 一般打寶</span> 單項高物品稀有度 40%+</span>
+                <span class="regex-note">適合不堆效用碑牌的一般策略</span>
+              </div>
+              <div class="regex-code-row">
+                <div class="regex-code">物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})</div>
+                <button type="button" class="copy-btn" data-copy="物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})">複製</button>
+              </div>
             </div>
-            <div class="regex-code-row">
-              <div class="regex-code">"階級 14"</div>
-              <button type="button" class="copy-btn" data-copy="&quot;階級 14&quot;">複製</button>
+
+            <div class="regex-box">
+              <div class="regex-head">
+                <span class="regex-label"><span class="tag">09 剩餘全部</span> 過路圖倉（免搜尋）</span>
+                <span class="regex-note">沒亮起的低數值中庸圖全當開路過路圖，零浪費</span>
+              </div>
+              <div class="regex-code-row">
+                <div class="regex-code">換界石掉落.*(1[2-9][0-9])</div>
+                <button type="button" class="copy-btn" data-copy="換界石掉落.*(1[2-9][0-9])">複製</button>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
+      <!-- 2B: Abyss Tablet Tiered Funnel -->
+      <div class="card" style="margin-bottom: 14px;">
+        <h3>B. 深淵碑牌批量工藝 ＋ 01～04 由貴到便宜分層漏斗</h3>
+        <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 10px;">
+          <strong>工藝步驟</strong>：先依機制種類分倉 → 白碑牌上<code>點金石</code>（或<code>蛻變＋增幅＋富豪</code>）→ <code>崇高石</code>全部點滿 4 詞（想省崇高可在 2 詞藍裝先快掃一次）→ <strong>按 01→04 由貴到便宜抽出，全暗廢 4 詞送 3 合 1 重鑄台</strong>：
+        </p>
+        <div class="regex-list">
+          <div class="regex-box featured">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag purple">01 ★★★天價鎖定</span> 無盡深淵 ＋ 額外變動詞綴／怪物效用（十幾神聖石起）</span>
+              <span class="regex-note">市集最貴組合，最先抽出來單獨查價或留給雙高神圖</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">"無盡深淵" "變動詞|效用"</div>
+              <button type="button" class="copy-btn" data-copy="&quot;無盡深淵&quot; &quot;變動詞|效用&quot;">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box featured">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag gold">02 ★★核心必留</span> 單詞：前往無盡深淵（25～30 混沌石／約 1～1.2 神聖石）</span>
+              <span class="regex-note">全部抽進深淵核心倉，自用堆下地底機率或高價出售</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">無盡深淵</div>
+              <button type="button" class="copy-btn" data-copy="無盡深淵">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag green">03 ★地底有效輔助</span> 褻瀆通貨 / 深淵詞 / 已關閉 / 效用 / 變動詞</span>
+              <span class="regex-note">地底吃得到的輔助牌；其中「已關閉（上限 100%）」每組只需留 1 張</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">褻瀆通貨|深淵詞|已關閉|效用|變動詞</div>
+              <button type="button" class="copy-btn" data-copy="褻瀆通貨|深淵詞|已關閉|效用|變動詞">複製</button>
+            </div>
+          </div>
+
+          <div class="regex-box">
+            <div class="regex-head">
+              <span class="regex-label"><span class="tag">04 特殊／過氣分流</span> 流亡者 / 奇額 / 道深淵 / 額外稀有怪</span>
+              <span class="regex-note">流亡者（<code>外盜</code>）可留幾張刷巫妖之裔→水井之心；只中<code>額外稀有怪</code>（約 3C）已過氣；其餘全暗送 3 合 1</span>
+            </div>
+            <div class="regex-code-row">
+              <div class="regex-code">外盜|奇額|道深淵|額外稀有怪</div>
+              <button type="button" class="copy-btn" data-copy="外盜|奇額|道深淵|額外稀有怪">複製</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regex-list">
         <details>
-          <summary>展開：其他 7 種機制碑牌正則（總督／輻照／探險／神廟／裂痕／祭祀／譫妄）</summary>
+          <summary>展開：深淵總正則 ＆ 其他 7 種機制碑牌正則（含裂痕／祭祀高價雙詞交集）</summary>
           <div class="regex-list">
             <div class="regex-box">
-              <div class="regex-head"><span class="regex-label">總督碑牌</span><span class="regex-note">效用／額外變動詞／物品數量</span></div>
+              <div class="regex-head"><span class="regex-label">深淵碑牌（總正則・全抓快掃）</span><span class="regex-note">一次亮起所有深淵相關詞（流亡者典籍原版）</span></div>
               <div class="regex-code-row">
-                <div class="regex-code">效用|變動詞|奇額|外盜|物品數量</div>
-                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|物品數量">複製</button>
+                <div class="regex-code">效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|無盡深淵|褻瀆通貨|已關閉|深淵詞|道深淵|額外稀有怪">複製</button>
+              </div>
+            </div>
+            <div class="regex-box featured">
+              <div class="regex-head"><span class="regex-label"><span class="tag gold">優先抽</span> 裂痕天價金幣車交集（金幣 ＋ 效用／穩定）</span><span class="regex-note">先抽高價雙詞交集，再用下方裂痕總正則收其餘</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">"金幣" "效用|穩定"</div>
+                <button type="button" class="copy-btn" data-copy="&quot;金幣&quot; &quot;效用|穩定&quot;">複製</button>
               </div>
             </div>
             <div class="regex-box">
-              <div class="regex-head"><span class="regex-label">輻照碑牌</span><span class="regex-note">通用增幅詞</span></div>
+              <div class="regex-head"><span class="regex-label">裂痕碑牌（總正則）</span><span class="regex-note">1.0 金幣車主力（效用／金幣／穩定／胎贈／之血）</span></div>
               <div class="regex-code-row">
-                <div class="regex-code">效用|變動詞|奇額|外盜</div>
-                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜">複製</button>
+                <div class="regex-code">效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣">複製</button>
+              </div>
+            </div>
+            <div class="regex-box featured">
+              <div class="regex-head"><span class="regex-label"><span class="tag gold">優先抽</span> 祭祀高價交集（額外重骰 ＋ 預兆／額外變動）</span><span class="regex-note">先抽雙詞高價牌，再用下方祭祀總正則</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">"額外重骰" "預兆|額外變動"</div>
+                <button type="button" class="copy-btn" data-copy="&quot;額外重骰&quot; &quot;預兆|額外變動&quot;">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">祭祀碑牌（總正則）</span><span class="regex-note">額外重骰／預兆／傳奇怪物</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">額外變動|傳奇怪物|額外重骰|預兆</div>
+                <button type="button" class="copy-btn" data-copy="額外變動|傳奇怪物|額外重骰|預兆">複製</button>
+              </div>
+            </div>
+            <div class="regex-box">
+              <div class="regex-head"><span class="regex-label">譫妄碑牌</span><span class="regex-note">生成傳奇／破碎／斷片／譫妄程度</span></div>
+              <div class="regex-code-row">
+                <div class="regex-code">效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度">複製</button>
               </div>
             </div>
             <div class="regex-box">
@@ -541,24 +626,17 @@
               </div>
             </div>
             <div class="regex-box">
-              <div class="regex-head"><span class="regex-label">裂痕碑牌</span><span class="regex-note">1.0 金幣車主力（效用／金幣／穩定出三金怪極貴）</span></div>
+              <div class="regex-head"><span class="regex-label">總督碑牌</span><span class="regex-note">效用／額外變動詞／物品數量</span></div>
               <div class="regex-code-row">
-                <div class="regex-code">效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣</div>
-                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|穩定|胎贈|之血|金幣">複製</button>
+                <div class="regex-code">效用|變動詞|奇額|外盜|物品數量</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜|物品數量">複製</button>
               </div>
             </div>
             <div class="regex-box">
-              <div class="regex-head"><span class="regex-label">祭祀碑牌</span><span class="regex-note">額外重骰／預兆／傳奇怪物</span></div>
+              <div class="regex-head"><span class="regex-label">輻照碑牌</span><span class="regex-note">通用增幅詞</span></div>
               <div class="regex-code-row">
-                <div class="regex-code">額外變動|傳奇怪物|額外重骰|預兆</div>
-                <button type="button" class="copy-btn" data-copy="額外變動|傳奇怪物|額外重骰|預兆">複製</button>
-              </div>
-            </div>
-            <div class="regex-box">
-              <div class="regex-head"><span class="regex-label">譫妄碑牌</span><span class="regex-note">生成傳奇／破碎／斷片／譫妄程度</span></div>
-              <div class="regex-code-row">
-                <div class="regex-code">效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度</div>
-                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|生成傳奇|破碎|斷片|召喚|程度">複製</button>
+                <div class="regex-code">效用|變動詞|奇額|外盜</div>
+                <button type="button" class="copy-btn" data-copy="效用|變動詞|奇額|外盜">複製</button>
               </div>
             </div>
           </div>
