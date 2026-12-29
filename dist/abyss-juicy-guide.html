@@ -496,12 +496,31 @@
       background: var(--border);
     }
 
-    /* Conquest Formation Grid */
+    /* Conquest Formation Grid (4x2 real in-game layout) */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       margin: 10px 0;
+    }
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 8px 0;
+    }
+    @media (max-width: 640px) { .form-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .form-row-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .form-cell.reserve {
+      border-style: dashed;
+      border-color: var(--cyan);
+      background: color-mix(in srgb, var(--cyan) 9%, var(--surface));
+      color: var(--cyan);
     }
     .form-cell {
       padding: 8px 6px;
@@ -1317,10 +1336,11 @@
         </div>
 
         <div class="card">
-          <h3>④ 盲信六翼天使 <span class="tag cyan">艾茲麥・頂配耐力重坦</span></h3>
+          <h3>④ 邪教占卜師 <span class="tag cyan">艾茲麥・前方振奮輔助</span></h3>
           <ul>
-            <li><strong>官方數值（<code>poe2db.tw</code>）</strong>：近戰｜戰力 <code>40</code>｜生命 <code>9,000</code>｜傷害 <code>200</code>。</li>
-            <li><strong>核心機制</strong>：同樣提供<strong>「相鄰的友軍擁有耐力」</strong>，且自身戰力與血量皆為頂級，熟練搭配冒險者可將可打戰力上限拉至 10 萬戰力近似無損。</li>
+            <li><strong>官方數值（<code>poe2db.tw</code>）</strong>：人類／遠程｜戰力 <code>10</code>｜生命 <code>128</code>｜傷害 <code>32</code>（艾茲麥陣營由「邪教女巫」訓練升級；簡中稱密教占卜師）。</li>
+            <li><strong>核心機制</strong>：<strong>「前方的友軍受到振奮」</strong>，專擺在主坦（法里登行屍者）正後方，只放 <strong>1 隻</strong>即可觸發完整增幅！</li>
+            <li><strong>備註（盲信六翼天使）</strong>：艾茲麥另有頂配重坦<strong>盲信六翼天使</strong>（戰力 <code>40</code>／生命 <code>9,000</code>），同樣附帶相鄰「耐力」。</li>
           </ul>
         </div>
       </div>
@@ -1349,20 +1369,26 @@
         </div>
 
         <div class="card">
-          <h3>陣型 B：行屍者 × 冒險者／盲信六翼天使「相鄰耐力」疊血陣</h3>
+          <h3>陣型 B：10 萬戰力「1 隻輔助＋後排備用池」4×2 實戰陣型（NGA 原圖還原）</h3>
           <p style="font-size: 12.8px; color: var(--muted); margin-bottom: 6px;">
-            核心位擺<strong>法里登行屍者</strong>（或高血主坦），四周相鄰格貼滿<strong>冒險者</strong>（本身即為耐力輔助兵，亦可換成<strong>盲信六翼天使</strong>），把「耐力（+50% 更多生命）」疊滿達成普通圖／壁壘近似無損（火圈僅損約 1k～1w）。
+            <strong>核心黑科技</strong>：4 個輔助格<strong>各只放 1 隻</strong>觸發光環，另外放 2 格多數量的<strong>冒險者／邪教占卜師在後排不上場當備用池</strong> — 1 隻的輔助死掉會<strong>自動從備用池補位</strong>，免手動重排！普通圖／堡壘圖每把只損 <strong>3 冒險者 ＋ 1 邪教占卜師</strong>（火圈看陣容損 1K～1W）。
           </p>
-          <div class="form-grid">
-            <div class="form-cell buff">冒險者<small>相鄰賦予「耐力」</small></div>
-            <div class="form-cell buff">冒險者<small>相鄰賦予「耐力」</small></div>
-            <div class="form-cell buff">冒險者／六翼天使<small>相鄰賦予「耐力」</small></div>
-            <div class="form-cell buff">冒險者<small>相鄰賦予「耐力」</small></div>
-            <div class="form-cell tank">法里登行屍者<small>核心高戰力主坦</small></div>
-            <div class="form-cell buff">冒險者<small>相鄰賦予「耐力」</small></div>
+          <div class="form-row-lbl">前排 I（由左至右 4 格）</div>
+          <div class="form-grid-4">
+            <div class="form-cell buff">冒險者 × 1<small>左夾給耐力</small></div>
+            <div class="form-cell tank">法里登行屍者<small>× 4,505（主坦）</small></div>
+            <div class="form-cell buff">冒險者 × 1<small>右夾給耐力</small></div>
+            <div class="form-cell siphon">不死兵<small>× 913（守右路）</small></div>
           </div>
-          <p style="font-size: 12px; color: var(--muted); margin: 6px 0 0;">
-            💡 若場次壓力高，可在對應敵方主力列補上<strong>血縛弓箭手</strong>雙重壓低敵方血線。
+          <div class="form-row-lbl">後排 II（由左至右 4 格）</div>
+          <div class="form-grid-4">
+            <div class="form-cell reserve">冒險者 × 22<small>不上場・自動補位池</small></div>
+            <div class="form-cell buff">邪教占卜師 × 1<small>給前方行屍者振奮</small></div>
+            <div class="form-cell reserve">邪教占卜師 × 70<small>不上場・自動補位池</small></div>
+            <div class="form-cell buff">冒險者 × 1<small>給右路不死兵耐力</small></div>
+          </div>
+          <p style="font-size: 12px; color: var(--muted); margin: 8px 0 0;">
+            💡 <strong>角色本人打法（需自身 BD 有作戰能力）</strong>：進場本人去切<strong>左半邊後排</strong>，前排交給行屍者頂、右路交給不死兵扛；在右路不死兵死光前把左半後排切完即收菜。
           </p>
         </div>
       </div>
