@@ -76,7 +76,7 @@ $TargetBookmarks = @(
     (New-CustomBookmark "01 剔除 T14（瓦降級）" '"階級 14"' $FolderWaystones),
     (New-CustomBookmark "02 抽出 T16（瓦升級）" '"階級 16"' $FolderWaystones),
     (New-CustomBookmark "03 ★深淵嚴格雙高（效能25%+ 稀有40%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*([4-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
-    (New-CustomBookmark "04 聖母殿／萊基亞塔（換界石掉落135%+）" '換界石掉落.*(13[5-9]|1[4-9][0-9]|[2-9][0-9]{2})' $FolderWaystones),
+    (New-CustomBookmark "04 招募前哨／聖母殿／萊基亞塔（換界石掉落130%+）" '換界石掉落.*(1[3-9][0-9]|[2-9][0-9]{2})' $FolderWaystones),
     (New-CustomBookmark "05 深淵寬鬆雙高（效能25%+ 稀有25%+）" '"怪物效能.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})" "物品稀有度.*(2[5-9]|[3-9][0-9]|[1-9][0-9]{2})"' $FolderWaystones),
     (New-CustomBookmark "06 單項頂級怪物效能（30%+）" '怪物效能.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
     (New-CustomBookmark "07 專打祭祀（怪群規模30%+）" '怪群規模.*([3-9][0-9]|[1-9][0-9]{2})' $FolderWaystones),
