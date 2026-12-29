@@ -1,4 +1,4 @@
-﻿﻿<#
+﻿<#
 .SYNOPSIS
     將惡魔貓《1.0 深淵／碑牌／換界石》倉庫大整理分箱順序正則（3 資料夾・23 筆書籤）批次注入 Exile Appraiser（流亡鑑價，Windows 版）。
 
@@ -19,14 +19,20 @@
     & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1"
 
 .EXAMPLE
-    # 離線直寫模式（先關閉 Exile Appraiser）
+    # 離線直寫模式（先關閉 Exile Appraiser，保留既有書籤並合併）
     & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1" -Mode DirectJson
+
+.EXAMPLE
+    # 離線清空重寫模式（先關閉 Exile Appraiser，備份後清空所有既有 PoE2 書籤／資料夾再注入 23 筆新書籤）
+    & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1" -Mode DirectJson -ClearExisting
 #>
 
 [CmdletBinding()]
 param(
     [ValidateSet("Cli", "DirectJson")]
     [string]$Mode = "Cli",
+
+    [switch]$ClearExisting,
 
     [string]$ExePath = "",
 
@@ -128,6 +134,12 @@ function ConvertTo-GzipBase64Url {
 }
 
 if ($Mode -eq "Cli") {
+    if ($ClearExisting) {
+        Write-Warning "-ClearExisting 僅適用於 -Mode DirectJson（Cli 模式的 --regex-bookmarks-file 僅支援合併匯入，無法清空舊書籤）。"
+        Write-Warning "請先關閉 Exile Appraiser，並改用：-Mode DirectJson -ClearExisting"
+        exit 1
+    }
+
     $resolvedExe = Find-ExileAppraiserExe -Hint $ExePath
     if (-not $resolvedExe) {
         Write-Warning "找不到 ExileAppraiser.exe（已檢查登錄檔與 $env:LOCALAPPDATA\Programs\ExileAppraiser\ExileAppraiser.exe）。"
@@ -220,7 +232,9 @@ if (-not ($state.PSObject.Properties.Name -contains "bookmarks") -or $null -eq $
 }
 
 $poe2Folders = New-Object System.Collections.ArrayList
-foreach ($f in @($state.folders.poe2)) { [void]$poe2Folders.Add($f) }
+if (-not $ClearExisting) {
+    foreach ($f in @($state.folders.poe2)) { [void]$poe2Folders.Add($f) }
+}
 foreach ($tf in $TargetFolders) {
     $exists = $poe2Folders | Where-Object { $_.name -eq $tf.name }
     if (-not $exists) { [void]$poe2Folders.Add($tf) }
@@ -228,7 +242,21 @@ foreach ($tf in $TargetFolders) {
 $state.folders.poe2 = @($poe2Folders)
 
 $bmList = New-Object System.Collections.ArrayList
-foreach ($b in @($state.bookmarks)) { [void]$bmList.Add($b) }
+if ($ClearExisting) {
+    # 僅保留非 poe2（例如 poe1）書籤，完整清空所有既有 poe2 正則書籤與暫存條件
+    foreach ($b in @($state.bookmarks)) {
+        if ($b.game -ne "poe2") { [void]$bmList.Add($b) }
+    }
+    $state.current        = @()
+    $state.custom         = @()
+    $state.excludes       = @()
+    $state.collapsed      = @()
+    $state.uncatCollapsed = @()
+    $state.numeric        = [pscustomobject]@{}
+    Write-Host "[清空] 已清除所有既有 PoE2 書籤、資料夾與暫存篩選條件（PoE1 設定不受影響）。" -ForegroundColor Yellow
+} else {
+    foreach ($b in @($state.bookmarks)) { [void]$bmList.Add($b) }
+}
 
 $added = 0
 $updated = 0

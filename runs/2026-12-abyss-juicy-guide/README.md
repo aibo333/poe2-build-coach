@@ -34,8 +34,11 @@
   # 預設模式（推薦，Exile Appraiser 開著也能執行，會跳出官方「套用」確認視窗）
   & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1"
 
-  # 離線直寫模式（需先關閉 Exile Appraiser，會自動備份 regex_state.json 後合併）
+  # 離線直寫模式（需先關閉 Exile Appraiser，會自動備份 regex_state.json 後合併既有書籤）
   & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1" -Mode DirectJson
+
+  # 離線清空重寫模式（需先關閉 Exile Appraiser，備份後清空所有舊 PoE2 書籤／資料夾再注入 23 筆新書籤）
+  & "C:\Users\你的帳號\Downloads\inject-exile-appraiser-regex.ps1" -Mode DirectJson -ClearExisting
   ```
 
 ### 1. 換界石（Waystone）批量工藝 ＋ 01～09 依序分箱漏斗
