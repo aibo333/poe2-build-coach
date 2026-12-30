@@ -30,7 +30,8 @@ Query `pathofexile.com/api/trade2` same-origin inside the user's already-logged-
    - Wait **`≥ 3000ms`** between consecutive searches (safely under official `3:5:60` account limit).
    - Cap each batch to **at most 4 searches**, keep total searches **`≤ 10 / 60s`** (safely under `15:60:120` IP limit), and wait **≥ 15s** between batches.
    - **Immediate abort on `429`**: if any call returns HTTP `429`, stop the batch immediately (`break`), read `Retry-After`, and wait `Retry-After + 5s` before resuming.
-   - **Done when:** every requested item returns its live lowest buyout prices, verified base rolls (with Quality/Corrupted/Rune state), and direct `https://www.pathofexile.com/trade2/search/poe2/<League>/<searchId>` link.
+   - **Mandatory Live `total > 0` & Price-Floor Gate**: NEVER hand-encode and deliver an untested PoE2 Trade URL. Every single delivered link MUST be verified via `POST /api/trade2/search` (respecting rate limits; public `/api/trade2/search` works directly via Python when Chrome DevTools isn't attached, subject to anonymous filter-count limits) to confirm `total > 0` and realistic page-1 buyouts calibrated to the user's budget (no 0-result links and no 1–10D junk flooding a high-budget search).
+   - **Done when:** every requested item returns its live lowest buyout prices, verified `total > 0`, verified base rolls (with Quality/Corrupted/Rune state), and direct `https://www.pathofexile.com/trade2/search/poe2/<League>/<searchId>` link.
 
 4. **Verify EHP & resistance math (when planning upgrades).** Before recommending gear swaps, diff every replaced slot's Life, Fire/Cold/Lightning/Chaos resistances, and available Rune sockets (`Greater` resistance rune = `+18%`, `Artificer's Orb` adds sockets) against the character's current panel so the final setup remains 75% ele-res capped with healthy EHP.
 

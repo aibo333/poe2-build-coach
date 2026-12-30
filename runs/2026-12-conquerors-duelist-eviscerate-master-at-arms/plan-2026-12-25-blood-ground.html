@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1225鮮血地面版 — Sigismund_OmO 配裝實戰指南（零催化劑實品版 u3dtb72）</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1117;
+      --card: #171a23;
+      --surface: #12151d;
+      --border: #2a3040;
+      --border-soft: #222736;
+      --fg: #eef1f7;
+      --muted: #98a2b8;
+      --primary: #e09f3e;
+      --primary-fg: #14110b;
+      --accent: #242a3a;
+      --link: #6cb4ff;
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.12);
+      --purple: #b07cff;
+      --purple-bg: rgba(176, 124, 255, 0.12);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --surface: #f8f9fc;
+      --border: #d5dce8;
+      --border-soft: #e6ebf3;
+      --fg: #161b26;
+      --muted: #5a657a;
+      --primary: #c07814;
+      --primary-fg: #ffffff;
+      --accent: #edf1f8;
+      --link: #1d64c2;
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.09);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.09);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.09);
+      --purple: #7b4ce2;
+      --purple-bg: rgba(123, 76, 226, 0.09);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .title-group h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(52, 211, 153, 0.35); }
+    .badge-primary { background: rgba(224, 159, 62, 0.16); color: var(--primary); border-color: rgba(224, 159, 62, 0.4); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(176, 124, 255, 0.35); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: var(--fg);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; border-color: var(--primary); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-trade {
+      background: rgba(108, 180, 255, 0.14);
+      color: var(--link);
+      border-color: rgba(108, 180, 255, 0.4);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--ok); margin-top: 3px; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 16.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .gear-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gear-card.checked { border-color: var(--ok); opacity: 0.78; }
+    .gear-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .gear-slot { font-size: 11.5px; font-weight: 700; color: var(--primary); letter-spacing: 0.04em; }
+    .gear-name { font-size: 15px; font-weight: 800; color: var(--fg); margin-top: 2px; }
+    .gear-base { font-size: 12px; color: var(--muted); }
+    .gear-price {
+      background: rgba(224, 159, 62, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(224, 159, 62, 0.4);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .mod-list { margin: 0; padding-left: 16px; font-size: 13px; color: var(--fg); }
+    .mod-list li { margin-bottom: 3px; }
+    .mod-hi { color: var(--ok); font-weight: 700; }
+    .mod-key { color: var(--link); font-weight: 700; }
+    .craft-box {
+      background: rgba(224, 159, 62, 0.08);
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+    .gear-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input { accent-color: var(--ok); width: 15px; height: 15px; cursor: pointer; }
+
+    .fixed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .fixed-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+    }
+    .fixed-card strong { color: var(--primary); display: block; margin-bottom: 3px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+    th { background: var(--surface); color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .col-best {
+      background: rgba(52, 211, 153, 0.06);
+      border-left: 1px solid rgba(52, 211, 153, 0.2);
+      border-right: 1px solid rgba(52, 211, 153, 0.2);
+    }
+
+    .callout {
+      background: var(--ok-bg);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    code {
+      background: var(--accent);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>
+          🩸 1225鮮血地面版 — `鮮血地面 的副本` 精魂分散壓力版
+          <span class="badge badge-ok">已驗證可行・零紅字</span>
+          <span class="badge badge-primary">全裝 0 智慧詞條</span>
+          <span class="badge badge-purple">僅限即時直購 securable</span>
+        </h1>
+        <div class="subtitle">
+          <span>角色：<strong>Sigismund_OmO</strong>（Lv 96 決鬥者 Duelist ／ 萬兵之主 Master at Arms）</span>
+          <span>預算：<strong>55D + 350C</strong>（本方案僅 <strong>29D + 18C</strong>・<strong>零催化劑花費</strong>，尚餘 <strong>~26D + 332C</strong>！）</span>
+          <span>更新日期：2026-12-26</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://app.solvedexile.com/b/u3dtb72" target="_blank" rel="noopener">🏆 零催化劑實品版（u3dtb72・29D+18C）</a>
+        <a class="btn" href="https://app.solvedexile.com/b/pf4ff9c" target="_blank" rel="noopener">⚡ 備選：+4 近戰版（pf4ff9c・38D+7C）</a>
+        <a class="btn" href="https://app.solvedexile.com/b/4eatpg5" target="_blank" rel="noopener">🛡️ 備選：高血版（4eatpg5・30D+7C）</a>
+        <a class="btn" href="https://app.solvedexile.com/b/nmzwkye" target="_blank" rel="noopener">📊 新天賦基準（nmzwkye）</a>
+        <button class="btn" id="themeBtn" type="button">🌓 切換主題</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">精魂（Spirit・最大亮點！）</div>
+        <div class="kpi-val" style="color: var(--purple);">31 / 136</div>
+        <div class="kpi-sub">保留食人 I 與全光環，還多 +31 精魂！</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">剔骨（Eviscerate）DPS</div>
+        <div class="kpi-val" style="color: var(--primary);">4,495,191</div>
+        <div class="kpi-sub">零催化劑花費・尚有 3 個空珠寶槽！</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">有效生命值（EHP）</div>
+        <div class="kpi-val" style="color: var(--ok);">53,395</div>
+        <div class="kpi-sub">比原機體 +8,095（+17.9%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">最大生命 ／ 偏斜（Deflection）</div>
+        <div class="kpi-val" style="font-size: 16.5px; padding-top: 3px;">2,632 血 ／ 95% (31.7k)</div>
+        <div class="kpi-sub">閃避 28,379（73%）・護甲 4,812</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">四抗（零催化劑・零珠寶抗・鞋空 1 格）</div>
+        <div class="kpi-val" style="font-size: 16px; padding-top: 4px;">75(+7) / 75(+4) / 75(+1) / 24%</div>
+        <div class="kpi-sub">力 265/259 (+6)・敏 155/120 (+35)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">4 件實品總花費（預算 55D+350C）</div>
+        <div class="kpi-val" style="color: var(--primary);">29D + 18C</div>
+        <div class="kpi-sub">已購 26D・零催化劑・尚餘 ~26D+332C</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>
+        <span>🛒 `u3dtb72` 4 件實品採購清單（零催化劑！項鍊＋手套已購入，剩雙戒 3D+18C）</span>
+        <span class="badge badge-ok" id="progressBadge">採購進度：0 / 4</span>
+      </h2>
+
+      <div class="gear-grid">
+        <!-- 1. Amulet -->
+        <article class="gear-card" data-id="amulet">
+          <div class="gear-head">
+            <div>
+              <div class="gear-slot">① 項鍊（Amulet・✅ 已購入！）</div>
+              <div class="gear-name">Armageddon Choker</div>
+              <div class="gear-base">琥珀護身符（Amber Amulet）・ilvl 81・未汙染・0% 品質</div>
+            </div>
+            <div class="gear-price">15 神聖石</div>
+          </div>
+          <ul class="mod-list">
+            <li><span class="mod-hi">+36 精魂（Spirit）</span>（總精魂直上 <strong>136</strong>，淨多 <strong>+31</strong> 可再開光環！）</li>
+            <li>基底 <span class="mod-hi">+10 力量</span> ＋ 顯式 <span class="mod-hi">+29 敏捷</span>（力敏合計 +39，0 智慧！）</li>
+            <li><span class="mod-key">39% 閃避值</span>（鎖死高階閃避親和 6/7）＋ <span class="mod-hi">+3 全部近戰技能等級</span></li>
+            <li><span class="mod-hi">+9% 全元素抗性</span>（+27% 總抗）＋ +183 命中值</li>
+          </ul>
+          <div class="craft-box">
+            <strong>加工步驟：</strong>塗油 <strong>恆久偏斜（Enduring Deflection）</strong>（品質無需額外花錢，即可全滿達標）。
+          </div>
+          <div class="gear-footer">
+            <a class="btn btn-trade" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2S22rDMAyG30XXJuTQJK1fZZTgOmpncOJgyd1K8bsPN6w0JOvFriwj_Z-OdyBWHAjkHdzExo0ggVAHr04WIYqHn0B-3IFvE4IENfYg4Gwso58dpgcJ-D1Zow1nSdAdin27O5Qg4KpswIQfzAiyigJ6QwnegzwrSxjFJqEs8qZq6rraryBlHZ-iiTD0Lpufjh0r21lzxpWoyRep2Qd8C0GLA47J8kiGWI16Da3fQJftVId9Ue7ytm0gHlPMaoD_KeILzeWTQRZvxrrFVczenAIjbdKyamtPR_F7AnPgertNHlPUs7X5ZrqX_4upFePF-dvi9JTWSOT8LVNDsMgQYxQwGNJ_UZz3YeJU5QvmUXDSxvgDZlKYkOICAAA" target="_blank" rel="noopener">🔍 PoE2 Trade 即時直購</a>
+            <label class="check-label"><input type="checkbox" data-check="amulet" checked /> 已購入</label>
+          </div>
+        </article>
+
+        <!-- 2. Gloves -->
+        <article class="gear-card" data-id="gloves">
+          <div class="gear-head">
+            <div>
+              <div class="gear-slot">② 手套（Gloves・✅ 已購入！）</div>
+              <div class="gear-name">Rune Grasp</div>
+              <div class="gear-base">銘刻護腕（Engraved Bracers）・純閃避 348 EV・未汙染・ilvl 78</div>
+            </div>
+            <div class="gear-price">11 神聖石</div>
+          </div>
+          <ul class="mod-list">
+            <li><span class="mod-key">+151 閃避值（348 EV）</span>（帶顯式閃避詞綴，<strong>100% 鎖死高階閃避親和 6/7！</strong>）</li>
+            <li><span class="mod-key">附加 22–33 冰冷攻擊傷害</span>（比前雙還多 +48,939 DPS！）</li>
+            <li><span class="mod-hi">+128 最大生命</span> ＋ <span class="mod-hi">+2 全部近戰技能等級</span></li>
+            <li><span class="mod-hi">+37% 火焰抗性</span> ＋ <span class="mod-hi">+28% 冰冷抗性</span>（合計 65% 抗性，0 智慧）</li>
+          </ul>
+          <div class="craft-box">
+            <strong>加工與插槽：</strong>打滿 20% 品質 ＋ 1 顆工匠石開 1 槽 → 鑲嵌 <strong>高階暴風符文（Greater Storm Rune，+18% 閃電抗性）</strong>。
+          </div>
+          <div class="gear-footer">
+            <a class="btn btn-trade" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32Q_WrDMAzE30V_j9CGfTR9lTGC51yKwIk9Ww4rxe8-uS00pXQYbBnrd3fyiZIYyYn2J_JB2M-0pwSbo_l2oPJCIztBPDfIMaBf3VelNYKDj8c7HRMnn2NzcH5BolJUDT-Zw4RZnuhgqfvEirft5oxMnOwzVx9jDoLhznY0LqHaKVyn09bPS_iaaR5oNZQ-sNKE3-DYsjQV6Lvt7uO1a7VxMS7jFkklr0BIyINvLkcvXozrHY94YLrN_xAc6n9oFZFY7Wf7KPL-VsqXrj_1Rl4orwEAAA" target="_blank" rel="noopener">🔍 PoE2 Trade 即時直購</a>
+            <label class="check-label"><input type="checkbox" data-check="gloves" checked /> 已購入</label>
+          </div>
+        </article>
+
+        <!-- 3. Ring 1 -->
+        <article class="gear-card" data-id="ring1">
+          <div class="gear-head">
+            <div>
+              <div class="gear-slot">③ 左戒指（Ring 1・18C 零催化劑高電抗神戒！）</div>
+              <div class="gear-name">Ghoul Twirl</div>
+              <div class="gear-base">金光戒指（Gold Ring）・ilvl 81・未汙染・0% 品質裸戴</div>
+            </div>
+            <div class="gear-price">18 混沌石</div>
+          </div>
+          <ul class="mod-list">
+            <li>+14% 全抗 ＋ +22% 冰 ＋ +40% 電 ＝ <span class="mod-hi">火 14% / 冰 36% / 電 54%</span>（<strong>合計 104% 裸抗！</strong>）</li>
+            <li><span class="mod-key">+124 閃避值</span>（鎖死高階閃避親和 6/7！）＋ <span class="mod-hi">+110 最大生命</span></li>
+            <li>基底 <span class="mod-hi">13% 物品稀有度</span> ＋ +56 最大魔力（0 智慧）</li>
+          </ul>
+          <div class="craft-box">
+            <strong>加工步驟：</strong><strong>0% 品質直接裸戴！</strong>（完全不用花錢塗任何催化劑即可全抗滿額）。
+          </div>
+          <div class="gear-footer">
+            <a class="btn btn-trade" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WQ0W7DIAxF_8XPVdRkzaT2V6YJMeKkliggbKpVFf8-s-4hVdVVPIDB51yLK7BYKQyHK8QkFAMcgNGVbL88Qt3ATF4w_zbIJaFZ1aujs4JLzJc7j3UOmfW2yxQWqFV1J2L3zBFzLklwupPM1jM2VuE2q7Z-3EZpCWGC1Yj6QEoDfidPjqRrgBn63a7fD9tx1N6z9QVbwInU_r5V7R-UGMsUu9tmJIr1xtOMD1Dfv6Bc9JPJyKTxwT0KhvFV6nKUoF_2n2R8q_VT1w_xBro2wgEAAA" target="_blank" rel="noopener">🔍 PoE2 Trade 即時直購</a>
+            <label class="check-label"><input type="checkbox" data-check="ring1" /> 已購入</label>
+          </div>
+        </article>
+
+        <!-- 4. Ring 2 -->
+        <article class="gear-card" data-id="ring2">
+          <div class="gear-head">
+            <div>
+              <div class="gear-slot">④ 右戒指（Ring 2・力量＋物理＋高三抗）</div>
+              <div class="gear-name">Plague Whorl</div>
+              <div class="gear-base">紅玉戒指（Ruby Ring）・ilvl 81・未汙染・0% 品質</div>
+            </div>
+            <div class="gear-price">3 神聖石</div>
+          </div>
+          <ul class="mod-list">
+            <li><span class="mod-hi">+32 力量（Strength）</span>（搭項鍊 +10 力直接達 <strong>265/259</strong>，不需適應催化！）</li>
+            <li><span class="mod-key">附加 7–15 攻擊物理傷害</span> ＋ <span class="mod-hi">+100 最大生命</span>（0 智慧）</li>
+            <li>基底 <span class="mod-hi">+23% 火抗</span> ＋ <span class="mod-hi">+33% 冰抗</span> ＋ <span class="mod-hi">+40% 電抗</span>（合計 96% 裸抗，<strong>完全不用塗艾許催化劑！</strong>）</li>
+          </ul>
+          <div class="craft-box">
+            <strong>加工步驟：</strong><strong>0% 品質直接裸戴！</strong>（省下 1–2D 艾許催化劑花費）。
+          </div>
+          <div class="gear-footer">
+            <a class="btn btn-trade" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32OwQqDMBBE_2XPRZTSQ_2VUiSNqw3EJGQ3BZH8ezf1okglh-wm82ZmAWLFiaBdwAc23kELhDpF9bII-QKDsYzxJ-A5YLfZN6NWjKOP885HaY1E8lpF40bIWewmQ_qfh48xBcZ-ZzIoS1hYgUtXkT7WKiXB9bCpKB9GaAiEqffVenXsWdmOOKIb-S36j7IJS8hkJOHaiPUJaM2AB6ip63MKLU7oyhSRjBR3-uhyv-X8lPMFxs9YRIYBAAA" target="_blank" rel="noopener">🔍 PoE2 Trade 即時直購</a>
+            <label class="check-label"><input type="checkbox" data-check="ring2" /> 已購入</label>
+          </div>
+        </article>
+      </div>
+
+      <div class="fixed-grid">
+        <div class="fixed-card">
+          <strong>🔒 頭盔（敏銳敕令 Decree of Acuity）</strong>
+          1× 高階鍛鐵符文 → 升級為 <strong>完美鍛鐵符文（Perfect Iron Rune，20%）</strong>（只升級不換種）。
+        </div>
+        <div class="fixed-card">
+          <strong>🔒 胸甲（鷹翼 堅城 Swiftstalker Coat）</strong>
+          2× 高階鍛鐵符文 → 升級為 <strong>2× 完美鍛鐵符文（Perfect Iron Rune，40%）</strong>（只升級不換種）。
+        </div>
+        <div class="fixed-card">
+          <strong>🔒 鞋子（阿茲里的金履 Atziri's Step）</strong>
+          拆掉高階暴風符文，<strong>固定留 1 格給使用者</strong>；另 1 格保留 <strong>高階冰川符文（+18% 冰抗）</strong>。
+        </div>
+        <div class="fixed-card">
+          <strong>🎯 第 4 幕任務獎勵微調（免費重洗）</strong>
+          <strong>Ngamahu</strong> 改選 <strong>+5% 火焰抗性</strong>、<strong>Tasalio</strong> 改選 <strong>+5% 冰冷抗性</strong>（力量仍溢流 265/259，零催化劑四抗全滿！）。
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>
+        <span>📊 三版本同基準實測對照表（Solved Exile 計算機・支援右上角「分享 → 下載 .build」）</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>指標（皆套用「鮮血地面 的副本」＋3 空珠寶槽未插）</th>
+              <th>原裝備基準<br><a href="https://app.solvedexile.com/b/nmzwkye" target="_blank" rel="noopener">nmzwkye ↗</a></th>
+              <th class="col-best">🏆 零催化劑實品版（Armageddon+Rune Grasp）<br><a href="https://app.solvedexile.com/b/u3dtb72" target="_blank" rel="noopener">u3dtb72 ↗</a></th>
+              <th>⚡ 備選：25D +4 近戰爆發版<br><a href="https://app.solvedexile.com/b/pf4ff9c" target="_blank" rel="noopener">pf4ff9c ↗</a></th>
+              <th>🛡️ 備選：17D 高血高防版<br><a href="https://app.solvedexile.com/b/4eatpg5" target="_blank" rel="noopener">4eatpg5 ↗</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>實品採購總價</strong></td>
+              <td>—</td>
+              <td class="col-best"><strong style="color:var(--primary);">29D + 18C</strong>（零催化劑・餘 ~26D+332C！）</td>
+              <td>38D + 7C（餘 ~17D）</td>
+              <td>30D + 7C（餘 ~25D）</td>
+            </tr>
+            <tr>
+              <td><strong>精魂（Spirit）</strong></td>
+              <td>7 / 112</td>
+              <td class="col-best"><strong style="color:var(--purple);">31 / 136（多 +31 精魂再開光環！）</strong></td>
+              <td>5 / 110</td>
+              <td>0 / 100</td>
+            </tr>
+            <tr>
+              <td><strong>剔骨（Eviscerate）DPS</strong></td>
+              <td>4,469,137</td>
+              <td class="col-best"><strong>4,495,191</strong>（3 空珠寶槽未插）</td>
+              <td><strong style="color:var(--primary);">4,927,537（+10.3%）</strong></td>
+              <td>4,509,310</td>
+            </tr>
+            <tr>
+              <td><strong>有效生命值（EHP）</strong></td>
+              <td>45,300</td>
+              <td class="col-best"><strong style="color:var(--ok);">53,395（+17.9%）</strong></td>
+              <td>54,306（+19.9%）</td>
+              <td><strong style="color:var(--ok);">57,993（+28.0%）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>最大生命（藏身處 MHP）</strong></td>
+              <td>2,534</td>
+              <td class="col-best"><strong>2,632</strong>（+98）</td>
+              <td>2,698（+164）</td>
+              <td><strong>2,765</strong>（+231）</td>
+            </tr>
+            <tr>
+              <td><strong>閃避值／偏斜（Deflection）</strong></td>
+              <td>28,434 / 31,766 (95%)</td>
+              <td class="col-best"><strong>28,379 (73%) / 31,705 (95%)</strong></td>
+              <td>28,552 / 31,897 (95%)</td>
+              <td>28,939 / 32,330 (95%)</td>
+            </tr>
+            <tr>
+              <td><strong>四抗（火 / 冰 / 電 / 混）</strong></td>
+              <td style="color:var(--danger);">75(+5) / 70 / 51 / 24%</td>
+              <td class="col-best"><strong style="color:var(--ok);">75(+7) / 75(+4) / 75(+1) / 24%</strong></td>
+              <td>75(+2) / 75(+8) / 75(+15) / 24%</td>
+              <td>75(+11) / 75(+7) / 75(+10) / 24%</td>
+            </tr>
+            <tr>
+              <td><strong>力量 / 敏捷（零智慧裝備）</strong></td>
+              <td style="color:var(--danger);">220/259・124/120</td>
+              <td class="col-best"><strong style="color:var(--ok);">265/259 (+6)・155/120 (+35)</strong></td>
+              <td>261/259・124/120</td>
+              <td>261/259・124/120</td>
+            </tr>
+            <tr>
+              <td><strong>蒼白君主的號令 親和</strong></td>
+              <td>生命 8/3・攻 6/5・閃 6/7</td>
+              <td class="col-best"><strong>生命 7/3・攻 5/5・閃 6/7</strong></td>
+              <td>生命 8/3・攻 6/5・閃 6/7</td>
+              <td>生命 8/3・攻 6/5・閃 6/7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>💡 下一步（結餘 ~27D + 333C ＋ 3 個空珠寶槽 ＋ 額外 +31 精魂）：</strong>先把這 4 件現貨掃下後，我們還有將近 <strong>27 神聖石</strong> 可以一口氣把 <strong>3 個不含抗性的空珠寶槽</strong> 全插滿頂配純輸出／生存珠寶，並幫您把多出來的 <strong>+31 精魂</strong> 挑一顆最賺的光環或輔助寶石！
+      </div>
+    </section>
+
+    <footer>
+      1225鮮血地面版（鮮血地面 的副本）・Sigismund_OmO（Conquerors of Wraeclast）・所有 PoE2 Trade 連結皆嚴格鎖定 <code>securable</code>（僅限即時直購）並經 Solved Exile 實測零紅字
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('poe2_1225_theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('poe2_1225_theme', cur);
+    });
+
+    const checks = [...document.querySelectorAll('input[data-check]')];
+    const badge = document.getElementById('progressBadge');
+    const state = JSON.parse(localStorage.getItem('poe2_1225_checks_v3') || '{}');
+    const sync = () => {
+      let done = 0;
+      checks.forEach(cb => {
+        const k = cb.dataset.check;
+        const card = cb.closest('.gear-card');
+        if (cb.checked) { done++; card.classList.add('checked'); }
+        else { card.classList.remove('checked'); }
+        state[k] = cb.checked;
+      });
+      localStorage.setItem('poe2_1225_checks_v3', JSON.stringify(state));
+      badge.textContent = `採購進度：${done} / ${checks.length}`;
+    };
+    checks.forEach(cb => {
+      if (state[cb.dataset.check]) cb.checked = true;
+      cb.addEventListener('change', sync);
+    });
+    sync();
+  </script>
+</body>
+</html>

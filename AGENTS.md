@@ -22,6 +22,9 @@
 - **Mandatory Sockets, Corruption & Identification Disclosure（查價必核對並揭露插槽數、是否已汙染與是否已鑑定）**：
   - 裝備的**插槽數量（`equipment_filters.filters.rune_sockets` / `sockets`）**、**是否已汙染（`misc_filters.filters.corrupted`）**與**是否已鑑定（`misc_filters.filters.identified`）**會劇烈影響真實成交價（例如：已汙染少孔殘次品 vs 未汙染可打孔塗油品 vs 瓦出額外插槽的滿孔品，價差可達數倍至數十倍）。
   - 凡進行裝備詢價、預算估算或列出市集價格時，**必須依實際需求分別篩選並明確標示每一件商品的「插槽數」、「未汙染／已汙染」與「已鑑定狀態」**；嚴禁拿低價已汙染少孔品或未鑑定商品充當正常可用／目標孔數裝備的價格來誤導預算。
+- **Mandatory Live `total > 0` & Price-Floor Verification for Every Delivered Trade Link（所有給出的 PoE2 Trade 連結必先實測 `total > 0` 與前排價位，禁止盲發未驗證連結）**：
+  - 嚴禁憑空手刻或壓縮 `H4sI...` PoE2 Trade 搜尋連結後未經測試就直接交付使用者（極易因門檻過高、前/後綴衝突或條件過多導致查到 `0` 筆，或因門檻過鬆導致前排全被 1–10D 雜裝洗版）。
+  - 凡交付給使用者的每一條 PoE2 Trade（`securable`）連結，**事前皆須透過 `POST /api/trade2/search` 循序實測確認 `total > 0`**（嚴格遵守第 4 條限速規範），並抽查前排實際掛單價位與詞綴（依預算設定合理的 `equipment_filters`／`price` 區間），確保使用者點開即見真實可用現貨；若任一連結回傳 `0` 筆或 `400`，必須先調整條件並重測通過後才可交付。
 
 ## 4. Strict PoE2 Trade Rate-Limit & Anti-Ban Discipline
 

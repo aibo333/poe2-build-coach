@@ -13,12 +13,13 @@
 
 ## 一、各版本 Solved Exile 存檔（Build Planner Ready）
 
-> 每個連結皆可於頁面右上方「**分享 → 下載 `.build`**」一鍵匯入遊戲內天賦規劃器（已將參考盤 10 個智慧過路點全轉成力量、拔除 `活力 I（Vitality I）` 讓精魂剛好 `0 / 260` 滿編零赤字）。
+> 每個連結皆可於頁面右上方「**分享 → 下載 `.build`**」一鍵匯入遊戲內天賦規劃器（已將參考盤 10 個智慧過路點全轉成力量、拔除 `活力 I（Vitality I）`；**實裝版 `6ygbfds` 已修正手套／單手劍／副手權杖為正確的未汙染 1 孔上限**）。
 
-| 版本 | Solved Exile 存檔連結 | 預估即時直購造價 | 核心定位 |
+| 版本 | Solved Exile 存檔連結 | 實際／預估造價 | 核心定位 |
 | :--- | :--- | :---: | :--- |
-| **Phase 1（達標入門版）** | https://app.solvedexile.com/b/r7atkad | **`~1.5D`（~37C）** | 一次達成全部目標地板（`3,110 HP`、`60%` 物理減免、`77%` 全元素抗、`50%` 混抗、`551` 力量） |
-| **Phase 2A（對齊參考硬度版・推薦）** | https://app.solvedexile.com/b/77k8z87 | **`~4.5D`（~112C）** | 僅多 `+3D`，物理與元素最大承傷直接超越穿魔血參考機體，含 `25%` 魔力承傷與 `-27%` 受到暴擊傷害 |
+| **★ 最終實裝定案版（已買齊・全正確孔數）** | **https://app.solvedexile.com/b/6ygbfds** | **`~2.5D`（~62C）** | **本人已實際買齊並完成零紅字驗算**（`3,065 HP`、`944 魔 / 26% 魔力承傷`、`8,407 護甲 / 63% 物減`、`31,456 EHP`、`77/77/77/57% 抗性`），物理／元素／混沌最大承傷全數超越穿魔血參考機體 |
+| **Phase 1（達標入門版・歷史備份）** | https://app.solvedexile.com/b/r7atkad | `~1.5D`（~37C） | 初期入門地板版（`3,110 HP`、`60%` 物減、`77/77/77/50%` 抗性） |
+| **Phase 2A（初版草案・歷史備份）** | https://app.solvedexile.com/b/77k8z87 | `~4.5D`（~112C） | 升級前草案（已被更便宜且更硬的 `6ygbfds` 取代） |
 | **參考原始機體（惡魔貓 Lv.97）** | https://app.solvedexile.com/b/mthkfwt | `100D+` | 穿 `魔血`＋`蒼白君主的號令`＋`+50 精魂` 項鍊＋`護佑湧現`（`9.23D`） |
 
 ---
@@ -87,8 +88,113 @@
 
 ---
 
-## 五、附錄／參考文件
+## 五、最終實裝定案明細（`6ygbfds`，已買齊・全正確孔數・`~2.5D`）
+
+### 1. 實際購入裝備與正確孔數鑲嵌表
+
+> ⚠️ **PoE2 插槽規則修正**：未汙染狀態下，**單手武器（劍／權杖）、頭盔、手套、鞋子上限皆為 1 孔**；僅胸甲與雙手武器未汙染可達 2 孔。
+
+| 部位 | 實際裝備（未汙染／已鑑定／無催化劑） | 正確孔數與鑲嵌 | 實際花費 |
+| :--- | :--- | :--- | :---: |
+| **頭盔** | `受祈聖君 奢華之冠（The Hallowed Monarch Lavish Crown）`（已汙染 1 孔） | **1 孔**：`特卡蒂靈魂核心（Soul Core of Tacati）`（`+13%` 混抗） | 已備 |
+| **胸甲** | `殞落之形 分層鎖甲（The Fallen Formation Lamellar Mail）` | **2 孔**：`巨狼意志符文（The Greatwolf's Rune of Willpower）` ＋ `高階鍛鐵符文（Greater Iron Rune）` | 已備 |
+| **手套** | `Dire Fist 巨型連指手套（Massive Mitts）`（`361` 護甲、`+127` 血、`+37%` 電抗、`+42%` 護甲套用元素） | **1 孔**：`特卡蒂靈魂核心（Soul Core of Tacati）`（`+13%` 混抗） | `3C` |
+| **鞋子** | `Ambush Road 塔薩利安脛甲（Tasalian Greaves）`（`454` 護甲、`35%` 移速、`+111` 血、`+39%` 火抗、`+26%` 護甲套用元素） | **1 孔**：`高階肉體符文（Greater Body Rune）`（`+75` 生命） | `1D` |
+| **腰帶** | `Ambush Strap 板甲腰帶（Plate Belt）`（2 護符、`+140` 護甲、**右側戒指加成 `+15%`**、`+156` 血、`+76` 魔、`+26%` 火、`+39%` 冰） | 0 孔 | `1C` |
+| **左戒指** | `骷髏馬克的掌握 深淵之記（Grip of Kulemak Abyssal Signet）`（`40%` 護甲、`6%` 魔、`+23%` 護甲套元素、`11%` 魔力承傷、`-21%` 存在範圍） | 0 孔 | `10 崇高` |
+| **右戒指（必放右側！）** | `Fate Band 紫晶戒指（Amethyst Ring）`（`+132` 血、`+25` 魔、`+28%` 冰、`+31%` 電、`+27%` 混抗 → 吃腰帶 `+15%` 變 `+31%` 混抗） | 0 孔 | `14C` |
+| **主手（武器組 II）** | `Demon Scratch 指揮官之劍（Commander Sword）`（`11%` 集結） | **1 孔** | 已備 |
+| **副手（武器組 II）** | `Glyph Blow 響骨權杖（Rattling Sceptre）`（`100` 精魂；`骷髏戰士召喚物` 數量必調為 `0`） | **1 孔**：`翔鷹魔偶（Hawk Idol）` 或 `奉承魔偶（Idol of the Sycophant）` 二選一 | 已備 |
+| **武器組 I（切換）** | 雙 `綠獠牙（Greentusk）` | — | 已備 |
+| **護符 / 珠寶 × 2** | `為了烏托邦 岩石護符（For Utopia Stone Charm）` ＋ `Pandemonium Scar` & `Sol Scar` `藍寶石（Sapphire）`（各 `20%` 存在範圍＋`3%` 召喚物攻速） | — | `14C + 2 崇高` |
+
+- **Solved Exile 實測面板（`6ygbfds`）**：生命 **`3,065`**｜魔力 **`944`（`26%` 魔力承傷）**｜護甲 **`8,407`（`63%` 物減）**｜最大承傷 **物理 `6,170` / 元素 `20,826` / 混沌 `11,042`**｜EHP **`31,456`**｜抗性 **`77%(+1%) / 77%(+7%) / 77%(+8%) / 57%`**。
+
+---
+
+### 2. 天賦盤、技能串法與精魂實測落差（`6ygbfds` vs `mthkfwt`）
+
+- **天賦盤**：155 / 155 節點與 24 / 24 武器組分流完全一致；10 個智慧過路點轉為力量（`45 力 / 0 智`）。⚠️ **唯一注意**：目前存檔點了 `121` 點，Lv.96 上限為 `119` 點（超點 **2 點**），可於練等補齊或先退掉 2 個邊緣點。
+- **遊戲內真實精魂（`11 / 260`）**：
+  - 獨立的 `戰爭之旗（War Banner）` 在遊戲內需額外保留 `30` 精魂（20% 品質約 `27` 精魂），Solved Exile 未將其計入總保留。
+  - **解法**：**直接不開技能欄那顆獨立 `戰爭之旗`**（胸甲 `傳承堅決` 裡的三面旗已全程常駐，且原攻略明言手動插旗「沒有也沒差」）；保留 `傳承堅決（3 旗）`＋`瀆神＋元素要害`＋`緊急時刻（關閉活力 I）`，剩餘 `11 / 260` 精魂完全正常。
+- **副手權杖**：務必將 `骷髏戰士召喚物（Skeletal Warrior）` 數量調為 `0`，避免被頭盔 `連結：聖焰（Holyflame Link）` 搶走稀有怪詞綴。
+
+---
+
+### 3. 遊戲內武器組 I / II 技能綁定建議
+
+> 因 `100` 精魂位於武器組 II 的權杖，平常 99% 時間待在武器組 II；PoB／Solved Exile 不會保存單一技能的 I/II 勾選，**務必於遊戲內手動勾選**：
+- **武器組 I（雙 `綠獠牙`）**：僅綁 **`招架（Parry）`**。
+- **武器組 II（`指揮官之劍` ＋ `響骨權杖`）**：綁定**所有精魂光環**（`傳承堅決`、`瀆神`、`緊急時刻`）與**所有主力手動技**（`裂地斬`、`鋼鐵暴雨`、`無畏突刺`、`居合斬`、`連結：聖焰`、`冰牆`、`寒霜爆`）。在組 I 戳完招架後，按一下 `鋼鐵暴雨` 或 `裂地斬` 即可自動瞬切回組 II 恢復全部光環。
+
+---
+
+### 4. 手動技能用途與來源可靠度標註
+
+- **【攻略原文明確提及】**（來源：`devilcatpoe.com/builds/demoncat-shattering-palm-squire-minion`）：
+  - **15 倍擊中機制**：靠 **`裂地斬（Earthrend）`**／**`鋼鐵暴雨（Rain of Steel）`** 鋪出「埋藏之刃（Buried Blade）」（最多 15 個，含天賦 20 個），這些埋藏之刃皆算目標，可被侍從的 **`粉碎之掌（Shattering Palm）`** 引爆打出二段爆炸傷害。
+  - **平常刷圖**：全程走路，遇到硬怪放 **`裂地斬（Earthrend）`**；`居合斬（Rending Dash）` 與 `撕裂現實（Tear Through Reality）` 只是位移技，不按也可以。
+  - **打王**：主要按 **`鋼鐵暴雨（Rain of Steel）`**、**`無畏突刺（Engage）`**；想秒六人巔峰王才切副手雙 **`綠獠牙（Greentusk）`** 戳招架減益（點滿後 `113%` 更多攻擊傷害、維持約 10 秒；一般刷圖與打王不按也沒差）。
+  - **加分項（不做也沒差）**：手動插 `戰爭之旗（War Banner）`（觸發艾茲麥旗幟與無減幅光環；本機體因精魂 260 已省略）、`冰牆（Frost Wall）`、`寒霜爆（Frost Bomb）`。
+  - **關於 `仁（Benevolence）`**：原文強調 `仁` 只是方便抄作業，同價或更便宜的高元素點傷稀有劍可輕鬆贏過 `仁`。
+- **【POB 存檔＋poe2db 客觀詞綴】**：`振奮之刃 II（Galvanising Blades II）` 提供盟友更多近戰傷害、`癱瘓（Maim）` 上減速易傷、`強力曝曬（Potent Exposure）` 強化寒霜爆降抗。
+- **【我方依機制整理／推論】**：武器組 I/II 的單獨技能勾選自動切回配置，以及打王先降抗再鋪刀的建議順序（原文僅分情境未寫死先後按鍵順序）。
+
+---
+
+## 六、2026-12-27 14:21 最新實機快照（`Sigismund_OmO`）與 `11,797` vs `24,000` 落差診斷
+
+### 1. 最新實機機體錄入（來源：`poe.ninja` 即時角色頁 `Sigismund_OmO` ＋ 遊戲截圖）
+
+- **本人即時面板**：Lv.96 決鬥者／斷罪驍騎（`Duelist / Knight`）｜生命 **`3,119`**｜能量護盾 `232`｜魔力 **`1,020`**｜精魂 `260`（實機餘 `11`）｜護甲 **`8,727`**（`64%` 物減）｜三圍 **`523` 力 / `192` 敏 / `182` 智**｜四抗 **`77% / 77% / 77% / 27%`**｜EHP `25k`｜最大承傷 `5.7k / 19k / 5.8k`｜秒回 `32 / s`。
+- **最新已更動裝備（相較舊版 `6ygbfds`）**：
+  - **主手（武器組 II）**：已換上 **`仁 指揮官之劍（Benevolence Commander Sword）`**（1 孔 `高階暴風符文 Greater Storm Rune`、**`12%` 頂集結**、`147–353` 混沌點傷、自帶 Lv.18 `撕裂現實 Tear Through Reality`）→ **可一路用到畢業，無需更換**。
+  - **項鍊**：`均衡之符（Astramentis）` 已打滿 `20%` `適性催化劑（Adaptive Catalyst）`（`+7 + 90` 全能力加成），塗油 `巨大追隨者（Gigantic Following）`。
+  - **侍從實裝（Lv.95，力量 `817` = 基礎 `120` + 裝備 `174` + 本人 `523`）**：
+    - 武器：`囚神杵（Pillar of the Caged God Runemastered Long Quarterstaff）`（已敲兩次 `37–76` 冰傷、已汙染 2 孔：`5%` 全元素額外傷＋`20%` 隨機元素額外傷、附魔 `20–31` 火傷）
+    - 頭盔：`邪眼之冠（Crown of Eyes）`（已汙染 1 孔 `+12` 力、`+14` 全能力）
+    - 胸甲：`鐵握（Irongrasp）`（已汙染 2 孔 `+24` 力、`+100` 力）
+    - 手套：`Doom Mitts 束縛護腕（Bound Cuffs）`（1 孔 `+12` 力、物理＋電＋火三點傷、T1 `16%` 攻速、無力量詞）
+    - 鞋子：`毀滅之跡（Wake of Destruction）`（1 孔 `+12` 力、`10%` 移速、無力量詞）
+- **⚠️ 立刻必修的 2 個 0 成本實裝勘誤**：
+  1. **左右戒指戴反了**：目前 `Fate Band 紫晶戒指（Amethyst Ring）` 在左戒（Ring 1）、`骷髏馬克的掌握（Grip of Kulemak）` 在右戒（Ring 2），導致腰帶 `Ambush Strap` 的 **`右側戒指加成 +15%`** 反而放大了 `骷髏馬克的掌握` 的 `-21%` 存在範圍。**請立刻對調左右戒！**
+  2. **混沌抗性目前僅 `27%`（混沌最大承傷掉到 `5.8k`）**：頭盔目前插 `高階沙漠符文（+18% 火抗）`、手套插 `高階岩石符文`，尚未插上 `特卡蒂靈魂核心（Soul Core of Tacati）`；換成下方 `49D` 2 孔手套＋2 孔頭盔後可一次拉回 **`60%+`**。
+
+### 2. 為什麼侍從 `粉碎之掌（Shattering Palm）` 平均擊中僅 `11,797.52` vs 惡魔貓 `24,000`？
+
+經直接比對惡魔貓最新 `poe.ninja` 實機（[惡魔貓_蛇咬拳大師侍從](https://poe.ninja/poe2/profile/DevilCATwith2CATs-1536/conquerorsofwraeclast/character/%E6%83%A1%E9%AD%94%E8%B2%93_%E8%9B%87%E5%92%AC%E6%8B%B3%E5%A4%A7%E5%B8%AB%E4%BE%8D%E5%BE%9E)），**驚人發現：惡魔貓侍從總力量其實只有 `~781`（比你現在的 `817` 還低！）**。造成 **`~2 倍` 傷害落差** 的真正元兇是以下 5 項：
+
+1. **副手權杖插槽與詞綴（最大落差）**：惡魔貓為 **2 孔 `時序權杖（Chronal Sceptre）`**，同時插 **`奉承魔偶（Idol of the Sycophant）`（存在範圍內友方 `+20%` 額外隨機元素傷害）**＋`翔鷹魔偶（Hawk Idol）`（`+12%` 攻速），且帶 `90–104%` 友方增傷、`27–43` 火＋`24–36` 冰點傷、`14%` 友方攻速與 **`20%` 光環幅度**；你目前 1 孔權杖**完全少了那整整 `20%` 額外元素傷**。
+2. **侍從 2 孔 `60% 鑲嵌效果` 盛怒手套**：惡魔貓侍從戴 2 孔 `60% 鑲嵌效果` 三點傷攻速手套，插 **`野豬魔偶（Boar Idol）`（近戰擊中獲 1 盛怒 → 實戰常駐 `30+` 盛怒＝`+30%+` 更多傷害）**＋攻速符文（吃 60% 變 `12%` 攻速）；且侍從 2 孔 `邪眼之冠` 插 `+4` 最大盛怒。
+3. **藏身處看面板有沒有開啟 `連結：聖焰（Holyflame Link）`**：未連到侍從時，面板會少掉吃本人 `3,119` 生命的巨額火焰點傷。
+4. **頭盔 2 孔 `埃格林魔偶（Idol of Egrin）`**：被詛咒敵人承受 **`+6%` 額外傷害**（搭配 `瀆神＋元素要害`）。
+5. **技能等級與 3 孔 `囚神杵`**：惡魔貓為 Lv.21/Q20 `粉碎之掌`、Q23 鬥旗、雙瓦 3 孔 `囚神杵`（多 1 孔攻速＋47% 攻擊元素傷附魔）。
+
+---
+
+## 七、`49D` 預算生存＋傷害雙拉滿採購規劃（總計 `~32.8D`，尚餘 `~16.2D`）
+
+> **【狀態標註】**：下方所有裝備均已於 2026-12-27 通過 **`poe2db.tw` 詞綴庫＋PoE2 Trade（`securable` 僅限即時直購）實品查價**；因本次尚未將更新後配裝貼入 Solved Exile 完成最終換裝零紅字驗算，採購替換手套／頭盔時請留意保留至少 `1` 顆火抗符文或補齊火抗（原頭盔有 `+18%` 火抗符文，對調右戒後抗性餘裕會提升，下階段會於 Solved Exile 實測確認零紅字）。
+> **最新匯率（`poe.ninja`）**：`1D ≈ 24.9C`；`護佑湧現 = 8.02D`、`特卡蒂靈魂核心 = 0.25D (~6C)`、`奉承魔偶 = 0.076D (~2C)`、`翔鷹魔偶 = 0.041D (~1C)`、`埃格林魔偶 = 0.061D (~1.5C)`、`野豬魔偶 = 0.007D (<1C)`。
+
+| 優先序 | 槽位 | 推薦實品（`securable` 即時直購） | 孔數／汙染／鑑定 | 實價 | 核心增益（傷害／生存／力量） | PoE2 Trade 搜尋連結 |
+| :---: | :--- | :--- | :---: | :---: | :--- | :--- |
+| **#0** | 本人雙戒 | 對調 `Fate Band`（放右）與 `骷髏馬克的掌握`（放左） | 現有 | `0` | 讓腰帶 `+15%` 右戒加成套用在 `Fate Band`（`+4%` 混抗＋三抗＋血） | — |
+| **#1** | **本人副手權杖** | `Sol Cry 預兆權杖（Omen Sceptre）`（100 精魂、`+21` 力、`75%` 友方增傷、`22–33` 冰、`2–42` 電、`16%` 友方攻速）＋插 `奉承魔偶`＋`翔鷹魔偶` | **2 孔／未汙染／已鑑定** | **`10D`** | **傷害最大跳升**：補齊缺失的 **`+20%` 額外隨機元素傷**＋更高點傷／攻速＋`+21` 力＋免去骷髏戰士干擾 | [2孔力量權杖](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WSy27DIBBF_4W1ZRn8AOdXqsiieJKiOkDM0Day-PfiuAtHjhV1xeNy5t4BJuJRYvDkMBHrUFtDDsSDCqN8H4DE7K4n-W0ieHOQVGl6kpGTHhDGRdB92oYfN2ilMZ-BjvJWsJoLUaWzX3IIMDtcdCrPixiz51DbiramJd9CtIzxOGN_IZQNBjenWHwZTFTJhFes2cJsLxcrK16UTSPYfyBRV7ymbbFtZoZeN0OfNeM8hN7my9ChRTl0HkcwZ_zY-uzedElr3tKSFVvXes52XFkvMbvVejVVEuFsx9vD__kG6azJvQKXopGYUhC4Bu0uYHCn0BgMdN6qT0C_es8ZvWivdijdp4r6pKF_CIBjuNvG-Av1Jg9k4AIAAA) |
+| **#2** | **本人手套＋秒回核心** | `Doom Paw 黑鋼護手（Blacksteel Gauntlets）`（`60%` 鑲嵌效果、`+39%` 電抗、`+26%` 護甲套元素、`+47` 血、`+106` 魔）＋插 **`護佑湧現（Emergent Protection）`**（`8.02D`）＋ **`特卡蒂靈魂核心`**（`~6C`） | **2 孔／未汙染／已鑑定** | **`~10.5D`** | **生存最大質變**：鬥旗常駐 **`3.2%` 秒回**（秒回 `32/s → ~130+/s`）＋ **`+20%` 混抗**（吃 60% 加成）＋無痛保留電抗 | [2孔60%抗性手套](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WQ0W7DIAxF_8XPUdQQNUv7K1OFGLiVNQIZmKpVxL8Pmoel6soLhsu512aByIpThOMCfmbyDo4QUaegvixCbh56kT8X4PuMRVXOQANnsoxhFciUa7zNljRxWwEpdmN36MZBHMrbq7IJa8JExX6_z7n5F-r7QYyd-Bj6F0hsoDliMr5dN8melZVocUJXq4CRipvT-GLS73I-5dOm-XUouTlvSq0YLz7cn_5Ghcmn0F6sv2KEXLoC_Ek01_Q3PiE5lNHrb-T4N9ADnSjqNxSZ4khnQvOUz6EMlOv6BVbzQUO7AQAA) |
+| **#3** | **侍從手套（盛怒核心）** | `Carrion Hand 瓦爾連指手套（Vaal Mitts）`（`60%` 鑲嵌效果、`9–20` 物傷、`16–26` 火傷、`15%` 攻速、`+10` 力智）＋插 **`野豬魔偶（Boar Idol）`**＋攻速符文 | **2 孔／未汙染／已鑑定** | **`~0.8D`**（`20C`） | **實戰 `+30%` 更多傷害**：近戰擊中常駐滿盛怒＋吃 60% 變 `+12%` 額外攻速＋`+10` 力 | [侍從2孔60%攻速手套](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WPXQ6CMBCE77LPxED9Q69iCKllIRsLxXZrJKR3t0hiIGqf2p1-M7MjOJbsHZxHMD2T6eAMDpW38qoRQvLWo3wZgYceoyq7ChKoSTPaWaAqjvHZa1LEmwkoRZpnpyw_iFP8-5Da45TQUrTf70NIfkKHPNtuRbo7fjGZCKEIxSJ2rlMu3ourkoyNscNqK2lb4-2m0eaBDkIsAXj31LfY8R8f6zssnVE3ZPfpIt5oS079oaiKjlQTVqt8tnGhMJ0X26nnynUBAAA) |
+| **#4** | **侍從稀有鞋** | `Loath Pace 堡壘鎧靴（Fortress Sabatons）`（`30%` 移速、`+32` 力量、`+35` 血）＋打 1 孔插 `+12` 力符文 | **0 孔→打 1 孔／未汙染／已鑑定** | **`<0.1D`**（`1 EX`） | 換掉 `10%` 移速的 `毀滅之跡`，**`+32` 力量＋侍從跑速翻三倍** | [侍從30%移速力量鞋](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WQQYrDMAxF76J1KIXZ9SpDMWqspAbHMpJcKMF3r9JsMkPrjWw_9PW_VlBDawqXFbha4gIXUBqb4C0T9OHNHf-uYM9KTrFEGGBK2Uh2kKJ_V6UW-bSXkMoohEoxLPyghYoFrURb5wNzo23eknzYz7n34aOEsWEOakJltvvHxmu_HpzsDsPhfbiOaDSzPP8ERVm4yenG7BG7G3FpHb8psEir5hmOEhNmfe8pRQ-ZpvSPm7jnvp0Xj2LPO2sBAAA) |
+| **#5** | **本人左戒** | `骷髏馬克的掌握（Grip of Kulemak）`（**`5%` 提高力量**＋**`12%` 你與友方攻速**＋`11%` 魔力承傷＋`6%` 魔力＋`10%` 額外火傷）*(另可選 `9D` 版帶 `+30%` 護甲套元素＋`31%` 護甲)* | **0 孔／未汙染／已鑑定** | **`1D`** *(或 `9D`)* | 同時補 **`~+27` 力量**＋**`+12%` 侍從攻速**＋維持 `11%` 魔力承傷 | [頂配骷髏馬克](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA4WRTW6DMBCFrxLNGkXgHyC5QBc9QoUiBwZpVGMQjKtUyHevnWRBRap6ZT-_b96zvMLChv0C5xXGiWl0cIYFWz-bq0UIGTgzYNTeZpoOY3949xYH8wnZHYzcxwr8PSWLcV2Ue7KM8-OCuijjbbLUEh8TcKmkKgslq1O0fhnrMSUPFGN1CNlLROlayVqfqh1S5CE0iXo2aEfveO8K_7aSshR1IapS7miR_9VLqrwWQmipX72lCc0mNulLe9mcN1vq0DH1hN2vb-A5Tgxp_QDL_erGpgEAAA) |
+| **#6** | **本人 2 孔頭盔** | `受祈聖君 奢華之冠（The Hallowed Monarch Lavish Crown）`（2 孔）＋插 **`埃格林魔偶（Idol of Egrin）`**（`~1.5C`）＋ **`特卡蒂靈魂核心`**（`~6C`） | **2 孔／已汙染／已鑑定** | **`~7.6D`**（`190C`） | 被詛咒敵人 **`+6%` 額外承受傷害** ＋ **`+13%` 混抗**（總混抗衝破 `60%`） | [2孔受祈聖君](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VOuw7CMBD7lermToz9AhY29iokrnoiyZXkIoYq_87RqQx4si35sVNVp63StJNsypJpogrfintEUB8puwTz7iuGq4tR3gjDTbIrfqWRFo6KcsTxarwlZJ1P5omWljFX8U_ooRPb1qV320hc_Z8UB2vkhRF-Lmpp9u6LD-cWvrbCAAAA) |
+| **#7** | **侍從 3 孔武器** | `囚神杵（Pillar of the Caged God Runemastered Long Quarterstaff）`（已敲兩次 `37–76` 冰傷） | **3 孔／已汙染／已鑑定** | **`~2.5D`**（`63C`） | 多 1 個插槽同時塞 `5%` 全元素額外傷＋`20%` 隨機元素額外傷＋**`5%` 攻速** | [雙敲3孔囚神杵](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3VPuxLCMAz7lZznbmxdGVgYgB_omcYpPvIoiTNwvfw7DlMZ8GTZsmRtUASlFhg3SKtwijBCoblmvHuCNkDEQDq7sPeYTXJGHmSOuJA1p2RhAHmvnXCrkQIWoaybc4qLuVbMCtXAOeU59h11J3pVXgNFmXbDXZtVayppfpJ8cWB969CavhO4zH-u2KoiOyb7k0Zy1SC9PnJtJqntAAAA) |
+| **合計** | **全套 7 項升級** | — | — | **`~32.8D`** | **尚餘 `~16.2D` 空間**（可留作 5 孔 Lv.21 `粉碎之掌`、帶 `巨大追隨者` 的 `妄想症` 或雙高力腰帶／右戒） | — |
+
+---
+
+## 八、附錄／參考文件
 
 - 惡魔貓原攻略文章：https://devilcatpoe.com/builds/demoncat-shattering-palm-squire-minion
+- 惡魔貓即時 `poe.ninja` 角色頁：https://poe.ninja/poe2/profile/DevilCATwith2CATs-1536/conquerorsofwraeclast/character/%E6%83%A1%E9%AD%94%E8%B2%93_%E8%9B%87%E5%92%AC%E6%8B%B3%E5%A4%A7%E5%B8%AB%E4%BE%8D%E5%BE%9E
 - 惡魔貓參考 Solved Exile：https://app.solvedexile.com/b/mthkfwt
-- Phase 2B 後期選配參考（暫不建議入門購買）：`護佑湧現（Emergent Protection）`（`poe.ninja` `~9.23D`）＋ `60% 鑲嵌物品效果` 手套（`~1D`）— https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WQ3Q6CMAyF36XXhPATEX0VY0iFYpoMNreOaMje3SFeYAxX63r29ZxuBico3sF5Bm2E9QhncNR6izdFEJKPHuXLDPIyFFUcO0igZyVkV4G72DaOfKfT9WhEC6pGcU_x7YTK0-IwcByfZ1kIyZeip1HcsqSLTVOWVVHnxbEq_6hyFyqyOj_ldVWc_qBDhK7hukm7btFs7puyRaG7tq-fz0A7aG_Tu9ITOQgxBdDDsxlolJ05aDexsw8ysGv3XLW13gh1P7Y9KkeLXQhvvcbfpqQBAAA
+- 本人即時 `poe.ninja` 角色頁（`Sigismund_OmO`）：https://poe.ninja/poe2/profile/fredakashimon-5716/conquerorsofwraeclast/character/Sigismund_OmO

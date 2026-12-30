@@ -1,7 +1,7 @@
 # PoE2 Crafting Currency Patch Registry（通貨版號紀錄文件）
 
 - **Current League / Patch**: `Conquerors of Wraeclast (1.0)`
-- **Last Verified Date**: `2026-12-17`
+- **Last Verified Date**: `2026-12-27`
 - **Last Verified Currency Count (`poe2db.tw/tw/Stackable_Currency`)**: `278` total links (`167` crafting-related)
 - **Verification Sources**: `poe2db.tw/tw/` × `Craft of Exile 2 (poec_data.json)`
 
