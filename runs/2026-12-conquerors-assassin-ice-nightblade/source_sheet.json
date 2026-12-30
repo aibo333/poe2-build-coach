@@ -1,0 +1,1670 @@
+{
+  "title": "流放之路2 1.0版本 刺客冰夜刃最终构筑BD文档",
+  "url": "https://docs.qq.com/sheet/DY01xRkZWV2FISXB1?aidPos=detail&no_promotion=1&is_blank_or_template=blank&tab=BB08J2",
+  "maxRow": 217,
+  "maxCol": 26,
+  "cells": [
+    {
+      "r": 0,
+      "c": 0,
+      "v": "流放之路2 1.0版本 刺客冰夜刃最终构筑BD文档",
+      "m": {
+        "r1": 0,
+        "c1": 0,
+        "r2": 2,
+        "c2": 16
+      }
+    },
+    {
+      "r": 3,
+      "c": 0,
+      "v": "前言",
+      "m": {
+        "r1": 3,
+        "c1": 0,
+        "r2": 3,
+        "c2": 16
+      }
+    },
+    {
+      "r": 4,
+      "c": 0,
+      "v": "本套BD主要核心思路是速刷速刷速刷，也是1.0目前最优的异界策略之一\n\n所以我们主要需要堆积的就是清图范围，伤害够用就可以，所以这也是我整体没有怎么把资源投入到武器中的原因，两把匕首都是刚开始玩这套就做出来的，（并不是没有后续制作，只是光明了半天只是从T4变成T3物理百分比，大家最好不要在非毕业武器上投入太多，重新做一把要好很多）\n\n个人认为最核心的几个组件 ：\n1.闪避暴击法血，提供了高额的暴击和防御面（近战没有70闪避体验感是很不好的） 一击线看自己的财力尽可能高一些吧，配合高额闪避和1000左右的保护我自己护盾是只堆了3200左右\n2.阿兹里的共荣（低血宝石）物理职业很核心的增伤手段，但是生存面要找很多免疫才能保证不死，因为我们保留之后的血量大概也就400左右，所以中毒免疫 流血免疫（绕过能盾的伤害）  点燃免疫（持续能盾伤害）以及混沌抗（双倍护盾伤害）\n3.精魂抗性华服，精魂非必要（如果你要选择 恶兆护身符找刺客技能底子的话，就还是项链找一条）抗性尽可能多，最好是全抗混抗的，这样腾出其他位置可以找稀有度（稀有度YYSD）\n\n\n這套造價相對需要高一些，不然耍起來不太爽\n\n以上仅为个人观点，并不一定是对的",
+      "m": {
+        "r1": 4,
+        "c1": 0,
+        "r2": 24,
+        "c2": 8
+      }
+    },
+    {
+      "r": 25,
+      "c": 0,
+      "v": "輸出手法",
+      "m": {
+        "r1": 25,
+        "c1": 0,
+        "r2": 25,
+        "c2": 16
+      }
+    },
+    {
+      "r": 26,
+      "c": 0,
+      "v": "刷小怪的手法就是摁住右鍵夜刃不撒手，一直點按左鍵就可以實現影流之主飞冰刀的感觉\n打boss就提前进隐身，因为带了两个冷却，所以一共四次冷却，按三次，最后一次留着夜刃打出去\n配合午夜天頂可以快速打出冰花，然后荣耀就满了，开日蚀潜影突袭戳几下破甲+积攒影子 摁住夜刃直接冻结谬撒",
+      "m": {
+        "r1": 26,
+        "c1": 0,
+        "r2": 34,
+        "c2": 16
+      }
+    },
+    {
+      "r": 35,
+      "c": 0,
+      "v": "装备选择",
+      "m": {
+        "r1": 35,
+        "c1": 0,
+        "r2": 35,
+        "c2": 8
+      }
+    },
+    {
+      "r": 35,
+      "c": 9,
+      "v": "技能链接",
+      "m": {
+        "r1": 35,
+        "c1": 9,
+        "r2": 35,
+        "c2": 16
+      }
+    },
+    {
+      "r": 36,
+      "c": 0,
+      "v": "大盾頭，插能力值遗产+渡鸦涂油 （涂油可选反抗，细剑，无束）配合你的妄想症拿满就行，也可以根据自己理解更换，选择反抗是因为我们有法血提供高额基础闪避，100inc的闪避很香，防御直接干到2W+闪避，细剑是因为要找很多的范围，提升刷图手感，无束给到我们无视流血",
+      "m": {
+        "r1": 36,
+        "c1": 0,
+        "r2": 41,
+        "c2": 3
+      }
+    },
+    {
+      "r": 36,
+      "c": 9,
+      "v": "升华技能：嗜血潛獵 恢复3-冷却2-迷惑幽影-范围2-隐藏",
+      "m": {
+        "r1": 36,
+        "c1": 9,
+        "r2": 38,
+        "c2": 12
+      }
+    },
+    {
+      "r": 36,
+      "c": 13,
+      "v": "恢復3 我覺得可以提升一些手感，加上斗篷一共4次潛行，擊殺會恢復一次冷卻",
+      "m": {
+        "r1": 36,
+        "c1": 13,
+        "r2": 38,
+        "c2": 16
+      }
+    },
+    {
+      "r": 39,
+      "c": 9,
+      "v": "项链技能：午夜天顶 範圍2-元素專註-結晶碎片-處刑3-過剩2",
+      "m": {
+        "r1": 39,
+        "c1": 9,
+        "r2": 41,
+        "c2": 12
+      }
+    },
+    {
+      "r": 39,
+      "c": 13,
+      "v": "主要是結晶碎片可以幫我們穿刺，穿刺就可以配合夜刃的黑暗抓握恢復黑暗，恢復黑暗就恢復榮耀，恢復榮耀就無限日蝕，無限日蝕就.......",
+      "m": {
+        "r1": 39,
+        "c1": 13,
+        "r2": 41,
+        "c2": 16
+      }
+    },
+    {
+      "r": 42,
+      "c": 0,
+      "v": "华服，选择精魂，全抗，混抗，我这个roll值的混沌抗补一个符文就可以满，不用在其他装备再找额外的混沌抗，基础闪避护盾护甲符文，减少诅咒配合天赋100%无视诅咒，偏斜，稀有度看个人喜好",
+      "m": {
+        "r1": 42,
+        "c1": 0,
+        "r2": 47,
+        "c2": 3
+      }
+    },
+    {
+      "r": 42,
+      "c": 9,
+      "v": "夜刃 混沌同調-處刑3-寧靜-圍攻-流動",
+      "m": {
+        "r1": 42,
+        "c1": 9,
+        "r2": 44,
+        "c2": 12
+      }
+    },
+    {
+      "r": 42,
+      "c": 13,
+      "v": "因為品質給我們額外混沌傷，所以混沌同調增傷顯著，並且可以通過寧靜打冰凍，因為我們用的月影匕首，所以帶抗性反轉，元素傷害增傷很大",
+      "m": {
+        "r1": 42,
+        "c1": 13,
+        "r2": 44,
+        "c2": 16
+      }
+    },
+    {
+      "r": 45,
+      "c": 9,
+      "v": "潛影突襲 處刑3-裂隙-先祖漸強-攻速2-鍛煉",
+      "m": {
+        "r1": 45,
+        "c1": 9,
+        "r2": 47,
+        "c2": 12
+      }
+    },
+    {
+      "r": 45,
+      "c": 13,
+      "v": "主要是打boss前猴兩個影子，順手破甲，裂隙領主的裂隙會增加冰電傷害",
+      "m": {
+        "r1": 45,
+        "c1": 13,
+        "r2": 47,
+        "c2": 16
+      }
+    },
+    {
+      "r": 48,
+      "c": 0,
+      "v": "戒指，没什么好说的，追求伤害就干裂隙，稀有度就上三稀有度戒指，补抗性也可以，前缀尽可能多的点伤",
+      "m": {
+        "r1": 48,
+        "c1": 0,
+        "r2": 53,
+        "c2": 3
+      }
+    },
+    {
+      "r": 48,
+      "c": 9,
+      "v": "暗影斗篷 隱藏-冷卻2-幽影爆炸-恢復3-燃焰暴擊",
+      "m": {
+        "r1": 48,
+        "c1": 9,
+        "r2": 50,
+        "c2": 12
+      }
+    },
+    {
+      "r": 48,
+      "c": 13,
+      "v": "幽影爆炸配合燃焰暴擊吃它15gain",
+      "m": {
+        "r1": 48,
+        "c1": 13,
+        "r2": 50,
+        "c2": 16
+      }
+    },
+    {
+      "r": 51,
+      "c": 9,
+      "v": "日蝕 緩行-效率2-極速施法",
+      "m": {
+        "r1": 51,
+        "c1": 9,
+        "r2": 53,
+        "c2": 12
+      }
+    },
+    {
+      "r": 51,
+      "c": 13,
+      "v": "增加點手感 插什麼無所謂",
+      "m": {
+        "r1": 51,
+        "c1": 13,
+        "r2": 53,
+        "c2": 16
+      }
+    },
+    {
+      "r": 54,
+      "c": 0,
+      "v": "手套前缀三点伤，或者防御+点伤都可以，后缀 +2近战 暴击爆伤",
+      "m": {
+        "r1": 54,
+        "c1": 0,
+        "r2": 59,
+        "c2": 3
+      }
+    },
+    {
+      "r": 54,
+      "c": 9,
+      "v": "鬼魂之舞 極惡打擊1-清晰1",
+      "m": {
+        "r1": 54,
+        "c1": 9,
+        "r2": 56,
+        "c2": 12
+      }
+    },
+    {
+      "r": 54,
+      "c": 13,
+      "v": "清晰不是必須，看你自己精魂多不多",
+      "m": {
+        "r1": 54,
+        "c1": 13,
+        "r2": 56,
+        "c2": 16
+      }
+    },
+    {
+      "r": 57,
+      "c": 9,
+      "v": "冰霜之捷 處刑3-範圍2-元素武裝2-元素專注2-撲殺2",
+      "m": {
+        "r1": 57,
+        "c1": 9,
+        "r2": 59,
+        "c2": 12
+      }
+    },
+    {
+      "r": 57,
+      "c": 13,
+      "v": "整點傷害輔助就行，核心爽感之一",
+      "m": {
+        "r1": 57,
+        "c1": 13,
+        "r2": 59,
+        "c2": 16
+      }
+    },
+    {
+      "r": 60,
+      "c": 0,
+      "v": "大盾鞋，前缀35移速 后缀必须找一条免冰缓或者冰冻，另一个用护符补齐，镶嵌物非必须，也可以上稀有度，或者双抗",
+      "m": {
+        "r1": 60,
+        "c1": 0,
+        "r2": 65,
+        "c2": 3
+      }
+    },
+    {
+      "r": 60,
+      "c": 9,
+      "v": "幽冥血契",
+      "m": {
+        "r1": 60,
+        "c1": 9,
+        "r2": 62,
+        "c2": 12
+      }
+    },
+    {
+      "r": 60,
+      "c": 13,
+      "v": "啥也不用插 也可以吧黑暗長袍的輔助放這兒 都是60精魂技能",
+      "m": {
+        "r1": 60,
+        "c1": 13,
+        "r2": 62,
+        "c2": 16
+      }
+    },
+    {
+      "r": 63,
+      "c": 9,
+      "v": "瘋魔舞者",
+      "m": {
+        "r1": 63,
+        "c1": 9,
+        "r2": 65,
+        "c2": 12
+      }
+    },
+    {
+      "r": 63,
+      "c": 13,
+      "v": "可以插致盲擊退之類的，主要是30mor閃避 輔助寶石看自己選擇",
+      "m": {
+        "r1": 63,
+        "c1": 13,
+        "r2": 65,
+        "c2": 16
+      }
+    },
+    {
+      "r": 66,
+      "c": 0,
+      "v": "法血，闪避，暴击必备另一条根据自己情况选择 混沌抗，全抗，稀有度等等 最好是211",
+      "m": {
+        "r1": 66,
+        "c1": 0,
+        "r2": 71,
+        "c2": 3
+      }
+    },
+    {
+      "r": 66,
+      "c": 9,
+      "v": "Cloak of Darkness 黑暗長袍 共榮-處刑2-清晰2",
+      "m": {
+        "r1": 66,
+        "c1": 9,
+        "r2": 68,
+        "c2": 12
+      }
+    },
+    {
+      "r": 66,
+      "c": 13,
+      "v": "主要是為了壓低血量  多插精魂輔助還可以壓的更低",
+      "m": {
+        "r1": 66,
+        "c1": 13,
+        "r2": 68,
+        "c2": 16
+      }
+    },
+    {
+      "r": 69,
+      "c": 9,
+      "v": "不一定是最優解，根據你的武器類型可以換元素增傷物理增傷，看你自己，以上共需要精魂155 我的兩個硬幣是+10品質 鬼舞保留更多 精魂不夠就把清晰下掉",
+      "m": {
+        "r1": 69,
+        "c1": 9,
+        "r2": 71,
+        "c2": 16
+      }
+    },
+    {
+      "r": 72,
+      "c": 0,
+      "v": "老武僧传家宝了，0.5赛季冰裂掌有感觉吗）这个项链主要是提供给我们高额的暴击，然后自带技能午夜天頂是类似COC冰墙的效果，配合扩散打击充能效果很不错，也可以造成穿刺快速充能日蚀，个人感觉这个项链刷图体感上来说真的是顶中顶了，我是不打算换精魂技能项链（多开一个精魂技能也没有炸冰花爽！！！）",
+      "m": {
+        "r1": 72,
+        "c1": 0,
+        "r2": 77,
+        "c2": 3
+      }
+    },
+    {
+      "r": 72,
+      "c": 9,
+      "v": "可選精魂技能 碎裂刺刃",
+      "m": {
+        "r1": 72,
+        "c1": 9,
+        "r2": 74,
+        "c2": 12
+      }
+    },
+    {
+      "r": 72,
+      "c": 13,
+      "v": "給物理點傷的，我們不缺穿刺 隨便吃滿 但是技能欄位不夠，可以塗油血肉增幅+2技能欄位",
+      "m": {
+        "r1": 72,
+        "c1": 13,
+        "r2": 74,
+        "c2": 16
+      }
+    },
+    {
+      "r": 80,
+      "c": 0,
+      "v": "\n然后关于副手选择，个人是比较建议拿一把锤子的，也可以用副手剑带沙盘打穿刺，猴一些能量球，我觉得按键有点多了就带了保留荣耀锤",
+      "m": {
+        "r1": 80,
+        "c1": 0,
+        "r2": 84,
+        "c2": 16
+      }
+    },
+    {
+      "r": 85,
+      "c": 0,
+      "v": "天賦",
+      "m": {
+        "r1": 85,
+        "c1": 0,
+        "r2": 85,
+        "c2": 16
+      }
+    },
+    {
+      "r": 86,
+      "c": 0,
+      "v": "升華天賦",
+      "m": {
+        "r1": 86,
+        "c1": 0,
+        "r2": 87,
+        "c2": 4
+      }
+    },
+    {
+      "r": 86,
+      "c": 5,
+      "v": "硬幣可選一個  擴散打擊 ",
+      "m": {
+        "r1": 86,
+        "c1": 5,
+        "r2": 87,
+        "c2": 9
+      }
+    },
+    {
+      "r": 86,
+      "c": 10,
+      "v": "我使用了兩個品質+10的  另外硬幣詞綴會算到君王珠寶裡，根據自己的珠寶選擇詞綴，可以看我這一期視頻【【流放之路2 】什么？原来不止装备可以吃到君王珠宝词缀增幅！！】https://www.bilibili.com/video/BV1Q8UrzCEmw?vd_source=dcc17b3111ecfd0e111741b507103c85",
+      "m": {
+        "r1": 86,
+        "c1": 10,
+        "r2": 88,
+        "c2": 16
+      }
+    },
+    {
+      "r": 94,
+      "c": 5,
+      "v": "連殺很爽，給移速傷害（但是1.01改成400層給10移速了 淦淦淦淦淦淦",
+      "m": {
+        "r1": 94,
+        "c1": 5,
+        "r2": 96,
+        "c2": 9
+      }
+    },
+    {
+      "r": 106,
+      "c": 0,
+      "v": "上半區天賦點",
+      "m": {
+        "r1": 106,
+        "c1": 0,
+        "r2": 107,
+        "c2": 3
+      }
+    },
+    {
+      "r": 106,
+      "c": 9,
+      "v": "珠寶",
+      "m": {
+        "r1": 106,
+        "c1": 9,
+        "r2": 107,
+        "c2": 13
+      }
+    },
+    {
+      "r": 121,
+      "c": 9,
+      "v": "天賦這邊拿了很多混沌inc，配合夜刃的混沌額外可以吃到不到混沌增傷，再加上托沃的寧靜可以達成很高的冰洞效率，這也就是換下傳奇匕首依舊可以打出冰凍的原因",
+      "m": {
+        "r1": 121,
+        "c1": 9,
+        "r2": 138,
+        "c2": 13
+      }
+    },
+    {
+      "r": 129,
+      "c": 0,
+      "v": "下半區天賦",
+      "m": {
+        "r1": 129,
+        "c1": 0,
+        "r2": 130,
+        "c2": 3
+      }
+    },
+    {
+      "r": 157,
+      "c": 0,
+      "v": "裝備價值",
+      "m": {
+        "r1": 157,
+        "c1": 0,
+        "r2": 157,
+        "c2": 16
+      }
+    },
+    {
+      "r": 158,
+      "c": 0,
+      "v": "裝備",
+      "m": {
+        "r1": 158,
+        "c1": 0,
+        "r2": 158,
+        "c2": 2
+      }
+    },
+    {
+      "r": 158,
+      "c": 3,
+      "v": "市價",
+      "m": null
+    },
+    {
+      "r": 158,
+      "c": 4,
+      "v": "核心詞綴",
+      "m": {
+        "r1": 158,
+        "c1": 4,
+        "r2": 158,
+        "c2": 6
+      }
+    },
+    {
+      "r": 158,
+      "c": 7,
+      "v": "市集鏈接",
+      "m": {
+        "r1": 158,
+        "c1": 7,
+        "r2": 158,
+        "c2": 14
+      }
+    },
+    {
+      "r": 158,
+      "c": 15,
+      "v": "圖示",
+      "m": {
+        "r1": 158,
+        "c1": 15,
+        "r2": 158,
+        "c2": 16
+      }
+    },
+    {
+      "r": 159,
+      "c": 0,
+      "v": "頭盔",
+      "m": {
+        "r1": 159,
+        "c1": 0,
+        "r2": 159,
+        "c2": 2
+      }
+    },
+    {
+      "r": 159,
+      "c": 3,
+      "v": "80D",
+      "m": null
+    },
+    {
+      "r": 159,
+      "c": 4,
+      "v": "550盾暴擊稀有度",
+      "m": {
+        "r1": 159,
+        "c1": 4,
+        "r2": 159,
+        "c2": 6
+      }
+    },
+    {
+      "r": 159,
+      "c": 7,
+      "v": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACrWT2W7DIBBF_2WercgsXn-lsixqT1pUbFyWKpHFv1ckUWPHjpSX8gJiuHfOADODdcJ5C_UMenJSj1CDxc4b8a4QQnKJW6jfZnDnCaEGMfaQwFEqh-YakD3UMFn0vT5cp9ZpJ1SLCgcc48qgldaJsUNI4EcojzHjIEeoWRYS6KWNCXuoj0JZDMnNFU-Tkp10h4jRsooUvKwIpwuXHXUT9TfcTvvR7QEbP-LVlpZVwQmjJd3AZWn4Y7kLCCsqTkjJ8l1BsyRyxuPjIRJeAVzXztOMpqzgZbbJmS8gHy6Ml1VR0jTdVpb_F2hWFpyRvNhy0tdfmrIiYySvMvKaS7ND3ixQZ3BG9NguNhbLTislJourLrgYQwghuVzAM6lw-KHNeSUVZtDeHD5RDehiExlhpFufMcLc3PHbyyn2yZMUaO-_K0ujmx-xtbr7QncP0QQGcYKahjh-AaAzzljYAwAA",
+      "m": {
+        "r1": 159,
+        "c1": 7,
+        "r2": 159,
+        "c2": 14
+      }
+    },
+    {
+      "r": 160,
+      "c": 0,
+      "v": "頭盔插槽：阿德爾傳承",
+      "m": {
+        "r1": 160,
+        "c1": 0,
+        "r2": 160,
+        "c2": 2
+      }
+    },
+    {
+      "r": 160,
+      "c": 3,
+      "v": "110D",
+      "m": null
+    },
+    {
+      "r": 160,
+      "c": 4,
+      "v": "能力值",
+      "m": {
+        "r1": 160,
+        "c1": 4,
+        "r2": 160,
+        "c2": 6
+      }
+    },
+    {
+      "r": 160,
+      "c": 7,
+      "v": "通貨交換實時物價",
+      "m": {
+        "r1": 160,
+        "c1": 7,
+        "r2": 160,
+        "c2": 14
+      }
+    },
+    {
+      "r": 161,
+      "c": 0,
+      "v": "頭盔插槽：渡鴉碎片",
+      "m": {
+        "r1": 161,
+        "c1": 0,
+        "r2": 161,
+        "c2": 2
+      }
+    },
+    {
+      "r": 161,
+      "c": 3,
+      "v": "190D",
+      "m": null
+    },
+    {
+      "r": 161,
+      "c": 4,
+      "v": "塗油",
+      "m": {
+        "r1": 161,
+        "c1": 4,
+        "r2": 161,
+        "c2": 6
+      }
+    },
+    {
+      "r": 161,
+      "c": 7,
+      "v": "通貨交換實時物價",
+      "m": {
+        "r1": 161,
+        "c1": 7,
+        "r2": 161,
+        "c2": 14
+      }
+    }
+  ],
+  "drawings": [
+    {
+      "id": "1606918511",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 5,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "1946584420",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "1968513910",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "4203544224",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "8201383690",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3716025897",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "2394141420",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "8124244749",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 5,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "6148051193",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "1478377352",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "4599766250",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3647942274",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5920663242",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 5,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "8107974180",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "4298366931",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "7557219132",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "2273716730",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "9601719134",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5792346859",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5665680824",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5579054939",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5275745661",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "1494357389",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "6244269814",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "2169060760",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "9504257625",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "4300688768",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3830621968",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5863000288",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "2222471871",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3819835358",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3620172185",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3996122605",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 5,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "2694419382",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "9881380735",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "5758252004",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 5,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "7880066503",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "3346337241",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "9476527266",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "1841806757",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "6150088818",
+      "keys": [
+        "drawingType",
+        "sheetId",
+        "drawingId",
+        "objectId",
+        "drawing",
+        "drawingCdr",
+        "diagram",
+        "chart",
+        "addon",
+        "slicer",
+        "zIndex",
+        "vmlShapeId"
+      ],
+      "type": 2,
+      "url": null,
+      "anchor": null,
+      "urls": [],
+      "from": null,
+      "to": null
+    }
+  ]
+}

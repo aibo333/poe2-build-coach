@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PoE 2（1.0）刺客月影匕首「冰夜刃」參考構筑抽取與 65D 無魔血過渡路線圖</title>
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #0e1015;
+    --panel: #161a23;
+    --panel-alt: #1d2230;
+    --border: #2a3144;
+    --text: #e8edf7;
+    --muted: #98a4be;
+    --gold: #f0b94a;
+    --cyan: #4cd4ff;
+    --purple: #b88cff;
+    --green: #45e08a;
+    --red: #ff6b6b;
+    --orange: #ff9f43;
+    --link: #6cb4ff;
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fa;
+    --panel: #ffffff;
+    --panel-alt: #f0f3f9;
+    --border: #d5dce8;
+    --text: #161b26;
+    --muted: #5a657a;
+    --gold: #b8770a;
+    --cyan: #0b7ea8;
+    --purple: #6b38c9;
+    --green: #168a4d;
+    --red: #c93232;
+    --orange: #c9680b;
+    --link: #1d64c2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 14px;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    background: linear-gradient(135deg, #121726 0%, #1c172b 60%, #13222e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0 24px;
+  }
+  [data-theme="light"] header {
+    background: linear-gradient(135deg, #eaf1fb 0%, #f3ecfb 60%, #e7f6fa 100%);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0 0 8px; font-size: 24px; color: var(--gold); letter-spacing: 0.2px; }
+  .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    font-size: 12.5px; color: var(--text);
+  }
+  .pill strong { color: var(--gold); }
+  .pill.cyan strong { color: var(--cyan); }
+  .pill.red { border-color: rgba(255,107,107,0.45); background: rgba(255,107,107,0.1); }
+  .pill.red strong { color: var(--red); }
+  .btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); cursor: pointer; font-size: 12.5px; font-weight: 600;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 8px;
+    background: var(--gold); color: #14110b !important; font-weight: 700; font-size: 13px;
+    text-decoration: none !important;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  nav.toc {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(14, 16, 21, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  [data-theme="light"] nav.toc { background: rgba(244, 246, 250, 0.94); }
+  .toc-inner { display: flex; gap: 6px; overflow-x: auto; }
+  .toc a {
+    white-space: nowrap; color: var(--muted); font-size: 13px; font-weight: 600;
+    padding: 5px 11px; border-radius: 8px; border: 1px solid transparent;
+  }
+  .toc a:hover { color: var(--text); background: var(--panel); border-color: var(--border); text-decoration: none; }
+
+  main { padding: 26px 0 64px; display: flex; flex-direction: column; gap: 26px; }
+  section {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  }
+  h2 {
+    margin: 0 0 14px; font-size: 18px; color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  h3 { margin: 16px 0 8px; font-size: 15px; color: var(--cyan); }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px; margin: 12px 0;
+  }
+  .stat-card {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .stat-card .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-card .v { font-size: 19px; font-weight: 800; margin: 4px 0 2px; color: var(--gold); }
+  .stat-card .d { font-size: 12px; color: var(--muted); }
+
+  .callout {
+    border-radius: 10px; padding: 14px 16px; margin: 12px 0;
+    border-left: 4px solid var(--gold); background: rgba(240, 185, 74, 0.08);
+  }
+  .callout.warn { border-left-color: var(--red); background: rgba(255, 107, 107, 0.09); }
+  .callout.info { border-left-color: var(--cyan); background: rgba(76, 212, 255, 0.08); }
+  .callout.ok { border-left-color: var(--green); background: rgba(69, 224, 138, 0.08); }
+  .callout-title { font-weight: 800; margin-bottom: 4px; font-size: 14px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel-alt); color: var(--gold); font-weight: 700; white-space: nowrap; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px; margin: 1px 2px;
+    border: 1px solid var(--border); background: var(--panel-alt);
+  }
+  .tag.red { color: var(--red); border-color: rgba(255,107,107,0.5); background: rgba(255,107,107,0.1); }
+  .tag.orange { color: var(--orange); border-color: rgba(255,159,67,0.5); background: rgba(255,159,67,0.1); }
+  .tag.green { color: var(--green); border-color: rgba(69,224,138,0.5); background: rgba(69,224,138,0.1); }
+  .tag.cyan { color: var(--cyan); border-color: rgba(76,212,255,0.5); background: rgba(76,212,255,0.1); }
+  .tag.purple { color: var(--purple); border-color: rgba(184,140,255,0.5); background: rgba(184,140,255,0.1); }
+
+  .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+  .stage-card {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-badge {
+    display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px;
+    border-radius: 999px; width: fit-content;
+  }
+  .stage-0 .stage-badge { background: var(--green); color: #0c1f14; }
+  .stage-1 .stage-badge { background: var(--cyan); color: #091d24; }
+  .stage-2 .stage-badge { background: var(--purple); color: #190e2b; }
+  .stage-3 .stage-badge { background: var(--gold); color: #1f1606; }
+  .stage-card h3 { margin: 2px 0 4px; color: var(--text); font-size: 15px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px 0 32px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>刺客月影匕首「冰夜刃」終局構筑抽取 ＆ 65D 無魔血過渡路線圖</h1>
+          <p class="subtitle">資料來源：騰訊文檔原稿完整抽取 ＋ 作者實機角色 <strong>开心超人超超人（Lv 97 刺客）</strong> PoB2 無損解碼 ＋ Solved Exile 實測面板</p>
+          <div class="pill-row">
+            <span class="pill"><strong>版本</strong> PoE 2 1.0（Conquerors of Wraeclast）</span>
+            <span class="pill cyan"><strong>即時匯率</strong> 1 神聖石（Divine Orb）≈ 25.23 混沌石（Chaos Orb）</span>
+            <span class="pill"><strong>目前可用預算</strong> 65D + 300C（≈ 76.9D）＋ 可無痛拆借決鬥者現有裝備</span>
+            <span class="pill red"><strong>硬排除</strong> 魔血（Mageblood）</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a class="btn-primary" href="https://app.solvedexile.com/b/s8tn22j" target="_blank" rel="noopener">開啟作者終局 Solved Exile（Build Planner）↗</a>
+          <button id="themeToggle" class="btn" type="button">☀ 淺色</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="container toc-inner">
+      <a href="#overview">1. 核心思路與面板</a>
+      <a href="#rotation">2. 輸出手法</a>
+      <a href="#gear">3. 終局裝備與註解</a>
+      <a href="#skills">4. 技能串法（155 精魂）</a>
+      <a href="#tree">5. 天賦、昇華與珠寶</a>
+      <a href="#cost-audit">6. 終局造價拆雷表</a>
+      <a href="#roadmap">7. 65D 無魔血過渡路線圖（草案）</a>
+      <a href="#appendix">8. 附錄與原始連結</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. Overview -->
+    <section id="overview">
+      <h2>1. 前言、核心思路與作者終局實測面板</h2>
+      <p><strong>核心定位（作者原意）：</strong>本套構築主打<strong>極致速刷異界</strong>，核心優先級是<strong>清圖範圍與手感</strong>，傷害夠用即可。作者刻意沒有把大量資源砸進畢業匕首（主副手都是開荒初期做出的過渡品），而是把預算集中在防禦體系、清圖連鎖與稀有度上。</p>
+
+      <div class="callout info">
+        <div class="callout-title">作者點名的三大核心組件（原稿摘要）</div>
+        <ol>
+          <li><strong>閃避＋暴擊魔血（Mageblood）</strong>：提供高基礎閃避與暴擊（近戰沒有 70% 閃避手感很差），搭配約 <code>1,000</code> 符文保護／護盾約 <code>3,200</code>（Solved Exile 常態 <code>2,553</code>）撐起一擊線。<strong>※ 本人規劃已依需求硬排除魔血。</strong></li>
+          <li><strong>阿茲里的共融（Atziri's Communion，低血輔助）</strong>：物理／攻擊職核彈級增傷，但會將血量壓到約 <code>400</code> 左右，因此必須補齊<strong>免疫中毒、免疫流血（繞盾）、免疫點燃（持續燒盾）</strong>與<strong>滿 75% 混沌抗性</strong>（避免雙倍扣盾）。</li>
+          <li><strong>精魂＋抗性不敗亡者 宏偉華服（Morior Invictus）</strong>：作者標註<strong>精魂非絕對必要</strong>（若改用稀有惡兆項鍊可從項鍊補精魂），但抗性（全元素抗＋混沌抗）盡量拉滿，才能騰出其他部位堆物品稀有度。</li>
+        </ol>
+      </div>
+
+      <h3>作者實機角色（开心超人超超人，Lv 97 刺客）Solved Exile 實測面板</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="k">夜刃（Blade of Night）常態 DPS</div>
+          <div class="v">228,253</div>
+          <div class="d">無 Buff 常態｜攻速 3.19｜暴率 76.54%｜暴傷 536%</div>
+        </div>
+        <div class="stat-card">
+          <div class="k">生命 / 能量護盾 / 符文保護</div>
+          <div class="v">411 / 2,553</div>
+          <div class="d">最大生命 1,470（72% 保留）｜符文保護 40｜魔力 719</div>
+        </div>
+        <div class="stat-card">
+          <div class="k">有效生命值（EHP）</div>
+          <div class="v">31,475</div>
+          <div class="d">閃避 20,608（67%）｜偏斜 13,374（64%）｜護甲 1,909</div>
+        </div>
+        <div class="stat-card">
+          <div class="k">最大承受單擊（Max Hit）</div>
+          <div class="v">3.7k / 12.5k</div>
+          <div class="d">物 3,678｜火 12,488｜冰 11,656｜電 10,285｜混 8,881</div>
+        </div>
+        <div class="stat-card">
+          <div class="k">精魂 / 三圍 / 移速</div>
+          <div class="v">0 / 155 精魂</div>
+          <div class="d">力 100/45｜敏 150/103｜智 120/115｜常態移速 +44%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Rotation -->
+    <section id="rotation">
+      <h2>2. 實戰輸出手法</h2>
+      <div class="callout ok">
+        <div class="callout-title">清圖刷小怪</div>
+        <p>按住右鍵<strong>夜刃（Blade of Night）</strong>不放，左手／左鍵持續點按位移與潛行觸發（<strong>嗜血潛獵（Bloodstalker）</strong>＋<strong>暗影斗篷（Shroud）</strong>共 4 層冷卻，擊殺還可回復冷卻），配合<strong>午夜天頂（Midnight Zenith）</strong>炸冰花與<strong>冰霜之捷（Herald of Ice）</strong>連鎖爆破，達到「影流之主飛冰刀」的清圖手感。</p>
+      </div>
+      <div class="callout info">
+        <div class="callout-title">打 BOSS 爆發循環</div>
+        <ol>
+          <li>開戰前先連續進隱身：因攜帶雙冷卻組件共 4 次充能，<strong>先按 3 次</strong>疊狀態，留最後 1 次給<strong>夜刃（Blade of Night）</strong>打出伏擊（Ambushing）。</li>
+          <li>配合<strong>午夜天頂（Midnight Zenith）</strong>串<strong>結晶碎片（Crystalline Shards）</strong>快速打出冰花並觸發穿刺 → 配合夜刃的黑暗抓握回復黑暗 → 瞬間補滿榮耀（Glory）。</li>
+          <li>開啟<strong>日蝕（Eclipse）</strong>，用<strong>潛影突襲（Shadow Assault）</strong>戳幾下破甲（副手穿甲匕首＋<strong>厄羅克的鍛鍊（Uruk's Smelting）</strong>）＋召喚 2 個影子並觸發<strong>裂痕領主的裂隙（Breachlord's Rift）</strong>冰電增傷。</li>
+          <li>按住<strong>夜刃（Blade of Night）</strong>直接凍結秒殺。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Gear -->
+    <section id="gear">
+      <h2>3. 終局裝備選擇與實裝詞綴（騰訊文檔註解 × PoB2 實裝）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:130px;">部位</th>
+            <th style="width:240px;">作者實裝底材／傳奇</th>
+            <th>關鍵詞綴與符文插槽</th>
+            <th style="width:260px;">作者文檔選裝註解</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>主手武器（組 I）</strong></td>
+            <td>稀有 <strong>新月匕首（Crescent Dagger）</strong><br><span class="mono">Foe Razor (ilvl 82)</span></td>
+            <td>固定：伏擊打擊獲月影強化（Lunaris Boosted）<br>符文：<strong>費爾羅的狩獵符文（Farrul's Rune of the Hunt）</strong><br>詞綴：25% 攻速、153% 物理、31–54 物理點傷、12–205 閃電點傷、63% 暴率、+2 攻擊技能</td>
+            <td>前期做出即用到終局；月影匕首搭配<strong>萊基亞塔的流動（Rakiata's Flow）</strong>反轉抗性增傷極大。</td>
+          </tr>
+          <tr>
+            <td><strong>副手武器（組 I）</strong></td>
+            <td>稀有 <strong>穿甲匕首（Plate Piercer）</strong><br><span class="mono">Damnation Spiker (ilvl 78)</span></td>
+            <td>固定：伏擊擊中破壞 1,899 護甲<br>符文：<strong>高階鍛鐵符文（Greater Iron Rune）</strong><br>詞綴：74% 物理、35–45 物理點傷、51–73 冰冷點傷、50% 暴率、24% 攻速、6.08% 偷魔</td>
+            <td>提供破甲與物理偷魔，補暴擊與攻速即可，無需盲目在半成品砸錢。</td>
+          </tr>
+          <tr>
+            <td><strong>武器組 II 切手</strong></td>
+            <td>稀有 <strong>戰鎬（Warpick）</strong><br><span class="mono">Grim Smasher</span></td>
+            <td>核心詞綴：<code>74% 機率使用技能保留 40% 榮耀（Glory）</code></td>
+            <td>建議切手拿一把保留榮耀錘（比副手劍插沙盤省按鍵）。</td>
+          </tr>
+          <tr>
+            <td><strong>頭盔</strong></td>
+            <td>稀有 <strong>先祖頭冠（Ancestral Tiara）</strong><br><span class="mono">Torment Star (ilvl 81)</span></td>
+            <td>高 ES（550+ 盾）、29% 暴擊率、17% 稀有度、36% 火抗<br>符文：<strong>傳承．灰製（Legacy of Greymake，+50 全屬性）</strong>＋<strong>渡鴉碎片（Raven-Touched Shard，塗油：細劍 Rapier）</strong></td>
+            <td>大盾頭＋能力值遺產＋渡鴉塗油（塗油可選<strong>反抗（Defiance）</strong>、<strong>細劍（Rapier）</strong>、<strong>無束（Unfettered）</strong>，與妄想症湊齊）。</td>
+          </tr>
+          <tr>
+            <td><strong>胸甲</strong></td>
+            <td>傳奇 <strong>不敗亡者 宏偉華服（Morior Invictus）</strong><br><span class="tag red">已汙染 5 槽</span></td>
+            <td>每插槽：<code>+11 精魂</code>、<code>+13% 混沌抗</code>、<code>+10% 全元素抗</code><br>5 槽符文：<strong>狡兔魔偶（Rabbit Idol）</strong>、<strong>崇敬基準符文（Rune of Foundations）</strong>、<strong>奎爾珊的守護符文（Craiceann's Rune of Warding）</strong>、<strong>特卡蒂靈魂核心（Soul Core of Tacati）</strong>、<strong>翔鷹魔偶（Hawk Idol）</strong></td>
+            <td>選精魂＋全抗＋混抗，補 1 顆混沌抗符文即滿混抗；減詛咒符文配合天賦達 100% 無視詛咒。</td>
+          </tr>
+          <tr>
+            <td><strong>項鍊</strong></td>
+            <td>傳奇 <strong>暮色瓣落 幻象鎖鏈（Eventide Petals）</strong></td>
+            <td>固定：+34 符文保護、+2 冰冷技能、賦予 Lv 19 <strong>午夜天頂（Midnight Zenith）</strong><br>詞綴：50% 暴擊率、+31 智慧、冰晶生命降低<br>塗油：<strong>無束（Unfettered）</strong>（無視流血）</td>
+            <td>「老武僧傳家寶」，高暴率＋類 CoC 炸冰花＋穿刺無限充能日蝕；作者直言刷圖爽感頂中頂，不換精魂項鍊。</td>
+          </tr>
+          <tr>
+            <td><strong>手套</strong></td>
+            <td>稀有 <strong>戰爭裹手（War Wraps）</strong><br><span class="mono">Soul Palm (ilvl 82)</span></td>
+            <td>符文：<strong>崇敬聲望符文（Rune of Renown，+50% 榮耀獲得）</strong><br>前綴：物理／火焰／冰冷三點傷<br>後綴：+2 近戰技能、33% 暴率、28% 暴傷</td>
+            <td>前綴三點傷或防禦＋點傷皆可；後綴必找 +2 近戰、暴率、暴傷。</td>
+          </tr>
+          <tr>
+            <td><strong>鞋子</strong></td>
+            <td>稀有 <strong>綑綁便鞋（Bound Sandals）</strong><br><span class="mono">Dragon Spur (ilvl 82)</span></td>
+            <td>符文：<strong>費爾羅的追擊符文（Farrul's Rune of the Chase，+8% 移速）</strong>＋<strong>完美鍛鐵符文（Perfect Iron Rune）</strong><br>詞綴：35% 移速、雙高 ES、36% 冰抗、60% 插槽增益效果、<strong>免疫冰緩（Immune to Chill）</strong></td>
+            <td>大盾鞋，前綴 35% 移速，後綴必帶免疫冰緩或冰凍（另一項靠護符補齊）；鑲嵌非必須，可改稀有度或雙抗。</td>
+          </tr>
+          <tr>
+            <td><strong>雙戒指</strong></td>
+            <td>稀有 <strong>金光戒指（Gold Ring）</strong> ×2<br><span class="mono">Viper Nail / Loath Nail</span></td>
+            <td>前綴：物理＋冰冷雙點傷＋稀有度<br>後綴：雙高元素抗性＋稀有度</td>
+            <td>追求傷害用裂隙戒（Breach Ring），追求收益用三稀有度金光戒，前綴盡量堆高點傷。</td>
+          </tr>
+          <tr>
+            <td><strong>腰帶</strong></td>
+            <td>傳奇 <strong>魔血 實用腰帶（Mageblood）</strong><br><span class="tag red">本人硬排除</span></td>
+            <td>翠玉（閃避）＋黃金×2（稀有度）＋鑽石（暴擊）</td>
+            <td>原稿核心之一；<strong>無魔血路線需以高閃避／偏斜裝備＋天賦與抗性稀有腰帶替代</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>護符（3 槽）</strong></td>
+            <td><strong>解凍護符（Thawing Charm）</strong><br><strong>解毒護符（Antidote Charm）</strong><br><strong>滅火護符（Dousing Charm）</strong></td>
+            <td>解凍帶 <code>+457 守護（Guard）</code>；解毒／滅火補免疫中毒與點燃</td>
+            <td>低血體系必備三重異常免疫（搭配無束免流血＋鞋子免冰緩）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Skills -->
+    <section id="skills">
+      <h2>4. 技能串法全覽（共需精魂 155，含兩枚 +10% 品質硬幣）</h2>
+      <p>作者註記：因攜帶兩枚 <code>+10% 技能品質</code> 硬幣，<strong>鬼魂之舞（Ghost Dance）</strong>精魂保留量較高；若精魂不足，優先卸下<strong>清晰（Clarity）</strong>。可選精魂技能為<strong>碎裂刺刃（Jagged Edge）</strong>（缺技能欄位時可考慮塗油血肉增幅 +2 欄位）。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:190px;">主動／精魂技能</th>
+            <th style="width:90px;">來源／類型</th>
+            <th>輔助寶石串連</th>
+            <th style="width:270px;">作者註解與機制說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>夜刃（Blade of Night）</strong><br><span class="mono">Lv 20 / Q 23%</span></td>
+            <td><span class="tag cyan">主輸出</span></td>
+            <td><strong>混沌同調（Chaos Attunement）</strong> － <strong>處刑 III（Execute III）</strong> － <strong>托沃的寧靜（Tul's Stillness）</strong> － <strong>沃拉娜的圍攻（Vorana's Siege）</strong> － <strong>萊基亞塔的流動（Rakiata's Flow）</strong></td>
+            <td>品質給額外混沌傷，故混沌同調收益極高；靠托沃的寧靜達成高冰凍效率（換下傳奇匕首仍能冰凍的關鍵）；月影匕首配抗性反轉增傷極大。</td>
+          </tr>
+          <tr>
+            <td><strong>午夜天頂（Midnight Zenith）</strong><br><span class="mono">Lv 19</span></td>
+            <td><span class="tag purple">項鍊賦予</span></td>
+            <td><strong>增幅光環 II（Magnified Area II）</strong> － <strong>元素專注（Elemental Focus）</strong> － <strong>結晶碎片（Crystalline Shards）</strong> － <strong>處刑 III（Execute III）</strong> － <strong>過剩 II（Overabundance II）</strong></td>
+            <td>結晶碎片幫打穿刺 → 配合夜刃黑暗抓握回黑暗 → 回榮耀 → 無限日蝕循環。</td>
+          </tr>
+          <tr>
+            <td><strong>嗜血潛獵（Bloodstalker）</strong><br><span class="mono">Lv 20</span></td>
+            <td><span class="tag purple">昇華賦予</span></td>
+            <td><strong>恢復 III（Second Wind III）</strong> － <strong>冷卻時間恢復 II（Cooldown Recovery II）</strong> － <strong>迷惑幽影（Beguiling Shades）</strong> － <strong>增幅光環 II（Magnified Area II）</strong> － <strong>隱藏（Conceal）</strong></td>
+            <td>恢復 III 提升手感，加上暗影斗篷共 4 次潛行，擊殺回復冷卻。</td>
+          </tr>
+          <tr>
+            <td><strong>潛影突襲（Shadow Assault）</strong><br><span class="mono">Lv 20 / Q 20%</span></td>
+            <td><span class="tag cyan">打王爆發</span></td>
+            <td><strong>處刑 III（Execute III）</strong> － <strong>裂痕領主的裂隙（Breachlord's Rift）</strong> － <strong>先祖漸強（Ancestral Crescendo）</strong> － <strong>疾速攻擊 II（Rapid Attacks II）</strong> － <strong>厄羅克的鍛鍊（Uruk's Smelting）</strong></td>
+            <td>打 BOSS 前召喚兩個影子並順手破甲；裂隙提供額外冰電增傷。</td>
+          </tr>
+          <tr>
+            <td><strong>暗影斗篷（Shroud）</strong><br><span class="mono">Lv 1 / Q 20%</span></td>
+            <td><span class="tag cyan">潛行／增傷</span></td>
+            <td><strong>隱藏（Conceal）</strong> － <strong>冷卻時間恢復 II（Cooldown Recovery II）</strong> － <strong>幽影爆炸（Volatile Shades）</strong> － <strong>恢復 III（Second Wind III）</strong> － <strong>燃焰暴擊（Blazing Critical）</strong></td>
+            <td>幽影爆炸觸發燃焰暴擊，吃 15% 額外增益。</td>
+          </tr>
+          <tr>
+            <td><strong>日蝕（Eclipse）</strong><br><span class="mono">Lv 19 / Q 21%</span></td>
+            <td><span class="tag cyan">榮耀爆發</span></td>
+            <td><strong>緩行（Reprieve）</strong> － <strong>效率 II（Efficiency II）</strong> － <strong>疾速施法 II（Rapid Casting II）</strong></td>
+            <td>純改善施放手感，輔助可視空位彈性調整。</td>
+          </tr>
+          <tr>
+            <td><strong>冰霜之捷（Herald of Ice）</strong><br><span class="mono">Lv 20 / Q 20%</span></td>
+            <td><span class="tag green">精魂技能</span></td>
+            <td><strong>處刑 III（Execute III）</strong> － <strong>增幅光環 II（Magnified Area II）</strong> － <strong>元素武裝 II（Elemental Armament II）</strong> － <strong>元素專注（Elemental Focus）</strong> － <strong>撲殺 II（Culling Strike II）</strong></td>
+            <td>清圖核心爽感來源，堆傷害與範圍即可。</td>
+          </tr>
+          <tr>
+            <td><strong>黑暗長袍（Cloak of Darkness）</strong><br><span class="mono">Lv 19</span></td>
+            <td><span class="tag red">60 精魂／低血</span></td>
+            <td><strong>阿茲里的共融（Atziri's Communion）</strong> － <strong>極惡打擊 II（Direstrike II）</strong> － <strong>清晰 II（Clarity II）</strong></td>
+            <td>專門用來壓低血量觸發低血；<strong>預算版無阿茲里的共融前不啟用此壓血體系</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>幽冥血契（Grim Bargain）</strong><br><span class="mono">Lv 19 / Q 20%</span></td>
+            <td><span class="tag green">60 精魂</span></td>
+            <td>無（或與黑暗長袍互換輔助）</td>
+            <td>常駐精魂光環。</td>
+          </tr>
+          <tr>
+            <td><strong>鬼魂之舞（Ghost Dance）</strong><br><span class="mono">Lv 18 / Q 20%</span></td>
+            <td><span class="tag green">精魂防禦</span></td>
+            <td><strong>極惡打擊 I（Direstrike I）</strong> － <strong>清晰 I（Clarity I）</strong></td>
+            <td>高閃避＋高 ES 瞬間回盾核心；精魂不夠時先拔清晰。</td>
+          </tr>
+          <tr>
+            <td><strong>風魔舞者（Wind Dancer）</strong><br><span class="mono">Lv 14 / Q 20%</span></td>
+            <td><span class="tag green">精魂防禦</span></td>
+            <td>可插致盲、擊退等輔助</td>
+            <td>核心是提供大量額外閃避率（More Evasion）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. Tree, Ascendancy, Coins & Jewels -->
+    <section id="tree">
+      <h2>5. 天賦盤、昇華、硬幣與珠寶（Build Planner Ready）</h2>
+      <div class="callout ok">
+        <div class="callout-title">好消息：免圖形辨識！已從作者實機 PoB2 100% 無損還原全部 147 個天賦節點</div>
+        <p>直接點擊下方 Solved Exile 連結即可檢視完整天賦盤，並透過「<strong>Share → Download .build / Copy file contents</strong>」一鍵匯入遊戲內流派規劃器（Build Planner）：</p>
+        <p style="margin-top:8px;"><a class="btn-primary" href="https://app.solvedexile.com/b/s8tn22j" target="_blank" rel="noopener">https://app.solvedexile.com/b/s8tn22j（作者 Lv 97 刺客完整天賦與裝備）↗</a></p>
+      </div>
+
+      <h3>昇華與普洛斯彼羅硬幣（Prospero's Coin）</h3>
+      <ul>
+        <li><strong>昇華節點（8/8）</strong>：<strong>普洛斯彼羅之刃（Prospero's Blade）</strong>、<strong>死神之觸（Reaper's Touch）</strong>、<strong>浴血鬥士（First Blood）</strong>、<strong>魂魄蒐集者（Soul Collector）</strong>（及小點：黑暗效果、擊殺回血魔、對傳奇目標傷害與暴擊）。</li>
+        <li><strong>硬幣配置</strong>：作者裝 2 枚已汙染<strong>普洛斯彼羅硬幣：進階奇術（Prospero's Coin - Advanced Thaumaturgy）</strong>（每枚 <code>+10% 全部技能品質</code> ＋ 強化攻擊增傷）；作者註解另一枚也可選<strong>擴散打擊</strong>，且<strong>硬幣詞綴可吃到蒼白君主的號令（Pale Sovereign's Demand）增幅</strong>。</li>
+        <li><strong>章節永久獎勵</strong>：三元素刺青（+5% 火／冰／電抗）、<strong>卡巴拉部落聖物（Kabala Clan Relic，+1 護符欄）</strong>、<strong>明晰之劇毒藥水（25% 魔力回復）</strong>、<strong>岡姆的教誨（30% 護甲／閃避／ES）</strong>、<strong>正義女神（30% 魔力藥劑回復）</strong>。</li>
+      </ul>
+
+      <h3>珠寶配置（6 顆）</h3>
+      <table>
+        <thead>
+          <tr><th>珠寶</th><th>核心效果</th><th>預算期定位</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>受控的蛻變 鑽石（Controlled Metamorphosis）</strong></td>
+            <td>中大環（Medium-Large Ring）隔空點天賦，-8% 全元素抗</td>
+            <td><span class="tag orange">中後期（Stage 2）</span> 省大量過路點拿混沌傷與暴擊</td>
+          </tr>
+          <tr>
+            <td><strong>蒼白君主的號令 鑽石（Pale Sovereign's Demand）</strong></td>
+            <td>提供低階威脅／中階強化／高階突擊親和（吃硬幣詞綴）</td>
+            <td><span class="tag orange">中後期（Stage 2）</span> 需搭配對應硬幣與裝備詞綴</td>
+          </tr>
+          <tr>
+            <td><strong>水井之心 鑽石（Heart of the Well）</strong></td>
+            <td>15% 額外冰傷、13% 額外混傷、8% 暴傷、7% ES 轉異常門檻</td>
+            <td><span class="tag orange">高價雙額外版（Stage 2）</span> 起手可用單詞或稀有藍寶石</td>
+          </tr>
+          <tr>
+            <td><strong>妄想症 鑽石（Megalomaniac）</strong></td>
+            <td>補齊反抗／細劍／無束等關鍵大點</td>
+            <td><span class="tag orange">視詞綴定價（Stage 2）</span> 初期直接由項鍊塗油拿關鍵點</td>
+          </tr>
+          <tr>
+            <td><strong>時迭藍寶石（Time-Lost Sapphire）</strong> ＋ <strong>稀有藍寶石（Sapphire）</strong></td>
+            <td>最大 ES、暴擊傷害加成、冰凍累積、匕首傷害、擊殺回魔</td>
+            <td><span class="tag green">起手即配（Stage 0）</span> 便宜高 CP 值</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Cost Reality Check -->
+    <section id="cost-audit">
+      <h2>6. 終局造價拆雷表（對照 65D + 300C ≈ 76.9D 預算）</h2>
+      <p>以下價格取自 <strong>2026-12-24 <code>poe.ninja</code> Economy 即時數據</strong>（匯率 <code>1D = 25.23C</code>）與作者文檔標價。可以清楚看到：作者終局版光是 5 件頂級奢侈品合計就超過 <strong>870D</strong>，因此預算版必須先拆掉「魔血」與「阿茲里的共融低血」兩大高價模組，才能在 <strong>65D + 300C</strong> 內先爽玩起來。</p>
+      <table>
+        <thead>
+          <tr><th>組件名稱</th><th>即時市價</th><th>與 65D+300C 預算關係</th><th>預算期處理策略</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>魔血 實用腰帶（Mageblood）</strong></td>
+            <td><strong>~370D+</strong></td>
+            <td><span class="tag red">硬排除</span></td>
+            <td>永久改用高抗／生命／護符欄稀有腰帶，靠高閃避胸甲／頭鞋與天賦補防禦與暴擊。</td>
+          </tr>
+          <tr>
+            <td><strong>阿茲里的共融（Atziri's Communion）</strong></td>
+            <td><strong>190.9D</strong></td>
+            <td><span class="tag red">遠超預算（2.5×）</span></td>
+            <td>起手不走 400 血極限低血體系，走<strong>正常血盾閃避（HP+ES+Evasion）</strong>，省下 190D 同時大幅降低暴斃與免疫門檻！</td>
+          </tr>
+          <tr>
+            <td><strong>渡鴉碎片（Raven-Touched Shard）</strong></td>
+            <td><strong>162.8D</strong></td>
+            <td><span class="tag red">遠超預算（2.1×）</span></td>
+            <td>起手頭盔插高階護盾／抗性／屬性符文，塗油直接留在項鍊上。</td>
+          </tr>
+          <tr>
+            <td><strong>傳承．灰製（Legacy of Greymake）</strong></td>
+            <td><strong>~110D</strong></td>
+            <td><span class="tag red">遠超預算</span></td>
+            <td>用天賦過路點＋裝備詞綴自然達標三圍（力 45 / 敏 103 / 智 115 需求極低！）。</td>
+          </tr>
+          <tr>
+            <td><strong>沃拉娜的圍攻（Vorana's Siege）</strong></td>
+            <td><strong>37.3D</strong></td>
+            <td><span class="tag orange">佔預算一半</span></td>
+            <td>先以常規高增傷輔助寶石替代，列為 Stage 3 升級目標。</td>
+          </tr>
+          <tr>
+            <td><strong>萊基亞塔的流動（Rakiata's Flow）</strong></td>
+            <td><strong>17.2D</strong></td>
+            <td><span class="tag cyan">可納入（Stage 0/1）</span></td>
+            <td>月影匕首核心增傷之一，預算內可評估優先購入或 Stage 1 第一優先。</td>
+          </tr>
+          <tr>
+            <td><strong>托沃的寧靜（Tul's Stillness）</strong></td>
+            <td><strong>15.9D</strong></td>
+            <td><span class="tag cyan">可納入（Stage 0/1）</span></td>
+            <td>讓稀有匕首也能高效率冰凍的關鍵；若起手預算吃緊，也可先搭冰冷點傷／傳奇匕首過渡。</td>
+          </tr>
+          <tr>
+            <td><strong>裂痕領主的裂隙（Breachlord's Rift）</strong></td>
+            <td><strong>3.46D</strong></td>
+            <td><span class="tag green">預算內輕鬆入手</span></td>
+            <td>打王爆發高 CP 輔助，直接納入起手。</td>
+          </tr>
+          <tr>
+            <td><strong>日常符文與魔偶</strong>（費爾羅狩獵／追擊、基準、奎爾珊、特卡蒂、狡兔／翔鷹）</td>
+            <td><strong>0.05D – 0.54D</strong></td>
+            <td><span class="tag green">全部白菜價</span></td>
+            <td>起手即可直接插滿（單顆約 1C–14C，完美鍛鐵 1.53D 可先用高階鍛鐵 0.3C 替代）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. Roadmap Draft -->
+    <section id="roadmap">
+      <h2>7. 65D + 300C 起手 → 終局無魔血過渡路線圖（Roadmap）</h2>
+
+      <div class="callout warn">
+        <div class="callout-title">【假設性草案／尚未通過詞綴庫與市集複查】</div>
+        <p>本路線圖為<strong>前期架構草案</strong>，尚未針對每一件稀有裝備、珠寶與 <strong>暮色瓣落（Eventide Petals）</strong>／<strong>不敗亡者（Morior Invictus）</strong> 執行 <code>poe2db.tw</code> 詞綴池複查、PoE2 Trade（<code>securable</code>）即時直購查價與 Solved Exile 實品零紅字驗算。待與你對齊下方關鍵取捨後，將立刻進行實品查價與天賦＋裝備一體共構驗算！</p>
+      </div>
+
+      <h3>可從目前「剔骨決鬥者（Sigismund_OmO）」直接無痛拆借（不賣裝）的資源盤點</h3>
+      <ul>
+        <li><strong>雙戒指</strong>：若決鬥者現有高抗性＋物理點傷戒指（例如 <code>Empyrean Coil</code>／<code>Pain Loop</code> 或近期偏斜轉型新購抗性戒），可直接借來解起手元素抗性缺口（省 5–10D）。</li>
+        <li><strong>手套</strong>：現有 <code>+2 近戰技能＋物理點傷＋火電雙抗</code> 稀有手套可直接作為 Stage 0 過渡手套（等後續再換帶暴擊／暴傷的戰爭裹手）。</li>
+        <li><strong>護符與藥劑</strong>：<strong>解凍護符（Thawing Charm）</strong>、<strong>解毒護符（Antidote Charm）</strong>、滿品質終極生命／魔力藥劑可直接沿用（0 成本）。</li>
+        <li><strong>符文與基礎消耗品</strong>：現有<strong>奎爾珊的守護符文（Craiceann's Rune of Warding）</strong>、<strong>高階鍛鐵符文（Greater Iron Rune）</strong>可省去重複採購。</li>
+      </ul>
+
+      <div class="roadmap-grid">
+        <div class="stage-card stage-0">
+          <span class="stage-badge">Stage 0｜預算內起手成型（目標 ≤ 65D+300C）</span>
+          <h3>正常血盾高閃避・冰夜刃起手版</h3>
+          <ul>
+            <li><strong>核心必買</strong>：<strong>暮色瓣落（Eventide Petals）</strong>（炸冰花＋高暴率核心）＋雙高暴率／高點傷過渡匕首（主手新月匕首＋副手穿甲匕首，不求完美 T1）＋切手保留榮耀錘。</li>
+            <li><strong>防禦替代魔血</strong>：高閃避／ES 稀有胸甲（或低配 4 槽<strong>不敗亡者</strong>）＋高 ES 暴率頭盔＋30–35% 移速免冰緩鞋＋<strong>高抗稀有腰帶</strong>，直接把閃避撐近 65–70%、三元素抗 75%。</li>
+            <li><strong>技能核心</strong>：先不開<strong>黑暗長袍＋阿茲里的共融</strong>（省 190D＋免壓血暴斃），保留<strong>冰霜之捷＋鬼魂之舞＋風魔舞者＋幽冥血契</strong>；視查價結果在預算內優先拿<strong>托沃的寧靜（15.9D）</strong>與／或<strong>萊基亞塔的流動（17.2D）</strong>。</li>
+            <li><strong>天賦一體共構</strong>：微調作者 <code>s8tn22j</code> 天賦盤（無受控的蛻變前走正常連線，改用 2–4 顆高 CP 稀有藍寶石補 ES／暴傷／冰凍）。</li>
+          </ul>
+        </div>
+
+        <div class="stage-card stage-1">
+          <span class="stage-badge">Stage 1｜核心輸出完全體（+35D – 50D）</span>
+          <h3>補齊雙傳承輔助＋雙硬幣與核心珠寶</h3>
+          <ul>
+            <li>補齊 Stage 0 未買到的<strong>萊基亞塔的流動（17.2D）</strong>與<strong>托沃的寧靜（15.9D）</strong>，正式擺脫對冰傷詞綴的過度依賴。</li>
+            <li>入手 2 枚 <code>+10% 技能品質</code><strong>普洛斯彼羅硬幣：進階奇術</strong>，把<strong>夜刃（Blade of Night）</strong>品質拉高吃滿額外混沌傷。</li>
+            <li>補入<strong>受控的蛻變（Controlled Metamorphosis）</strong>（中大環）與<strong>裂痕領主的裂隙（3.46D）</strong>，進一步壓縮天賦點並拉升對王爆發。</li>
+          </ul>
+        </div>
+
+        <div class="stage-card stage-2">
+          <span class="stage-badge">Stage 2｜高階華服與雙鑽石珠寶（+80D – 150D）</span>
+          <h3>不敗亡者 5 槽＋君王／水井之心體系</h3>
+          <ul>
+            <li>升級 5 槽<strong>不敗亡者 宏偉華服（Morior Invictus）</strong>（精魂＋全抗＋混抗），一次解決 155 精魂與 75% 混沌抗，解放雙戒指與頭鞋詞綴轉向<strong>物品稀有度</strong>與更高 ES。</li>
+            <li>補齊<strong>蒼白君主的號令（Pale Sovereign's Demand）</strong>（連動雙硬幣詞綴）＋雙額外增傷<strong>水井之心（Heart of the Well）</strong>＋高配<strong>妄想症（Megalomaniac）</strong>。</li>
+            <li>手套升級三點傷＋<code>+2 近戰</code>＋雙暴；頭盔升級 550+ ES 暴率頭。</li>
+          </ul>
+        </div>
+
+        <div class="stage-card stage-3">
+          <span class="stage-badge">Stage 3｜無魔血終局完全體（+250D+）</span>
+          <h3>沃拉娜的圍攻＋阿茲里的共融低血轉型</h3>
+          <ul>
+            <li>補入<strong>沃拉娜的圍攻（37.3D）</strong>，將夜刃六連徹底畢業。</li>
+            <li>備齊<strong>三免疫護符＋鞋子免冰緩＋無束塗油免流血＋滿 75% 混抗</strong>後，購入<strong>阿茲里的共融（190.9D）</strong>正式啟動<strong>黑暗長袍（Cloak of Darkness）</strong>低血增傷體系。</li>
+            <li>最後依財力再考慮頭盔鑲嵌<strong>渡鴉碎片（162.8D）</strong>／<strong>傳承．灰製（~110D）</strong>（全程維持無魔血架構）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Appendix -->
+    <section id="appendix">
+      <h2>8. 附錄與原始參考文件</h2>
+      <ul>
+        <li><strong>作者騰訊文檔原稿</strong>：<a href="https://docs.qq.com/sheet/DY01xRkZWV2FISXB1?aidPos=detail&no_promotion=1&is_blank_or_template=blank&tab=BB08J2" target="_blank" rel="noopener">流放之路2 1.0版本 刺客冰夜刃最终构筑BD文档</a></li>
+        <li><strong>作者實機 poe.ninja 角色頁</strong>：<a href="https://poe.ninja/zh-tw/poe2/profile/HappyHero-9220/conquerorsofwraeclast/character/%E5%BC%80%E5%BF%83%E8%B6%85%E4%BA%BA%E8%B6%85%E8%B6%85%E4%BA%BA" target="_blank" rel="noopener">开心超人超超人（Lv 97 刺客）</a></li>
+        <li><strong>作者終局 Solved Exile（Build Planner Ready）</strong>：<a href="https://app.solvedexile.com/b/s8tn22j" target="_blank" rel="noopener">https://app.solvedexile.com/b/s8tn22j</a></li>
+        <li><strong>B 站講解影片</strong>：<a href="https://www.bilibili.com/video/BV1ezSHzfEFq/" target="_blank" rel="noopener">【流放之路2】1.0版本 刺客月影匕首冰夜刃最终构筑详解（BV1ezSHzfEFq）</a></li>
+        <li><strong>B 站君王珠寶連動影片</strong>：<a href="https://www.bilibili.com/video/BV1Q8UrzCEmw" target="_blank" rel="noopener">原来不止装备可以吃到君王珠宝词缀增幅（BV1Q8UrzCEmw）</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Generated by PoE 2 Build Coach · 2026-12-24 · All in-game terms verified against poe2db.tw/tw/
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? '☀ 淺色' : '☾ 深色';
+    });
+  </script>
+</body>
+</html>
