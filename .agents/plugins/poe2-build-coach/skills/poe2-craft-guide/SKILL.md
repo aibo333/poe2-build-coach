@@ -75,8 +75,8 @@ Produce concise, statistically verified Path of Exile 2 crafting guides that rev
    - **Rune-Upgrade Arbitrage（符文升階價差檢查）**: Compare direct `完美鍛鐵符文（Perfect Iron Rune）` cost against `匠鍛符文（Masterwork Rune）` + `高階鍛鐵符文（Greater Iron Rune）` upgrade cost on `poe.ninja` and recommend the cheaper option.
 
 10. **Bilingual & Trade Discipline**:
-   - Follow `AGENTS.md` Rule 2: always write PoE2 in-game terms with Traditional Chinese and English (`中文（English）`).
-   - Follow `AGENTS.md` Rules 3–4: all PoE2 Trade queries use `status: { option: "securable" }` with sequential rate-limit spacing.
+   - Follow `AGENTS.md` Always-On Invariant #2: always write PoE2 in-game terms with Traditional Chinese and English (`中文（English）`).
+   - Follow the `poe2-trade` skill for all PoE2 Trade queries (`status: { option: "securable" }`, sequential rate-limit spacing, verbatim verified links).
 
 ---
 
