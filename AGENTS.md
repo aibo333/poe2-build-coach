@@ -80,4 +80,21 @@
   2. **中段與全額花完方案（Mid → ~100% Budget Full-Spend Tiers）**：把預算一路配置到逼近上限，逐階列出 `總花費`、`累積 ΔDPS`、`邊際 ΔDPS`、`ΔEHP` 與 **`邊際 CP（邊際 Δ% ÷ 增量通貨）`**。
 - **明確標出 CP 斷點與徒勞區間**：透過完整階梯直接證明在該預算範圍內「哪一階是真正 CP 斷點」、「再往上加碼究竟是質變還是邊際崩盤／左手倒右手」，讓使用者掌握全局再決定要停在哪一階或留錢轉型。
 
+## 11. Solved Exile Data Hygiene, 1:1 Calibration, Tooltip Multipliers & Weapon Socket Potential（計算機資料衛生、1:1 校準、截圖倍率核對與武器孔洞潛力紀律）
+
+- **嚴禁手算硬補混充 Solved Exile 實測（Strict Source Labeling — No Hand-Fill Masquerading as Calcs）**：
+  - 凡引用任何數值（DPS、暴擊率、半徑、攻速、秒回、精魂等），**必須明確標示來源**：`Solved Exile 直接讀值`、`遊戲實機面板／畫面` 或 `未驗證理論推估`。
+  - 若 Solved Exile 並未直接輸出該欄位（例如 `傳承堅決（Enduring Legacy · Reservation）` 常駐戰旗光環半徑、精魂保留數、侍從生命回復速率等計算機已知盲區），**必須明確告知「計算機未顯示此欄，以遊戲實機為準」**，嚴禁用乘算公式手算硬填後包裝成 Solved Exile 驗證結論。
+- **匯入／比較前必檢資料衛生與 1:1 實機校準（Data Hygiene & Ground-Truth Calibration Gate）**：
+  - 讀取或修改任何 Solved Exile 連結（如 XML 內的 `<SquireSlot>`、武器組 I／II 切換與未裝備倉庫清單）前，**必先檢查侍從與本人的裝備槽位 ID 是否指向正確實品**，嚴禁拿空手、錯武器組或遺失 ID 導致的 `0 DPS`／`1% 命中` 誤判為計算機 Bug。
+  - 當計算機結果與使用者遊戲實機體感出現落差時，**必須先以藏身處 `Unbuffed`（無臨時增益）模式做 1:1 實機校準**，確認核心數值吻合、釐清差異來源後才可繼續推論。
+- **Alt 詳細截圖必核對品質與後綴放大倍率（Mandatory Quality / Suffix-Effect Multiplier Check）**：
+  - 檢視遊戲內按住 Alt 的詳細詞綴截圖時，看到 `品質（召喚詞綴）（Quality (Minion Modifiers)）`（如 `+40%` → 實裝倍率 `×1.4`）或珠寶 `後綴效果增加（increased Effect of Suffixes）`（如 `+58%` → 實裝倍率 `×1.58`），**必須核對截圖內括號區間是否為未乘算原始值**，並明確列出「原始值 → 乘算後實裝值」，嚴禁漏乘導致低估裝備素質。
+- **武器比較必計入插槽符文潛力並拆穿高面板陷阱（Weapon Socket Potential & Tooltip-Trap Check）**：
+  - 評估 1 孔與 2 孔武器（如 `新月匕首（Crescent Dagger）`、`儀式匕首（Ritual Dagger）`、權杖）時，**必須同時評估可用插槽鑲嵌實戰符文的增傷潛力**（例如 `奉承魔偶（Idol of the Sycophant）` 額外 `20%` 隨機元素傷害、武器鑲嵌 `5%` 額外全元素傷害等不會直接反映在武器基礎面板 DPS 的乘區）。
+  - 必須主動揭露「1 孔已被 `+1 後綴詞綴上限` 或混傷／點傷符文佔死、看似高面板卻無鑲嵌空間」的陷阱裝，禁止只看武器表面 eDPS 推薦。
+- **PoE2 Trade 連結必由 API 原字輸出（Verbatim Verified Links Only）**：
+  - 交付給使用者的每一條 PoE2 Trade 連結都必須直接原字取自當次 `POST /api/trade2/search` 實測回傳之 `id`，**嚴禁憑記憶手貼、沿用舊雜湊或跨部位誤貼重複連結**。
+
+
 

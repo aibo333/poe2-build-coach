@@ -54,3 +54,39 @@
 - **`高階暴風符文（Greater Storm Rune）`** × 1（替換本人手套第 2 洞補滿電抗 78%）
 - **`奉承魔偶（Idol of the Sycophant）`** × 1（插在其中一把匕首上 +20% 額外隨機元素傷）
 - **`匠鍛符文（Masterwork Rune）`** × 數顆（預算有餘再升階全身基礎符文）
+
+---
+
+## 2026-12-31 實戰更新：已購裝備盤點、調整後採購順序與 1:1 實機校準
+
+### 1. 已購入 4 件實品盤點（2026-12-31 截圖驗算）
+| 部位 | 裝備名稱／底材 | 狀態 | 關鍵詞綴與實裝數值 |
+| :--- | :--- | :---: | :--- |
+| **僕從手套** | `Blood Caress` `安全護手（Secured Wraps）` | 未汙染 1 孔 | 三條高攻擊點傷（物 9–15、T1 火 28–38、T1 電 2–62）＋ T1 `31%` 暴擊率 ＋ T1 `25%` 暴擊傷害加成 ＋ T2 `39%` 冰冷抗性 |
+| **本人左戒** | `Soul Spiral` `紫晶戒指（Amethyst Ring）` | 未汙染、`40%` 召喚品質（`+20%` 上限） | 基底 `+8%` 混沌抗性、`+34%` 冰冷抗性；Alt 原始值乘上 `×1.4` 品質後實裝為 **`+49%` 召喚物暴擊率、`+32%` 召喚物暴擊傷害加成、`+30%` 近期擊中召喚物傷害**（與 UP 主 500D 畢業戒同級） |
+| **天賦珠寶 1** | `Apocalypse Creed` `時迭藍寶石（Time-Lost Sapphire）` | 未汙染中圈 | 範圍內核心天賦賦予 **`+8%` 召喚物暴擊率、`+2%` 召喚物攻擊與施放速度**（無大圈 `-25%` 小點減益；移至 7 核心點珠寶槽可提供 `+56%` 召喚暴率） |
+| **天賦珠寶 2** | `Behemoth Wisdom` `藍寶石（Sapphire）` | 未汙染 | T1 `58%` 後綴效果增加 ＋ T1 `4%` 召喚攻速（實裝 **`6%`**）＋ T1 `22%` 召喚暴傷（實裝 **`34%`**）＋ T1 `4%` 詛咒效果 |
+
+### 2. 調整後漸進採購順序（不一次花完，先驗證雙匕首手感再衝頂配）
+- **固定保留（不更換）**：`魔血（Mageblood）` 腰帶（不換回 `獨創（Ingenuity）`）、`殞落之形（The Fallen Formation）` 戰旗衣、現有 2 孔 `Brood Smasher` `堅毅權杖（Stoic Sceptre）`（先沿用，最後再換）。
+1. **第一步：先買 2 孔雙匕首（`儀式匕首（Ritual Dagger）` ＋ `新月匕首（Crescent Dagger）`）**
+   - 優先選 **2 孔**（保留插槽給 `奉承魔偶（Idol of the Sycophant）` 或 `5%` 額外全元素傷害符文，每孔約等價 `12–15%` 實戰總傷），避開「唯一插槽被 `+1 後綴詞綴上限` 佔死」或 `阿爾杜（Aldur）` 轉混傷的 1 孔面板陷阱。
+2. **第二步：補右側召喚暴擊戒並放棄 `骷髏馬克的掌握（Grip of Kulemak）`**
+   - 同時回收 `骷髏馬克的掌握（Grip of Kulemak）` 的 `-20%` 在場範圍（Presence Area of Effect）減益。
+3. **第三步（最後）：等預算充裕再換真正畢業權杖**
+   - 目標規格：**2 孔 ＋ 雙條以上友軍攻擊點傷 ＋ 友軍暴擊率 `≥ 34%` ＋ 友軍攻擊速度 `≥ 12%` ＋ 在場範圍（Presence Area of Effect）`≥ 50–65%`**（絕不為了硬湊暴率而犧牲攻速、點傷或在場範圍）。
+
+### 3. 最新實測通過：2 孔雙匕首 `securable` 連結（2026-12-31 循序實測 `total > 0`）
+| 部位 | 篩選條件（`securable` 僅限即時直購） | 實測筆數與甜蜜點現貨（皆為 2 孔、已鑑定） | 實測通過連結 |
+| :--- | :--- | :--- | :--- |
+| **2 孔 `儀式匕首（Ritual Dagger）`** | `1–60D`、`2 孔`、面板暴率 `≥ 21.5%`、`+3/+4` 近戰技能等級 | **`21` 筆**<br>- `8D` `Victory Stinger`（2 孔未汙染超凡底、`+4`、`22.08%` 暴率、三點傷）<br>- `20D` `Doom Scalpel`（2 孔已汙染、`+3`、`23.20%`、`+15%` 暴傷）<br>- `25D` `Demon Edge`（2 孔未汙染超凡底、`+4`、`23.04%`、T1 電 5–218）<br>- `39D` `Fate Song`（2 孔未汙染超凡底、`+4`、`22.08%`、`37%` 腐血） | [2孔儀式匕首（21 筆）↗](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WPwW6DMAyGX6XyuapG162D855g1wqhLHErqyFkiYOYUN59hmkdHMjF0W__32-PEFlxilCN0HmmzkEFEXUK6tMi5D3wt0fRPoiTsrt3dbthgP1sE9dl_BtQzoh8JcsYfhtkRMbBW9LEh8nQlMXb-VQeZbBXNuGU2pJEPudc53phF2xQBpuFsPj6QBpXKxvqyaFwZ1whVQ1QvT7lLCfgVyLfouMNnA7Ej1WOxeFFPCE5bGKn78jxvzfjWop6g0RGUuhKaFbbcZBb8_R-AAg49Y5wAQAA) |
+| **2 孔 `新月匕首（Crescent Dagger）`** | `1–60D`、`2 孔`、面板暴率 `≥ 20.5%`、`+3/+4` 近戰技能等級 | **`28` 筆**<br>- `20D` `Behemoth Spiker`（2 孔已汙染、`+3`、`20.70%`、`12%` 本地攻速 APS `2.02`）<br>- `24D` `Carrion Edge`（2 孔已汙染、`+3`、`22.95%` 暴率）<br>- `50D` `Wrath Song`（2 孔未汙染超凡底、`+4`、`21.00%`、`+1` 暗影上限） | [2孔新月匕首（28 筆）↗](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WPTY7CMAyFrzLyGiH-B7qFWyBUhcQga9o0OA4CVbk7bhFDWZCNo2e_z88tRDGSIhQtNEGo8VBARJvYHCuEPAK5B1RtyxgtevnZmfMZGUa9UX379jVivFP5RJUgPxvkVMZbqMiSjDtDuZmufxebmQ5eTZWw21uTLp3nfMiHgV2xbByWA2HwDUwWP0I7upJH5fa4qVZzg2I1yVmPwEuiUGv8LzjLJP9RZpPxUj2cPJaxsX8o8d3rcTVF-4VETrfQidB9pBPWW3P3HlPPw3lyAQAA) |
+
+### 4. 機制驗證與 1:1 遊戲實機校準紀錄（`Sigismund_OmO` Lv.97）
+- **在場範圍（Presence Area of Effect）必備（遊戲實機驗證）**：在藏身處手持 `+79%` 在場範圍的 `Brood Smasher` 實測畫面顯示，綠色在場範圍圓圈（`~6.05–6.3m`）**仍略小於外圈 `傳承堅決（Enduring Legacy · Reservation）` 戰旗光環（`~6.6m`）**；因此未來畢業權杖的在場範圍詞綴（`50–65%+`）仍屬必備，讓僕從能同時被在場光環與戰旗覆蓋。
+- **權杖友軍攻速不被匕首高基礎攻速稀釋**：匕首高基礎攻速（`1.7–1.8 APS`）屬獨立乘區；當前全域／召喚物增加攻速僅約 `85%`，因此權杖 `+15%` 友軍攻速仍為約 `+8.8%` 純額外總傷。
+- **Solved Exile 1:1 實機校準（`u725hvy` 武器組 II 修復侍從 `Weapon 1` 指向 3 孔 `囚神杵（Pillar of the Caged God）` `id="24"`、`Unbuffed` 模式）**：
+  - **完全吻合（`0.0%` 誤差）**：本人能量護盾 `471`、精魂上限 `260`、閃避 `12%`、四抗 `78/78/78/40%`、侍從血量 `1,974`、侍從敏／智 `221/210`、`粉碎之掌（Shattering Palm）` 暴率 `12%`、暴傷加成 `+100%`（`×2`）、命中率 `100%`、碎片附著半徑 `5.7m`。
+  - **高度接近**：冰冷傷害 `3,352–7,049` vs `3,320–7,212`（`~1%`），均傷 `15,911.28` vs `16,910.9`（`+6.3%`，源於手套／權杖細微詞綴差異）。
+  - **Solved Exile 已知盲區（以遊戲實機為準）**：`傳承堅決（Enduring Legacy · Reservation）` 常駐戰旗光環半徑（計算機未顯示）、精魂保留數、侍從生命回復速率（實機 `531.6/s` vs 計算機 `136.6/s`）。
+
