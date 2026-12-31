@@ -1,0 +1,7823 @@
+{
+  "by_slug": {
+    "Contagion": {
+      "slug": "Contagion",
+      "cn": "瘟疫",
+      "tw": "瘟疫",
+      "us": "Contagion"
+    },
+    "Skeletal_Sniper": {
+      "slug": "Skeletal_Sniper",
+      "cn": "魔侍神射手",
+      "tw": "骷髏狙擊手",
+      "us": "Skeletal Sniper"
+    },
+    "Unearth": {
+      "slug": "Unearth",
+      "cn": "开掘",
+      "tw": "屍術矢",
+      "us": "Unearth"
+    },
+    "Bone_Cage": {
+      "slug": "Bone_Cage",
+      "cn": "画地为牢",
+      "tw": "骨牢",
+      "us": "Bone Cage"
+    },
+    "Enfeeble": {
+      "slug": "Enfeeble",
+      "cn": "衰弱",
+      "tw": "衰弱",
+      "us": "Enfeeble"
+    },
+    "Essence_Drain": {
+      "slug": "Essence_Drain",
+      "cn": "精华吸取",
+      "tw": "靈魂吸取",
+      "us": "Essence Drain"
+    },
+    "Skeletal_Arsonist": {
+      "slug": "Skeletal_Arsonist",
+      "cn": "魔侍焚焰使",
+      "tw": "骷髏縱火者",
+      "us": "Skeletal Arsonist"
+    },
+    "Grim_Feast": {
+      "slug": "Grim_Feast",
+      "cn": "饕餮飨宴",
+      "tw": "冷酷之宴",
+      "us": "Grim Feast"
+    },
+    "Raging_Spirits": {
+      "slug": "Raging_Spirits",
+      "cn": "愤怒狂灵",
+      "tw": "憤怒狂靈",
+      "us": "Raging Spirits"
+    },
+    "Ravenous_Swarm": {
+      "slug": "Ravenous_Swarm",
+      "cn": "饕餮虫群",
+      "tw": "貪婪蟲群",
+      "us": "Ravenous Swarm"
+    },
+    "Withering_Presence": {
+      "slug": "Withering_Presence",
+      "cn": "凋零姿态",
+      "tw": "凋零光環",
+      "us": "Withering Presence"
+    },
+    "Bonestorm": {
+      "slug": "Bonestorm",
+      "cn": "尖刺风暴",
+      "tw": "骸骨風暴",
+      "us": "Bonestorm"
+    },
+    "Pain_Offering": {
+      "slug": "Pain_Offering",
+      "cn": "苦痛奉献",
+      "tw": "劇痛獻祭",
+      "us": "Pain Offering"
+    },
+    "Raise_Zombie": {
+      "slug": "Raise_Zombie",
+      "cn": "魔卫复苏",
+      "tw": "殭屍復甦",
+      "us": "Raise Zombie"
+    },
+    "Skeletal_Frost_Mage": {
+      "slug": "Skeletal_Frost_Mage",
+      "cn": "魔侍冰霜法师",
+      "tw": "骷髏霜寒法師",
+      "us": "Skeletal Frost Mage"
+    },
+    "Bind_Spectre": {
+      "slug": "Bind_Spectre",
+      "cn": "束缚灵体",
+      "tw": "束縛幽魂",
+      "us": "Bind Spectre"
+    },
+    "Detonate_Dead": {
+      "slug": "Detonate_Dead",
+      "cn": "爆灵术",
+      "tw": "屍體爆破",
+      "us": "Detonate Dead"
+    },
+    "Profane_Ritual": {
+      "slug": "Profane_Ritual",
+      "cn": "不敬之礼",
+      "tw": "瀆神祭祀",
+      "us": "Profane Ritual"
+    },
+    "Vulnerability": {
+      "slug": "Vulnerability",
+      "cn": "脆弱",
+      "tw": "脆弱",
+      "us": "Vulnerability"
+    },
+    "Blasphemy": {
+      "slug": "Blasphemy",
+      "cn": "诅咒光环",
+      "tw": "瀆神",
+      "us": "Blasphemy"
+    },
+    "Cast_on_Minion_Death": {
+      "slug": "Cast_on_Minion_Death",
+      "cn": "召唤生物死亡时施放",
+      "tw": "召喚物死亡時施放",
+      "us": "Cast on Minion Death"
+    },
+    "Barrier_Invocation": {
+      "slug": "Barrier_Invocation",
+      "cn": "屏障咒言",
+      "tw": "屏障祈願",
+      "us": "Barrier Invocation"
+    },
+    "Dark_Effigy": {
+      "slug": "Dark_Effigy",
+      "cn": "黑暗塑像",
+      "tw": "黑暗雕像",
+      "us": "Dark Effigy"
+    },
+    "Despair": {
+      "slug": "Despair",
+      "cn": "绝望",
+      "tw": "絕望",
+      "us": "Despair"
+    },
+    "Skeletal_Reaver": {
+      "slug": "Skeletal_Reaver",
+      "cn": "魔侍掠夺者",
+      "tw": "骷髏掠奪者",
+      "us": "Skeletal Reaver"
+    },
+    "Bone_Offering": {
+      "slug": "Bone_Offering",
+      "cn": "装甲奉献",
+      "tw": "骸骨奉獻",
+      "us": "Bone Offering"
+    },
+    "Hexblast": {
+      "slug": "Hexblast",
+      "cn": "魔蛊爆炸",
+      "tw": "咒術枯萎",
+      "us": "Hexblast"
+    },
+    "Skeletal_Storm_Mage": {
+      "slug": "Skeletal_Storm_Mage",
+      "cn": "魔侍风暴法师",
+      "tw": "骷髏風暴法師",
+      "us": "Skeletal Storm Mage"
+    },
+    "Soul_Extraction": {
+      "slug": "Soul_Extraction",
+      "cn": "灵魂萃取",
+      "tw": "靈魂抽取",
+      "us": "Soul Extraction"
+    },
+    "Skeletal_Brute": {
+      "slug": "Skeletal_Brute",
+      "cn": "魔侍蛮兵",
+      "tw": "骷髏巨獸",
+      "us": "Skeletal Brute"
+    },
+    "Skeletal_Cleric": {
+      "slug": "Skeletal_Cleric",
+      "cn": "魔侍祭司",
+      "tw": "骷髏牧師",
+      "us": "Skeletal Cleric"
+    },
+    "Soul_Offering": {
+      "slug": "Soul_Offering",
+      "cn": "灵之奉献",
+      "tw": "靈魂獻祭",
+      "us": "Soul Offering"
+    },
+    "Cast_on_Critical": {
+      "slug": "Cast_on_Critical",
+      "cn": "暴击时施放",
+      "tw": "暴擊時施放",
+      "us": "Cast on Critical"
+    },
+    "Sacrifice": {
+      "slug": "Sacrifice",
+      "cn": "替代牺牲",
+      "tw": "獻祭",
+      "us": "Sacrifice"
+    },
+    "Escape_Shot": {
+      "slug": "Escape_Shot",
+      "cn": "逃脱射击",
+      "tw": "逃脫之矢",
+      "us": "Escape Shot"
+    },
+    "Lightning_Arrow": {
+      "slug": "Lightning_Arrow",
+      "cn": "闪电箭矢",
+      "tw": "閃電箭矢",
+      "us": "Lightning Arrow"
+    },
+    "Lightning_Rod": {
+      "slug": "Lightning_Rod",
+      "cn": "引雷针",
+      "tw": "雷霆之杖",
+      "us": "Lightning Rod"
+    },
+    "Poisonburst_Arrow": {
+      "slug": "Poisonburst_Arrow",
+      "cn": "毒爆箭",
+      "tw": "毒爆箭矢",
+      "us": "Poisonburst Arrow"
+    },
+    "Freezing_Salvo": {
+      "slug": "Freezing_Salvo",
+      "cn": "冻结齐射",
+      "tw": "凍結齊射",
+      "us": "Freezing Salvo"
+    },
+    "Snipe": {
+      "slug": "Snipe",
+      "cn": "狙击",
+      "tw": "狙擊",
+      "us": "Snipe"
+    },
+    "Stormcaller_Arrow": {
+      "slug": "Stormcaller_Arrow",
+      "cn": "唤雷箭",
+      "tw": "風暴呼喚箭矢",
+      "us": "Stormcaller Arrow"
+    },
+    "Vine_Arrow": {
+      "slug": "Vine_Arrow",
+      "cn": "藤缠箭",
+      "tw": "藤蔓箭矢",
+      "us": "Vine Arrow"
+    },
+    "Plague_Bearer": {
+      "slug": "Plague_Bearer",
+      "cn": "瘟疫使者",
+      "tw": "病疫之難",
+      "us": "Plague Bearer"
+    },
+    "Alchemists_Boon": {
+      "slug": "Alchemists_Boon",
+      "cn": "炼金师的恩典",
+      "tw": "煉金師恩惠",
+      "us": "Alchemist's Boon"
+    },
+    "Wind_Dancer": {
+      "slug": "Wind_Dancer",
+      "cn": "风舞者",
+      "tw": "風魔舞者",
+      "us": "Wind Dancer"
+    },
+    "Herald_of_Ice": {
+      "slug": "Herald_of_Ice",
+      "cn": "寒冰之捷",
+      "tw": "冰霜之捷",
+      "us": "Herald of Ice"
+    },
+    "Herald_of_Thunder": {
+      "slug": "Herald_of_Thunder",
+      "cn": "闪电之捷",
+      "tw": "閃電之捷",
+      "us": "Herald of Thunder"
+    },
+    "Electrocuting_Arrow": {
+      "slug": "Electrocuting_Arrow",
+      "cn": "电殛箭",
+      "tw": "電極箭矢",
+      "us": "Electrocuting Arrow"
+    },
+    "Ice_Shot": {
+      "slug": "Ice_Shot",
+      "cn": "冰霜射击",
+      "tw": "冰霜射擊",
+      "us": "Ice Shot"
+    },
+    "Toxic_Growth": {
+      "slug": "Toxic_Growth",
+      "cn": "剧毒增生",
+      "tw": "毒素植栽",
+      "us": "Toxic Growth"
+    },
+    "Barrage": {
+      "slug": "Barrage",
+      "cn": "弹幕",
+      "tw": "彈幕",
+      "us": "Barrage"
+    },
+    "Gas_Arrow": {
+      "slug": "Gas_Arrow",
+      "cn": "瓦斯之箭",
+      "tw": "毒氣箭矢",
+      "us": "Gas Arrow"
+    },
+    "Snipers_Mark": {
+      "slug": "Snipers_Mark",
+      "cn": "狙击印记",
+      "tw": "狙擊者印記",
+      "us": "Sniper's Mark"
+    },
+    "Voltaic_Mark": {
+      "slug": "Voltaic_Mark",
+      "cn": "流电印记",
+      "tw": "電流印記",
+      "us": "Voltaic Mark"
+    },
+    "Freezing_Mark": {
+      "slug": "Freezing_Mark",
+      "cn": "冰冻印记",
+      "tw": "冰凍印記",
+      "us": "Freezing Mark"
+    },
+    "Herald_of_Plague": {
+      "slug": "Herald_of_Plague",
+      "cn": "荒芜之捷",
+      "tw": "瘟疫之捷",
+      "us": "Herald of Plague"
+    },
+    "Projected_Mirage": {
+      "slug": "Projected_Mirage",
+      "cn": "蜃影射手",
+      "tw": "幻影投射",
+      "us": "Projected Mirage"
+    },
+    "Combat_Frenzy": {
+      "slug": "Combat_Frenzy",
+      "cn": "战斗狂怒",
+      "tw": "戰鬥狂怒",
+      "us": "Combat Frenzy"
+    },
+    "Detonating_Arrow": {
+      "slug": "Detonating_Arrow",
+      "cn": "爆破箭",
+      "tw": "爆破箭矢",
+      "us": "Detonating Arrow"
+    },
+    "Ice-Tipped_Arrows": {
+      "slug": "Ice-Tipped_Arrows",
+      "cn": "冰尖箭矢",
+      "tw": "冰鏃箭矢",
+      "us": "Ice-Tipped Arrows"
+    },
+    "Rain_of_Arrows": {
+      "slug": "Rain_of_Arrows",
+      "cn": "箭雨",
+      "tw": "箭雨",
+      "us": "Rain of Arrows"
+    },
+    "Shockchain_Arrow": {
+      "slug": "Shockchain_Arrow",
+      "cn": "连环震击箭",
+      "tw": "電鍊箭矢",
+      "us": "Shockchain Arrow"
+    },
+    "Tornado_Shot": {
+      "slug": "Tornado_Shot",
+      "cn": "龙卷射击",
+      "tw": "龍捲射擊",
+      "us": "Tornado Shot"
+    },
+    "Magnetic_Salvo": {
+      "slug": "Magnetic_Salvo",
+      "cn": "磁性齐射",
+      "tw": "電磁齊射",
+      "us": "Magnetic Salvo"
+    },
+    "Spiral_Volley": {
+      "slug": "Spiral_Volley",
+      "cn": "螺旋齐射",
+      "tw": "螺旋之弦",
+      "us": "Spiral Volley"
+    },
+    "Toxic_Domain": {
+      "slug": "Toxic_Domain",
+      "cn": "毒性领域",
+      "tw": "毒素領域",
+      "us": "Toxic Domain"
+    },
+    "Rhoa_Mount": {
+      "slug": "Rhoa_Mount",
+      "cn": "恐喙鸟坐骑",
+      "tw": "恐喙鳥坐騎",
+      "us": "Rhoa Mount"
+    },
+    "Trinity": {
+      "slug": "Trinity",
+      "cn": "三位一体",
+      "tw": "三相",
+      "us": "Trinity"
+    },
+    "Bloodied_Blade": {
+      "slug": "Bloodied_Blade",
+      "cn": "浸血之刃",
+      "tw": "浴血之刃",
+      "us": "Bloodied Blade"
+    },
+    "Charged_Slash": {
+      "slug": "Charged_Slash",
+      "cn": "充能挥砍",
+      "tw": "充能斬",
+      "us": "Charged Slash"
+    },
+    "Engage": {
+      "slug": "Engage",
+      "cn": "迅猛突刺",
+      "tw": "無畏突刺",
+      "us": "Engage"
+    },
+    "Sand_Scour": {
+      "slug": "Sand_Scour",
+      "cn": "沙暴斩",
+      "tw": "沙塵斬",
+      "us": "Sand Scour"
+    },
+    "Earthrend": {
+      "slug": "Earthrend",
+      "cn": "裂地斩",
+      "tw": "裂地斬",
+      "us": "Earthrend"
+    },
+    "Haemorrhage": {
+      "slug": "Haemorrhage",
+      "cn": "血流不止",
+      "tw": "弒血連斬",
+      "us": "Haemorrhage"
+    },
+    "Intimidate": {
+      "slug": "Intimidate",
+      "cn": "威吓",
+      "tw": "威嚇",
+      "us": "Intimidate"
+    },
+    "Arcane_Parry": {
+      "slug": "Arcane_Parry",
+      "cn": "奥术招架",
+      "tw": "祕法招架",
+      "us": "Arcane Parry"
+    },
+    "Seething_Metal": {
+      "slug": "Seething_Metal",
+      "cn": "沸腾金属",
+      "tw": "狂躁金屬",
+      "us": "Seething Metal"
+    },
+    "Herald_of_Blood": {
+      "slug": "Herald_of_Blood",
+      "cn": "赤血之捷",
+      "tw": "鮮血之捷",
+      "us": "Herald of Blood"
+    },
+    "War_Banner": {
+      "slug": "War_Banner",
+      "cn": "战旗",
+      "tw": "戰爭之旗",
+      "us": "War Banner"
+    },
+    "Blade_Plunge": {
+      "slug": "Blade_Plunge",
+      "cn": "刃爆",
+      "tw": "裂地刃落",
+      "us": "Blade Plunge"
+    },
+    "Perforate": {
+      "slug": "Perforate",
+      "cn": "连环突刺",
+      "tw": "裂地刺穿",
+      "us": "Perforate"
+    },
+    "Rending_Dash": {
+      "slug": "Rending_Dash",
+      "cn": "撕裂冲刺",
+      "tw": "風切突刺",
+      "us": "Rending Dash"
+    },
+    "Cyclone": {
+      "slug": "Cyclone",
+      "cn": "旋风斩",
+      "tw": "旋風斬",
+      "us": "Cyclone"
+    },
+    "Skewer": {
+      "slug": "Skewer",
+      "cn": "穿膛",
+      "tw": "無情刺穿",
+      "us": "Skewer"
+    },
+    "Slicing_Winds": {
+      "slug": "Slicing_Winds",
+      "cn": "凌迟之风",
+      "tw": "風切居合",
+      "us": "Slicing Winds"
+    },
+    "Defiance_Banner": {
+      "slug": "Defiance_Banner",
+      "cn": "抗争战旗",
+      "tw": "反抗之旗",
+      "us": "Defiance Banner"
+    },
+    "Overwhelming_Presence": {
+      "slug": "Overwhelming_Presence",
+      "cn": "压迫气场",
+      "tw": "壓倒性的存在",
+      "us": "Overwhelming Presence"
+    },
+    "Blade_Conduit": {
+      "slug": "Blade_Conduit",
+      "cn": "轰雷之剑",
+      "tw": "雷刃聚導",
+      "us": "Blade Conduit"
+    },
+    "Echoing_Strikes": {
+      "slug": "Echoing_Strikes",
+      "cn": "回音击",
+      "tw": "迴響打擊",
+      "us": "Echoing Strikes"
+    },
+    "Gladiators_Prowess": {
+      "slug": "Gladiators_Prowess",
+      "cn": "角斗士的勇武",
+      "tw": "角鬥士之威",
+      "us": "Gladiator's Prowess"
+    },
+    "Bloodhounds_Mark": {
+      "slug": "Bloodhounds_Mark",
+      "cn": "血犬印记",
+      "tw": "鮮血獵犬印記",
+      "us": "Bloodhound's Mark"
+    },
+    "Eviscerate": {
+      "slug": "Eviscerate",
+      "cn": "剔骨",
+      "tw": "剔骨",
+      "us": "Eviscerate"
+    },
+    "Worldcutter": {
+      "slug": "Worldcutter",
+      "cn": "裂界斩",
+      "tw": "滅世天切",
+      "us": "Worldcutter"
+    },
+    "Rain_of_Steel": {
+      "slug": "Rain_of_Steel",
+      "cn": "钢铁之雨",
+      "tw": "鋼鐵暴雨",
+      "us": "Rain of Steel"
+    },
+    "Sandblast": {
+      "slug": "Sandblast",
+      "cn": "流沙冲击",
+      "tw": "沙暴衝擊",
+      "us": "Sandblast"
+    },
+    "Shock_and_Awe": {
+      "slug": "Shock_and_Awe",
+      "cn": "雷霆震慑",
+      "tw": "雷霆震懾",
+      "us": "Shock and Awe"
+    },
+    "Berserk": {
+      "slug": "Berserk",
+      "cn": "盛怒",
+      "tw": "狂戰",
+      "us": "Berserk"
+    },
+    "Dread_Banner": {
+      "slug": "Dread_Banner",
+      "cn": "恐怖战旗",
+      "tw": "恐懼之旗",
+      "us": "Dread Banner"
+    },
+    "Ethereal_Knives": {
+      "slug": "Ethereal_Knives",
+      "cn": "虚空匕首",
+      "tw": "虛空匕首",
+      "us": "Ethereal Knives"
+    },
+    "Freezing_Trap": {
+      "slug": "Freezing_Trap",
+      "cn": "冻结陷阱",
+      "tw": "急凍陷阱",
+      "us": "Freezing Trap"
+    },
+    "Shroud": {
+      "slug": "Shroud",
+      "cn": "幽影",
+      "tw": "暗影斗篷",
+      "us": "Shroud"
+    },
+    "Viper_Strike": {
+      "slug": "Viper_Strike",
+      "cn": "蝮蛇打击",
+      "tw": "毒蛇打擊",
+      "us": "Viper Strike"
+    },
+    "Blade_of_Night": {
+      "slug": "Blade_of_Night",
+      "cn": "暗夜之刃",
+      "tw": "夜刃",
+      "us": "Blade of Night"
+    },
+    "Concussive_Trap": {
+      "slug": "Concussive_Trap",
+      "cn": "震荡陷阱",
+      "tw": "震盪陷阱",
+      "us": "Concussive Trap"
+    },
+    "Pestilent_Volley": {
+      "slug": "Pestilent_Volley",
+      "cn": "瘟疫齐射",
+      "tw": "染疫齊射",
+      "us": "Pestilent Volley"
+    },
+    "Jagged_Edge": {
+      "slug": "Jagged_Edge",
+      "cn": "锯齿锋刃",
+      "tw": "裂碎刺刃",
+      "us": "Jagged Edge"
+    },
+    "Scrap_Collector": {
+      "slug": "Scrap_Collector",
+      "cn": "废料回收",
+      "tw": "碎屑回收",
+      "us": "Scrap Collector"
+    },
+    "Ghost_Dance": {
+      "slug": "Ghost_Dance",
+      "cn": "幽灵舞步",
+      "tw": "鬼魂之舞",
+      "us": "Ghost Dance"
+    },
+    "Cobra_Lash": {
+      "slug": "Cobra_Lash",
+      "cn": "毒蛇鞭击",
+      "tw": "毒蛇鞭笞",
+      "us": "Cobra Lash"
+    },
+    "Fire_Trap": {
+      "slug": "Fire_Trap",
+      "cn": "火焰陷阱",
+      "tw": "火焰陷阱",
+      "us": "Fire Trap"
+    },
+    "Shadow_Assault": {
+      "slug": "Shadow_Assault",
+      "cn": "暗影突袭",
+      "tw": "潛影突襲",
+      "us": "Shadow Assault"
+    },
+    "Whispers_of_the_Damned": {
+      "slug": "Whispers_of_the_Damned",
+      "cn": "亡者低语",
+      "tw": "詛亡低語",
+      "us": "Whispers of the Damned"
+    },
+    "Poison_Trap": {
+      "slug": "Poison_Trap",
+      "cn": "剧毒陷阱",
+      "tw": "劇毒陷阱",
+      "us": "Poison Trap"
+    },
+    "Shadow_Extraction": {
+      "slug": "Shadow_Extraction",
+      "cn": "暗影萃取",
+      "tw": "潛影撤離",
+      "us": "Shadow Extraction"
+    },
+    "Whirling_Blades": {
+      "slug": "Whirling_Blades",
+      "cn": "回旋之刃",
+      "tw": "迴旋之刃",
+      "us": "Whirling Blades"
+    },
+    "Grim_Bargain": {
+      "slug": "Grim_Bargain",
+      "cn": "黑暗交易",
+      "tw": "幽冥血契",
+      "us": "Grim Bargain"
+    },
+    "Trail_of_Caltrops": {
+      "slug": "Trail_of_Caltrops",
+      "cn": "铁蒺藜之路",
+      "tw": "蒺藜之徑",
+      "us": "Trail of Caltrops"
+    },
+    "Detonate": {
+      "slug": "Detonate",
+      "cn": "引爆",
+      "tw": "引爆",
+      "us": "Detonate"
+    },
+    "Duplicity": {
+      "slug": "Duplicity",
+      "cn": "双面诡诈",
+      "tw": "複影瞬身",
+      "us": "Duplicity"
+    },
+    "Electrocution_Trap": {
+      "slug": "Electrocution_Trap",
+      "cn": "电殛陷阱",
+      "tw": "觸電陷阱",
+      "us": "Electrocution Trap"
+    },
+    "Vipers_Bite": {
+      "slug": "Vipers_Bite",
+      "cn": "毒蛇之咬",
+      "tw": "毒蛇噬咬",
+      "us": "Viper's Bite"
+    },
+    "Blade_Vortex": {
+      "slug": "Blade_Vortex",
+      "cn": "飞刃风暴",
+      "tw": "飛刃風暴",
+      "us": "Blade Vortex"
+    },
+    "Contingency_Plan": {
+      "slug": "Contingency_Plan",
+      "cn": "应急方案",
+      "tw": "應急計畫",
+      "us": "Contingency Plan"
+    },
+    "Null_Trap": {
+      "slug": "Null_Trap",
+      "cn": "虚空陷阱",
+      "tw": "空無陷阱",
+      "us": "Null Trap"
+    },
+    "Cluster_Trap": {
+      "slug": "Cluster_Trap",
+      "cn": "集束陷阱",
+      "tw": "集束陷阱",
+      "us": "Cluster Trap"
+    },
+    "Eclipse": {
+      "slug": "Eclipse",
+      "cn": "黑暗之蚀",
+      "tw": "日蝕",
+      "us": "Eclipse"
+    },
+    "Nightmare": {
+      "slug": "Nightmare",
+      "cn": "梦魇",
+      "tw": "夢魘",
+      "us": "Nightmare"
+    },
+    "Weavers_Trap": {
+      "slug": "Weavers_Trap",
+      "cn": "织网者陷阱",
+      "tw": "編織者陷阱",
+      "us": "Weaver's Trap"
+    },
+    "Cloak_of_Darkness": {
+      "slug": "Cloak_of_Darkness",
+      "cn": "黑暗斗篷",
+      "tw": "Cloak of Darkness",
+      "us": "Cloak of Darkness"
+    },
+    "Boneshatter": {
+      "slug": "Boneshatter",
+      "cn": "七伤破",
+      "tw": "碎骨",
+      "us": "Boneshatter"
+    },
+    "Earthquake": {
+      "slug": "Earthquake",
+      "cn": "震地",
+      "tw": "震地",
+      "us": "Earthquake"
+    },
+    "Molten_Forge": {
+      "slug": "Molten_Forge",
+      "cn": "熔火锻炉",
+      "tw": "炎火熔爐",
+      "us": "Molten Forge"
+    },
+    "Rolling_Slam": {
+      "slug": "Rolling_Slam",
+      "cn": "轰动猛击",
+      "tw": "翻騰重擊",
+      "us": "Rolling Slam"
+    },
+    "Armour_Breaker": {
+      "slug": "Armour_Breaker",
+      "cn": "摧甲重击",
+      "tw": "護甲碎擊",
+      "us": "Armour Breaker"
+    },
+    "Infernal_Cry": {
+      "slug": "Infernal_Cry",
+      "cn": "炽焰战吼",
+      "tw": "煉獄戰吼",
+      "us": "Infernal Cry"
+    },
+    "Shield_Charge": {
+      "slug": "Shield_Charge",
+      "cn": "重盾冲锋",
+      "tw": "重盾衝鋒",
+      "us": "Shield Charge"
+    },
+    "Shockwave_Totem": {
+      "slug": "Shockwave_Totem",
+      "cn": "震波图腾",
+      "tw": "震波圖騰",
+      "us": "Shockwave Totem"
+    },
+    "Iron_Ward": {
+      "slug": "Iron_Ward",
+      "cn": "钢铁看守",
+      "tw": "鋼鐵守護",
+      "us": "Iron Ward"
+    },
+    "Magma_Barrier": {
+      "slug": "Magma_Barrier",
+      "cn": "岩浆屏障",
+      "tw": "熔岩屏障",
+      "us": "Magma Barrier"
+    },
+    "Scavenged_Plating": {
+      "slug": "Scavenged_Plating",
+      "cn": "装甲回收",
+      "tw": "拾荒者護板",
+      "us": "Scavenged Plating"
+    },
+    "Herald_of_Ash": {
+      "slug": "Herald_of_Ash",
+      "cn": "灰烬之捷",
+      "tw": "灰燼之捷",
+      "us": "Herald of Ash"
+    },
+    "Molten_Blast": {
+      "slug": "Molten_Blast",
+      "cn": "熔岩爆裂",
+      "tw": "熔火爆破",
+      "us": "Molten Blast"
+    },
+    "Perfect_Strike": {
+      "slug": "Perfect_Strike",
+      "cn": "完美一击",
+      "tw": "完美打擊",
+      "us": "Perfect Strike"
+    },
+    "Resonating_Shield": {
+      "slug": "Resonating_Shield",
+      "cn": "共振护盾",
+      "tw": "共鳴之盾",
+      "us": "Resonating Shield"
+    },
+    "Earthshatter": {
+      "slug": "Earthshatter",
+      "cn": "尖刺战吼",
+      "tw": "碎地重擊",
+      "us": "Earthshatter"
+    },
+    "Leap_Slam": {
+      "slug": "Leap_Slam",
+      "cn": "跃击",
+      "tw": "躍擊",
+      "us": "Leap Slam"
+    },
+    "Shield_Wall": {
+      "slug": "Shield_Wall",
+      "cn": "盾墙",
+      "tw": "盾牆",
+      "us": "Shield Wall"
+    },
+    "Volcanic_Fissure": {
+      "slug": "Volcanic_Fissure",
+      "cn": "火山裂缝",
+      "tw": "炎火脈動",
+      "us": "Volcanic Fissure"
+    },
+    "Time_of_Need": {
+      "slug": "Time_of_Need",
+      "cn": "紧急时刻",
+      "tw": "緊急時刻",
+      "us": "Time of Need"
+    },
+    "Forge_Hammer": {
+      "slug": "Forge_Hammer",
+      "cn": "锻造之锤",
+      "tw": "鍛造之錘",
+      "us": "Forge Hammer"
+    },
+    "Fortifying_Cry": {
+      "slug": "Fortifying_Cry",
+      "cn": "坚韧战吼",
+      "tw": "堅韌之吼",
+      "us": "Fortifying Cry"
+    },
+    "Sunder": {
+      "slug": "Sunder",
+      "cn": "大地震击",
+      "tw": "大地震擊",
+      "us": "Sunder"
+    },
+    "Seismic_Cry": {
+      "slug": "Seismic_Cry",
+      "cn": "震地战吼",
+      "tw": "裂地戰吼",
+      "us": "Seismic Cry"
+    },
+    "Stampede": {
+      "slug": "Stampede",
+      "cn": "奔踏",
+      "tw": "踐踏",
+      "us": "Stampede"
+    },
+    "Supercharged_Slam": {
+      "slug": "Supercharged_Slam",
+      "cn": "蓄威神锤",
+      "tw": "超載重擊",
+      "us": "Supercharged Slam"
+    },
+    "Ancestral_Cry": {
+      "slug": "Ancestral_Cry",
+      "cn": "先祖战吼",
+      "tw": "先祖戰吼",
+      "us": "Ancestral Cry"
+    },
+    "Ancestral_Warrior_Totem": {
+      "slug": "Ancestral_Warrior_Totem",
+      "cn": "先祖战士图腾",
+      "tw": "先祖戰士圖騰",
+      "us": "Ancestral Warrior Totem"
+    },
+    "Hammer_of_the_Gods": {
+      "slug": "Hammer_of_the_Gods",
+      "cn": "诸天之锤",
+      "tw": "眾神之錘",
+      "us": "Hammer of the Gods"
+    },
+    "Flame_Wall": {
+      "slug": "Flame_Wall",
+      "cn": "烈焰之墙",
+      "tw": "烈焰之牆",
+      "us": "Flame Wall"
+    },
+    "Frost_Bomb": {
+      "slug": "Frost_Bomb",
+      "cn": "寒霜爆",
+      "tw": "寒霜爆",
+      "us": "Frost Bomb"
+    },
+    "Ice_Nova": {
+      "slug": "Ice_Nova",
+      "cn": "冰霜新星",
+      "tw": "冰霜新星",
+      "us": "Ice Nova"
+    },
+    "Spark": {
+      "slug": "Spark",
+      "cn": "电球",
+      "tw": "電球",
+      "us": "Spark"
+    },
+    "Fireball": {
+      "slug": "Fireball",
+      "cn": "火球",
+      "tw": "火球",
+      "us": "Fireball"
+    },
+    "Frost_Darts": {
+      "slug": "Frost_Darts",
+      "cn": "冰霜飞镖",
+      "tw": "寒霜之鏢",
+      "us": "Frost Darts"
+    },
+    "Living_Bomb": {
+      "slug": "Living_Bomb",
+      "cn": "活动炸弹",
+      "tw": "活體炸彈",
+      "us": "Living Bomb"
+    },
+    "Snap": {
+      "slug": "Snap",
+      "cn": "激变",
+      "tw": "迸裂",
+      "us": "Snap"
+    },
+    "Arctic_Armour": {
+      "slug": "Arctic_Armour",
+      "cn": "极地装甲",
+      "tw": "極地裝甲",
+      "us": "Arctic Armour"
+    },
+    "Convalescence": {
+      "slug": "Convalescence",
+      "cn": "康复",
+      "tw": "恢復期",
+      "us": "Convalescence"
+    },
+    "Mana_Remnants": {
+      "slug": "Mana_Remnants",
+      "cn": "魔力残片",
+      "tw": "魔力痕跡",
+      "us": "Mana Remnants"
+    },
+    "Spirits_of_Solerai": {
+      "slug": "Spirits_of_Solerai",
+      "cn": "索瑞之灵",
+      "tw": "索拉萊之魂",
+      "us": "Spirits of Solerai"
+    },
+    "Arc": {
+      "slug": "Arc",
+      "cn": "电弧",
+      "tw": "電弧",
+      "us": "Arc"
+    },
+    "Ember_Fusillade": {
+      "slug": "Ember_Fusillade",
+      "cn": "灰烬连射",
+      "tw": "餘燼齊射",
+      "us": "Ember Fusillade"
+    },
+    "Frostbolt": {
+      "slug": "Frostbolt",
+      "cn": "寒冰弹",
+      "tw": "寒冰彈",
+      "us": "Frostbolt"
+    },
+    "Orb_of_Storms": {
+      "slug": "Orb_of_Storms",
+      "cn": "风暴漩涡",
+      "tw": "風暴漩渦",
+      "us": "Orb of Storms"
+    },
+    "Elemental_Weakness": {
+      "slug": "Elemental_Weakness",
+      "cn": "元素要害",
+      "tw": "元素要害",
+      "us": "Elemental Weakness"
+    },
+    "Mana_Tempest": {
+      "slug": "Mana_Tempest",
+      "cn": "魔力风暴",
+      "tw": "魔力暴風",
+      "us": "Mana Tempest"
+    },
+    "Temporal_Chains": {
+      "slug": "Temporal_Chains",
+      "cn": "时空锁链",
+      "tw": "時空鎖鏈",
+      "us": "Temporal Chains"
+    },
+    "Blink": {
+      "slug": "Blink",
+      "cn": "闪现",
+      "tw": "閃現",
+      "us": "Blink"
+    },
+    "Siphon_Elements": {
+      "slug": "Siphon_Elements",
+      "cn": "汲取元素",
+      "tw": "虹吸元素",
+      "us": "Siphon Elements"
+    },
+    "Elemental_Invocation": {
+      "slug": "Elemental_Invocation",
+      "cn": "元素祈求",
+      "tw": "元素祈願",
+      "us": "Elemental Invocation"
+    },
+    "Frost_Wall": {
+      "slug": "Frost_Wall",
+      "cn": "冰墙",
+      "tw": "冰牆",
+      "us": "Frost Wall"
+    },
+    "Incinerate": {
+      "slug": "Incinerate",
+      "cn": "烧毁",
+      "tw": "燒毀",
+      "us": "Incinerate"
+    },
+    "Lightning_Warp": {
+      "slug": "Lightning_Warp",
+      "cn": "闪电传送",
+      "tw": "閃電傳送",
+      "us": "Lightning Warp"
+    },
+    "Ball_Lightning": {
+      "slug": "Ball_Lightning",
+      "cn": "天雷之珠",
+      "tw": "天雷之珠",
+      "us": "Ball Lightning"
+    },
+    "Comet": {
+      "slug": "Comet",
+      "cn": "彗星落",
+      "tw": "彗星",
+      "us": "Comet"
+    },
+    "Firestorm": {
+      "slug": "Firestorm",
+      "cn": "烈炎风暴",
+      "tw": "烈炎風暴",
+      "us": "Firestorm"
+    },
+    "Eye_of_Winter": {
+      "slug": "Eye_of_Winter",
+      "cn": "凛冬之眼",
+      "tw": "凜冬之眼",
+      "us": "Eye of Winter"
+    },
+    "Flameblast": {
+      "slug": "Flameblast",
+      "cn": "烈焰爆破",
+      "tw": "烈焰爆破",
+      "us": "Flameblast"
+    },
+    "Lightning_Conduit": {
+      "slug": "Lightning_Conduit",
+      "cn": "闪电通道",
+      "tw": "導雷",
+      "us": "Lightning Conduit"
+    },
+    "Archmage": {
+      "slug": "Archmage",
+      "cn": "大法师",
+      "tw": "大法師",
+      "us": "Archmage"
+    },
+    "Cast_on_Elemental_Ailment": {
+      "slug": "Cast_on_Elemental_Ailment",
+      "cn": "元素异常状态时施放",
+      "tw": "元素異常狀態時施放",
+      "us": "Cast on Elemental Ailment"
+    },
+    "Elemental_Conflux": {
+      "slug": "Elemental_Conflux",
+      "cn": "元素汇流",
+      "tw": "元素匯流",
+      "us": "Elemental Conflux"
+    },
+    "Disengage": {
+      "slug": "Disengage",
+      "cn": "退避三舍",
+      "tw": "脫離戰鬥",
+      "us": "Disengage"
+    },
+    "Explosive_Spear": {
+      "slug": "Explosive_Spear",
+      "cn": "爆破战矛",
+      "tw": "爆炸長矛",
+      "us": "Explosive Spear"
+    },
+    "Twister": {
+      "slug": "Twister",
+      "cn": "旋龙",
+      "tw": "旋風",
+      "us": "Twister"
+    },
+    "Whirling_Slash": {
+      "slug": "Whirling_Slash",
+      "cn": "回旋挥斩",
+      "tw": "迴旋斬",
+      "us": "Whirling Slash"
+    },
+    "Cull_The_Weak": {
+      "slug": "Cull_The_Weak",
+      "cn": "终结弱者",
+      "tw": "撲殺弱者",
+      "us": "Cull The Weak"
+    },
+    "Fangs_of_Frost": {
+      "slug": "Fangs_of_Frost",
+      "cn": "刺骨寒冰",
+      "tw": "刺骨寒冰",
+      "us": "Fangs of Frost"
+    },
+    "Lightning_Spear": {
+      "slug": "Lightning_Spear",
+      "cn": "闪电战矛",
+      "tw": "閃電長矛",
+      "us": "Lightning Spear"
+    },
+    "Rake": {
+      "slug": "Rake",
+      "cn": "斜掠",
+      "tw": "陰爪",
+      "us": "Rake"
+    },
+    "Rapid_Assault": {
+      "slug": "Rapid_Assault",
+      "cn": "极速进攻",
+      "tw": "極速進攻",
+      "us": "Rapid Assault"
+    },
+    "Spearfield": {
+      "slug": "Spearfield",
+      "cn": "枪林矛阵",
+      "tw": "長矛之錐",
+      "us": "Spearfield"
+    },
+    "Storm_Lance": {
+      "slug": "Storm_Lance",
+      "cn": "岚舞长枪",
+      "tw": "風暴之槍",
+      "us": "Storm Lance"
+    },
+    "Blood_Hunt": {
+      "slug": "Blood_Hunt",
+      "cn": "猎血寻腥",
+      "tw": "鮮血狩獵",
+      "us": "Blood Hunt"
+    },
+    "Blood_Rage": {
+      "slug": "Blood_Rage",
+      "cn": "狂野怒火",
+      "tw": "鮮血狂怒",
+      "us": "Blood Rage"
+    },
+    "Glacial_Lance": {
+      "slug": "Glacial_Lance",
+      "cn": "冰川长枪",
+      "tw": "冰川之槍",
+      "us": "Glacial Lance"
+    },
+    "Tame_Beast": {
+      "slug": "Tame_Beast",
+      "cn": "驯服野兽",
+      "tw": "馴獸",
+      "us": "Tame Beast"
+    },
+    "Primal_Strikes": {
+      "slug": "Primal_Strikes",
+      "cn": "原始打击",
+      "tw": "原始打擊",
+      "us": "Primal Strikes"
+    },
+    "Thunderous_Leap": {
+      "slug": "Thunderous_Leap",
+      "cn": "雷鸣飞跃",
+      "tw": "雷霆跳躍",
+      "us": "Thunderous Leap"
+    },
+    "Elemental_Sundering": {
+      "slug": "Elemental_Sundering",
+      "cn": "元素碎裂",
+      "tw": "元素崩裂",
+      "us": "Elemental Sundering"
+    },
+    "Whirlwind_Lance": {
+      "slug": "Whirlwind_Lance",
+      "cn": "旋风投枪",
+      "tw": "旋風之槍",
+      "us": "Whirlwind Lance"
+    },
+    "Spear_of_Solaris": {
+      "slug": "Spear_of_Solaris",
+      "cn": "日耀之矛",
+      "tw": "日耀長矛",
+      "us": "Spear of Solaris"
+    },
+    "Wind_Serpents_Fury": {
+      "slug": "Wind_Serpents_Fury",
+      "cn": "腾蛇之怒",
+      "tw": "勁風蝮蛇之怒",
+      "us": "Wind Serpent's Fury"
+    },
+    "Armour_Piercing_Rounds": {
+      "slug": "Armour_Piercing_Rounds",
+      "cn": "贯甲弹药",
+      "tw": "穿甲彈藥",
+      "us": "Armour Piercing Rounds"
+    },
+    "Explosive_Grenade": {
+      "slug": "Explosive_Grenade",
+      "cn": "高爆榴弹",
+      "tw": "爆炸擲彈",
+      "us": "Explosive Grenade"
+    },
+    "Fragmentation_Rounds": {
+      "slug": "Fragmentation_Rounds",
+      "cn": "碎裂弹药",
+      "tw": "分裂彈藥",
+      "us": "Fragmentation Rounds"
+    },
+    "Permafrost_Bolts": {
+      "slug": "Permafrost_Bolts",
+      "cn": "永冻弩箭",
+      "tw": "永凍弩箭",
+      "us": "Permafrost Bolts"
+    },
+    "Flash_Grenade": {
+      "slug": "Flash_Grenade",
+      "cn": "闪光榴弹",
+      "tw": "閃光擲彈",
+      "us": "Flash Grenade"
+    },
+    "High_Velocity_Rounds": {
+      "slug": "High_Velocity_Rounds",
+      "cn": "高速弹药",
+      "tw": "高速彈藥",
+      "us": "High Velocity Rounds"
+    },
+    "Incendiary_Shot": {
+      "slug": "Incendiary_Shot",
+      "cn": "燃烧射击",
+      "tw": "烈焰射擊",
+      "us": "Incendiary Shot"
+    },
+    "Attrition": {
+      "slug": "Attrition",
+      "cn": "持久鏖战",
+      "tw": "損耗",
+      "us": "Attrition"
+    },
+    "Galvanic_Rounds": {
+      "slug": "Galvanic_Rounds",
+      "cn": "电能弹药",
+      "tw": "電能彈藥",
+      "us": "Galvanic Rounds"
+    },
+    "Ice_Shards": {
+      "slug": "Ice_Shards",
+      "cn": "冰屑",
+      "tw": "寒冰碎片",
+      "us": "Ice Shards"
+    },
+    "Rapid_Shot": {
+      "slug": "Rapid_Shot",
+      "cn": "快速射击",
+      "tw": "疾射",
+      "us": "Rapid Shot"
+    },
+    "Gas_Grenade": {
+      "slug": "Gas_Grenade",
+      "cn": "瓦斯榴弹",
+      "tw": "毒氣擲彈",
+      "us": "Gas Grenade"
+    },
+    "Artillery_Ballista": {
+      "slug": "Artillery_Ballista",
+      "cn": "火力弩炮",
+      "tw": "火砲砲塔",
+      "us": "Artillery Ballista"
+    },
+    "Explosive_Shot": {
+      "slug": "Explosive_Shot",
+      "cn": "爆炸射击",
+      "tw": "爆炸箭矢",
+      "us": "Explosive Shot"
+    },
+    "Glacial_Bolt": {
+      "slug": "Glacial_Bolt",
+      "cn": "冰川弩箭",
+      "tw": "冰川弩箭",
+      "us": "Glacial Bolt"
+    },
+    "Voltaic_Grenade": {
+      "slug": "Voltaic_Grenade",
+      "cn": "电涌榴弹",
+      "tw": "電流擲彈",
+      "us": "Voltaic Grenade"
+    },
+    "Shard_Scavenger": {
+      "slug": "Shard_Scavenger",
+      "cn": "碎片回收",
+      "tw": "碎片清除者",
+      "us": "Shard Scavenger"
+    },
+    "Oil_Grenade": {
+      "slug": "Oil_Grenade",
+      "cn": "黏油榴弹",
+      "tw": "燃油擲彈",
+      "us": "Oil Grenade"
+    },
+    "Shockburst_Shards": {
+      "slug": "Shockburst_Shards",
+      "cn": "震爆弹片",
+      "tw": "震爆碎片",
+      "us": "Shockburst Shards"
+    },
+    "Siege_Ballista": {
+      "slug": "Siege_Ballista",
+      "cn": "攻城炮台",
+      "tw": "攻城炮台",
+      "us": "Siege Ballista"
+    },
+    "Emergency_Reload": {
+      "slug": "Emergency_Reload",
+      "cn": "紧急装填",
+      "tw": "緊急裝填",
+      "us": "Emergency Reload"
+    },
+    "Hailstorm_Rounds": {
+      "slug": "Hailstorm_Rounds",
+      "cn": "冰雹弹药",
+      "tw": "冰雹彈藥",
+      "us": "Hailstorm Rounds"
+    },
+    "Mortar_Cannon": {
+      "slug": "Mortar_Cannon",
+      "cn": "迫击大炮",
+      "tw": "迫擊砲",
+      "us": "Mortar Cannon"
+    },
+    "Stormblast_Bolts": {
+      "slug": "Stormblast_Bolts",
+      "cn": "轰雷弩箭",
+      "tw": "雷暴彈藥",
+      "us": "Stormblast Bolts"
+    },
+    "Cluster_Grenade": {
+      "slug": "Cluster_Grenade",
+      "cn": "集束榴弹",
+      "tw": "集束擲彈",
+      "us": "Cluster Grenade"
+    },
+    "Plasma_Blast": {
+      "slug": "Plasma_Blast",
+      "cn": "离子轰击",
+      "tw": "電漿強擊矢",
+      "us": "Plasma Blast"
+    },
+    "Siege_Cascade": {
+      "slug": "Siege_Cascade",
+      "cn": "摧城倾泻",
+      "tw": "圍城爆發",
+      "us": "Siege Cascade"
+    },
+    "Charge_Regulation": {
+      "slug": "Charge_Regulation",
+      "cn": "能量球调节",
+      "tw": "充能調節",
+      "us": "Charge Regulation"
+    },
+    "Falling_Thunder": {
+      "slug": "Falling_Thunder",
+      "cn": "霹雳闪",
+      "tw": "崩雷鳴",
+      "us": "Falling Thunder"
+    },
+    "Frozen_Locus": {
+      "slug": "Frozen_Locus",
+      "cn": "冰凌座",
+      "tw": "寒冰軌跡",
+      "us": "Frozen Locus"
+    },
+    "Glacial_Cascade": {
+      "slug": "Glacial_Cascade",
+      "cn": "冰川之刺",
+      "tw": "冰川之刺",
+      "us": "Glacial Cascade"
+    },
+    "Killing_Palm": {
+      "slug": "Killing_Palm",
+      "cn": "终结掌",
+      "tw": "摧命之掌",
+      "us": "Killing Palm"
+    },
+    "Staggering_Palm": {
+      "slug": "Staggering_Palm",
+      "cn": "惊风掌",
+      "tw": "撼敵之掌",
+      "us": "Staggering Palm"
+    },
+    "Tempest_Bell": {
+      "slug": "Tempest_Bell",
+      "cn": "风雷钟",
+      "tw": "風暴之鐘",
+      "us": "Tempest Bell"
+    },
+    "Wind_Blast": {
+      "slug": "Wind_Blast",
+      "cn": "迅风爆",
+      "tw": "破風爆裂",
+      "us": "Wind Blast"
+    },
+    "Ice_Strike": {
+      "slug": "Ice_Strike",
+      "cn": "幽寒打",
+      "tw": "霜星連擊",
+      "us": "Ice Strike"
+    },
+    "Tempest_Flurry": {
+      "slug": "Tempest_Flurry",
+      "cn": "风暴乱舞",
+      "tw": "暴風亂舞",
+      "us": "Tempest Flurry"
+    },
+    "Vaulting_Impact": {
+      "slug": "Vaulting_Impact",
+      "cn": "跳跃撞击",
+      "tw": "跳躍衝擊",
+      "us": "Vaulting Impact"
+    },
+    "Siphoning_Strike": {
+      "slug": "Siphoning_Strike",
+      "cn": "汲能击",
+      "tw": "虹吸打擊",
+      "us": "Siphoning Strike"
+    },
+    "Storm_Wave": {
+      "slug": "Storm_Wave",
+      "cn": "移风岚",
+      "tw": "風暴浪湧",
+      "us": "Storm Wave"
+    },
+    "Wave_of_Frost": {
+      "slug": "Wave_of_Frost",
+      "cn": "寒霜浪涌",
+      "tw": "寒冰波",
+      "us": "Wave of Frost"
+    },
+    "Lingering_Illusion": {
+      "slug": "Lingering_Illusion",
+      "cn": "徘徊幻影",
+      "tw": "殘留幻象",
+      "us": "Lingering Illusion"
+    },
+    "Charged_Staff": {
+      "slug": "Charged_Staff",
+      "cn": "充能杖",
+      "tw": "充能長杖",
+      "us": "Charged Staff"
+    },
+    "Hand_of_Chayula": {
+      "slug": "Hand_of_Chayula",
+      "cn": "夏乌拉之手",
+      "tw": "夏烏拉之手",
+      "us": "Hand of Chayula"
+    },
+    "Mantra_of_Destruction": {
+      "slug": "Mantra_of_Destruction",
+      "cn": "毁灭之兆",
+      "tw": "毀滅神咒",
+      "us": "Mantra of Destruction"
+    },
+    "Shattering_Palm": {
+      "slug": "Shattering_Palm",
+      "cn": "冰裂掌",
+      "tw": "粉碎之掌",
+      "us": "Shattering Palm"
+    },
+    "Whirling_Assault": {
+      "slug": "Whirling_Assault",
+      "cn": "旋风击",
+      "tw": "迴旋擊",
+      "us": "Whirling Assault"
+    },
+    "Flicker_Strike": {
+      "slug": "Flicker_Strike",
+      "cn": "闪现打击",
+      "tw": "閃現打擊",
+      "us": "Flicker Strike"
+    },
+    "Gathering_Storm": {
+      "slug": "Gathering_Storm",
+      "cn": "聚风雨",
+      "tw": "風暴凝聚",
+      "us": "Gathering Storm"
+    },
+    "Cast_on_Dodge": {
+      "slug": "Cast_on_Dodge",
+      "cn": "翻滚时施放",
+      "tw": "閃避時施放",
+      "us": "Cast on Dodge"
+    },
+    "Reapers_Invocation": {
+      "slug": "Reapers_Invocation",
+      "cn": "收割祈求",
+      "tw": "收割者的祈願",
+      "us": "Reaper's Invocation"
+    },
+    "Entangle": {
+      "slug": "Entangle",
+      "cn": "纠缠",
+      "tw": "纏繞",
+      "us": "Entangle"
+    },
+    "Furious_Slam": {
+      "slug": "Furious_Slam",
+      "cn": "狂怒猛击",
+      "tw": "狂暴重擊",
+      "us": "Furious Slam"
+    },
+    "Lunar_Assault": {
+      "slug": "Lunar_Assault",
+      "cn": "月痕突袭",
+      "tw": "月光突襲",
+      "us": "Lunar Assault"
+    },
+    "Volcano": {
+      "slug": "Volcano",
+      "cn": "火山",
+      "tw": "火山",
+      "us": "Volcano"
+    },
+    "Rolling_Magma": {
+      "slug": "Rolling_Magma",
+      "cn": "熔岩奔涌",
+      "tw": "熔岩翻騰",
+      "us": "Rolling Magma"
+    },
+    "Wing_Blast": {
+      "slug": "Wing_Blast",
+      "cn": "烈风吹袭",
+      "tw": "翅翼猛襲",
+      "us": "Wing Blast"
+    },
+    "Pounce": {
+      "slug": "Pounce",
+      "cn": "巨狼猛扑",
+      "tw": "猛撲",
+      "us": "Pounce"
+    },
+    "Briarpatch": {
+      "slug": "Briarpatch",
+      "cn": "荆刺之缚",
+      "tw": "荊棘叢",
+      "us": "Briarpatch"
+    },
+    "Savage_Fury": {
+      "slug": "Savage_Fury",
+      "cn": "凶蛮怒火",
+      "tw": "殘猛狂怒",
+      "us": "Savage Fury"
+    },
+    "Fury_of_the_Mountain": {
+      "slug": "Fury_of_the_Mountain",
+      "cn": "山岳之怒",
+      "tw": "山嶺之怒",
+      "us": "Fury of the Mountain"
+    },
+    "Thunderstorm": {
+      "slug": "Thunderstorm",
+      "cn": "雷霆风暴",
+      "tw": "閃電風暴",
+      "us": "Thunderstorm"
+    },
+    "Arctic_Howl": {
+      "slug": "Arctic_Howl",
+      "cn": "极地战嚎",
+      "tw": "極地狂嚎",
+      "us": "Arctic Howl"
+    },
+    "Devour": {
+      "slug": "Devour",
+      "cn": "吞噬",
+      "tw": "吞噬",
+      "us": "Devour"
+    },
+    "Ferocious_Roar": {
+      "slug": "Ferocious_Roar",
+      "cn": "凶蛮咆哮",
+      "tw": "兇猛怒吼",
+      "us": "Ferocious Roar"
+    },
+    "Spell_Totem": {
+      "slug": "Spell_Totem",
+      "cn": "法术图腾",
+      "tw": "法術圖騰",
+      "us": "Spell Totem"
+    },
+    "Cross_Slash": {
+      "slug": "Cross_Slash",
+      "cn": "双爪劈击",
+      "tw": "縱橫劈斬",
+      "us": "Cross Slash"
+    },
+    "Barkskin": {
+      "slug": "Barkskin",
+      "cn": "树肤术",
+      "tw": "木質外膚",
+      "us": "Barkskin"
+    },
+    "Wolf_Pack": {
+      "slug": "Wolf_Pack",
+      "cn": "狼群",
+      "tw": "召喚惡狼",
+      "us": "Wolf Pack"
+    },
+    "Oil_Barrage": {
+      "slug": "Oil_Barrage",
+      "cn": "黏油炮弹",
+      "tw": "黏油轟擊",
+      "us": "Oil Barrage"
+    },
+    "Thrashing_Vines": {
+      "slug": "Thrashing_Vines",
+      "cn": "鞭笞藤蔓",
+      "tw": "藤蔓痛打",
+      "us": "Thrashing Vines"
+    },
+    "Rampage": {
+      "slug": "Rampage",
+      "cn": "横冲直撞",
+      "tw": "暴怒",
+      "us": "Rampage"
+    },
+    "Tornado": {
+      "slug": "Tornado",
+      "cn": "龙卷旋风",
+      "tw": "龍捲風",
+      "us": "Tornado"
+    },
+    "Walking_Calamity": {
+      "slug": "Walking_Calamity",
+      "cn": "灾厄行者",
+      "tw": "行走災厄",
+      "us": "Walking Calamity"
+    },
+    "Lunar_Blessing": {
+      "slug": "Lunar_Blessing",
+      "cn": "月神赐福",
+      "tw": "月光賜福",
+      "us": "Lunar Blessing"
+    },
+    "Flame_Breath": {
+      "slug": "Flame_Breath",
+      "cn": "龙炎吐息",
+      "tw": "火焰吐息",
+      "us": "Flame Breath"
+    },
+    "Eternal_Rage": {
+      "slug": "Eternal_Rage",
+      "cn": "永恒狂怒",
+      "tw": "無盡怒火",
+      "us": "Eternal Rage"
+    },
+    "Feral_Invocation": {
+      "slug": "Feral_Invocation",
+      "cn": "野性召唤",
+      "tw": "野性祈求",
+      "us": "Feral Invocation"
+    },
+    "Parry": {
+      "slug": "Parry",
+      "cn": "招架",
+      "tw": "招架",
+      "us": "Parry"
+    },
+    "Axe_Slash": {
+      "slug": "Axe_Slash",
+      "cn": "斧挥砍",
+      "tw": "斧鉞斬",
+      "us": "Axe Slash"
+    },
+    "Mace_Strike": {
+      "slug": "Mace_Strike",
+      "cn": "锤打击",
+      "tw": "錘之打擊",
+      "us": "Mace Strike"
+    },
+    "Sword_Slash": {
+      "slug": "Sword_Slash",
+      "cn": "剑挥砍",
+      "tw": "劍刃斬",
+      "us": "Sword Slash"
+    },
+    "Bow_Shot": {
+      "slug": "Bow_Shot",
+      "cn": "弓射击",
+      "tw": "弓箭射擊",
+      "us": "Bow Shot"
+    },
+    "Claw_Stab": {
+      "slug": "Claw_Stab",
+      "cn": "爪突刺",
+      "tw": "利爪刺擊",
+      "us": "Claw Stab"
+    },
+    "Crossbow_Shot": {
+      "slug": "Crossbow_Shot",
+      "cn": "战弩射击",
+      "tw": "十字弓射擊",
+      "us": "Crossbow Shot"
+    },
+    "Dagger_Stab": {
+      "slug": "Dagger_Stab",
+      "cn": "匕首突刺",
+      "tw": "匕首刺擊",
+      "us": "Dagger Stab"
+    },
+    "Flail_Strike": {
+      "slug": "Flail_Strike",
+      "cn": "连枷打击",
+      "tw": "鏈錘打擊",
+      "us": "Flail Strike"
+    },
+    "Quarterstaff_Strike": {
+      "slug": "Quarterstaff_Strike",
+      "cn": "节杖打击",
+      "tw": "細杖打擊",
+      "us": "Quarterstaff Strike"
+    },
+    "Spear_Stab": {
+      "slug": "Spear_Stab",
+      "cn": "战矛突刺",
+      "tw": "長矛刺擊",
+      "us": "Spear Stab"
+    },
+    "Spear_Throw": {
+      "slug": "Spear_Throw",
+      "cn": "战矛飞掷",
+      "tw": "長矛投擲",
+      "us": "Spear Throw"
+    },
+    "Punch": {
+      "slug": "Punch",
+      "cn": "拳击",
+      "tw": "正拳",
+      "us": "Punch"
+    },
+    "Raise_Shield": {
+      "slug": "Raise_Shield",
+      "cn": "架盾",
+      "tw": "舉盾",
+      "us": "Raise Shield"
+    },
+    "Shrapnel_Trap": {
+      "slug": "Shrapnel_Trap",
+      "cn": "破片陷阱",
+      "tw": "破片陷阱",
+      "us": "Shrapnel Trap"
+    },
+    "Abyssal_Pact": {
+      "slug": "Abyssal_Pact",
+      "cn": "深渊契约",
+      "tw": "深淵冥約",
+      "us": "Abyssal Pact"
+    },
+    "Unleash": {
+      "slug": "Unleash",
+      "cn": "释出",
+      "tw": "釋放",
+      "us": "Unleash"
+    },
+    "Bone_Blast": {
+      "slug": "Bone_Blast",
+      "cn": "针刺爆发",
+      "tw": "骨之爆破",
+      "us": "Bone Blast"
+    },
+    "Chaos_Bolt": {
+      "slug": "Chaos_Bolt",
+      "cn": "混沌箭",
+      "tw": "混沌弩箭",
+      "us": "Chaos Bolt"
+    },
+    "Coiling_Bolts": {
+      "slug": "Coiling_Bolts",
+      "cn": "盘绕魔弹",
+      "tw": "寂纏彈",
+      "us": "Coiling Bolts"
+    },
+    "Crushing_Earth": {
+      "slug": "Crushing_Earth",
+      "cn": "撕裂大地",
+      "tw": "破碎大地",
+      "us": "Crushing Earth"
+    },
+    "Dark_Pact": {
+      "slug": "Dark_Pact",
+      "cn": "暗夜契约",
+      "tw": "暗夜血契",
+      "us": "Dark Pact"
+    },
+    "Discipline": {
+      "slug": "Discipline",
+      "cn": "纪律",
+      "tw": "紀律",
+      "us": "Discipline"
+    },
+    "Enervating_Nova": {
+      "slug": "Enervating_Nova",
+      "cn": "衰颓新星",
+      "tw": "超能新星",
+      "us": "Enervating Nova"
+    },
+    "Feast_of_Flesh": {
+      "slug": "Feast_of_Flesh",
+      "cn": "血肉盛宴",
+      "tw": "血肉盛宴",
+      "us": "Feast of Flesh"
+    },
+    "Firebolt": {
+      "slug": "Firebolt",
+      "cn": "火焰弹",
+      "tw": "火彈",
+      "us": "Firebolt"
+    },
+    "Burning_Effigy": {
+      "slug": "Burning_Effigy",
+      "cn": "燃烧雕塑",
+      "tw": "燃燒密偶",
+      "us": "Burning Effigy"
+    },
+    "Freezing_Shards": {
+      "slug": "Freezing_Shards",
+      "cn": "急冻碎片",
+      "tw": "冰凍裂片",
+      "us": "Freezing Shards"
+    },
+    "Fulmination": {
+      "slug": "Fulmination",
+      "cn": "轰鸣烈焰",
+      "tw": "劇烈爆發",
+      "us": "Fulmination"
+    },
+    "Galvanic_Field": {
+      "slug": "Galvanic_Field",
+      "cn": "电流场",
+      "tw": "電光領域",
+      "us": "Galvanic Field"
+    },
+    "Heart_of_Ice": {
+      "slug": "Heart_of_Ice",
+      "cn": "冰雪之心",
+      "tw": "冰雪之心",
+      "us": "Heart of Ice"
+    },
+    "Malice": {
+      "slug": "Malice",
+      "cn": "怨毒",
+      "tw": "絕滅恨惡",
+      "us": "Malice"
+    },
+    "Maligaros_Extraction": {
+      "slug": "Maligaros_Extraction",
+      "cn": "马雷格罗的萃取",
+      "tw": "馬雷葛蘿的抽取",
+      "us": "Maligaro's Extraction"
+    },
+    "Mana_Drain": {
+      "slug": "Mana_Drain",
+      "cn": "魔力吸取",
+      "tw": "魔力吸取",
+      "us": "Mana Drain"
+    },
+    "Mirror_of_Refraction": {
+      "slug": "Mirror_of_Refraction",
+      "cn": "折射之镜",
+      "tw": "鏡面折射",
+      "us": "Mirror of Refraction"
+    },
+    "Power_Siphon": {
+      "slug": "Power_Siphon",
+      "cn": "力量抽取",
+      "tw": "力量抽取",
+      "us": "Power Siphon"
+    },
+    "Purity_of_Fire": {
+      "slug": "Purity_of_Fire",
+      "cn": "火焰净化",
+      "tw": "火焰淨化",
+      "us": "Purity of Fire"
+    },
+    "Purity_of_Ice": {
+      "slug": "Purity_of_Ice",
+      "cn": "冰霜净化",
+      "tw": "冰霜淨化",
+      "us": "Purity of Ice"
+    },
+    "Purity_of_Lightning": {
+      "slug": "Purity_of_Lightning",
+      "cn": "闪电净化",
+      "tw": "閃電淨化",
+      "us": "Purity of Lightning"
+    },
+    "Reap": {
+      "slug": "Reap",
+      "cn": "赤炼收割",
+      "tw": "收割",
+      "us": "Reap"
+    },
+    "Release_Toxins": {
+      "slug": "Release_Toxins",
+      "cn": "释放毒素",
+      "tw": "毒素釋放",
+      "us": "Release Toxins"
+    },
+    "Shard_of_Winter": {
+      "slug": "Shard_of_Winter",
+      "cn": "凛冬碎片",
+      "tw": "凜冬裂片",
+      "us": "Shard of Winter"
+    },
+    "Sigil_of_Power": {
+      "slug": "Sigil_of_Power",
+      "cn": "威能法印",
+      "tw": "咒符之力",
+      "us": "Sigil of Power"
+    },
+    "Skeletal_Warrior": {
+      "slug": "Skeletal_Warrior",
+      "cn": "魔侍武士",
+      "tw": "骷髏戰士",
+      "us": "Skeletal Warrior"
+    },
+    "Solar_Orb": {
+      "slug": "Solar_Orb",
+      "cn": "日曜球",
+      "tw": "日耀球",
+      "us": "Solar Orb"
+    },
+    "Soulrend": {
+      "slug": "Soulrend",
+      "cn": "裂魂术",
+      "tw": "靈體撕裂",
+      "us": "Soulrend"
+    },
+    "Spellslinger": {
+      "slug": "Spellslinger",
+      "cn": "法术节魔",
+      "tw": "法術回音",
+      "us": "Spellslinger"
+    },
+    "Spiralling_Conspiracy": {
+      "slug": "Spiralling_Conspiracy",
+      "cn": "鸦群密谋",
+      "tw": "邪鴉旋纏",
+      "us": "Spiralling Conspiracy"
+    },
+    "Consecrate": {
+      "slug": "Consecrate",
+      "cn": "奉献",
+      "tw": "奉獻",
+      "us": "Consecrate"
+    },
+    "Transience": {
+      "slug": "Transience",
+      "cn": "刹那",
+      "tw": "瞬息",
+      "us": "Transience"
+    },
+    "Conduit": {
+      "slug": "Conduit",
+      "cn": "能量连接",
+      "tw": "導雷",
+      "us": "Conduit"
+    },
+    "Volatile_Dead": {
+      "slug": "Volatile_Dead",
+      "cn": "灵体火球",
+      "tw": "致命之息",
+      "us": "Volatile Dead"
+    },
+    "Wither": {
+      "slug": "Wither",
+      "cn": "死亡凋零",
+      "tw": "死亡凋零",
+      "us": "Wither"
+    },
+    "Animus_Exchange": {
+      "slug": "Animus_Exchange",
+      "cn": "命源交换",
+      "tw": "意志轉換",
+      "us": "Animus Exchange"
+    },
+    "Animus_Splinters": {
+      "slug": "Animus_Splinters",
+      "cn": "命源碎片",
+      "tw": "意志斷片",
+      "us": "Animus Splinters"
+    },
+    "Conductive_Runes": {
+      "slug": "Conductive_Runes",
+      "cn": "导电符文",
+      "tw": "傳導符文",
+      "us": "Conductive Runes"
+    },
+    "Fragments_Of_The_Past": {
+      "slug": "Fragments_Of_The_Past",
+      "cn": "往昔碎片",
+      "tw": "往昔碎片",
+      "us": "Fragments Of The Past"
+    },
+    "Leylines": {
+      "slug": "Leylines",
+      "cn": "地脉",
+      "tw": "地脈",
+      "us": "Leylines"
+    },
+    "Remnants_of_Kalguur": {
+      "slug": "Remnants_of_Kalguur",
+      "cn": "卡古兰残片",
+      "tw": "卡爾葛之痕",
+      "us": "Remnants of Kalguur"
+    },
+    "Bitter_Dead": {
+      "slug": "Bitter_Dead",
+      "cn": "苦涩死亡",
+      "tw": "苦澀衰亡",
+      "us": "Bitter Dead"
+    },
+    "Detonate_Living": {
+      "slug": "Detonate_Living",
+      "cn": "活体引爆",
+      "tw": "活體引爆",
+      "us": "Detonate Living"
+    },
+    "Eternal_March": {
+      "slug": "Eternal_March",
+      "cn": "永恒行军",
+      "tw": "永恆行軍",
+      "us": "Eternal March"
+    },
+    "Explosive_Transmutation": {
+      "slug": "Explosive_Transmutation",
+      "cn": "烈性转化",
+      "tw": "爆炸轉化",
+      "us": "Explosive Transmutation"
+    },
+    "Frostflame_Nova": {
+      "slug": "Frostflame_Nova",
+      "cn": "霜焰新星",
+      "tw": "霜火新星",
+      "us": "Frostflame Nova"
+    },
+    "Grim_Pillars": {
+      "slug": "Grim_Pillars",
+      "cn": "阴森之柱",
+      "tw": "恐怖之柱",
+      "us": "Grim Pillars"
+    },
+    "Hollow_Shell": {
+      "slug": "Hollow_Shell",
+      "cn": "虚空之壳",
+      "tw": "空無披甲",
+      "us": "Hollow Shell"
+    },
+    "Powered_by_Verisium": {
+      "slug": "Powered_by_Verisium",
+      "cn": "维金供能",
+      "tw": "維里西姆強化",
+      "us": "Powered by Verisium"
+    },
+    "Rain_of_Blades": {
+      "slug": "Rain_of_Blades",
+      "cn": "刀刃之雨",
+      "tw": "刀刃之雨",
+      "us": "Rain of Blades"
+    },
+    "Refutation": {
+      "slug": "Refutation",
+      "cn": "反制",
+      "tw": "駁斥",
+      "us": "Refutation"
+    },
+    "Repulsion": {
+      "slug": "Repulsion",
+      "cn": "斥退",
+      "tw": "排斥",
+      "us": "Repulsion"
+    },
+    "Runic_Reprieve": {
+      "slug": "Runic_Reprieve",
+      "cn": "符文援护",
+      "tw": "符文喘息",
+      "us": "Runic Reprieve"
+    },
+    "Skyfall": {
+      "slug": "Skyfall",
+      "cn": "天降杀机",
+      "tw": "天墜",
+      "us": "Skyfall"
+    },
+    "Triskelion_Cascade": {
+      "slug": "Triskelion_Cascade",
+      "cn": "三耀辉轮",
+      "tw": "三曲爆發",
+      "us": "Triskelion Cascade"
+    },
+    "Verisium_Manifestations": {
+      "slug": "Verisium_Manifestations",
+      "cn": "维金化形",
+      "tw": "維里西姆顯化",
+      "us": "Verisium Manifestations"
+    },
+    "Voltaic_Barrier": {
+      "slug": "Voltaic_Barrier",
+      "cn": "电能屏障",
+      "tw": "伏打電盾",
+      "us": "Voltaic Barrier"
+    },
+    "Wardbound_Minions": {
+      "slug": "Wardbound_Minions",
+      "cn": "结界仆从",
+      "tw": "戰縛召喚物",
+      "us": "Wardbound Minions"
+    },
+    "Ancestral_Spirits": {
+      "slug": "Ancestral_Spirits",
+      "cn": "先祖之灵",
+      "tw": "先祖之魂",
+      "us": "Ancestral Spirits"
+    },
+    "Apocalypse": {
+      "slug": "Apocalypse",
+      "cn": "天灾",
+      "tw": "壞滅災變",
+      "us": "Apocalypse"
+    },
+    "Archon_of_Chayula": {
+      "slug": "Archon_of_Chayula",
+      "cn": "夏乌拉执政官",
+      "tw": "夏烏拉統治者",
+      "us": "Archon of Chayula"
+    },
+    "Align_Fate": {
+      "slug": "Align_Fate",
+      "cn": "命运同调",
+      "tw": "命運同調",
+      "us": "Align Fate"
+    },
+    "Bloodstalker": {
+      "slug": "Bloodstalker",
+      "cn": "猎血潜行",
+      "tw": "嗜血潛獵",
+      "us": "Bloodstalker"
+    },
+    "Ruzhans_Gambit": {
+      "slug": "Ruzhans_Gambit",
+      "cn": "鲁詹之布局",
+      "tw": "魯兹安的豪賭",
+      "us": "Ruzhan's Gambit"
+    },
+    "Ruzhans_Fury": {
+      "slug": "Ruzhans_Fury",
+      "cn": "鲁詹之怒火",
+      "tw": "魯兹安的怒火",
+      "us": "Ruzhan's Fury"
+    },
+    "Ruzhans_Reckoning": {
+      "slug": "Ruzhans_Reckoning",
+      "cn": "鲁詹之清算",
+      "tw": "魯兹安的清算",
+      "us": "Ruzhan's Reckoning"
+    },
+    "Kelaris_Deception": {
+      "slug": "Kelaris_Deception",
+      "cn": "凯拉里之诡计",
+      "tw": "克拉里的欺瞞",
+      "us": "Kelari's Deception"
+    },
+    "Kelaris_Judgement": {
+      "slug": "Kelaris_Judgement",
+      "cn": "凯拉里之审判",
+      "tw": "克拉里的審判",
+      "us": "Kelari's Judgement"
+    },
+    "Naviras_Well": {
+      "slug": "Naviras_Well",
+      "cn": "纳薇拉之井",
+      "tw": "納維拉的水井",
+      "us": "Navira's Well"
+    },
+    "Naviras_Fracturing": {
+      "slug": "Naviras_Fracturing",
+      "cn": "纳薇拉之裂",
+      "tw": "納維拉的封凍",
+      "us": "Navira's Fracturing"
+    },
+    "Naviras_Oasis": {
+      "slug": "Naviras_Oasis",
+      "cn": "纳薇拉之绿洲",
+      "tw": "納維拉的綠洲",
+      "us": "Navira's Oasis"
+    },
+    "Kelaris_Malediction": {
+      "slug": "Kelaris_Malediction",
+      "cn": "凯拉里之诅咒",
+      "tw": "克拉里的惡言",
+      "us": "Kelari's Malediction"
+    },
+    "Elemental_Expression": {
+      "slug": "Elemental_Expression",
+      "cn": "元素表现",
+      "tw": "元素表現",
+      "us": "Elemental Expression"
+    },
+    "Elemental_Storm": {
+      "slug": "Elemental_Storm",
+      "cn": "元素风暴",
+      "tw": "元素風暴",
+      "us": "Elemental Storm"
+    },
+    "Encase_in_Jade": {
+      "slug": "Encase_in_Jade",
+      "cn": "青玉囚笼",
+      "tw": "包覆於翠玉中",
+      "us": "Encase in Jade"
+    },
+    "Virtuous_Barrier": {
+      "slug": "Virtuous_Barrier",
+      "cn": "美德壁垒",
+      "tw": "高尚禦盾",
+      "us": "Virtuous Barrier"
+    },
+    "Meditate": {
+      "slug": "Meditate",
+      "cn": "凝神思",
+      "tw": "冥想",
+      "us": "Meditate"
+    },
+    "Moment_of_Vulnerability": {
+      "slug": "Moment_of_Vulnerability",
+      "cn": "脆弱瞬间",
+      "tw": "可趁之刻",
+      "us": "Moment of Vulnerability"
+    },
+    "Dart_Traps": {
+      "slug": "Dart_Traps",
+      "cn": "飞镖陷阱",
+      "tw": "飛鏢陷阱",
+      "us": "Dart Traps"
+    },
+    "Scapegoat": {
+      "slug": "Scapegoat",
+      "cn": "替罪羔羊",
+      "tw": "替死鬼",
+      "us": "Scapegoat"
+    },
+    "Ruzhan,_the_Blazing_Sword": {
+      "slug": "Ruzhan,_the_Blazing_Sword",
+      "cn": "鲁詹，炽焰之剑",
+      "tw": "赤炎利劍．魯兹安",
+      "us": "Ruzhan, the Blazing Sword"
+    },
+    "Summon_Infernal_Hound": {
+      "slug": "Summon_Infernal_Hound",
+      "cn": "召唤炽焰猎犬",
+      "tw": "召喚獄炎獵犬",
+      "us": "Summon Infernal Hound"
+    },
+    "Kelari,_the_Tainted_Sands": {
+      "slug": "Kelari,_the_Tainted_Sands",
+      "cn": "凯拉里，污秽沙暴",
+      "tw": "黯染飛砂．克拉里",
+      "us": "Kelari, the Tainted Sands"
+    },
+    "Navira,_the_Last_Mirage": {
+      "slug": "Navira,_the_Last_Mirage",
+      "cn": "纳薇拉，终末幻影",
+      "tw": "最終幻象．納維拉",
+      "us": "Navira, the Last Mirage"
+    },
+    "Elemental_Surge": {
+      "slug": "Elemental_Surge",
+      "cn": "元素涌动",
+      "tw": "元素波動",
+      "us": "Elemental Surge"
+    },
+    "Unbound_Avatar": {
+      "slug": "Unbound_Avatar",
+      "cn": "不羁化身",
+      "tw": "無縛化身",
+      "us": "Unbound Avatar"
+    },
+    "Assassins_Mark": {
+      "slug": "Assassins_Mark",
+      "cn": "暗影印记",
+      "tw": "刺客印記",
+      "us": "Assassin's Mark"
+    },
+    "Blood_Boil": {
+      "slug": "Blood_Boil",
+      "cn": "血沸",
+      "tw": "鮮血沸騰",
+      "us": "Blood Boil"
+    },
+    "Fire_Spell_on_Hit": {
+      "slug": "Fire_Spell_on_Hit",
+      "cn": "击中时火焰法术",
+      "tw": "擊中時火焰法術",
+      "us": "Fire Spell on Hit"
+    },
+    "Keeper_of_the_Flame": {
+      "slug": "Keeper_of_the_Flame",
+      "cn": "守焰者",
+      "tw": "黯焰看守者",
+      "us": "Keeper of the Flame"
+    },
+    "Dreamers_Path": {
+      "slug": "Dreamers_Path",
+      "cn": "幻梦者之途",
+      "tw": "幻夢者之徑",
+      "us": "Dreamer's Path"
+    },
+    "Demon_Form": {
+      "slug": "Demon_Form",
+      "cn": "走火入魔",
+      "tw": "惡魔變身",
+      "us": "Demon Form"
+    },
+    "Demon_Magus": {
+      "slug": "Demon_Magus",
+      "cn": "恶魔术士",
+      "tw": "惡魔瑪格思",
+      "us": "Demon Magus"
+    },
+    "Dominate": {
+      "slug": "Dominate",
+      "cn": "支配",
+      "tw": "支配",
+      "us": "Dominate"
+    },
+    "Exsanguinate": {
+      "slug": "Exsanguinate",
+      "cn": "赤炼魔光",
+      "tw": "抽血",
+      "us": "Exsanguinate"
+    },
+    "Herald_of_Chayula": {
+      "slug": "Herald_of_Chayula",
+      "cn": "夏乌拉之捷",
+      "tw": "夏烏拉之捷",
+      "us": "Herald of Chayula"
+    },
+    "Hollow_Focus": {
+      "slug": "Hollow_Focus",
+      "cn": "虚空钟灵",
+      "tw": "空無專注",
+      "us": "Hollow Focus"
+    },
+    "Hollow_Form": {
+      "slug": "Hollow_Form",
+      "cn": "虚空魅影",
+      "tw": "空無型態",
+      "us": "Hollow Form"
+    },
+    "Hollow_Resonance": {
+      "slug": "Hollow_Resonance",
+      "cn": "虚空和鸣",
+      "tw": "空無共鳴",
+      "us": "Hollow Resonance"
+    },
+    "Honourbound_Blade": {
+      "slug": "Honourbound_Blade",
+      "cn": "荣誉之刃",
+      "tw": "榮耀之劍",
+      "us": "Honourbound Blade"
+    },
+    "DNT_Imbued_Attacks": {
+      "slug": "DNT_Imbued_Attacks",
+      "cn": "[DNT] Imbued Attacks",
+      "tw": "[DNT] Imbued Attacks",
+      "us": "[DNT] Imbued Attacks"
+    },
+    "Inevitable_Agony": {
+      "slug": "Inevitable_Agony",
+      "cn": "命定苦痛",
+      "tw": "命定苦痛",
+      "us": "Inevitable Agony"
+    },
+    "Into_the_Breach": {
+      "slug": "Into_the_Breach",
+      "cn": "投身裂隙",
+      "tw": "遁入裂痕",
+      "us": "Into the Breach"
+    },
+    "Into_The_Shadows": {
+      "slug": "Into_The_Shadows",
+      "cn": "遁入暗影",
+      "tw": "步入陰影",
+      "us": "Into The Shadows"
+    },
+    "Blood_Reservoir": {
+      "slug": "Blood_Reservoir",
+      "cn": "鲜血容器",
+      "tw": "蓄血儲備",
+      "us": "Blood Reservoir"
+    },
+    "DNT_Manaforged_Invocation": {
+      "slug": "DNT_Manaforged_Invocation",
+      "cn": "[DNT] Manaforged Invocation",
+      "tw": "[DNT] Manaforged Invocation",
+      "us": "[DNT] Manaforged Invocation"
+    },
+    "Manifest_Weapon": {
+      "slug": "Manifest_Weapon",
+      "cn": "显化武器",
+      "tw": "幻化武器",
+      "us": "Manifest Weapon"
+    },
+    "Called_Shots": {
+      "slug": "Called_Shots",
+      "cn": "言出箭随",
+      "tw": "預告射擊",
+      "us": "Called Shots"
+    },
+    "Mirage_Deadeye": {
+      "slug": "Mirage_Deadeye",
+      "cn": "蜃影神射",
+      "tw": "幻影銳眼",
+      "us": "Mirage Deadeye"
+    },
+    "Liberators_Chariot": {
+      "slug": "Liberators_Chariot",
+      "cn": "解放者战车",
+      "tw": "解放者戰車",
+      "us": "Liberator's Chariot"
+    },
+    "Primal_Bounty": {
+      "slug": "Primal_Bounty",
+      "cn": "枭羽馈赠",
+      "tw": "原始賞金",
+      "us": "Primal Bounty"
+    },
+    "Pyromantic_Pact": {
+      "slug": "Pyromantic_Pact",
+      "cn": "纵火之契",
+      "tw": "火占誓約",
+      "us": "Pyromantic Pact"
+    },
+    "Queens_Procession": {
+      "slug": "Queens_Procession",
+      "cn": "女王冲锋",
+      "tw": "女王進軍",
+      "us": "Queen's Procession"
+    },
+    "Ritual_Sacrifice": {
+      "slug": "Ritual_Sacrifice",
+      "cn": "秘法奉献",
+      "tw": "儀式獻祭",
+      "us": "Ritual Sacrifice"
+    },
+    "Sorcery_Ward": {
+      "slug": "Sorcery_Ward",
+      "cn": "元素结界",
+      "tw": "巫術護盾",
+      "us": "Sorcery Ward"
+    },
+    "DNT_Spiritrealm_Infusions": {
+      "slug": "DNT_Spiritrealm_Infusions",
+      "cn": "[DNT] Spiritrealm Infusions",
+      "tw": "[DNT] Spiritrealm Infusions",
+      "us": "[DNT] Spiritrealm Infusions"
+    },
+    "Summon_Squire": {
+      "slug": "Summon_Squire",
+      "cn": "召唤侍从",
+      "tw": "召喚侍從",
+      "us": "Summon Squire"
+    },
+    "Supporting_Fire": {
+      "slug": "Supporting_Fire",
+      "cn": "支援火力",
+      "tw": "支援火力",
+      "us": "Supporting Fire"
+    },
+    "Temper_Weapon": {
+      "slug": "Temper_Weapon",
+      "cn": "淬炼武器",
+      "tw": "鍛鍊武器",
+      "us": "Temper Weapon"
+    },
+    "Temporal_Rift": {
+      "slug": "Temporal_Rift",
+      "cn": "时空裂隙",
+      "tw": "時空裂隙",
+      "us": "Temporal Rift"
+    },
+    "Time_Freeze": {
+      "slug": "Time_Freeze",
+      "cn": "时间冻结",
+      "tw": "時間凍結",
+      "us": "Time Freeze"
+    },
+    "Time_Snap": {
+      "slug": "Time_Snap",
+      "cn": "时间捕捉",
+      "tw": "時間短縮",
+      "us": "Time Snap"
+    },
+    "Vivid_Stampede": {
+      "slug": "Vivid_Stampede",
+      "cn": "雄鹿践踏",
+      "tw": "靈現奔竄",
+      "us": "Vivid Stampede"
+    },
+    "Void_Illusion": {
+      "slug": "Void_Illusion",
+      "cn": "虚空幻影",
+      "tw": "虛空幻象",
+      "us": "Void Illusion"
+    },
+    "Wild_Protector": {
+      "slug": "Wild_Protector",
+      "cn": "野性守护",
+      "tw": "荒野守護",
+      "us": "Wild Protector"
+    },
+    "Accelerated_Growth": {
+      "slug": "Accelerated_Growth",
+      "cn": "迅猛绽放",
+      "tw": "飛速生長",
+      "us": "Accelerated Growth"
+    },
+    "Bone_Shrapnel": {
+      "slug": "Bone_Shrapnel",
+      "cn": "钙质碎片",
+      "tw": "骨片爆炸",
+      "us": "Bone Shrapnel"
+    },
+    "Crater": {
+      "slug": "Crater",
+      "cn": "陨坑",
+      "tw": "隕坑衝擊",
+      "us": "Crater"
+    },
+    "Elemental_Discharge": {
+      "slug": "Elemental_Discharge",
+      "cn": "元素解放",
+      "tw": "元素解放",
+      "us": "Elemental Discharge"
+    },
+    "Untether": {
+      "slug": "Untether",
+      "cn": "深渊心爆",
+      "tw": "解脫",
+      "us": "Untether"
+    },
+    "Anchor_Drop": {
+      "slug": "Anchor_Drop",
+      "cn": "天降巨锚",
+      "tw": "錨落",
+      "us": "Anchor Drop"
+    },
+    "Wildwoods_Gifts": {
+      "slug": "Wildwoods_Gifts",
+      "cn": "荒林之赐",
+      "tw": "荒林禮贈",
+      "us": "Wildwood's Gifts"
+    },
+    "Arctic_Cyclone": {
+      "slug": "Arctic_Cyclone",
+      "cn": "极寒旋风斩",
+      "tw": "極地冰旋",
+      "us": "Arctic Cyclone"
+    },
+    "Arctic_Tomb": {
+      "slug": "Arctic_Tomb",
+      "cn": "极寒墓葬",
+      "tw": "極寒墓守",
+      "us": "Arctic Tomb"
+    },
+    "Life_Remnants": {
+      "slug": "Life_Remnants",
+      "cn": "生命残片",
+      "tw": "生命痕跡",
+      "us": "Life Remnants"
+    },
+    "Azmerian_Swarms": {
+      "slug": "Azmerian_Swarms",
+      "cn": "阿兹莫里虫群",
+      "tw": "阿茲莫里群落",
+      "us": "Azmerian Swarms"
+    },
+    "Azmerian_Wolf": {
+      "slug": "Azmerian_Wolf",
+      "cn": "阿兹莫里巨狼",
+      "tw": "阿茲莫里巨狼",
+      "us": "Azmerian Wolf"
+    },
+    "Bastion_of_Light": {
+      "slug": "Bastion_of_Light",
+      "cn": "光明堡垒",
+      "tw": "光輝壁壘",
+      "us": "Bastion of Light"
+    },
+    "Batwing_Brume": {
+      "slug": "Batwing_Brume",
+      "cn": "蝠翼迷雾",
+      "tw": "蝠翼薄霧",
+      "us": "Batwing Brume"
+    },
+    "Maul": {
+      "slug": "Maul",
+      "cn": "重殴",
+      "tw": "爪擊",
+      "us": "Maul"
+    },
+    "Beetle_Swarm": {
+      "slug": "Beetle_Swarm",
+      "cn": "硬壳虫群",
+      "tw": "甲蟲潮群",
+      "us": "Beetle Swarm"
+    },
+    "Black_Powder_Blitz": {
+      "slug": "Black_Powder_Blitz",
+      "cn": "黑火药闪击",
+      "tw": "火藥疾行",
+      "us": "Black Powder Blitz"
+    },
+    "Blazing_Glare": {
+      "slug": "Blazing_Glare",
+      "cn": "炽燃怒视",
+      "tw": "怒炎之視",
+      "us": "Blazing Glare"
+    },
+    "Blazing_Vortex": {
+      "slug": "Blazing_Vortex",
+      "cn": "炽焰漩涡",
+      "tw": "燃焰漩渦",
+      "us": "Blazing Vortex"
+    },
+    "Blessing_of_Lunaris": {
+      "slug": "Blessing_of_Lunaris",
+      "cn": "月影祝福",
+      "tw": "月影祝福",
+      "us": "Blessing of Lunaris"
+    },
+    "Sand_Blink": {
+      "slug": "Sand_Blink",
+      "cn": "沙之闪现",
+      "tw": "沙影之瞬",
+      "us": "Sand Blink"
+    },
+    "Feasting_Blade": {
+      "slug": "Feasting_Blade",
+      "cn": "噬血之刃",
+      "tw": "狂宴之刃",
+      "us": "Feasting Blade"
+    },
+    "Blood_Sacrifice": {
+      "slug": "Blood_Sacrifice",
+      "cn": "鲜血献祭",
+      "tw": "鮮血獻祭",
+      "us": "Blood Sacrifice"
+    },
+    "Frostflame": {
+      "slug": "Frostflame",
+      "cn": "霜焰",
+      "tw": "冰炎",
+      "us": "Frostflame"
+    },
+    "Bonespear_Field": {
+      "slug": "Bonespear_Field",
+      "cn": "骨矛大阵",
+      "tw": "骨矛陣",
+      "us": "Bonespear Field"
+    },
+    "Bunkerbuster": {
+      "slug": "Bunkerbuster",
+      "cn": "地堡克星",
+      "tw": "掩體爆彈",
+      "us": "Bunkerbuster"
+    },
+    "Storm_Caster": {
+      "slug": "Storm_Caster",
+      "cn": "风暴歌者",
+      "tw": "風暴施法",
+      "us": "Storm Caster"
+    },
+    "Candlemakers_Incinerate": {
+      "slug": "Candlemakers_Incinerate",
+      "cn": "烛匠之焰",
+      "tw": "製燭者的焚炎",
+      "us": "Candlemaker's Incinerate"
+    },
+    "Thundergods_Wrath": {
+      "slug": "Thundergods_Wrath",
+      "cn": "雷霆神祇之怒",
+      "tw": "雷神之怒",
+      "us": "Thundergod's Wrath"
+    },
+    "Cast_on_Block": {
+      "slug": "Cast_on_Block",
+      "cn": "格挡时施放",
+      "tw": "格擋時施放",
+      "us": "Cast on Block"
+    },
+    "Cast_on_Charm_Use": {
+      "slug": "Cast_on_Charm_Use",
+      "cn": "使用咒符时施放",
+      "tw": "使用護符時施放",
+      "us": "Cast on Charm Use"
+    },
+    "Chaotic_Surge": {
+      "slug": "Chaotic_Surge",
+      "cn": "混沌涌动",
+      "tw": "混沌波動",
+      "us": "Chaotic Surge"
+    },
+    "Chayulas_Grasp": {
+      "slug": "Chayulas_Grasp",
+      "cn": "夏乌拉之握",
+      "tw": "夏烏拉之握",
+      "us": "Chayula's Grasp"
+    },
+    "Decompose": {
+      "slug": "Decompose",
+      "cn": "降解",
+      "tw": "分解",
+      "us": "Decompose"
+    },
+    "Crackling_Palm": {
+      "slug": "Crackling_Palm",
+      "cn": "霹雳掌",
+      "tw": "閃光掌",
+      "us": "Crackling Palm"
+    },
+    "Requiem": {
+      "slug": "Requiem",
+      "cn": "镇魂曲",
+      "tw": "安魂曲",
+      "us": "Requiem"
+    },
+    "Crushing_Fear": {
+      "slug": "Crushing_Fear",
+      "cn": "恐惧终结",
+      "tw": "死懼碎擊",
+      "us": "Crushing Fear"
+    },
+    "Curtain_Call": {
+      "slug": "Curtain_Call",
+      "cn": "华丽谢幕",
+      "tw": "終章謝幕",
+      "us": "Curtain Call"
+    },
+    "Dancing_Mirages": {
+      "slug": "Dancing_Mirages",
+      "cn": "蜃景之舞",
+      "tw": "舞砂影",
+      "us": "Dancing Mirages"
+    },
+    "Empower_Medallion": {
+      "slug": "Empower_Medallion",
+      "cn": "强能徽章",
+      "tw": "強化聖徽",
+      "us": "Empower Medallion"
+    },
+    "Enduring_Legacy": {
+      "slug": "Enduring_Legacy",
+      "cn": "不灭传承",
+      "tw": "傳承堅決",
+      "us": "Enduring Legacy"
+    },
+    "Eternal_Screams": {
+      "slug": "Eternal_Screams",
+      "cn": "无尽尖啸",
+      "tw": "永恆尖嘯",
+      "us": "Eternal Screams"
+    },
+    "Bursting_Fen_Toad": {
+      "slug": "Bursting_Fen_Toad",
+      "cn": "爆裂沼蟾",
+      "tw": "爆發沼地蟾蜍",
+      "us": "Bursting Fen Toad"
+    },
+    "Fangs_of_Agnar": {
+      "slug": "Fangs_of_Agnar",
+      "cn": "阿格纳之牙",
+      "tw": "艾格納之牙",
+      "us": "Fangs of Agnar"
+    },
+    "Flamewalker": {
+      "slug": "Flamewalker",
+      "cn": "火焰行者",
+      "tw": "火焰行者",
+      "us": "Flamewalker"
+    },
+    "Fungal_Terrain": {
+      "slug": "Fungal_Terrain",
+      "cn": "真菌地带",
+      "tw": "真菌領域",
+      "us": "Fungal Terrain"
+    },
+    "Future-Past": {
+      "slug": "Future-Past",
+      "cn": "未来的过去",
+      "tw": "未來昔日",
+      "us": "Future-Past"
+    },
+    "Gemini_Surge": {
+      "slug": "Gemini_Surge",
+      "cn": "双灵涌动",
+      "tw": "雙靈波動",
+      "us": "Gemini Surge"
+    },
+    "Geyser": {
+      "slug": "Geyser",
+      "cn": "间歇冰泉",
+      "tw": "寒澈噴泉",
+      "us": "Geyser"
+    },
+    "Guillotine": {
+      "slug": "Guillotine",
+      "cn": "断头台",
+      "tw": "斷頭台",
+      "us": "Guillotine"
+    },
+    "Harbinger_of_Madness": {
+      "slug": "Harbinger_of_Madness",
+      "cn": "疯魔先驱",
+      "tw": "神諭之狂",
+      "us": "Harbinger of Madness"
+    },
+    "Holyflame_Link": {
+      "slug": "Holyflame_Link",
+      "cn": "圣焰羁绊",
+      "tw": "連結：聖焰",
+      "us": "Holyflame Link"
+    },
+    "Cackling_Companions": {
+      "slug": "Cackling_Companions",
+      "cn": "鬣狗同伴",
+      "tw": "奸笑鬣狗群",
+      "us": "Cackling Companions"
+    },
+    "Icestorm": {
+      "slug": "Icestorm",
+      "cn": "冰风暴",
+      "tw": "冰風暴",
+      "us": "Icestorm"
+    },
+    "Idle_Hands": {
+      "slug": "Idle_Hands",
+      "cn": "闲置之手",
+      "tw": "兩手空空",
+      "us": "Idle Hands"
+    },
+    "Impurity": {
+      "slug": "Impurity",
+      "cn": "不净",
+      "tw": "不淨",
+      "us": "Impurity"
+    },
+    "Infernal_Step": {
+      "slug": "Infernal_Step",
+      "cn": "地狱阔步",
+      "tw": "煉獄步伐",
+      "us": "Infernal Step"
+    },
+    "Kinetic_Overload": {
+      "slug": "Kinetic_Overload",
+      "cn": "动能过载",
+      "tw": "動能過載",
+      "us": "Kinetic Overload"
+    },
+    "Lightless_Stalker": {
+      "slug": "Lightless_Stalker",
+      "cn": "暗光潜行者",
+      "tw": "黯光懼靈",
+      "us": "Lightless Stalker"
+    },
+    "Lightning_Bolt": {
+      "slug": "Lightning_Bolt",
+      "cn": "闪电",
+      "tw": "雷彈",
+      "us": "Lightning Bolt"
+    },
+    "Self_Sacrifice": {
+      "slug": "Self_Sacrifice",
+      "cn": "自我牺牲",
+      "tw": "自我獻祭",
+      "us": "Self Sacrifice"
+    },
+    "Midnight_Zenith": {
+      "slug": "Midnight_Zenith",
+      "cn": "午夜天顶",
+      "tw": "午夜天頂",
+      "us": "Midnight Zenith"
+    },
+    "Mist_Raven": {
+      "slug": "Mist_Raven",
+      "cn": "雾鸦",
+      "tw": "迷霧渡鴉",
+      "us": "Mist Raven"
+    },
+    "Molten_Crash": {
+      "slug": "Molten_Crash",
+      "cn": "熔岩冲击",
+      "tw": "熔岩破滅",
+      "us": "Molten Crash"
+    },
+    "Molten_Shower": {
+      "slug": "Molten_Shower",
+      "cn": "熔岩骤雨",
+      "tw": "熔火噴濺",
+      "us": "Molten Shower"
+    },
+    "Mountains_Wake": {
+      "slug": "Mountains_Wake",
+      "cn": "山岳之醒",
+      "tw": "山嶺復甦",
+      "us": "Mountain's Wake"
+    },
+    "Soaring_Midnight": {
+      "slug": "Soaring_Midnight",
+      "cn": "午夜翱翔",
+      "tw": "午夜飛掠",
+      "us": "Soaring Midnight"
+    },
+    "Oaksworn_Flame": {
+      "slug": "Oaksworn_Flame",
+      "cn": "橡誓之焰",
+      "tw": "橡木炎道",
+      "us": "Oaksworn Flame"
+    },
+    "Perfect_Draw": {
+      "slug": "Perfect_Draw",
+      "cn": "完美引弓",
+      "tw": "完美拔刀",
+      "us": "Perfect Draw"
+    },
+    "Perfect_Squall": {
+      "slug": "Perfect_Squall",
+      "cn": "完美风暴",
+      "tw": "完美颮風",
+      "us": "Perfect Squall"
+    },
+    "Phantasmal_Arrow": {
+      "slug": "Phantasmal_Arrow",
+      "cn": "幻灵箭",
+      "tw": "幻影箭矢",
+      "us": "Phantasmal Arrow"
+    },
+    "Pinnacle_of_Power": {
+      "slug": "Pinnacle_of_Power",
+      "cn": "力量巅峰",
+      "tw": "力量巔峰",
+      "us": "Pinnacle of Power"
+    },
+    "Power_Leylines": {
+      "slug": "Power_Leylines",
+      "cn": "力量地脉",
+      "tw": "注能靈脈",
+      "us": "Power Leylines"
+    },
+    "Radiance": {
+      "slug": "Radiance",
+      "cn": "阳炎辐照",
+      "tw": "輝耀",
+      "us": "Radiance"
+    },
+    "Raise_Husk": {
+      "slug": "Raise_Husk",
+      "cn": "躯壳复苏",
+      "tw": "喚醒軀殼",
+      "us": "Raise Husk"
+    },
+    "Reflection": {
+      "slug": "Reflection",
+      "cn": "镜像",
+      "tw": "倒影",
+      "us": "Reflection"
+    },
+    "Righteous_Descent": {
+      "slug": "Righteous_Descent",
+      "cn": "正义天降",
+      "tw": "神翼懲降",
+      "us": "Righteous Descent"
+    },
+    "Runic_Tempering": {
+      "slug": "Runic_Tempering",
+      "cn": "符文淬炼",
+      "tw": "符文冶鍊",
+      "us": "Runic Tempering"
+    },
+    "Sanguine_Revelry": {
+      "slug": "Sanguine_Revelry",
+      "cn": "嗜血狂宴",
+      "tw": "腥紅狂歡",
+      "us": "Sanguine Revelry"
+    },
+    "Serpent_Bearer": {
+      "slug": "Serpent_Bearer",
+      "cn": "剧毒蛇主",
+      "tw": "懷蛇之難",
+      "us": "Serpent Bearer"
+    },
+    "Shadow_Illusion": {
+      "slug": "Shadow_Illusion",
+      "cn": "暗影幻象",
+      "tw": "暗影幻象",
+      "us": "Shadow Illusion"
+    },
+    "Shadowstep": {
+      "slug": "Shadowstep",
+      "cn": "暗影步",
+      "tw": "潛影步伐",
+      "us": "Shadowstep"
+    },
+    "Shattering_Spite": {
+      "slug": "Shattering_Spite",
+      "cn": "碎裂恶意",
+      "tw": "憎惡碎綻",
+      "us": "Shattering Spite"
+    },
+    "Siege_of_Sands": {
+      "slug": "Siege_of_Sands",
+      "cn": "沙之围城",
+      "tw": "群沙狂襲",
+      "us": "Siege of Sands"
+    },
+    "Rite_of_Restoration": {
+      "slug": "Rite_of_Restoration",
+      "cn": "恢复圣仪",
+      "tw": "新生之儀",
+      "us": "Rite of Restoration"
+    },
+    "Sirens_Scales": {
+      "slug": "Sirens_Scales",
+      "cn": "海妖之鳞",
+      "tw": "海妖之鱗",
+      "us": "Siren's Scales"
+    },
+    "Spirit_Vessel": {
+      "slug": "Spirit_Vessel",
+      "cn": "灵魂容器",
+      "tw": "靈魂容器",
+      "us": "Spirit Vessel"
+    },
+    "Starborn_Onslaught": {
+      "slug": "Starborn_Onslaught",
+      "cn": "星辰冲击",
+      "tw": "星裔猛襲",
+      "us": "Starborn Onslaught"
+    },
+    "Stone_Ward": {
+      "slug": "Stone_Ward",
+      "cn": "磐石守卫",
+      "tw": "堅石守護",
+      "us": "Stone Ward"
+    },
+    "Stormhunt": {
+      "slug": "Stormhunt",
+      "cn": "风暴猎袭",
+      "tw": "風暴狩獵",
+      "us": "Stormhunt"
+    },
+    "Spirit_of_Ngamahu": {
+      "slug": "Spirit_of_Ngamahu",
+      "cn": "努葛玛呼之灵",
+      "tw": "拿馬乎之魂",
+      "us": "Spirit of Ngamahu"
+    },
+    "Suspend_in_Time": {
+      "slug": "Suspend_in_Time",
+      "cn": "时空凝滞",
+      "tw": "時禁凝滯",
+      "us": "Suspend in Time"
+    },
+    "Tasalios_Charge": {
+      "slug": "Tasalios_Charge",
+      "cn": "塔萨里奥之冲刺",
+      "tw": "塔薩里奧的衝鋒",
+      "us": "Tasalio's Charge"
+    },
+    "Tear_Through_Reality": {
+      "slug": "Tear_Through_Reality",
+      "cn": "撕裂现实",
+      "tw": "撕裂現實",
+      "us": "Tear Through Reality"
+    },
+    "The_Stars_Answer": {
+      "slug": "The_Stars_Answer",
+      "cn": "群星召唤",
+      "tw": "群星回應",
+      "us": "The Stars Answer"
+    },
+    "Thunderous_Impact": {
+      "slug": "Thunderous_Impact",
+      "cn": "雷霆冲击",
+      "tw": "雷霆衝擊",
+      "us": "Thunderous Impact"
+    },
+    "Bloodmoon_Crystals": {
+      "slug": "Bloodmoon_Crystals",
+      "cn": "血月晶体",
+      "tw": "血月結晶",
+      "us": "Bloodmoon Crystals"
+    },
+    "Herald_of_the_Royal_Queen": {
+      "slug": "Herald_of_the_Royal_Queen",
+      "cn": "皇后之捷",
+      "tw": "女皇之捷",
+      "us": "Herald of the Royal Queen"
+    },
+    "Valakos_Charge": {
+      "slug": "Valakos_Charge",
+      "cn": "瓦拉克怒冲",
+      "tw": "瓦拉庫的衝鋒",
+      "us": "Valako's Charge"
+    },
+    "Warmth": {
+      "slug": "Warmth",
+      "cn": "温暖",
+      "tw": "溫暖",
+      "us": "Warmth"
+    },
+    "Werewolf_Pack": {
+      "slug": "Werewolf_Pack",
+      "cn": "狼人兽群",
+      "tw": "狼人群",
+      "us": "Werewolf Pack"
+    },
+    "Shred": {
+      "slug": "Shred",
+      "cn": "狼爪撕裂",
+      "tw": "裂碎",
+      "us": "Shred"
+    },
+    "Rend": {
+      "slug": "Rend",
+      "cn": "龙爪撕裂",
+      "tw": "撕扯",
+      "us": "Rend"
+    },
+    "Bleeding_Concoction": {
+      "slug": "Bleeding_Concoction",
+      "cn": "创伤灵药",
+      "tw": "流血混合物",
+      "us": "Bleeding Concoction"
+    },
+    "Explosive_Concoction": {
+      "slug": "Explosive_Concoction",
+      "cn": "爆破灵药",
+      "tw": "爆裂物",
+      "us": "Explosive Concoction"
+    },
+    "Fulminating_Concoction": {
+      "slug": "Fulminating_Concoction",
+      "cn": "雷鸣灵药",
+      "tw": "烈性混合物",
+      "us": "Fulminating Concoction"
+    },
+    "Shattering_Concoction": {
+      "slug": "Shattering_Concoction",
+      "cn": "碎冰灵药",
+      "tw": "粉碎混合物",
+      "us": "Shattering Concoction"
+    },
+    "Arcane_Surge": {
+      "slug": "Arcane_Surge",
+      "cn": "秘术增强",
+      "tw": "秘能波動",
+      "us": "Arcane Surge"
+    },
+    "Armour_Demolisher_I": {
+      "slug": "Armour_Demolisher_I",
+      "cn": "护甲破坏者 I",
+      "tw": "護甲破壞者 I",
+      "us": "Armour Demolisher I"
+    },
+    "Armour_Explosion": {
+      "slug": "Armour_Explosion",
+      "cn": "护甲爆破",
+      "tw": "護甲爆破",
+      "us": "Armour Explosion"
+    },
+    "Battershout": {
+      "slug": "Battershout",
+      "cn": "震撼战吼",
+      "tw": "猛擊吶喊",
+      "us": "Battershout"
+    },
+    "Blade_Eruption": {
+      "slug": "Blade_Eruption",
+      "cn": "刀刃爆发",
+      "tw": "破土刀刃",
+      "us": "Blade Eruption"
+    },
+    "Breaking_Pin": {
+      "slug": "Breaking_Pin",
+      "cn": "破坏定身",
+      "tw": "碎釘破身",
+      "us": "Breaking Pin"
+    },
+    "Brink_I": {
+      "slug": "Brink_I",
+      "cn": "崩溃边缘 I",
+      "tw": "邊緣 I",
+      "us": "Brink I"
+    },
+    "Brutality_I": {
+      "slug": "Brutality_I",
+      "cn": "野性残暴 I",
+      "tw": "野性殘暴 I",
+      "us": "Brutality I"
+    },
+    "Burgeon_I": {
+      "slug": "Burgeon_I",
+      "cn": "迅猛增幅 I",
+      "tw": "萌發 I",
+      "us": "Burgeon I"
+    },
+    "Chain_I": {
+      "slug": "Chain_I",
+      "cn": "连锁 I",
+      "tw": "連鎖 I",
+      "us": "Chain I"
+    },
+    "Charge_Profusion_I": {
+      "slug": "Charge_Profusion_I",
+      "cn": "能量球激增 I",
+      "tw": "充能滿盈 I",
+      "us": "Charge Profusion I"
+    },
+    "Clarity_I": {
+      "slug": "Clarity_I",
+      "cn": "清晰 I",
+      "tw": "清晰 I",
+      "us": "Clarity I"
+    },
+    "Cold_Attunement": {
+      "slug": "Cold_Attunement",
+      "cn": "冰霜协调",
+      "tw": "冰冷同調",
+      "us": "Cold Attunement"
+    },
+    "Combo_Finisher_I": {
+      "slug": "Combo_Finisher_I",
+      "cn": "连击终结 I",
+      "tw": "連擊終結 I",
+      "us": "Combo Finisher I"
+    },
+    "Compressed_Duration_I": {
+      "slug": "Compressed_Duration_I",
+      "cn": "持续时间压缩 I",
+      "tw": "縮短持續時間 I",
+      "us": "Compressed Duration I"
+    },
+    "Conceal": {
+      "slug": "Conceal",
+      "cn": "隐匿",
+      "tw": "隱藏",
+      "us": "Conceal"
+    },
+    "Concentrated_Area": {
+      "slug": "Concentrated_Area",
+      "cn": "范围集中",
+      "tw": "集中範圍",
+      "us": "Concentrated Area"
+    },
+    "Controlled_Destruction": {
+      "slug": "Controlled_Destruction",
+      "cn": "精准破坏",
+      "tw": "精準破壞",
+      "us": "Controlled Destruction"
+    },
+    "Corrosion": {
+      "slug": "Corrosion",
+      "cn": "腐蚀",
+      "tw": "腐蝕",
+      "us": "Corrosion"
+    },
+    "Coursing_Current": {
+      "slug": "Coursing_Current",
+      "cn": "奔雷疾走",
+      "tw": "雷鳴湍流",
+      "us": "Coursing Current"
+    },
+    "Creeping_Chill": {
+      "slug": "Creeping_Chill",
+      "cn": "蔓延霜寒",
+      "tw": "寒冰蔓延",
+      "us": "Creeping Chill"
+    },
+    "Crescendo_I": {
+      "slug": "Crescendo_I",
+      "cn": "渐入佳境 I",
+      "tw": "逐漸增強 I",
+      "us": "Crescendo I"
+    },
+    "Crystalline_Shards": {
+      "slug": "Crystalline_Shards",
+      "cn": "水晶碎片",
+      "tw": "結晶碎片",
+      "us": "Crystalline Shards"
+    },
+    "Deep_Freeze": {
+      "slug": "Deep_Freeze",
+      "cn": "深度冻结",
+      "tw": "深度冰凍",
+      "us": "Deep Freeze"
+    },
+    "Dismember_I": {
+      "slug": "Dismember_I",
+      "cn": "肢解 I",
+      "tw": "肢解 I",
+      "us": "Dismember I"
+    },
+    "Double_Barrel_I": {
+      "slug": "Double_Barrel_I",
+      "cn": "双管齐下 I",
+      "tw": "雙管 I",
+      "us": "Double Barrel I"
+    },
+    "Efficiency_I": {
+      "slug": "Efficiency_I",
+      "cn": "效能 I",
+      "tw": "效率 I",
+      "us": "Efficiency I"
+    },
+    "Elemental_Armament_I": {
+      "slug": "Elemental_Armament_I",
+      "cn": "元素军械 I",
+      "tw": "元素武裝 I",
+      "us": "Elemental Armament I"
+    },
+    "Elemental_Army": {
+      "slug": "Elemental_Army",
+      "cn": "元素大军",
+      "tw": "元素軍隊",
+      "us": "Elemental Army"
+    },
+    "Enduring_Impact_I": {
+      "slug": "Enduring_Impact_I",
+      "cn": "持续冲击 I",
+      "tw": "堅忍衝擊 I",
+      "us": "Enduring Impact I"
+    },
+    "Eroding_Sands": {
+      "slug": "Eroding_Sands",
+      "cn": "侵蚀之沙",
+      "tw": "腐蝕沙塵",
+      "us": "Eroding Sands"
+    },
+    "Escalating_Poison": {
+      "slug": "Escalating_Poison",
+      "cn": "毒性加剧",
+      "tw": "遞增之毒",
+      "us": "Escalating Poison"
+    },
+    "Eternal_Flame_I": {
+      "slug": "Eternal_Flame_I",
+      "cn": "长明烈焰 I",
+      "tw": "永恆烈焰 I",
+      "us": "Eternal Flame I"
+    },
+    "Execute_I": {
+      "slug": "Execute_I",
+      "cn": "处决 I",
+      "tw": "處刑 I",
+      "us": "Execute I"
+    },
+    "Expanse": {
+      "slug": "Expanse",
+      "cn": "开疆",
+      "tw": "廣闊區域",
+      "us": "Expanse"
+    },
+    "Find_Weakness": {
+      "slug": "Find_Weakness",
+      "cn": "寻找弱点",
+      "tw": "弱點感知",
+      "us": "Find Weakness"
+    },
+    "Fire_Attunement": {
+      "slug": "Fire_Attunement",
+      "cn": "火焰协调",
+      "tw": "火焰同調",
+      "us": "Fire Attunement"
+    },
+    "Fist_of_War_I": {
+      "slug": "Fist_of_War_I",
+      "cn": "战争铁拳 I",
+      "tw": "拳霸 I",
+      "us": "Fist of War I"
+    },
+    "Font_of_Anger": {
+      "slug": "Font_of_Anger",
+      "cn": "愤怒之泉",
+      "tw": "憤怒之泉",
+      "us": "Font of Anger"
+    },
+    "Fortress_I": {
+      "slug": "Fortress_I",
+      "cn": "坚城 I",
+      "tw": "堡壘 I",
+      "us": "Fortress I"
+    },
+    "Galvanising_Blades_I": {
+      "slug": "Galvanising_Blades_I",
+      "cn": "电光之刃 I",
+      "tw": "雷導利刃 I",
+      "us": "Galvanising Blades I"
+    },
+    "Glorious_Carnage": {
+      "slug": "Glorious_Carnage",
+      "cn": "光耀屠杀",
+      "tw": "榮耀屠戮",
+      "us": "Glorious Carnage"
+    },
+    "Heavy_Projectiles_I": {
+      "slug": "Heavy_Projectiles_I",
+      "cn": "沉重投射物 I",
+      "tw": "沉重投射物 I",
+      "us": "Heavy Projectiles I"
+    },
+    "Heightened_Accuracy_I": {
+      "slug": "Heightened_Accuracy_I",
+      "cn": "精准增强 I",
+      "tw": "強化命中 I",
+      "us": "Heightened Accuracy I"
+    },
+    "Hourglass": {
+      "slug": "Hourglass",
+      "cn": "时之沙漏",
+      "tw": "沙漏",
+      "us": "Hourglass"
+    },
+    "Ice_Bite_I": {
+      "slug": "Ice_Bite_I",
+      "cn": "霜咬 I",
+      "tw": "霜咬 I",
+      "us": "Ice Bite I"
+    },
+    "Ignite_I": {
+      "slug": "Ignite_I",
+      "cn": "点燃 I",
+      "tw": "點燃 I",
+      "us": "Ignite I"
+    },
+    "Imminent_Doom": {
+      "slug": "Imminent_Doom",
+      "cn": "末日迫近",
+      "tw": "緊迫厄運",
+      "us": "Imminent Doom"
+    },
+    "Impact_Shockwave": {
+      "slug": "Impact_Shockwave",
+      "cn": "冲击震波",
+      "tw": "衝擊震波",
+      "us": "Impact Shockwave"
+    },
+    "Impaling_Blade_I": {
+      "slug": "Impaling_Blade_I",
+      "cn": "穿刺之刃 I",
+      "tw": "穿刺利刃 I",
+      "us": "Impaling Blade I"
+    },
+    "Impending_Doom": {
+      "slug": "Impending_Doom",
+      "cn": "末日将至",
+      "tw": "末日厄運",
+      "us": "Impending Doom"
+    },
+    "Infernal_Empowerment": {
+      "slug": "Infernal_Empowerment",
+      "cn": "炼狱强化",
+      "tw": "煉獄強化",
+      "us": "Infernal Empowerment"
+    },
+    "Innervate": {
+      "slug": "Innervate",
+      "cn": "闪电支配",
+      "tw": "亢奮",
+      "us": "Innervate"
+    },
+    "Last_Gasp": {
+      "slug": "Last_Gasp",
+      "cn": "亡命之息",
+      "tw": "臨終恐息",
+      "us": "Last Gasp"
+    },
+    "Life_Drain": {
+      "slug": "Life_Drain",
+      "cn": "生命榨取",
+      "tw": "生命吸取",
+      "us": "Life Drain"
+    },
+    "Lightning_Attunement": {
+      "slug": "Lightning_Attunement",
+      "cn": "闪电协调",
+      "tw": "閃電同調",
+      "us": "Lightning Attunement"
+    },
+    "Magnified_Area_I": {
+      "slug": "Magnified_Area_I",
+      "cn": "范围扩大 I",
+      "tw": "增幅光環 I",
+      "us": "Magnified Area I"
+    },
+    "Mark_of_Siphoning_I": {
+      "slug": "Mark_of_Siphoning_I",
+      "cn": "虹吸印记 I",
+      "tw": "汲取印記 I",
+      "us": "Mark of Siphoning I"
+    },
+    "Meat_Shield_I": {
+      "slug": "Meat_Shield_I",
+      "cn": "肉盾 I",
+      "tw": "肉盾 I",
+      "us": "Meat Shield I"
+    },
+    "Minion_Pact_I": {
+      "slug": "Minion_Pact_I",
+      "cn": "召唤契约 I",
+      "tw": "召喚物契約 I",
+      "us": "Minion Pact I"
+    },
+    "Multishot_I": {
+      "slug": "Multishot_I",
+      "cn": "多重射击 I",
+      "tw": "多重射擊 I",
+      "us": "Multishot I"
+    },
+    "Open_Wound": {
+      "slug": "Open_Wound",
+      "cn": "开放创口",
+      "tw": "開放性傷口",
+      "us": "Open Wound"
+    },
+    "Opening_Move": {
+      "slug": "Opening_Move",
+      "cn": "起手式",
+      "tw": "先聲奪人",
+      "us": "Opening Move"
+    },
+    "Overabundance_I": {
+      "slug": "Overabundance_I",
+      "cn": "冗余 I",
+      "tw": "過剩 I",
+      "us": "Overabundance I"
+    },
+    "Perpetual_Charge": {
+      "slug": "Perpetual_Charge",
+      "cn": "永续充能",
+      "tw": "永恆充能",
+      "us": "Perpetual Charge"
+    },
+    "Pierce_I": {
+      "slug": "Pierce_I",
+      "cn": "穿透 I",
+      "tw": "穿透 I",
+      "us": "Pierce I"
+    },
+    "Pin": {
+      "slug": "Pin",
+      "cn": "定身",
+      "tw": "釘身",
+      "us": "Pin"
+    },
+    "Precision_I": {
+      "slug": "Precision_I",
+      "cn": "精准 I",
+      "tw": "精準 I",
+      "us": "Precision I"
+    },
+    "Profanity": {
+      "slug": "Profanity",
+      "cn": "亵渎",
+      "tw": "瀆神",
+      "us": "Profanity"
+    },
+    "Projectile_Acceleration": {
+      "slug": "Projectile_Acceleration",
+      "cn": "投射物加速",
+      "tw": "投射物加速",
+      "us": "Projectile Acceleration"
+    },
+    "Prolonged_Duration_I": {
+      "slug": "Prolonged_Duration_I",
+      "cn": "持续时间延长 I",
+      "tw": "延長持續時間 I",
+      "us": "Prolonged Duration I"
+    },
+    "Pursuit_I": {
+      "slug": "Pursuit_I",
+      "cn": "迫近追逐 I",
+      "tw": "追擊 I",
+      "us": "Pursuit I"
+    },
+    "Quench": {
+      "slug": "Quench",
+      "cn": "淬灭",
+      "tw": "淬火",
+      "us": "Quench"
+    },
+    "Rage_I": {
+      "slug": "Rage_I",
+      "cn": "狂怒 I",
+      "tw": "盛怒 I",
+      "us": "Rage I"
+    },
+    "Rapid_Attacks_I": {
+      "slug": "Rapid_Attacks_I",
+      "cn": "快速攻击 I",
+      "tw": "疾速攻擊 I",
+      "us": "Rapid Attacks I"
+    },
+    "Rapid_Casting_I": {
+      "slug": "Rapid_Casting_I",
+      "cn": "快速施法 I",
+      "tw": "疾速施法 I",
+      "us": "Rapid Casting I"
+    },
+    "Rearm_I": {
+      "slug": "Rearm_I",
+      "cn": "重新武装 I",
+      "tw": "重新佈署 I",
+      "us": "Rearm I"
+    },
+    "Retreat_I": {
+      "slug": "Retreat_I",
+      "cn": "撤退 I",
+      "tw": "撤退 I",
+      "us": "Retreat I"
+    },
+    "Sacrificial_Lamb_I": {
+      "slug": "Sacrificial_Lamb_I",
+      "cn": "替罪羔羊 I",
+      "tw": "獻祭羔羊 I",
+      "us": "Sacrificial Lamb I"
+    },
+    "Shattering_Parry": {
+      "slug": "Shattering_Parry",
+      "cn": "碎裂招架",
+      "tw": "碎裂招架",
+      "us": "Shattering Parry"
+    },
+    "Shock": {
+      "slug": "Shock",
+      "cn": "感电",
+      "tw": "感電",
+      "us": "Shock"
+    },
+    "Slow_Potency": {
+      "slug": "Slow_Potency",
+      "cn": "减速效能",
+      "tw": "緩速強度",
+      "us": "Slow Potency"
+    },
+    "Spell_Cascade": {
+      "slug": "Spell_Cascade",
+      "cn": "多重范围施法",
+      "tw": "秘能爆發",
+      "us": "Spell Cascade"
+    },
+    "Splintering_Ice": {
+      "slug": "Splintering_Ice",
+      "cn": "碎裂寒冰",
+      "tw": "散碎冰晶",
+      "us": "Splintering Ice"
+    },
+    "Steadfast_I": {
+      "slug": "Steadfast_I",
+      "cn": "坚定 I",
+      "tw": "穩若泰山 I",
+      "us": "Steadfast I"
+    },
+    "Stomping_Ground": {
+      "slug": "Stomping_Ground",
+      "cn": "震撼大地",
+      "tw": "重踏地面",
+      "us": "Stomping Ground"
+    },
+    "Stunforged": {
+      "slug": "Stunforged",
+      "cn": "晕眩锤锻",
+      "tw": "暈眩斷造",
+      "us": "Stunforged"
+    },
+    "Swift_Affliction_I": {
+      "slug": "Swift_Affliction_I",
+      "cn": "极速腐化 I",
+      "tw": "極速苦痛 I",
+      "us": "Swift Affliction I"
+    },
+    "Thrill_of_the_Kill_I": {
+      "slug": "Thrill_of_the_Kill_I",
+      "cn": "杀戮快感 I",
+      "tw": "殺戮渴望 I",
+      "us": "Thrill of the Kill I"
+    },
+    "Tireless": {
+      "slug": "Tireless",
+      "cn": "冷酷",
+      "tw": "孜孜不倦",
+      "us": "Tireless"
+    },
+    "Unstable_Ground": {
+      "slug": "Unstable_Ground",
+      "cn": "摇晃地面",
+      "tw": "不穩定地面",
+      "us": "Unstable Ground"
+    },
+    "Upheaval": {
+      "slug": "Upheaval",
+      "cn": "剧变",
+      "tw": "動盪",
+      "us": "Upheaval"
+    },
+    "Vampirism": {
+      "slug": "Vampirism",
+      "cn": "吸血主义",
+      "tw": "吸血主義",
+      "us": "Vampirism"
+    },
+    "Vanguard_I": {
+      "slug": "Vanguard_I",
+      "cn": "先锋 I",
+      "tw": "無懼先鋒 I",
+      "us": "Vanguard I"
+    },
+    "Vitality_I": {
+      "slug": "Vitality_I",
+      "cn": "活力 I",
+      "tw": "活力 I",
+      "us": "Vitality I"
+    },
+    "Volatile_Shades": {
+      "slug": "Volatile_Shades",
+      "cn": "无常幽影",
+      "tw": "幽影爆炸",
+      "us": "Volatile Shades"
+    },
+    "Window_of_Opportunity_I": {
+      "slug": "Window_of_Opportunity_I",
+      "cn": "大好时机 I",
+      "tw": "機會之窗 I",
+      "us": "Window of Opportunity I"
+    },
+    "Withering_Touch": {
+      "slug": "Withering_Touch",
+      "cn": "凋零之触",
+      "tw": "凋零之觸",
+      "us": "Withering Touch"
+    },
+    "Zenith_I": {
+      "slug": "Zenith_I",
+      "cn": "天顶 I",
+      "tw": "極盛 I",
+      "us": "Zenith I"
+    },
+    "Abiding_Hex": {
+      "slug": "Abiding_Hex",
+      "cn": "恒远魔蛊",
+      "tw": "永久咒術",
+      "us": "Abiding Hex"
+    },
+    "Abundant_Remnants_I": {
+      "slug": "Abundant_Remnants_I",
+      "cn": "丰裕残片 I",
+      "tw": "豐沛痕跡 I",
+      "us": "Abundant Remnants I"
+    },
+    "Acrimony": {
+      "slug": "Acrimony",
+      "cn": "尖刻",
+      "tw": "毒辣",
+      "us": "Acrimony"
+    },
+    "Adhesive_Grenades_I": {
+      "slug": "Adhesive_Grenades_I",
+      "cn": "胶粘榴弹 I",
+      "tw": "黏性擲彈 I",
+      "us": "Adhesive Grenades I"
+    },
+    "Aftershock_I": {
+      "slug": "Aftershock_I",
+      "cn": "余震 I",
+      "tw": "餘震 I",
+      "us": "Aftershock I"
+    },
+    "Ambrosia_I": {
+      "slug": "Ambrosia_I",
+      "cn": "仙馔 I",
+      "tw": "仙饌蜜酒 I",
+      "us": "Ambrosia I"
+    },
+    "Ammo_Conservation_I": {
+      "slug": "Ammo_Conservation_I",
+      "cn": "节省弹药 I",
+      "tw": "彈藥保存 I",
+      "us": "Ammo Conservation I"
+    },
+    "Amplification": {
+      "slug": "Amplification",
+      "cn": "增幅",
+      "tw": "放大增幅",
+      "us": "Amplification"
+    },
+    "Behead_I": {
+      "slug": "Behead_I",
+      "cn": "斩首 I",
+      "tw": "斬首 I",
+      "us": "Behead I"
+    },
+    "Bidding_I": {
+      "slug": "Bidding_I",
+      "cn": "奉命 I",
+      "tw": "出價 I",
+      "us": "Bidding I"
+    },
+    "Bloodthirst": {
+      "slug": "Bloodthirst",
+      "cn": "血气",
+      "tw": "渴血",
+      "us": "Bloodthirst"
+    },
+    "Boundless_Energy_I": {
+      "slug": "Boundless_Energy_I",
+      "cn": "无边能量 I",
+      "tw": "無盡能量 I",
+      "us": "Boundless Energy I"
+    },
+    "Bounty": {
+      "slug": "Bounty",
+      "cn": "丰饶",
+      "tw": "懸賞",
+      "us": "Bounty"
+    },
+    "Break_Endurance": {
+      "slug": "Break_Endurance",
+      "cn": "崩解耐力",
+      "tw": "打破忍耐",
+      "us": "Break Endurance"
+    },
+    "Brutality_II": {
+      "slug": "Brutality_II",
+      "cn": "野性残暴 II",
+      "tw": "野性殘暴 II",
+      "us": "Brutality II"
+    },
+    "Bursting_Plague": {
+      "slug": "Bursting_Plague",
+      "cn": "迸发之疫",
+      "tw": "爆裂瘟疫",
+      "us": "Bursting Plague"
+    },
+    "Cadence": {
+      "slug": "Cadence",
+      "cn": "节律",
+      "tw": "終止",
+      "us": "Cadence"
+    },
+    "Chain_II": {
+      "slug": "Chain_II",
+      "cn": "连锁 II",
+      "tw": "連鎖 II",
+      "us": "Chain II"
+    },
+    "Charge_Inhibitor": {
+      "slug": "Charge_Inhibitor",
+      "cn": "能量球抑制器",
+      "tw": "能量抑制",
+      "us": "Charge Inhibitor"
+    },
+    "Charged_Sparks": {
+      "slug": "Charged_Sparks",
+      "cn": "充能电球",
+      "tw": "蓄能電球",
+      "us": "Charged Sparks"
+    },
+    "Concoct_I": {
+      "slug": "Concoct_I",
+      "cn": "调和术 I",
+      "tw": "調製 I",
+      "us": "Concoct I"
+    },
+    "Considered_Casting": {
+      "slug": "Considered_Casting",
+      "cn": "审慎施法",
+      "tw": "細思施法",
+      "us": "Considered Casting"
+    },
+    "Danse_Macabre": {
+      "slug": "Danse_Macabre",
+      "cn": "死亡之舞",
+      "tw": "骷髏之舞",
+      "us": "Danse Macabre"
+    },
+    "Deadly_Poison_I": {
+      "slug": "Deadly_Poison_I",
+      "cn": "致命毒素 I",
+      "tw": "致命毒藥 I",
+      "us": "Deadly Poison I"
+    },
+    "Deathmarch": {
+      "slug": "Deathmarch",
+      "cn": "终末行军",
+      "tw": "死亡行進",
+      "us": "Deathmarch"
+    },
+    "Defensive_Stance": {
+      "slug": "Defensive_Stance",
+      "cn": "防御姿态",
+      "tw": "防禦姿態",
+      "us": "Defensive Stance"
+    },
+    "Defy_I": {
+      "slug": "Defy_I",
+      "cn": "顽抗 I",
+      "tw": "違抗 I",
+      "us": "Defy I"
+    },
+    "Delayed_Gratification": {
+      "slug": "Delayed_Gratification",
+      "cn": "延迟满足",
+      "tw": "延遲滿足感",
+      "us": "Delayed Gratification"
+    },
+    "Direstrike_I": {
+      "slug": "Direstrike_I",
+      "cn": "蛮勇打击 I",
+      "tw": "極惡打擊 I",
+      "us": "Direstrike I"
+    },
+    "Double_Barrel_II": {
+      "slug": "Double_Barrel_II",
+      "cn": "双管齐下 II",
+      "tw": "雙管 II",
+      "us": "Double Barrel II"
+    },
+    "Durability_I": {
+      "slug": "Durability_I",
+      "cn": "耐久度 I",
+      "tw": "耐久 I",
+      "us": "Durability I"
+    },
+    "Electrocute": {
+      "slug": "Electrocute",
+      "cn": "触电",
+      "tw": "電刑",
+      "us": "Electrocute"
+    },
+    "Elemental_Armament_II": {
+      "slug": "Elemental_Armament_II",
+      "cn": "元素军械 II",
+      "tw": "元素武裝 II",
+      "us": "Elemental Armament II"
+    },
+    "Elemental_Penetration": {
+      "slug": "Elemental_Penetration",
+      "cn": "元素穿透",
+      "tw": "元素穿透",
+      "us": "Elemental Penetration"
+    },
+    "Embitter": {
+      "slug": "Embitter",
+      "cn": "苦寒之意",
+      "tw": "激怒",
+      "us": "Embitter"
+    },
+    "Encroaching_Ground": {
+      "slug": "Encroaching_Ground",
+      "cn": "侵蚀地面",
+      "tw": "進逼地面",
+      "us": "Encroaching Ground"
+    },
+    "Exploit_Weakness": {
+      "slug": "Exploit_Weakness",
+      "cn": "弱点击破",
+      "tw": "攻其之弱",
+      "us": "Exploit Weakness"
+    },
+    "Explosive_Retreat": {
+      "slug": "Explosive_Retreat",
+      "cn": "爆破撤退",
+      "tw": "炸裂撤離",
+      "us": "Explosive Retreat"
+    },
+    "Fan_The_Flames_I": {
+      "slug": "Fan_The_Flames_I",
+      "cn": "煽风点火 I",
+      "tw": "灼炎扇舞 I",
+      "us": "Fan The Flames I"
+    },
+    "Fiery_Death": {
+      "slug": "Fiery_Death",
+      "cn": "炽灭",
+      "tw": "火熱死寂",
+      "us": "Fiery Death"
+    },
+    "Focused_Curse": {
+      "slug": "Focused_Curse",
+      "cn": "聚焦诅咒",
+      "tw": "專注詛咒",
+      "us": "Focused Curse"
+    },
+    "Font_of_Blood": {
+      "slug": "Font_of_Blood",
+      "cn": "血脉源泉",
+      "tw": "鮮血器皿",
+      "us": "Font of Blood"
+    },
+    "Font_of_Mana": {
+      "slug": "Font_of_Mana",
+      "cn": "魔力源泉",
+      "tw": "魔力器皿",
+      "us": "Font of Mana"
+    },
+    "Freeze": {
+      "slug": "Freeze",
+      "cn": "冻结",
+      "tw": "冰凍",
+      "us": "Freeze"
+    },
+    "Frenzied_Riposte": {
+      "slug": "Frenzied_Riposte",
+      "cn": "狂怒反击",
+      "tw": "狂亂反擊",
+      "us": "Frenzied Riposte"
+    },
+    "Fresh_Clip": {
+      "slug": "Fresh_Clip",
+      "cn": "新装箭匣",
+      "tw": "全新彈匣",
+      "us": "Fresh Clip"
+    },
+    "Frost_Nexus": {
+      "slug": "Frost_Nexus",
+      "cn": "封冻枢纽",
+      "tw": "冰霜匯聚",
+      "us": "Frost Nexus"
+    },
+    "Frozen_Spite": {
+      "slug": "Frozen_Spite",
+      "cn": "冰冻怨恨",
+      "tw": "凍結怨恨",
+      "us": "Frozen Spite"
+    },
+    "Glacier": {
+      "slug": "Glacier",
+      "cn": "冰川",
+      "tw": "冰河",
+      "us": "Glacier"
+    },
+    "Gorge": {
+      "slug": "Gorge",
+      "cn": "狼吞虎咽",
+      "tw": "峽谷",
+      "us": "Gorge"
+    },
+    "Gouge": {
+      "slug": "Gouge",
+      "cn": "穿凿",
+      "tw": "挖鑿",
+      "us": "Gouge"
+    },
+    "Haemocrystals": {
+      "slug": "Haemocrystals",
+      "cn": "赤炼水晶",
+      "tw": "血晶",
+      "us": "Haemocrystals"
+    },
+    "Hardy_Totems_I": {
+      "slug": "Hardy_Totems_I",
+      "cn": "坚韧图腾 I",
+      "tw": "堅韌圖騰 I",
+      "us": "Hardy Totems I"
+    },
+    "Harmonic_Remnants_I": {
+      "slug": "Harmonic_Remnants_I",
+      "cn": "和谐残片 I",
+      "tw": "和諧痕跡 I",
+      "us": "Harmonic Remnants I"
+    },
+    "Heightened_Charges": {
+      "slug": "Heightened_Charges",
+      "cn": "强化能量球",
+      "tw": "能量球增強",
+      "us": "Heightened Charges"
+    },
+    "Herbalism_I": {
+      "slug": "Herbalism_I",
+      "cn": "药草学 I",
+      "tw": "藥草學 I",
+      "us": "Herbalism I"
+    },
+    "Hex_Bloom": {
+      "slug": "Hex_Bloom",
+      "cn": "魔蛊绽放",
+      "tw": "咒術綻放",
+      "us": "Hex Bloom"
+    },
+    "Icicle": {
+      "slug": "Icicle",
+      "cn": "冰刺",
+      "tw": "冰柱",
+      "us": "Icicle"
+    },
+    "Infernal_Legion_I": {
+      "slug": "Infernal_Legion_I",
+      "cn": "炎军 I",
+      "tw": "煉獄軍團 I",
+      "us": "Infernal Legion I"
+    },
+    "Infusion_Inhibitor": {
+      "slug": "Infusion_Inhibitor",
+      "cn": "灌注抑制器",
+      "tw": "灌注抑制",
+      "us": "Infusion Inhibitor"
+    },
+    "Intense_Agony": {
+      "slug": "Intense_Agony",
+      "cn": "剧烈痛苦",
+      "tw": "劇烈苦痛",
+      "us": "Intense Agony"
+    },
+    "Jagged_Ground": {
+      "slug": "Jagged_Ground",
+      "cn": "崎岖之地",
+      "tw": "碎裂地面",
+      "us": "Jagged Ground"
+    },
+    "Lasting_Shock": {
+      "slug": "Lasting_Shock",
+      "cn": "持久感电",
+      "tw": "持續感電",
+      "us": "Lasting Shock"
+    },
+    "Life_Leech_I": {
+      "slug": "Life_Leech_I",
+      "cn": "生命偷取 I",
+      "tw": "生命偷取 I",
+      "us": "Life Leech I"
+    },
+    "Lifetap": {
+      "slug": "Lifetap",
+      "cn": "赤炼",
+      "tw": "活栓",
+      "us": "Lifetap"
+    },
+    "Living_Lightning_I": {
+      "slug": "Living_Lightning_I",
+      "cn": "活体闪电 I",
+      "tw": "活體閃電 I",
+      "us": "Living Lightning I"
+    },
+    "Longshot_I": {
+      "slug": "Longshot_I",
+      "cn": "远射 I",
+      "tw": "遠程射擊 I",
+      "us": "Longshot I"
+    },
+    "Loyalty": {
+      "slug": "Loyalty",
+      "cn": "忠诚",
+      "tw": "忠誠",
+      "us": "Loyalty"
+    },
+    "Lunar_Bombardment": {
+      "slug": "Lunar_Bombardment",
+      "cn": "月华轰击",
+      "tw": "月影轟擊",
+      "us": "Lunar Bombardment"
+    },
+    "Maim": {
+      "slug": "Maim",
+      "cn": "瘫痪",
+      "tw": "癱瘓",
+      "us": "Maim"
+    },
+    "Mana_Flare": {
+      "slug": "Mana_Flare",
+      "cn": "魔力耀斑",
+      "tw": "魔力閃焰",
+      "us": "Mana Flare"
+    },
+    "Mana_Leech": {
+      "slug": "Mana_Leech",
+      "cn": "魔力偷取",
+      "tw": "魔力偷取",
+      "us": "Mana Leech"
+    },
+    "Mark_for_Death_I": {
+      "slug": "Mark_for_Death_I",
+      "cn": "死亡印记 I",
+      "tw": "死亡標記 I",
+      "us": "Mark for Death I"
+    },
+    "Minion_Instability": {
+      "slug": "Minion_Instability",
+      "cn": "复仇之灵",
+      "tw": "復仇之靈",
+      "us": "Minion Instability"
+    },
+    "Minion_Splash_I": {
+      "slug": "Minion_Splash_I",
+      "cn": "召唤生物溅射伤害 I",
+      "tw": "召喚物擴散I",
+      "us": "Minion Splash I"
+    },
+    "Momentum": {
+      "slug": "Momentum",
+      "cn": "动量",
+      "tw": "氣勢",
+      "us": "Momentum"
+    },
+    "Multishot_II": {
+      "slug": "Multishot_II",
+      "cn": "多重射击 II",
+      "tw": "多重射擊 II",
+      "us": "Multishot II"
+    },
+    "Mysticism_I": {
+      "slug": "Mysticism_I",
+      "cn": "灵秘 I",
+      "tw": "秘術 I",
+      "us": "Mysticism I"
+    },
+    "Nova_Projectiles": {
+      "slug": "Nova_Projectiles",
+      "cn": "新星投射物",
+      "tw": "新星投射物",
+      "us": "Nova Projectiles"
+    },
+    "Overchannel": {
+      "slug": "Overchannel",
+      "cn": "超载引导",
+      "tw": "過度引導",
+      "us": "Overchannel"
+    },
+    "Persistent_Ground_I": {
+      "slug": "Persistent_Ground_I",
+      "cn": "持久地面 I",
+      "tw": "持續地面 I",
+      "us": "Persistent Ground I"
+    },
+    "Pinned": {
+      "slug": "Pinned",
+      "cn": "定身",
+      "tw": "釘身",
+      "us": "Pinned"
+    },
+    "Potent_Exposure": {
+      "slug": "Potent_Exposure",
+      "cn": "强力曝露",
+      "tw": "強力曝曬",
+      "us": "Potent Exposure"
+    },
+    "Puppet_Master_I": {
+      "slug": "Puppet_Master_I",
+      "cn": "傀儡大师 I",
+      "tw": "魁儡大師 I",
+      "us": "Puppet Master I"
+    },
+    "Raging_Cry": {
+      "slug": "Raging_Cry",
+      "cn": "愤怒战吼",
+      "tw": "憤怒戰吼",
+      "us": "Raging Cry"
+    },
+    "Refraction_I": {
+      "slug": "Refraction_I",
+      "cn": "折射 I",
+      "tw": "折射 I",
+      "us": "Refraction I"
+    },
+    "Resilient_Shades_I": {
+      "slug": "Resilient_Shades_I",
+      "cn": "坚韧幽影 I",
+      "tw": "頑強幽影 I",
+      "us": "Resilient Shades I"
+    },
+    "Retaliate_I": {
+      "slug": "Retaliate_I",
+      "cn": "反击 I",
+      "tw": "報復 I",
+      "us": "Retaliate I"
+    },
+    "Ricochet_I": {
+      "slug": "Ricochet_I",
+      "cn": "弹射 I",
+      "tw": "彈射 I",
+      "us": "Ricochet I"
+    },
+    "Rising_Tempest": {
+      "slug": "Rising_Tempest",
+      "cn": "风暴骤起",
+      "tw": "崛起風暴",
+      "us": "Rising Tempest"
+    },
+    "Sandstorm": {
+      "slug": "Sandstorm",
+      "cn": "沙暴",
+      "tw": "沙塵暴",
+      "us": "Sandstorm"
+    },
+    "Searing_Flame_I": {
+      "slug": "Searing_Flame_I",
+      "cn": "焚躯烈焰 I",
+      "tw": "燒灼烈焰 I",
+      "us": "Searing Flame I"
+    },
+    "Second_Wind_I": {
+      "slug": "Second_Wind_I",
+      "cn": "助力之风 I",
+      "tw": "恢復 I",
+      "us": "Second Wind I"
+    },
+    "Sharpened_Blades": {
+      "slug": "Sharpened_Blades",
+      "cn": "锐化之刃",
+      "tw": "利刃打磨",
+      "us": "Sharpened Blades"
+    },
+    "Shock_Conduction_I": {
+      "slug": "Shock_Conduction_I",
+      "cn": "感电传导 I",
+      "tw": "感電傳導 I",
+      "us": "Shock Conduction I"
+    },
+    "Shocking_Leap": {
+      "slug": "Shocking_Leap",
+      "cn": "电震跃击",
+      "tw": "震擊之躍",
+      "us": "Shocking Leap"
+    },
+    "Short_Fuse_I": {
+      "slug": "Short_Fuse_I",
+      "cn": "短暂引信 I",
+      "tw": "短引線 I",
+      "us": "Short Fuse I"
+    },
+    "Skittering_Stone_I": {
+      "slug": "Skittering_Stone_I",
+      "cn": "飞掠石 I",
+      "tw": "飛掠之石 I",
+      "us": "Skittering Stone I"
+    },
+    "Spell_Echo": {
+      "slug": "Spell_Echo",
+      "cn": "施法回响",
+      "tw": "法術迴響",
+      "us": "Spell Echo"
+    },
+    "Stun_I": {
+      "slug": "Stun_I",
+      "cn": "晕眩 I",
+      "tw": "暈眩 I",
+      "us": "Stun I"
+    },
+    "Surprise_Attack": {
+      "slug": "Surprise_Attack",
+      "cn": "奇袭",
+      "tw": "奇襲",
+      "us": "Surprise Attack"
+    },
+    "Tectonic_Slams": {
+      "slug": "Tectonic_Slams",
+      "cn": "破釜一击",
+      "tw": "震波猛擊",
+      "us": "Tectonic Slams"
+    },
+    "Thornskin_I": {
+      "slug": "Thornskin_I",
+      "cn": "荆棘皮肤 I",
+      "tw": "荊棘之皮 I",
+      "us": "Thornskin I"
+    },
+    "Urgent_Totems_I": {
+      "slug": "Urgent_Totems_I",
+      "cn": "紧急图腾 I",
+      "tw": "應急圖騰 I",
+      "us": "Urgent Totems I"
+    },
+    "Volcanic_Eruption": {
+      "slug": "Volcanic_Eruption",
+      "cn": "熔火喷发",
+      "tw": "火山迸發",
+      "us": "Volcanic Eruption"
+    },
+    "Volt": {
+      "slug": "Volt",
+      "cn": "电伏积聚",
+      "tw": "電壓",
+      "us": "Volt"
+    },
+    "Wildfire": {
+      "slug": "Wildfire",
+      "cn": "野火",
+      "tw": "燐火",
+      "us": "Wildfire"
+    },
+    "Adhesive_Grenades_II": {
+      "slug": "Adhesive_Grenades_II",
+      "cn": "胶粘榴弹 II",
+      "tw": "黏性擲彈 II",
+      "us": "Adhesive Grenades II"
+    },
+    "Alignment_I": {
+      "slug": "Alignment_I",
+      "cn": "相性 I",
+      "tw": "聯合 I",
+      "us": "Alignment I"
+    },
+    "Ambrosia_II": {
+      "slug": "Ambrosia_II",
+      "cn": "仙馔 II",
+      "tw": "仙饌蜜酒 II",
+      "us": "Ambrosia II"
+    },
+    "Ancestral_Advantage": {
+      "slug": "Ancestral_Advantage",
+      "cn": "先祖优势",
+      "tw": "先祖優勢",
+      "us": "Ancestral Advantage"
+    },
+    "Armour_Demolisher_II": {
+      "slug": "Armour_Demolisher_II",
+      "cn": "护甲破坏者 II",
+      "tw": "護甲破壞者 II",
+      "us": "Armour Demolisher II"
+    },
+    "Armour_Implosion": {
+      "slug": "Armour_Implosion",
+      "cn": "护甲内爆",
+      "tw": "護甲內爆",
+      "us": "Armour Implosion"
+    },
+    "Astral_Projection": {
+      "slug": "Astral_Projection",
+      "cn": "星界投射",
+      "tw": "星空投影",
+      "us": "Astral Projection"
+    },
+    "Barbs_I": {
+      "slug": "Barbs_I",
+      "cn": "荆棘倒刺 I",
+      "tw": "倒刺 I",
+      "us": "Barbs I"
+    },
+    "Beguiling_Shades": {
+      "slug": "Beguiling_Shades",
+      "cn": "惑敌幽影",
+      "tw": "迷惑幽影",
+      "us": "Beguiling Shades"
+    },
+    "Behead_II": {
+      "slug": "Behead_II",
+      "cn": "斩首 II",
+      "tw": "斬首 II",
+      "us": "Behead II"
+    },
+    "Biting_Frost_I": {
+      "slug": "Biting_Frost_I",
+      "cn": "刺骨寒意 I",
+      "tw": "刺骨冰霜 I",
+      "us": "Biting Frost I"
+    },
+    "Break_Posture": {
+      "slug": "Break_Posture",
+      "cn": "摧垮架势",
+      "tw": "破壞姿態",
+      "us": "Break Posture"
+    },
+    "Brink_II": {
+      "slug": "Brink_II",
+      "cn": "崩溃边缘 II",
+      "tw": "邊緣 II",
+      "us": "Brink II"
+    },
+    "Brittle_Armour": {
+      "slug": "Brittle_Armour",
+      "cn": "脆弱护甲",
+      "tw": "易碎鎧甲",
+      "us": "Brittle Armour"
+    },
+    "Caltrops": {
+      "slug": "Caltrops",
+      "cn": "铁蒺藜",
+      "tw": "蒺藜",
+      "us": "Caltrops"
+    },
+    "Cannibalism_I": {
+      "slug": "Cannibalism_I",
+      "cn": "吞灵 I",
+      "tw": "食人 I",
+      "us": "Cannibalism I"
+    },
+    "Chain_Reaction": {
+      "slug": "Chain_Reaction",
+      "cn": "连锁反应",
+      "tw": "連鎖反應",
+      "us": "Chain Reaction"
+    },
+    "Chaos_Attunement": {
+      "slug": "Chaos_Attunement",
+      "cn": "混沌协调",
+      "tw": "混沌同調",
+      "us": "Chaos Attunement"
+    },
+    "Chaotic_Freeze": {
+      "slug": "Chaotic_Freeze",
+      "cn": "混沌冻结",
+      "tw": "混沌冰凍",
+      "us": "Chaotic Freeze"
+    },
+    "Charged_Shots_I": {
+      "slug": "Charged_Shots_I",
+      "cn": "充能射击 I",
+      "tw": "充能射擊 I",
+      "us": "Charged Shots I"
+    },
+    "Clash": {
+      "slug": "Clash",
+      "cn": "形势逆转",
+      "tw": "交鋒",
+      "us": "Clash"
+    },
+    "Cleaving_Stance": {
+      "slug": "Cleaving_Stance",
+      "cn": "劈砍姿态",
+      "tw": "斬切姿態",
+      "us": "Cleaving Stance"
+    },
+    "Close_Combat_I": {
+      "slug": "Close_Combat_I",
+      "cn": "近战 I",
+      "tw": "近身戰 I",
+      "us": "Close Combat I"
+    },
+    "Cloud_Of_Vipers": {
+      "slug": "Cloud_Of_Vipers",
+      "cn": "毒蛇之云",
+      "tw": "毒蛇之霧",
+      "us": "Cloud Of Vipers"
+    },
+    "Combo_Finisher_II": {
+      "slug": "Combo_Finisher_II",
+      "cn": "连击终结 II",
+      "tw": "連擊終結 II",
+      "us": "Combo Finisher II"
+    },
+    "Combustion": {
+      "slug": "Combustion",
+      "cn": "燃烧",
+      "tw": "燃燒",
+      "us": "Combustion"
+    },
+    "Compound_Fracture": {
+      "slug": "Compound_Fracture",
+      "cn": "破裂之境",
+      "tw": "破裂累積",
+      "us": "Compound Fracture"
+    },
+    "Compressed_Duration_II": {
+      "slug": "Compressed_Duration_II",
+      "cn": "持续时间压缩 II",
+      "tw": "縮短持續時間 II",
+      "us": "Compressed Duration II"
+    },
+    "Cool_Headed": {
+      "slug": "Cool_Headed",
+      "cn": "冷静头脑",
+      "tw": "冷靜",
+      "us": "Cool Headed"
+    },
+    "Cooldown_Recovery_I": {
+      "slug": "Cooldown_Recovery_I",
+      "cn": "冷却回复 I",
+      "tw": "冷卻時間恢復 I",
+      "us": "Cooldown Recovery I"
+    },
+    "Corpse_Conservation": {
+      "slug": "Corpse_Conservation",
+      "cn": "灵柩留存",
+      "tw": "屍體保存",
+      "us": "Corpse Conservation"
+    },
+    "Corrupting_Cry_I": {
+      "slug": "Corrupting_Cry_I",
+      "cn": "腐化战吼 I",
+      "tw": "汙染戰吼 I",
+      "us": "Corrupting Cry I"
+    },
+    "Culmination_I": {
+      "slug": "Culmination_I",
+      "cn": "登峰造极 I",
+      "tw": "頂點 I",
+      "us": "Culmination I"
+    },
+    "Cursed_Ground": {
+      "slug": "Cursed_Ground",
+      "cn": "诅咒之地",
+      "tw": "詛咒地面",
+      "us": "Cursed Ground"
+    },
+    "Deadly_Herald": {
+      "slug": "Deadly_Herald",
+      "cn": "致命之捷",
+      "tw": "致命先驅",
+      "us": "Deadly Herald"
+    },
+    "Deadly_Resolve": {
+      "slug": "Deadly_Resolve",
+      "cn": "致命决心",
+      "tw": "致死決意",
+      "us": "Deadly Resolve"
+    },
+    "Decay": {
+      "slug": "Decay",
+      "cn": "朽坏",
+      "tw": "衰敗",
+      "us": "Decay"
+    },
+    "Decaying_Hex": {
+      "slug": "Decaying_Hex",
+      "cn": "朽坏魔蛊",
+      "tw": "腐朽咒術",
+      "us": "Decaying Hex"
+    },
+    "Deep_Cuts_I": {
+      "slug": "Deep_Cuts_I",
+      "cn": "凌迟 I",
+      "tw": "深度切割 I",
+      "us": "Deep Cuts I"
+    },
+    "Deliberation": {
+      "slug": "Deliberation",
+      "cn": "从容不迫",
+      "tw": "審慎",
+      "us": "Deliberation"
+    },
+    "Dismember_II": {
+      "slug": "Dismember_II",
+      "cn": "肢解 II",
+      "tw": "肢解 II",
+      "us": "Dismember II"
+    },
+    "Drain_Ailments": {
+      "slug": "Drain_Ailments",
+      "cn": "异常状态吸收",
+      "tw": "汲取異常狀態",
+      "us": "Drain Ailments"
+    },
+    "Electromagnetism": {
+      "slug": "Electromagnetism",
+      "cn": "电磁力场",
+      "tw": "磁化電極",
+      "us": "Electromagnetism"
+    },
+    "Elemental_Focus": {
+      "slug": "Elemental_Focus",
+      "cn": "元素集中",
+      "tw": "元素專注",
+      "us": "Elemental Focus"
+    },
+    "Energy_Capacitor": {
+      "slug": "Energy_Capacitor",
+      "cn": "能量电容",
+      "tw": "儲能",
+      "us": "Energy Capacitor"
+    },
+    "Energy_Retention": {
+      "slug": "Energy_Retention",
+      "cn": "能量保存",
+      "tw": "能量保留",
+      "us": "Energy Retention"
+    },
+    "Escalating_Totems": {
+      "slug": "Escalating_Totems",
+      "cn": "增强图腾",
+      "tw": "劇化圖騰",
+      "us": "Escalating Totems"
+    },
+    "Essence_Harvest": {
+      "slug": "Essence_Harvest",
+      "cn": "收割精华",
+      "tw": "精髓收割",
+      "us": "Essence Harvest"
+    },
+    "Eternal_Flame_II": {
+      "slug": "Eternal_Flame_II",
+      "cn": "长明烈焰 II",
+      "tw": "永恆烈焰 II",
+      "us": "Eternal Flame II"
+    },
+    "Eternal_Mark": {
+      "slug": "Eternal_Mark",
+      "cn": "永恒印记",
+      "tw": "永恆印記",
+      "us": "Eternal Mark"
+    },
+    "Excision": {
+      "slug": "Excision",
+      "cn": "剜除",
+      "tw": "割除",
+      "us": "Excision"
+    },
+    "Extraction": {
+      "slug": "Extraction",
+      "cn": "萃取",
+      "tw": "提取",
+      "us": "Extraction"
+    },
+    "Feeding_Frenzy_I": {
+      "slug": "Feeding_Frenzy_I",
+      "cn": "狂噬 I",
+      "tw": "豢養狂熱 I",
+      "us": "Feeding Frenzy I"
+    },
+    "Fist_of_War_II": {
+      "slug": "Fist_of_War_II",
+      "cn": "战争铁拳 II",
+      "tw": "拳霸 II",
+      "us": "Fist of War II"
+    },
+    "Fluke": {
+      "slug": "Fluke",
+      "cn": "运势",
+      "tw": "僥倖",
+      "us": "Fluke"
+    },
+    "Fork": {
+      "slug": "Fork",
+      "cn": "分叉",
+      "tw": "分裂",
+      "us": "Fork"
+    },
+    "Fortress_II": {
+      "slug": "Fortress_II",
+      "cn": "坚城 II",
+      "tw": "堡壘 II",
+      "us": "Fortress II"
+    },
+    "Frostfire": {
+      "slug": "Frostfire",
+      "cn": "霜火",
+      "tw": "霜火",
+      "us": "Frostfire"
+    },
+    "Galvanising_Blades_II": {
+      "slug": "Galvanising_Blades_II",
+      "cn": "电光之刃 II",
+      "tw": "雷導利刃 II",
+      "us": "Galvanising Blades II"
+    },
+    "Gambleshot": {
+      "slug": "Gambleshot",
+      "cn": "投机射击",
+      "tw": "博弈射擊",
+      "us": "Gambleshot"
+    },
+    "Grounding_Rod": {
+      "slug": "Grounding_Rod",
+      "cn": "引雷之柱",
+      "tw": "接地棒",
+      "us": "Grounding Rod"
+    },
+    "Harmonic_Remnants_II": {
+      "slug": "Harmonic_Remnants_II",
+      "cn": "和谐残片 II",
+      "tw": "和諧痕跡 II",
+      "us": "Harmonic Remnants II"
+    },
+    "Heavy_Projectiles_II": {
+      "slug": "Heavy_Projectiles_II",
+      "cn": "沉重投射物 II",
+      "tw": "沉重投射物 II",
+      "us": "Heavy Projectiles II"
+    },
+    "Heightened_Accuracy_II": {
+      "slug": "Heightened_Accuracy_II",
+      "cn": "精准增强 II",
+      "tw": "強化命中 II",
+      "us": "Heightened Accuracy II"
+    },
+    "Ice_Bite_II": {
+      "slug": "Ice_Bite_II",
+      "cn": "霜咬 II",
+      "tw": "霜咬 II",
+      "us": "Ice Bite II"
+    },
+    "Ignite_II": {
+      "slug": "Ignite_II",
+      "cn": "点燃 II",
+      "tw": "點燃 II",
+      "us": "Ignite II"
+    },
+    "Immolate": {
+      "slug": "Immolate",
+      "cn": "焚祭",
+      "tw": "犧牲",
+      "us": "Immolate"
+    },
+    "Impaling_Blade_II": {
+      "slug": "Impaling_Blade_II",
+      "cn": "穿刺之刃 II",
+      "tw": "穿刺利刃 II",
+      "us": "Impaling Blade II"
+    },
+    "Knockback": {
+      "slug": "Knockback",
+      "cn": "击退",
+      "tw": "擊退",
+      "us": "Knockback"
+    },
+    "Life_Leech_II": {
+      "slug": "Life_Leech_II",
+      "cn": "生命偷取 II",
+      "tw": "生命偷取 II",
+      "us": "Life Leech II"
+    },
+    "Longshot_II": {
+      "slug": "Longshot_II",
+      "cn": "远射 II",
+      "tw": "遠程射擊 II",
+      "us": "Longshot II"
+    },
+    "Magnified_Area_II": {
+      "slug": "Magnified_Area_II",
+      "cn": "范围扩大 II",
+      "tw": "增幅光環 II",
+      "us": "Magnified Area II"
+    },
+    "Meat_Shield_II": {
+      "slug": "Meat_Shield_II",
+      "cn": "肉盾 II",
+      "tw": "肉盾 II",
+      "us": "Meat Shield II"
+    },
+    "Mobility": {
+      "slug": "Mobility",
+      "cn": "机动",
+      "tw": "機動性",
+      "us": "Mobility"
+    },
+    "Muster": {
+      "slug": "Muster",
+      "cn": "海纳百川",
+      "tw": "召集",
+      "us": "Muster"
+    },
+    "Neural_Overload": {
+      "slug": "Neural_Overload",
+      "cn": "神经超载",
+      "tw": "神經超載",
+      "us": "Neural Overload"
+    },
+    "Overpowering_Fury": {
+      "slug": "Overpowering_Fury",
+      "cn": "无上狂怒",
+      "tw": "壓倒性狂怒",
+      "us": "Overpowering Fury"
+    },
+    "Pierce_II": {
+      "slug": "Pierce_II",
+      "cn": "穿透 II",
+      "tw": "穿透 II",
+      "us": "Pierce II"
+    },
+    "Poison_Spores": {
+      "slug": "Poison_Spores",
+      "cn": "毒孢迸溅",
+      "tw": "劇毒孢子",
+      "us": "Poison Spores"
+    },
+    "Practical_Magic": {
+      "slug": "Practical_Magic",
+      "cn": "实用魔法",
+      "tw": "實用魔法",
+      "us": "Practical Magic"
+    },
+    "Practiced_Combo": {
+      "slug": "Practiced_Combo",
+      "cn": "娴熟连击",
+      "tw": "熟練連擊",
+      "us": "Practiced Combo"
+    },
+    "Prolonged_Duration_II": {
+      "slug": "Prolonged_Duration_II",
+      "cn": "持续时间延长 II",
+      "tw": "延長持續時間 II",
+      "us": "Prolonged Duration II"
+    },
+    "Prolonged_Electrocution": {
+      "slug": "Prolonged_Electrocution",
+      "cn": "持久触电",
+      "tw": "觸電延長",
+      "us": "Prolonged Electrocution"
+    },
+    "Punch_Through": {
+      "slug": "Punch_Through",
+      "cn": "击穿",
+      "tw": "貫穿打擊",
+      "us": "Punch Through"
+    },
+    "Pursuit_II": {
+      "slug": "Pursuit_II",
+      "cn": "迫近追逐 II",
+      "tw": "追擊 II",
+      "us": "Pursuit II"
+    },
+    "Quill_Burst": {
+      "slug": "Quill_Burst",
+      "cn": "棘刺爆发",
+      "tw": "驟羽爆發",
+      "us": "Quill Burst"
+    },
+    "Refraction_II": {
+      "slug": "Refraction_II",
+      "cn": "折射 II",
+      "tw": "折射 II",
+      "us": "Refraction II"
+    },
+    "Remnant_Potency": {
+      "slug": "Remnant_Potency",
+      "cn": "残片效能",
+      "tw": "痕跡強度",
+      "us": "Remnant Potency"
+    },
+    "Reprieve": {
+      "slug": "Reprieve",
+      "cn": "援护",
+      "tw": "緩行",
+      "us": "Reprieve"
+    },
+    "Retreat_II": {
+      "slug": "Retreat_II",
+      "cn": "撤退 II",
+      "tw": "撤退 II",
+      "us": "Retreat II"
+    },
+    "Rip": {
+      "slug": "Rip",
+      "cn": "撕裂",
+      "tw": "撕毀",
+      "us": "Rip"
+    },
+    "Ritualistic_Curse": {
+      "slug": "Ritualistic_Curse",
+      "cn": "仪祭诅咒",
+      "tw": "儀式詛咒",
+      "us": "Ritualistic Curse"
+    },
+    "Sacrificial_Lamb_II": {
+      "slug": "Sacrificial_Lamb_II",
+      "cn": "替罪羔羊 II",
+      "tw": "獻祭羔羊 II",
+      "us": "Sacrificial Lamb II"
+    },
+    "Sacrificial_Offering": {
+      "slug": "Sacrificial_Offering",
+      "cn": "牺牲供奉",
+      "tw": "犧牲奉獻",
+      "us": "Sacrificial Offering"
+    },
+    "Salvo": {
+      "slug": "Salvo",
+      "cn": "齐射",
+      "tw": "齊射",
+      "us": "Salvo"
+    },
+    "Searing_Flame_II": {
+      "slug": "Searing_Flame_II",
+      "cn": "焚躯烈焰 II",
+      "tw": "燒灼烈焰 II",
+      "us": "Searing Flame II"
+    },
+    "Sitting_Duck": {
+      "slug": "Sitting_Duck",
+      "cn": "活靶子",
+      "tw": "活靶",
+      "us": "Sitting Duck"
+    },
+    "Soul_Drain": {
+      "slug": "Soul_Drain",
+      "cn": "魂魔榨取",
+      "tw": "魂魄吸取",
+      "us": "Soul Drain"
+    },
+    "Splinter_Totem_I": {
+      "slug": "Splinter_Totem_I",
+      "cn": "碎片图腾 I",
+      "tw": "殘片圖騰 I",
+      "us": "Splinter Totem I"
+    },
+    "Static_Shocks": {
+      "slug": "Static_Shocks",
+      "cn": "静电脉冲",
+      "tw": "靜電震盪",
+      "us": "Static Shocks"
+    },
+    "Steadfast_II": {
+      "slug": "Steadfast_II",
+      "cn": "坚定 II",
+      "tw": "穩若泰山 II",
+      "us": "Steadfast II"
+    },
+    "Stoicism_I": {
+      "slug": "Stoicism_I",
+      "cn": "坚忍 I",
+      "tw": "堅忍 I",
+      "us": "Stoicism I"
+    },
+    "Stormfire": {
+      "slug": "Stormfire",
+      "cn": "风暴之炎",
+      "tw": "烈風暴",
+      "us": "Stormfire"
+    },
+    "Streamlined_Rounds": {
+      "slug": "Streamlined_Rounds",
+      "cn": "流线弹药",
+      "tw": "子彈如流",
+      "us": "Streamlined Rounds"
+    },
+    "Strong_Hearted": {
+      "slug": "Strong_Hearted",
+      "cn": "强健心灵",
+      "tw": "不屈之心",
+      "us": "Strong Hearted"
+    },
+    "Supercritical": {
+      "slug": "Supercritical",
+      "cn": "特化暴击",
+      "tw": "超暴擊",
+      "us": "Supercritical"
+    },
+    "Swift_Affliction_II": {
+      "slug": "Swift_Affliction_II",
+      "cn": "极速腐化 II",
+      "tw": "極速苦痛 II",
+      "us": "Swift Affliction II"
+    },
+    "Tear": {
+      "slug": "Tear",
+      "cn": "撕扯",
+      "tw": "撕裂",
+      "us": "Tear"
+    },
+    "Thrill_of_the_Kill_II": {
+      "slug": "Thrill_of_the_Kill_II",
+      "cn": "杀戮快感II",
+      "tw": "殺戮渴望II",
+      "us": "Thrill of the Kill II"
+    },
+    "Toxic_Residue": {
+      "slug": "Toxic_Residue",
+      "cn": "余毒",
+      "tw": "毒性殘留",
+      "us": "Toxic Residue"
+    },
+    "Urgent_Totems_II": {
+      "slug": "Urgent_Totems_II",
+      "cn": "紧急图腾 II",
+      "tw": "應急圖騰 II",
+      "us": "Urgent Totems II"
+    },
+    "Vanguard_II": {
+      "slug": "Vanguard_II",
+      "cn": "先锋 II",
+      "tw": "無懼先鋒 II",
+      "us": "Vanguard II"
+    },
+    "Verglas": {
+      "slug": "Verglas",
+      "cn": "雨淞",
+      "tw": "冰淞",
+      "us": "Verglas"
+    },
+    "Warm_Blooded": {
+      "slug": "Warm_Blooded",
+      "cn": "温热血脉",
+      "tw": "滿腔熱血",
+      "us": "Warm Blooded"
+    },
+    "Wasting_Hex": {
+      "slug": "Wasting_Hex",
+      "cn": "衰败魔蛊",
+      "tw": "敗亡咒術",
+      "us": "Wasting Hex"
+    },
+    "Wildshards_I": {
+      "slug": "Wildshards_I",
+      "cn": "狂野碎片 I",
+      "tw": "野性碎片 I",
+      "us": "Wildshards I"
+    },
+    "Zenith_II": {
+      "slug": "Zenith_II",
+      "cn": "天顶 II",
+      "tw": "極盛 II",
+      "us": "Zenith II"
+    },
+    "Abundant_Remnants_II": {
+      "slug": "Abundant_Remnants_II",
+      "cn": "丰裕残片 II",
+      "tw": "豐沛痕跡 II",
+      "us": "Abundant Remnants II"
+    },
+    "Advancing_Storm": {
+      "slug": "Advancing_Storm",
+      "cn": "风暴行军",
+      "tw": "推進風暴",
+      "us": "Advancing Storm"
+    },
+    "Aftershock_II": {
+      "slug": "Aftershock_II",
+      "cn": "余震 II",
+      "tw": "餘震 II",
+      "us": "Aftershock II"
+    },
+    "Alignment_II": {
+      "slug": "Alignment_II",
+      "cn": "相性 II",
+      "tw": "聯合 II",
+      "us": "Alignment II"
+    },
+    "Ammo_Conservation_II": {
+      "slug": "Ammo_Conservation_II",
+      "cn": "节省弹药 II",
+      "tw": "彈藥保存 II",
+      "us": "Ammo Conservation II"
+    },
+    "Ancestral_Call_I": {
+      "slug": "Ancestral_Call_I",
+      "cn": "先祖召唤 I",
+      "tw": "先祖怒嚎 I",
+      "us": "Ancestral Call I"
+    },
+    "Ancestral_Inferno": {
+      "slug": "Ancestral_Inferno",
+      "cn": "先祖炼狱",
+      "tw": "先祖煉獄",
+      "us": "Ancestral Inferno"
+    },
+    "Bidding_II": {
+      "slug": "Bidding_II",
+      "cn": "奉命 II",
+      "tw": "出價 II",
+      "us": "Bidding II"
+    },
+    "Blazing_Critical": {
+      "slug": "Blazing_Critical",
+      "cn": "炽烈绝杀",
+      "tw": "燃焰暴擊",
+      "us": "Blazing Critical"
+    },
+    "Blood_Reave": {
+      "slug": "Blood_Reave",
+      "cn": "鲜血收割",
+      "tw": "鮮血掠奪",
+      "us": "Blood Reave"
+    },
+    "Boundless_Energy_II": {
+      "slug": "Boundless_Energy_II",
+      "cn": "无边能量 II",
+      "tw": "無盡能量 II",
+      "us": "Boundless Energy II"
+    },
+    "Burgeon_II": {
+      "slug": "Burgeon_II",
+      "cn": "迅猛增幅 II",
+      "tw": "萌發 II",
+      "us": "Burgeon II"
+    },
+    "Burning_Inscription": {
+      "slug": "Burning_Inscription",
+      "cn": "燃烧铭文",
+      "tw": "爆燃銘文",
+      "us": "Burning Inscription"
+    },
+    "Burst_Nova": {
+      "slug": "Burst_Nova",
+      "cn": "爆裂新星",
+      "tw": "新星迸裂",
+      "us": "Burst Nova"
+    },
+    "Calculated_Traps": {
+      "slug": "Calculated_Traps",
+      "cn": "谋定陷阱",
+      "tw": "精心設陷",
+      "us": "Calculated Traps"
+    },
+    "Cannibalism_II": {
+      "slug": "Cannibalism_II",
+      "cn": "吞灵 II",
+      "tw": "食人 II",
+      "us": "Cannibalism II"
+    },
+    "Clarity_II": {
+      "slug": "Clarity_II",
+      "cn": "清晰 II",
+      "tw": "清晰 II",
+      "us": "Clarity II"
+    },
+    "Cold_Exposure": {
+      "slug": "Cold_Exposure",
+      "cn": "冰霜曝露",
+      "tw": "冰冷曝曬",
+      "us": "Cold Exposure"
+    },
+    "Cold_Inhibitor": {
+      "slug": "Cold_Inhibitor",
+      "cn": "冰霜抑制器",
+      "tw": "冰冷抑制",
+      "us": "Cold Inhibitor"
+    },
+    "Concoct_II": {
+      "slug": "Concoct_II",
+      "cn": "调和术 II",
+      "tw": "調製 II",
+      "us": "Concoct II"
+    },
+    "Concussive_Spells": {
+      "slug": "Concussive_Spells",
+      "cn": "冲击法术",
+      "tw": "震盪法術",
+      "us": "Concussive Spells"
+    },
+    "Controlled_Hazard": {
+      "slug": "Controlled_Hazard",
+      "cn": "受控危技",
+      "tw": "危險抑制",
+      "us": "Controlled Hazard"
+    },
+    "Cooldown_Recovery_II": {
+      "slug": "Cooldown_Recovery_II",
+      "cn": "冷却回复 II",
+      "tw": "冷卻時間恢復 II",
+      "us": "Cooldown Recovery II"
+    },
+    "Crazed_Minions": {
+      "slug": "Crazed_Minions",
+      "cn": "癫狂召唤生物",
+      "tw": "發狂召喚物",
+      "us": "Crazed Minions"
+    },
+    "Crescendo_II": {
+      "slug": "Crescendo_II",
+      "cn": "渐入佳境 II",
+      "tw": "逐漸增強 II",
+      "us": "Crescendo II"
+    },
+    "Culling_Strike_I": {
+      "slug": "Culling_Strike_I",
+      "cn": "终结 I",
+      "tw": "撲殺 I",
+      "us": "Culling Strike I"
+    },
+    "Deadly_Poison_II": {
+      "slug": "Deadly_Poison_II",
+      "cn": "致命毒素 II",
+      "tw": "致命毒藥 II",
+      "us": "Deadly Poison II"
+    },
+    "Deatheater": {
+      "slug": "Deatheater",
+      "cn": "食死徒",
+      "tw": "噬亡者",
+      "us": "Deatheater"
+    },
+    "Delayed_Reaction": {
+      "slug": "Delayed_Reaction",
+      "cn": "延迟激活",
+      "tw": "延遲反應",
+      "us": "Delayed Reaction"
+    },
+    "Derange": {
+      "slug": "Derange",
+      "cn": "错乱",
+      "tw": "精神錯亂",
+      "us": "Derange"
+    },
+    "Direstrike_II": {
+      "slug": "Direstrike_II",
+      "cn": "蛮勇打击 II",
+      "tw": "極惡打擊 II",
+      "us": "Direstrike II"
+    },
+    "Durability_II": {
+      "slug": "Durability_II",
+      "cn": "耐久度 II",
+      "tw": "耐久 II",
+      "us": "Durability II"
+    },
+    "Echoing_Cry": {
+      "slug": "Echoing_Cry",
+      "cn": "回荡战嚎",
+      "tw": "迴響戰吼",
+      "us": "Echoing Cry"
+    },
+    "Efficiency_II": {
+      "slug": "Efficiency_II",
+      "cn": "效能 II",
+      "tw": "效率 II",
+      "us": "Efficiency II"
+    },
+    "Enduring_Impact_II": {
+      "slug": "Enduring_Impact_II",
+      "cn": "持续冲击 II",
+      "tw": "堅忍衝擊 II",
+      "us": "Enduring Impact II"
+    },
+    "Enraged_Warcry_I": {
+      "slug": "Enraged_Warcry_I",
+      "cn": "燃怒战吼 I",
+      "tw": "激怒戰吼 I",
+      "us": "Enraged Warcry I"
+    },
+    "Execute_II": {
+      "slug": "Execute_II",
+      "cn": "处决 II",
+      "tw": "處刑 II",
+      "us": "Execute II"
+    },
+    "Exposing_Cry": {
+      "slug": "Exposing_Cry",
+      "cn": "洞悉战嚎",
+      "tw": "暴露戰吼",
+      "us": "Exposing Cry"
+    },
+    "Fan_The_Flames_II": {
+      "slug": "Fan_The_Flames_II",
+      "cn": "煽风点火II",
+      "tw": "灼炎扇舞II",
+      "us": "Fan The Flames II"
+    },
+    "Feeding_Frenzy_II": {
+      "slug": "Feeding_Frenzy_II",
+      "cn": "狂噬 II",
+      "tw": "豢養狂熱 II",
+      "us": "Feeding Frenzy II"
+    },
+    "Fire_Exposure": {
+      "slug": "Fire_Exposure",
+      "cn": "火焰曝露",
+      "tw": "火焰曝曬",
+      "us": "Fire Exposure"
+    },
+    "Fire_Inhibitor": {
+      "slug": "Fire_Inhibitor",
+      "cn": "火焰抑制器",
+      "tw": "火焰抑制",
+      "us": "Fire Inhibitor"
+    },
+    "From_the_Icy_Brink": {
+      "slug": "From_the_Icy_Brink",
+      "cn": "自冰封边缘",
+      "tw": "死凍邊緣",
+      "us": "From the Icy Brink"
+    },
+    "Growing_Storm": {
+      "slug": "Growing_Storm",
+      "cn": "膨胀风暴",
+      "tw": "成長風暴",
+      "us": "Growing Storm"
+    },
+    "Hardy_Totems_II": {
+      "slug": "Hardy_Totems_II",
+      "cn": "坚韧图腾 II",
+      "tw": "堅韌圖騰 II",
+      "us": "Hardy Totems II"
+    },
+    "Heavy_Swing": {
+      "slug": "Heavy_Swing",
+      "cn": "沉重挥舞",
+      "tw": "沉重揮擊",
+      "us": "Heavy Swing"
+    },
+    "Herbalism_II": {
+      "slug": "Herbalism_II",
+      "cn": "药草学 II",
+      "tw": "藥草學 II",
+      "us": "Herbalism II"
+    },
+    "Hit_and_Run": {
+      "slug": "Hit_and_Run",
+      "cn": "连打带跑",
+      "tw": "打帶跑",
+      "us": "Hit and Run"
+    },
+    "Hulking_Minions": {
+      "slug": "Hulking_Minions",
+      "cn": "魁梧仆从",
+      "tw": "巨大召喚物",
+      "us": "Hulking Minions"
+    },
+    "Impale": {
+      "slug": "Impale",
+      "cn": "穿刺",
+      "tw": "穿刺",
+      "us": "Impale"
+    },
+    "Inferno": {
+      "slug": "Inferno",
+      "cn": "炼狱火海",
+      "tw": "煉獄",
+      "us": "Inferno"
+    },
+    "Lightning_Exposure": {
+      "slug": "Lightning_Exposure",
+      "cn": "闪电曝露",
+      "tw": "閃電曝曬",
+      "us": "Lightning Exposure"
+    },
+    "Lightning_Inhibitor": {
+      "slug": "Lightning_Inhibitor",
+      "cn": "闪电抑制器",
+      "tw": "閃電抑制",
+      "us": "Lightning Inhibitor"
+    },
+    "Living_Lightning_II": {
+      "slug": "Living_Lightning_II",
+      "cn": "活体闪电 II",
+      "tw": "活體閃電 II",
+      "us": "Living Lightning II"
+    },
+    "Long_Fuse_I": {
+      "slug": "Long_Fuse_I",
+      "cn": "加长引线 I",
+      "tw": "長引線 I",
+      "us": "Long Fuse I"
+    },
+    "Mark_for_Death_II": {
+      "slug": "Mark_for_Death_II",
+      "cn": "死亡印记 II",
+      "tw": "死亡標記 II",
+      "us": "Mark for Death II"
+    },
+    "Mark_of_Siphoning_II": {
+      "slug": "Mark_of_Siphoning_II",
+      "cn": "虹吸印记II",
+      "tw": "汲取印記 II",
+      "us": "Mark of Siphoning II"
+    },
+    "Minion_Pact_II": {
+      "slug": "Minion_Pact_II",
+      "cn": "召唤契约 II",
+      "tw": "召喚物契約 II",
+      "us": "Minion Pact II"
+    },
+    "Multitrap": {
+      "slug": "Multitrap",
+      "cn": "多重陷阱",
+      "tw": "多重陷阱",
+      "us": "Multitrap"
+    },
+    "Mysticism_II": {
+      "slug": "Mysticism_II",
+      "cn": "灵秘 II",
+      "tw": "秘術 II",
+      "us": "Mysticism II"
+    },
+    "Nimble_Reload": {
+      "slug": "Nimble_Reload",
+      "cn": "敏捷装填",
+      "tw": "靈活裝填",
+      "us": "Nimble Reload"
+    },
+    "Overabundance_II": {
+      "slug": "Overabundance_II",
+      "cn": "冗余 II",
+      "tw": "過剩 II",
+      "us": "Overabundance II"
+    },
+    "Overamplification": {
+      "slug": "Overamplification",
+      "cn": "过度增幅",
+      "tw": "超載增幅",
+      "us": "Overamplification"
+    },
+    "Payload": {
+      "slug": "Payload",
+      "cn": "子母弹",
+      "tw": "承載",
+      "us": "Payload"
+    },
+    "Perfected_Endurance": {
+      "slug": "Perfected_Endurance",
+      "cn": "完美耐力",
+      "tw": "絕對堅毅",
+      "us": "Perfected Endurance"
+    },
+    "Perfection": {
+      "slug": "Perfection",
+      "cn": "完美",
+      "tw": "完美",
+      "us": "Perfection"
+    },
+    "Phasing": {
+      "slug": "Phasing",
+      "cn": "迷踪",
+      "tw": "相位",
+      "us": "Phasing"
+    },
+    "Polar_Sparks": {
+      "slug": "Polar_Sparks",
+      "cn": "极地电球",
+      "tw": "極性電球",
+      "us": "Polar Sparks"
+    },
+    "Precision_II": {
+      "slug": "Precision_II",
+      "cn": "精准 II",
+      "tw": "精準 II",
+      "us": "Precision II"
+    },
+    "Puppet_Master_II": {
+      "slug": "Puppet_Master_II",
+      "cn": "傀儡大师 II",
+      "tw": "魁儡大師 II",
+      "us": "Puppet Master II"
+    },
+    "Rage_II": {
+      "slug": "Rage_II",
+      "cn": "狂怒 II",
+      "tw": "盛怒 II",
+      "us": "Rage II"
+    },
+    "Rageforged_I": {
+      "slug": "Rageforged_I",
+      "cn": "怒火锤炼 I",
+      "tw": "盛怒鍛造 I",
+      "us": "Rageforged I"
+    },
+    "Rapid_Attacks_II": {
+      "slug": "Rapid_Attacks_II",
+      "cn": "快速攻击 II",
+      "tw": "疾速攻擊 II",
+      "us": "Rapid Attacks II"
+    },
+    "Rapid_Casting_II": {
+      "slug": "Rapid_Casting_II",
+      "cn": "快速施法 II",
+      "tw": "疾速施法 II",
+      "us": "Rapid Casting II"
+    },
+    "Rapid_Clip": {
+      "slug": "Rapid_Clip",
+      "cn": "快速箭匣",
+      "tw": "迅敏彈匣",
+      "us": "Rapid Clip"
+    },
+    "Retaliate_II": {
+      "slug": "Retaliate_II",
+      "cn": "反击 II",
+      "tw": "報復 II",
+      "us": "Retaliate II"
+    },
+    "Ricochet_II": {
+      "slug": "Ricochet_II",
+      "cn": "弹射 II",
+      "tw": "彈射 II",
+      "us": "Ricochet II"
+    },
+    "Sand_and_Death": {
+      "slug": "Sand_and_Death",
+      "cn": "黄沙与死亡",
+      "tw": "沙與死",
+      "us": "Sand and Death"
+    },
+    "Searing_Flame_III": {
+      "slug": "Searing_Flame_III",
+      "cn": "焚躯烈焰 III",
+      "tw": "燒灼烈焰 III",
+      "us": "Searing Flame III"
+    },
+    "Second_Wind_II": {
+      "slug": "Second_Wind_II",
+      "cn": "助力之风 II",
+      "tw": "恢復 II",
+      "us": "Second Wind II"
+    },
+    "Short_Fuse_II": {
+      "slug": "Short_Fuse_II",
+      "cn": "短暂引信 II",
+      "tw": "短引線 II",
+      "us": "Short Fuse II"
+    },
+    "Skittering_Stone_II": {
+      "slug": "Skittering_Stone_II",
+      "cn": "飞掠石 II",
+      "tw": "飛掠之石 II",
+      "us": "Skittering Stone II"
+    },
+    "Spectral_Volley": {
+      "slug": "Spectral_Volley",
+      "cn": "灵体齐射",
+      "tw": "靈體齊射",
+      "us": "Spectral Volley"
+    },
+    "Stun_II": {
+      "slug": "Stun_II",
+      "cn": "晕眩 II",
+      "tw": "暈眩 II",
+      "us": "Stun II"
+    },
+    "Thornskin_II": {
+      "slug": "Thornskin_II",
+      "cn": "荆棘皮肤 II",
+      "tw": "荊棘之皮 II",
+      "us": "Thornskin II"
+    },
+    "Vitality_II": {
+      "slug": "Vitality_II",
+      "cn": "活力 II",
+      "tw": "活力 II",
+      "us": "Vitality II"
+    },
+    "Acute_Affliction": {
+      "slug": "Acute_Affliction",
+      "cn": "剧烈腐化",
+      "tw": "迅疾苦痛",
+      "us": "Acute Affliction"
+    },
+    "Ancestral_Call_II": {
+      "slug": "Ancestral_Call_II",
+      "cn": "先祖召唤 II",
+      "tw": "先祖怒嚎 II",
+      "us": "Ancestral Call II"
+    },
+    "Ancestral_Crescendo": {
+      "slug": "Ancestral_Crescendo",
+      "cn": "先祖强音",
+      "tw": "先祖漸強",
+      "us": "Ancestral Crescendo"
+    },
+    "Atmospheric_Mana": {
+      "slug": "Atmospheric_Mana",
+      "cn": "大气魔力",
+      "tw": "魔能氣場",
+      "us": "Atmospheric Mana"
+    },
+    "Barbs_II": {
+      "slug": "Barbs_II",
+      "cn": "荆棘倒刺 II",
+      "tw": "倒刺 II",
+      "us": "Barbs II"
+    },
+    "Biting_Frost_II": {
+      "slug": "Biting_Frost_II",
+      "cn": "刺骨寒意 II",
+      "tw": "刺骨冰霜 II",
+      "us": "Biting Frost II"
+    },
+    "Blinding_Potency": {
+      "slug": "Blinding_Potency",
+      "cn": "致盲效能",
+      "tw": "致盲強度",
+      "us": "Blinding Potency"
+    },
+    "Brambleslam": {
+      "slug": "Brambleslam",
+      "cn": "遍地荆棘",
+      "tw": "荊棘猛擊",
+      "us": "Brambleslam"
+    },
+    "Catalysing_Elements": {
+      "slug": "Catalysing_Elements",
+      "cn": "元素催化",
+      "tw": "催化元素",
+      "us": "Catalysing Elements"
+    },
+    "Chain_III": {
+      "slug": "Chain_III",
+      "cn": "连锁 III",
+      "tw": "連鎖 III",
+      "us": "Chain III"
+    },
+    "Chaos_Mastery": {
+      "slug": "Chaos_Mastery",
+      "cn": "混沌专精",
+      "tw": "混沌專精",
+      "us": "Chaos Mastery"
+    },
+    "Charge_Profusion_II": {
+      "slug": "Charge_Profusion_II",
+      "cn": "能量球激增 II",
+      "tw": "充能滿盈 II",
+      "us": "Charge Profusion II"
+    },
+    "Charged_Mark": {
+      "slug": "Charged_Mark",
+      "cn": "充能印记",
+      "tw": "蓄電印記",
+      "us": "Charged Mark"
+    },
+    "Charged_Shots_II": {
+      "slug": "Charged_Shots_II",
+      "cn": "充能射击 II",
+      "tw": "充能射擊 II",
+      "us": "Charged Shots II"
+    },
+    "Close_Combat_II": {
+      "slug": "Close_Combat_II",
+      "cn": "近战 II",
+      "tw": "近身戰 II",
+      "us": "Close Combat II"
+    },
+    "Cold_Mastery": {
+      "slug": "Cold_Mastery",
+      "cn": "冰霜专精",
+      "tw": "冰冷專精",
+      "us": "Cold Mastery"
+    },
+    "Corrupting_Cry_II": {
+      "slug": "Corrupting_Cry_II",
+      "cn": "腐化战吼 II",
+      "tw": "汙染戰吼 II",
+      "us": "Corrupting Cry II"
+    },
+    "Culling_Strike_II": {
+      "slug": "Culling_Strike_II",
+      "cn": "终结 II",
+      "tw": "撲殺 II",
+      "us": "Culling Strike II"
+    },
+    "Culmination_II": {
+      "slug": "Culmination_II",
+      "cn": "登峰造极 II",
+      "tw": "頂點 II",
+      "us": "Culmination II"
+    },
+    "Dark_Torture": {
+      "slug": "Dark_Torture",
+      "cn": "黑暗折磨",
+      "tw": "咒言",
+      "us": "Dark Torture"
+    },
+    "Deep_Cuts_II": {
+      "slug": "Deep_Cuts_II",
+      "cn": "凌迟 II",
+      "tw": "深度切割 II",
+      "us": "Deep Cuts II"
+    },
+    "Defy_II": {
+      "slug": "Defy_II",
+      "cn": "顽抗 II",
+      "tw": "違抗 II",
+      "us": "Defy II"
+    },
+    "Double_Barrel_III": {
+      "slug": "Double_Barrel_III",
+      "cn": "双管齐下 III",
+      "tw": "雙管 III",
+      "us": "Double Barrel III"
+    },
+    "Elemental_Confluence": {
+      "slug": "Elemental_Confluence",
+      "cn": "元素汇流",
+      "tw": "元素匯流",
+      "us": "Elemental Confluence"
+    },
+    "Enraged_Warcry_II": {
+      "slug": "Enraged_Warcry_II",
+      "cn": "燃怒战吼 II",
+      "tw": "激怒戰吼 II",
+      "us": "Enraged Warcry II"
+    },
+    "Execute_III": {
+      "slug": "Execute_III",
+      "cn": "处决 III",
+      "tw": "處刑 III",
+      "us": "Execute III"
+    },
+    "Expand": {
+      "slug": "Expand",
+      "cn": "扩展",
+      "tw": "擴展",
+      "us": "Expand"
+    },
+    "Fire_Mastery": {
+      "slug": "Fire_Mastery",
+      "cn": "火焰专精",
+      "tw": "火焰專精",
+      "us": "Fire Mastery"
+    },
+    "Fist_of_War_III": {
+      "slug": "Fist_of_War_III",
+      "cn": "战争铁拳 III",
+      "tw": "拳霸 III",
+      "us": "Fist of War III"
+    },
+    "Heft": {
+      "slug": "Heft",
+      "cn": "势大力沉",
+      "tw": "分量",
+      "us": "Heft"
+    },
+    "Heightened_Curse": {
+      "slug": "Heightened_Curse",
+      "cn": "强效诅咒",
+      "tw": "增強詛咒",
+      "us": "Heightened Curse"
+    },
+    "Holy_Descent": {
+      "slug": "Holy_Descent",
+      "cn": "神圣降临",
+      "tw": "神聖降臨",
+      "us": "Holy Descent"
+    },
+    "Ignite_III": {
+      "slug": "Ignite_III",
+      "cn": "点燃 III",
+      "tw": "點燃 III",
+      "us": "Ignite III"
+    },
+    "Impaling_Blade_III": {
+      "slug": "Impaling_Blade_III",
+      "cn": "穿刺之刃 III",
+      "tw": "穿刺利刃 III",
+      "us": "Impaling Blade III"
+    },
+    "Infernal_Legion_II": {
+      "slug": "Infernal_Legion_II",
+      "cn": "炎军 II",
+      "tw": "煉獄軍團 II",
+      "us": "Infernal Legion II"
+    },
+    "Inner_Rage": {
+      "slug": "Inner_Rage",
+      "cn": "怒火中烧",
+      "tw": "壓抑怒火",
+      "us": "Inner Rage"
+    },
+    "Life_Leech_III": {
+      "slug": "Life_Leech_III",
+      "cn": "生命偷取 III",
+      "tw": "生命偷取 III",
+      "us": "Life Leech III"
+    },
+    "Lightning_Mastery": {
+      "slug": "Lightning_Mastery",
+      "cn": "闪电专精",
+      "tw": "閃電專精",
+      "us": "Lightning Mastery"
+    },
+    "Long_Fuse_II": {
+      "slug": "Long_Fuse_II",
+      "cn": "加长引线 II",
+      "tw": "長引線 II",
+      "us": "Long Fuse II"
+    },
+    "Malignant_Growth": {
+      "slug": "Malignant_Growth",
+      "cn": "恶性生长",
+      "tw": "惡性生長",
+      "us": "Malignant Growth"
+    },
+    "Masters_Will": {
+      "slug": "Masters_Will",
+      "cn": "主宰之令",
+      "tw": "主人之令",
+      "us": "Master's Will"
+    },
+    "Measured_Ammo_Conservation": {
+      "slug": "Measured_Ammo_Conservation",
+      "cn": "从容节省弹药",
+      "tw": "記量彈藥保存",
+      "us": "Measured Ammo Conservation"
+    },
+    "Minion_Mastery": {
+      "slug": "Minion_Mastery",
+      "cn": "召唤生物专精",
+      "tw": "召喚物專精",
+      "us": "Minion Mastery"
+    },
+    "Minion_Splash_II": {
+      "slug": "Minion_Splash_II",
+      "cn": "召唤生物溅射伤害 II",
+      "tw": "召喚物擴散II",
+      "us": "Minion Splash II"
+    },
+    "Open_Wound_II": {
+      "slug": "Open_Wound_II",
+      "cn": "开放创口 II",
+      "tw": "開放性傷口 II",
+      "us": "Open Wound II"
+    },
+    "Persistent_Ground_II": {
+      "slug": "Persistent_Ground_II",
+      "cn": "持久地面 II",
+      "tw": "持續地面 II",
+      "us": "Persistent Ground II"
+    },
+    "Pervasive_Profanity": {
+      "slug": "Pervasive_Profanity",
+      "cn": "弥漫亵渎",
+      "tw": "全境瀆神",
+      "us": "Pervasive Profanity"
+    },
+    "Physical_Mastery": {
+      "slug": "Physical_Mastery",
+      "cn": "物理专精",
+      "tw": "物理專精",
+      "us": "Physical Mastery"
+    },
+    "Pierce_III": {
+      "slug": "Pierce_III",
+      "cn": "穿透 III",
+      "tw": "穿透 III",
+      "us": "Pierce III"
+    },
+    "Planned_Fuse": {
+      "slug": "Planned_Fuse",
+      "cn": "预设引信",
+      "tw": "計妥引線",
+      "us": "Planned Fuse"
+    },
+    "Pure_Brutality": {
+      "slug": "Pure_Brutality",
+      "cn": "纯粹残暴",
+      "tw": "純粹殘暴",
+      "us": "Pure Brutality"
+    },
+    "Pursuit_III": {
+      "slug": "Pursuit_III",
+      "cn": "迫近追逐 III",
+      "tw": "追擊 III",
+      "us": "Pursuit III"
+    },
+    "Rage_III": {
+      "slug": "Rage_III",
+      "cn": "狂怒 III",
+      "tw": "盛怒 III",
+      "us": "Rage III"
+    },
+    "Rageforged_II": {
+      "slug": "Rageforged_II",
+      "cn": "怒火锤炼 II",
+      "tw": "盛怒鍛造 II",
+      "us": "Rageforged II"
+    },
+    "Rearm_II": {
+      "slug": "Rearm_II",
+      "cn": "重新武装 II",
+      "tw": "重新佈署 II",
+      "us": "Rearm II"
+    },
+    "Relentless_Stun": {
+      "slug": "Relentless_Stun",
+      "cn": "无休晕眩",
+      "tw": "無情暈眩",
+      "us": "Relentless Stun"
+    },
+    "Remnant_Resonance": {
+      "slug": "Remnant_Resonance",
+      "cn": "残片共鸣",
+      "tw": "痕跡迴響",
+      "us": "Remnant Resonance"
+    },
+    "Resilient_Shades_II": {
+      "slug": "Resilient_Shades_II",
+      "cn": "坚韧幽影 II",
+      "tw": "頑強幽影 II",
+      "us": "Resilient Shades II"
+    },
+    "Retreat_III": {
+      "slug": "Retreat_III",
+      "cn": "撤退 III",
+      "tw": "撤退 III",
+      "us": "Retreat III"
+    },
+    "Scattered_Fragments": {
+      "slug": "Scattered_Fragments",
+      "cn": "碎片横飞",
+      "tw": "零星碎片",
+      "us": "Scattered Fragments"
+    },
+    "Second_Wind_III": {
+      "slug": "Second_Wind_III",
+      "cn": "助力之风 III",
+      "tw": "恢復 III",
+      "us": "Second Wind III"
+    },
+    "Seismic_Upheaval": {
+      "slug": "Seismic_Upheaval",
+      "cn": "震地剧变",
+      "tw": "地層動盪",
+      "us": "Seismic Upheaval"
+    },
+    "Selfless_Remnants": {
+      "slug": "Selfless_Remnants",
+      "cn": "无我残片",
+      "tw": "無私痕跡",
+      "us": "Selfless Remnants"
+    },
+    "Shifting_Rapid_Casting": {
+      "slug": "Shifting_Rapid_Casting",
+      "cn": "变幻快速施法",
+      "tw": "變形疾速施法",
+      "us": "Shifting Rapid Casting"
+    },
+    "Skitterbots": {
+      "slug": "Skitterbots",
+      "cn": "探测机兽",
+      "tw": "探測機獸",
+      "us": "Skitterbots"
+    },
+    "Spectral_Staggershot": {
+      "slug": "Spectral_Staggershot",
+      "cn": "幻灵搓射",
+      "tw": "靈體錯射",
+      "us": "Spectral Staggershot"
+    },
+    "Spectral_Twinshot": {
+      "slug": "Spectral_Twinshot",
+      "cn": "幻灵双射",
+      "tw": "靈體雙射",
+      "us": "Spectral Twinshot"
+    },
+    "Splinter_Totem_II": {
+      "slug": "Splinter_Totem_II",
+      "cn": "碎片图腾 II",
+      "tw": "殘片圖騰 II",
+      "us": "Splinter Totem II"
+    },
+    "Stoicism_II": {
+      "slug": "Stoicism_II",
+      "cn": "坚忍 II",
+      "tw": "堅忍 II",
+      "us": "Stoicism II"
+    },
+    "Subjugation": {
+      "slug": "Subjugation",
+      "cn": "强控",
+      "tw": "征服",
+      "us": "Subjugation"
+    },
+    "Tectonic_Ground": {
+      "slug": "Tectonic_Ground",
+      "cn": "断层地面",
+      "tw": "震構地面",
+      "us": "Tectonic Ground"
+    },
+    "Wildshards_II": {
+      "slug": "Wildshards_II",
+      "cn": "狂野碎片 II",
+      "tw": "野性碎片 II",
+      "us": "Wildshards II"
+    },
+    "Wind_Blades": {
+      "slug": "Wind_Blades",
+      "cn": "疾风刃",
+      "tw": "疾風刀刃",
+      "us": "Wind Blades"
+    },
+    "Window_of_Opportunity_II": {
+      "slug": "Window_of_Opportunity_II",
+      "cn": "大好时机 II",
+      "tw": "機會之窗 II",
+      "us": "Window of Opportunity II"
+    },
+    "Oisíns_Oath": {
+      "slug": "Oisíns_Oath",
+      "cn": "奥辛之誓",
+      "tw": "歐辛的誓言",
+      "us": "Oisín's Oath"
+    },
+    "Vilentas_Propulsion": {
+      "slug": "Vilentas_Propulsion",
+      "cn": "薇伦塔之推进",
+      "tw": "范尼達的奮進",
+      "us": "Vilenta's Propulsion"
+    },
+    "Brutus_Brain": {
+      "slug": "Brutus_Brain",
+      "cn": "布鲁特斯之脑",
+      "tw": "布魯特斯的腦",
+      "us": "Brutus' Brain"
+    },
+    "Ataluis_Bloodletting": {
+      "slug": "Ataluis_Bloodletting",
+      "cn": "阿图鲁伊的放血术",
+      "tw": "阿特路伊的出血",
+      "us": "Atalui's Bloodletting"
+    },
+    "Einhars_Beastrite": {
+      "slug": "Einhars_Beastrite",
+      "cn": "伊恩哈尔的魔物仪式",
+      "tw": "埃哈的野獸儀式",
+      "us": "Einhar's Beastrite"
+    },
+    "Ahns_Citadel": {
+      "slug": "Ahns_Citadel",
+      "cn": "汉恩的城塞",
+      "tw": "漢恩的城塞",
+      "us": "Ahn's Citadel"
+    },
+    "Eonyrs_Thunder": {
+      "slug": "Eonyrs_Thunder",
+      "cn": "伊奥尼尔的雷霆",
+      "tw": "伊歐涅的雷霆",
+      "us": "Eonyr's Thunder"
+    },
+    "Tecrods_Revenge": {
+      "slug": "Tecrods_Revenge",
+      "cn": "特克罗的复仇",
+      "tw": "特克羅德的復仇",
+      "us": "Tecrod's Revenge"
+    },
+    "Uruks_Smelting": {
+      "slug": "Uruks_Smelting",
+      "cn": "厄罗克的熔炼术",
+      "tw": "厄羅克的鍛鍊",
+      "us": "Uruk's Smelting"
+    },
+    "Paquates_Pact": {
+      "slug": "Paquates_Pact",
+      "cn": "帕夸特的契约",
+      "tw": "帕科特的協議",
+      "us": "Paquate's Pact"
+    },
+    "Ailiths_Chimes": {
+      "slug": "Ailiths_Chimes",
+      "cn": "艾利丝钟琴",
+      "tw": "艾里絲的管鐘",
+      "us": "Ailith's Chimes"
+    },
+    "Doedres_Undoing": {
+      "slug": "Doedres_Undoing",
+      "cn": "德瑞的毁灭",
+      "tw": "德瑞的毀滅",
+      "us": "Doedre's Undoing"
+    },
+    "Rathas_Assault": {
+      "slug": "Rathas_Assault",
+      "cn": "拉莎的突袭",
+      "tw": "菈妲的強襲",
+      "us": "Ratha's Assault"
+    },
+    "Arjuns_Medal": {
+      "slug": "Arjuns_Medal",
+      "cn": "阿尔琼的勋章",
+      "tw": "亞瓊的獎章",
+      "us": "Arjun's Medal"
+    },
+    "Kaoms_Madness": {
+      "slug": "Kaoms_Madness",
+      "cn": "冈姆的疯狂",
+      "tw": "岡姆的癲狂",
+      "us": "Kaom's Madness"
+    },
+    "Siones_Temper": {
+      "slug": "Siones_Temper",
+      "cn": "西奥妮的怒火",
+      "tw": "西奧妮的鍛鍊",
+      "us": "Sione's Temper"
+    },
+    "Guatelitzis_Ablation": {
+      "slug": "Guatelitzis_Ablation",
+      "cn": "瓜铁雷兹的消融",
+      "tw": "瓜特利斯的消融",
+      "us": "Guatelitzi's Ablation"
+    },
+    "Ixchels_Torment": {
+      "slug": "Ixchels_Torment",
+      "cn": "伊克切尔的折磨",
+      "tw": "薩雷許的折磨",
+      "us": "Ixchel's Torment"
+    },
+    "Innocences_Ambition": {
+      "slug": "Innocences_Ambition",
+      "cn": "无罪的野心",
+      "tw": "善的雄心",
+      "us": "Innocence's Ambition"
+    },
+    "Sins_Lament": {
+      "slug": "Sins_Lament",
+      "cn": "罪孽的悲叹",
+      "tw": "罪的哀嘆",
+      "us": "Sin's Lament"
+    },
+    "Cirels_Cultivation": {
+      "slug": "Cirels_Cultivation",
+      "cn": "西雷尔的教化",
+      "tw": "西瑞爾的耕植",
+      "us": "Cirel's Cultivation"
+    },
+    "Romiras_Requital": {
+      "slug": "Romiras_Requital",
+      "cn": "罗米拉的报复",
+      "tw": "羅米拉的報復",
+      "us": "Romira's Requital"
+    },
+    "Tawhoas_Tending": {
+      "slug": "Tawhoas_Tending",
+      "cn": "塔赫亚的照料",
+      "tw": "塔赫亞的照顧",
+      "us": "Tawhoa's Tending"
+    },
+    "Dominus_Grasp": {
+      "slug": "Dominus_Grasp",
+      "cn": "神主之握",
+      "tw": "神主的掌握",
+      "us": "Dominus' Grasp"
+    },
+    "Diallas_Desire": {
+      "slug": "Diallas_Desire",
+      "cn": "达拉的渴望",
+      "tw": "達拉的渴望",
+      "us": "Dialla's Desire"
+    },
+    "Kalisas_Crescendo": {
+      "slug": "Kalisas_Crescendo",
+      "cn": "卡莉莎的强音",
+      "tw": "卡莉莎的漸強",
+      "us": "Kalisa's Crescendo"
+    },
+    "Xophs_Pyre": {
+      "slug": "Xophs_Pyre",
+      "cn": "索伏的葬火",
+      "tw": "索伏的燃焰",
+      "us": "Xoph's Pyre"
+    },
+    "Eshs_Radiance": {
+      "slug": "Eshs_Radiance",
+      "cn": "艾许的光辉",
+      "tw": "艾許的光芒",
+      "us": "Esh's Radiance"
+    },
+    "Tuls_Stillness": {
+      "slug": "Tuls_Stillness",
+      "cn": "托沃的寂静",
+      "tw": "托沃的寧靜",
+      "us": "Tul's Stillness"
+    },
+    "Uul-Netols_Embrace": {
+      "slug": "Uul-Netols_Embrace",
+      "cn": "乌尔尼多的拥抱",
+      "tw": "烏爾尼多的擁抱",
+      "us": "Uul-Netol's Embrace"
+    },
+    "Rakiatas_Flow": {
+      "slug": "Rakiatas_Flow",
+      "cn": "拉其塔之流",
+      "tw": "萊基亞塔的流動",
+      "us": "Rakiata's Flow"
+    },
+    "Rigwalds_Ferocity": {
+      "slug": "Rigwalds_Ferocity",
+      "cn": "瑞佛的凶猛",
+      "tw": "瑞佛的狂暴",
+      "us": "Rigwald's Ferocity"
+    },
+    "Uhtreds_Exodus": {
+      "slug": "Uhtreds_Exodus",
+      "cn": "乌崔德的出走",
+      "tw": "烏特雷的出走",
+      "us": "Uhtred's Exodus"
+    },
+    "Uhtreds_Omen": {
+      "slug": "Uhtreds_Omen",
+      "cn": "乌崔德的预兆",
+      "tw": "烏特雷的徵兆",
+      "us": "Uhtred's Omen"
+    },
+    "Uhtreds_Augury": {
+      "slug": "Uhtreds_Augury",
+      "cn": "乌崔德的占卜",
+      "tw": "烏特雷的占卜術",
+      "us": "Uhtred's Augury"
+    },
+    "Daressos_Passion": {
+      "slug": "Daressos_Passion",
+      "cn": "德瑞索的热情",
+      "tw": "德瑞索的熱情",
+      "us": "Daresso's Passion"
+    },
+    "Atziris_Allure": {
+      "slug": "Atziris_Allure",
+      "cn": "阿兹里的魅惑",
+      "tw": "阿茲里的魅惑",
+      "us": "Atziri's Allure"
+    },
+    "Atziris_Call": {
+      "slug": "Atziris_Call",
+      "cn": "阿兹里的呼唤",
+      "tw": "阿茲里的呼喚",
+      "us": "Atziri's Call"
+    },
+    "Atziris_Communion": {
+      "slug": "Atziris_Communion",
+      "cn": "阿兹里的圣礼",
+      "tw": "阿茲里的共融",
+      "us": "Atziri's Communion"
+    },
+    "Atziris_Impatience": {
+      "slug": "Atziris_Impatience",
+      "cn": "阿兹里的焦躁",
+      "tw": "阿茲里的不耐",
+      "us": "Atziri's Impatience"
+    },
+    "Tacatis_Ire": {
+      "slug": "Tacatis_Ire",
+      "cn": "塔卡提之怒",
+      "tw": "特卡蒂的憤怒",
+      "us": "Tacati's Ire"
+    },
+    "Zarokhs_Refrain": {
+      "slug": "Zarokhs_Refrain",
+      "cn": "扎洛卡的克制",
+      "tw": "澤洛克的克制",
+      "us": "Zarokh's Refrain"
+    },
+    "Garukhans_Resolve": {
+      "slug": "Garukhans_Resolve",
+      "cn": "格鲁坎的决心",
+      "tw": "卡洛翰的決心",
+      "us": "Garukhan's Resolve"
+    },
+    "Kurgals_Leash": {
+      "slug": "Kurgals_Leash",
+      "cn": "古加尔的缰绳",
+      "tw": "柯戈的繩索",
+      "us": "Kurgal's Leash"
+    },
+    "Kulemaks_Dominion": {
+      "slug": "Kulemaks_Dominion",
+      "cn": "库勒马克的统治",
+      "tw": "骷髏馬克的支配",
+      "us": "Kulemak's Dominion"
+    },
+    "Amanamus_Tithe": {
+      "slug": "Amanamus_Tithe",
+      "cn": "阿曼娜姆的奉纳",
+      "tw": "阿姆那姆的稅賦",
+      "us": "Amanamu's Tithe"
+    },
+    "Varashtas_Blessing": {
+      "slug": "Varashtas_Blessing",
+      "cn": "瓦拉煞的祝福",
+      "tw": "瓦拉什塔的祝福",
+      "us": "Varashta's Blessing"
+    },
+    "Arbiters_Ignition": {
+      "slug": "Arbiters_Ignition",
+      "cn": "仲裁官的点燃",
+      "tw": "仲裁者的燃灼",
+      "us": "Arbiter's Ignition"
+    },
+    "Arakaalis_Lust": {
+      "slug": "Arakaalis_Lust",
+      "cn": "阿拉卡力的欲望",
+      "tw": "艾爾卡莉之慾",
+      "us": "Arakaali's Lust"
+    },
+    "Dreamers_Knell": {
+      "slug": "Dreamers_Knell",
+      "cn": "幻梦者的丧钟",
+      "tw": "幻夢者的喪鐘",
+      "us": "Dreamer's Knell"
+    },
+    "Tasalios_Rhythm": {
+      "slug": "Tasalios_Rhythm",
+      "cn": "塔萨里奥的律动",
+      "tw": "塔薩里奧的律動",
+      "us": "Tasalio's Rhythm"
+    },
+    "Xibaquas_Rending": {
+      "slug": "Xibaquas_Rending",
+      "cn": "夏巴夸亚的撕裂",
+      "tw": "賽巴昆的撕裂",
+      "us": "Xibaqua's Rending"
+    },
+    "Khatals_Rejuvenation": {
+      "slug": "Khatals_Rejuvenation",
+      "cn": "卡哈塔的复苏",
+      "tw": "卡塔爾的恢復",
+      "us": "Khatal's Rejuvenation"
+    },
+    "Morganas_Tempest": {
+      "slug": "Morganas_Tempest",
+      "cn": "莫甘娜的暴风",
+      "tw": "魔甘娜的風暴",
+      "us": "Morgana's Tempest"
+    },
+    "Hayoxis_Fulmination": {
+      "slug": "Hayoxis_Fulmination",
+      "cn": "海幽夏的诛罚",
+      "tw": "荷霖蔡的轟鳴",
+      "us": "Hayoxi's Fulmination"
+    },
+    "Zerphis_Infamy": {
+      "slug": "Zerphis_Infamy",
+      "cn": "泽佛伊的恶名",
+      "tw": "澤佛伊的惡名",
+      "us": "Zerphi's Infamy"
+    },
+    "Meginords_Pride": {
+      "slug": "Meginords_Pride",
+      "cn": "梅吉诺德的傲慢",
+      "tw": "梅吉諾德的驕傲",
+      "us": "Meginord's Pride"
+    },
+    "Helbryms_Hide": {
+      "slug": "Helbryms_Hide",
+      "cn": "赫尔布林的隐瞒",
+      "tw": "海爾賓姆的躲藏",
+      "us": "Helbrym's Hide"
+    },
+    "Her_Declaration": {
+      "slug": "Her_Declaration",
+      "cn": "她的宣言",
+      "tw": "她的宣告",
+      "us": "Her Declaration"
+    },
+    "Prototype_Seventeen": {
+      "slug": "Prototype_Seventeen",
+      "cn": "原型十七",
+      "tw": "十七號原型機",
+      "us": "Prototype Seventeen"
+    },
+    "Seraphs_Heart": {
+      "slug": "Seraphs_Heart",
+      "cn": "炽天使之心",
+      "tw": "神使之心",
+      "us": "Seraph's Heart"
+    },
+    "Uhtreds_Rite": {
+      "slug": "Uhtreds_Rite",
+      "cn": "乌崔德仪式",
+      "tw": "烏特雷的儀式",
+      "us": "Uhtred's Rite"
+    },
+    "Tricksters_Shard": {
+      "slug": "Tricksters_Shard",
+      "cn": "欺诈者碎片",
+      "tw": "欺詐者的碎片",
+      "us": "Trickster's Shard"
+    },
+    "Arbiters_Reach": {
+      "slug": "Arbiters_Reach",
+      "cn": "仲裁官之握",
+      "tw": "仲裁者的延伸",
+      "us": "Arbiter's Reach"
+    },
+    "Tangmazus_Thurible": {
+      "slug": "Tangmazus_Thurible",
+      "cn": "唐玛祖的香炉",
+      "tw": "湯馬祖的提爐",
+      "us": "Tangmazu's Thurible"
+    },
+    "Eshs_Prowess": {
+      "slug": "Eshs_Prowess",
+      "cn": "艾许的骁勇",
+      "tw": "艾許的威能",
+      "us": "Esh's Prowess"
+    },
+    "Breachlords_Rift": {
+      "slug": "Breachlords_Rift",
+      "cn": "裂隙领主的分歧",
+      "tw": "裂痕領主的裂隙",
+      "us": "Breachlord's Rift"
+    },
+    "Breachlords_Amalgam": {
+      "slug": "Breachlords_Amalgam",
+      "cn": "裂隙领主的融合体",
+      "tw": "裂痕領主的融合",
+      "us": "Breachlord's Amalgam"
+    },
+    "Vruuns_Aftermath": {
+      "slug": "Vruuns_Aftermath",
+      "cn": "弗伦的余波",
+      "tw": "弗倫的餘波",
+      "us": "Vruun's Aftermath"
+    },
+    "Vruuns_Inevitability": {
+      "slug": "Vruuns_Inevitability",
+      "cn": "弗伦的必然",
+      "tw": "弗倫的必然",
+      "us": "Vruun's Inevitability"
+    },
+    "Uhtreds_Constellation": {
+      "slug": "Uhtreds_Constellation",
+      "cn": "乌崔德的星图",
+      "tw": "烏特雷的星座",
+      "us": "Uhtred's Constellation"
+    },
+    "Medveds_Felling": {
+      "slug": "Medveds_Felling",
+      "cn": "梅德维德的砍伐",
+      "tw": "梅德偉的殞落",
+      "us": "Medved's Felling"
+    },
+    "Voranas_Siege": {
+      "slug": "Voranas_Siege",
+      "cn": "沃拉娜的围城",
+      "tw": "沃拉娜的圍攻",
+      "us": "Vorana's Siege"
+    },
+    "Styrns_Mountain": {
+      "slug": "Styrns_Mountain",
+      "cn": "斯泰恩的山岳",
+      "tw": "斯塔恩的山巔",
+      "us": "Styrn's Mountain"
+    },
+    "Styrns_Ferocity": {
+      "slug": "Styrns_Ferocity",
+      "cn": "斯泰恩的凶残",
+      "tw": "斯塔恩的暴行",
+      "us": "Styrn's Ferocity"
+    },
+    "Styrns_Anthem": {
+      "slug": "Styrns_Anthem",
+      "cn": "斯泰恩的颂歌",
+      "tw": "斯塔恩的贊歌",
+      "us": "Styrn's Anthem"
+    },
+    "Cathas_Brilliance": {
+      "slug": "Cathas_Brilliance",
+      "cn": "卡莎的光辉",
+      "tw": "凱莎的輝煌",
+      "us": "Catha's Brilliance"
+    },
+    "Mórrigans_Insight": {
+      "slug": "Mórrigans_Insight",
+      "cn": "莫丽根的洞察",
+      "tw": "莫里根的洞察",
+      "us": "Mórrigan's Insight"
+    },
+    "Tuls_Avalanche": {
+      "slug": "Tuls_Avalanche",
+      "cn": "托沃的雪崩",
+      "tw": "托沃的雪崩",
+      "us": "Tul's Avalanche"
+    },
+    "Olroths_Conviction": {
+      "slug": "Olroths_Conviction",
+      "cn": "欧罗什的信念",
+      "tw": "奧爾羅斯的信念",
+      "us": "Olroth's Conviction"
+    },
+    "Olroths_Hubris": {
+      "slug": "Olroths_Hubris",
+      "cn": "欧罗什的傲慢",
+      "tw": "奧爾羅斯的傲慢",
+      "us": "Olroth's Hubris"
+    },
+    "Hyrris_Draw": {
+      "slug": "Hyrris_Draw",
+      "cn": "西里之引",
+      "tw": "西里的牽引",
+      "us": "Hyrri's Draw"
+    },
+    "Ngamahus_Fire": {
+      "slug": "Ngamahus_Fire",
+      "cn": "努葛玛呼之火",
+      "tw": "拿瑪乎之火",
+      "us": "Ngamahu's Fire"
+    },
+    "Seviras_Devotion": {
+      "slug": "Seviras_Devotion",
+      "cn": "塞维拉的虔诚",
+      "tw": "瑟薇拉的虔誠",
+      "us": "Sevira's Devotion"
+    },
+    "Viridis_Lead": {
+      "slug": "Viridis_Lead",
+      "cn": "翠绿之引",
+      "tw": "維里迪的指引",
+      "us": "Viridi's Lead"
+    },
+    "Seviras_Malice": {
+      "slug": "Seviras_Malice",
+      "cn": "塞维拉的恶意",
+      "tw": "瑟薇拉的怨恨",
+      "us": "Sevira's Malice"
+    },
+    "Darktongues_Reproach": {
+      "slug": "Darktongues_Reproach",
+      "cn": "黑舌训示",
+      "tw": "禁忌祭者的再現",
+      "us": "Darktongue's Reproach"
+    },
+    "Greatwolfs_Bane": {
+      "slug": "Greatwolfs_Bane",
+      "cn": "巨狼克星",
+      "tw": "巨狼之災",
+      "us": "Greatwolf's Bane"
+    },
+    "Solerais_Spite": {
+      "slug": "Solerais_Spite",
+      "cn": "索瑞的怨怒",
+      "tw": "索拉萊的憎恨",
+      "us": "Solerai's Spite"
+    },
+    "Silas_Hunger": {
+      "slug": "Silas_Hunger",
+      "cn": "希拉斯的饥渴",
+      "tw": "賽拉斯的饑渴",
+      "us": "Silas' Hunger"
+    },
+    "Incision": {
+      "slug": "Incision",
+      "cn": "创口",
+      "tw": "切割",
+      "us": "Incision"
+    },
+    "Auto_Reload": {
+      "slug": "Auto_Reload",
+      "cn": "自动装填",
+      "tw": "自動裝填",
+      "us": "Auto Reload"
+    },
+    "Syzygy": {
+      "slug": "Syzygy",
+      "cn": "朔望",
+      "tw": "朔望",
+      "us": "Syzygy"
+    },
+    "Branching_Fissures_II": {
+      "slug": "Branching_Fissures_II",
+      "cn": "分叉裂缝 II",
+      "tw": "分岔裂縫 II",
+      "us": "Branching Fissures II"
+    },
+    "Branching_Fissures_I": {
+      "slug": "Branching_Fissures_I",
+      "cn": "分叉裂缝 I",
+      "tw": "分岔裂縫 I",
+      "us": "Branching Fissures I"
+    },
+    "Barbs_III": {
+      "slug": "Barbs_III",
+      "cn": "荆棘倒刺 III",
+      "tw": "倒刺 III",
+      "us": "Barbs III"
+    },
+    "Armour_Break_II": {
+      "slug": "Armour_Break_II",
+      "cn": "护甲粉碎 II",
+      "tw": "護甲破壞 II",
+      "us": "Armour Break II"
+    },
+    "Armour_Break_III": {
+      "slug": "Armour_Break_III",
+      "cn": "护甲粉碎 III",
+      "tw": "護甲破壞 III",
+      "us": "Armour Break III"
+    },
+    "Dauntless": {
+      "slug": "Dauntless",
+      "cn": "不动如山",
+      "tw": "無畏",
+      "us": "Dauntless"
+    },
+    "Spar": {
+      "slug": "Spar",
+      "cn": "角力",
+      "tw": "打擊練習",
+      "us": "Spar"
+    },
+    "Persistent_Ground_III": {
+      "slug": "Persistent_Ground_III",
+      "cn": "持久地面 III",
+      "tw": "持續地面 III",
+      "us": "Persistent Ground III"
+    },
+    "Bleed_I": {
+      "slug": "Bleed_I",
+      "cn": "流血 I",
+      "tw": "流血 I",
+      "us": "Bleed I"
+    },
+    "Bleed_II": {
+      "slug": "Bleed_II",
+      "cn": "流血 II",
+      "tw": "流血 II",
+      "us": "Bleed II"
+    },
+    "Bleed_III": {
+      "slug": "Bleed_III",
+      "cn": "流血 III",
+      "tw": "流血 III",
+      "us": "Bleed III"
+    },
+    "Bleed_IV": {
+      "slug": "Bleed_IV",
+      "cn": "流血 IV",
+      "tw": "流血 IV",
+      "us": "Bleed IV"
+    },
+    "Remnant_Potency_III": {
+      "slug": "Remnant_Potency_III",
+      "cn": "残片效能 III",
+      "tw": "痕跡強度 II",
+      "us": "Remnant Potency III"
+    },
+    "Reinforced_Totems_II": {
+      "slug": "Reinforced_Totems_II",
+      "cn": "增强图腾 II",
+      "tw": "強化圖騰 II",
+      "us": "Reinforced Totems II"
+    },
+    "Reinforced_Totems_I": {
+      "slug": "Reinforced_Totems_I",
+      "cn": "增强图腾 I",
+      "tw": "強化圖騰 I",
+      "us": "Reinforced Totems I"
+    },
+    "Bloodlust": {
+      "slug": "Bloodlust",
+      "cn": "血怒",
+      "tw": "嗜血",
+      "us": "Bloodlust"
+    },
+    "Fire_Penetration_II": {
+      "slug": "Fire_Penetration_II",
+      "cn": "火焰穿透 II",
+      "tw": "火焰穿透 II",
+      "us": "Fire Penetration II"
+    },
+    "Rusted_Spikes": {
+      "slug": "Rusted_Spikes",
+      "cn": "锈蚀尖刺",
+      "tw": "銹蝕尖刺",
+      "us": "Rusted Spikes"
+    },
+    "Urgent_Totems_III": {
+      "slug": "Urgent_Totems_III",
+      "cn": "紧急图腾 III",
+      "tw": "應急圖騰 III",
+      "us": "Urgent Totems III"
+    },
+    "Infernal_Legion_III": {
+      "slug": "Infernal_Legion_III",
+      "cn": "炎军 III",
+      "tw": "煉獄軍團 III",
+      "us": "Infernal Legion III"
+    },
+    "Rending_Apex": {
+      "slug": "Rending_Apex",
+      "cn": "撕裂巅峰",
+      "tw": "撕裂頂點",
+      "us": "Rending Apex"
+    },
+    "Malady": {
+      "slug": "Malady",
+      "cn": "错乱病症",
+      "tw": "疾病",
+      "us": "Malady"
+    },
+    "Overreach": {
+      "slug": "Overreach",
+      "cn": "过度延伸",
+      "tw": "無遠弗屆",
+      "us": "Overreach"
+    },
+    "Alignment_III": {
+      "slug": "Alignment_III",
+      "cn": "相性 III",
+      "tw": "聯合 III",
+      "us": "Alignment III"
+    },
+    "Blindside": {
+      "slug": "Blindside",
+      "cn": "盲点",
+      "tw": "偷襲",
+      "us": "Blindside"
+    },
+    "Stormchain": {
+      "slug": "Stormchain",
+      "cn": "风暴连锁",
+      "tw": "風暴之鏈",
+      "us": "Stormchain"
+    },
+    "Commiserate": {
+      "slug": "Commiserate",
+      "cn": "以己度人",
+      "tw": "憐憫",
+      "us": "Commiserate"
+    },
+    "Overextend": {
+      "slug": "Overextend",
+      "cn": "竭力痛击",
+      "tw": "過分擴張",
+      "us": "Overextend"
+    },
+    "Admixture": {
+      "slug": "Admixture",
+      "cn": "混合物",
+      "tw": "混合劑",
+      "us": "Admixture"
+    },
+    "Life_Bounty": {
+      "slug": "Life_Bounty",
+      "cn": "生命丰沛",
+      "tw": "生命恩惠",
+      "us": "Life Bounty"
+    },
+    "Mana_Bounty": {
+      "slug": "Mana_Bounty",
+      "cn": "魔力丰沛",
+      "tw": "魔力恩惠",
+      "us": "Mana Bounty"
+    },
+    "Bounty_II": {
+      "slug": "Bounty_II",
+      "cn": "丰饶 II",
+      "tw": "懸賞 II",
+      "us": "Bounty II"
+    },
+    "Pin_III": {
+      "slug": "Pin_III",
+      "cn": "定身 III",
+      "tw": "釘身 III",
+      "us": "Pin III"
+    },
+    "Pin_II": {
+      "slug": "Pin_II",
+      "cn": "定身 II",
+      "tw": "釘身 II",
+      "us": "Pin II"
+    },
+    "Lockdown": {
+      "slug": "Lockdown",
+      "cn": "封锁",
+      "tw": "封鎖",
+      "us": "Lockdown"
+    },
+    "Overabundance_III": {
+      "slug": "Overabundance_III",
+      "cn": "冗余 III",
+      "tw": "過剩 III",
+      "us": "Overabundance III"
+    },
+    "Murderous_Intent": {
+      "slug": "Murderous_Intent",
+      "cn": "坚韧磨砺",
+      "tw": "殺人意圖",
+      "us": "Murderous Intent"
+    },
+    "Poison_III": {
+      "slug": "Poison_III",
+      "cn": "中毒 III",
+      "tw": "中毒 III",
+      "us": "Poison III"
+    },
+    "Poison_II": {
+      "slug": "Poison_II",
+      "cn": "中毒 II",
+      "tw": "中毒 II",
+      "us": "Poison II"
+    },
+    "Poison_I": {
+      "slug": "Poison_I",
+      "cn": "中毒 I",
+      "tw": "中毒 I",
+      "us": "Poison I"
+    },
+    "Ricochet_III": {
+      "slug": "Ricochet_III",
+      "cn": "弹射 III",
+      "tw": "彈射 III",
+      "us": "Ricochet III"
+    },
+    "Zarokhs_Revolt": {
+      "slug": "Zarokhs_Revolt",
+      "cn": "扎洛卡的反叛",
+      "tw": "澤洛克的反叛",
+      "us": "Zarokh's Revolt"
+    },
+    "Excise": {
+      "slug": "Excise",
+      "cn": "净除",
+      "tw": "切除",
+      "us": "Excise"
+    },
+    "Shock_Conduction_II": {
+      "slug": "Shock_Conduction_II",
+      "cn": "感电传导 II",
+      "tw": "感電傳導II",
+      "us": "Shock Conduction II"
+    },
+    "Shock_Siphon": {
+      "slug": "Shock_Siphon",
+      "cn": "感电虹吸",
+      "tw": "電擊虹吸",
+      "us": "Shock Siphon"
+    },
+    "Practical_Magic_II": {
+      "slug": "Practical_Magic_II",
+      "cn": "实用魔法 II",
+      "tw": "實用魔法 II",
+      "us": "Practical Magic II"
+    },
+    "Bhatairs_Vengeance": {
+      "slug": "Bhatairs_Vengeance",
+      "cn": "巴蒂尔的复仇",
+      "tw": "瓦特爾的復仇",
+      "us": "Bhatair's Vengeance"
+    },
+    "Execrate": {
+      "slug": "Execrate",
+      "cn": "怨恨",
+      "tw": "咒怨",
+      "us": "Execrate"
+    },
+    "Lundaras_Gale": {
+      "slug": "Lundaras_Gale",
+      "cn": "兰拉之飓风",
+      "tw": "倫達之風",
+      "us": "Lundara's Gale"
+    },
+    "Crackling_Barrier": {
+      "slug": "Crackling_Barrier",
+      "cn": "霹雳屏障",
+      "tw": "電流屏障",
+      "us": "Crackling Barrier"
+    },
+    "Upwelling_II": {
+      "slug": "Upwelling_II",
+      "cn": "升流 II",
+      "tw": "湧升流 II",
+      "us": "Upwelling II"
+    },
+    "Upwelling_I": {
+      "slug": "Upwelling_I",
+      "cn": "升流 I",
+      "tw": "湧升流 I",
+      "us": "Upwelling I"
+    },
+    "Volatility": {
+      "slug": "Volatility",
+      "cn": "无常",
+      "tw": "易爆",
+      "us": "Volatility"
+    },
+    "Catharsis": {
+      "slug": "Catharsis",
+      "cn": "泄除",
+      "tw": "宣洩",
+      "us": "Catharsis"
+    },
+    "Commandment": {
+      "slug": "Commandment",
+      "cn": "调遣",
+      "tw": "誡命",
+      "us": "Commandment"
+    },
+    "Pinpoint_Critical": {
+      "slug": "Pinpoint_Critical",
+      "cn": "精准暴击",
+      "tw": "精確暴擊",
+      "us": "Pinpoint Critical"
+    },
+    "Runic_Infusion": {
+      "slug": "Runic_Infusion",
+      "cn": "符文灌注",
+      "tw": "符文灌注",
+      "us": "Runic Infusion"
+    },
+    "Scouring_Flame": {
+      "slug": "Scouring_Flame",
+      "cn": "涤罪之火",
+      "tw": "淨化烈焰",
+      "us": "Scouring Flame"
+    },
+    "Runic_Extraction": {
+      "slug": "Runic_Extraction",
+      "cn": "符文提取",
+      "tw": "符文提取",
+      "us": "Runic Extraction"
+    },
+    "Runeforged_Blades": {
+      "slug": "Runeforged_Blades",
+      "cn": "符文之刃",
+      "tw": "符煉刀刃",
+      "us": "Runeforged Blades"
+    },
+    "Concussive_Runes": {
+      "slug": "Concussive_Runes",
+      "cn": "震荡符文",
+      "tw": "震盪符文",
+      "us": "Concussive Runes"
+    },
+    "Fist_Of_Kalguur": {
+      "slug": "Fist_Of_Kalguur",
+      "cn": "卡古兰之拳",
+      "tw": "卡爾葛之拳",
+      "us": "Fist Of Kalguur"
+    },
+    "Healing_Runes": {
+      "slug": "Healing_Runes",
+      "cn": "治疗符文",
+      "tw": "治癒符文",
+      "us": "Healing Runes"
+    },
+    "Frantic_Rapid_Attacks": {
+      "slug": "Frantic_Rapid_Attacks",
+      "cn": "狂乱速攻",
+      "tw": "驟雨狂襲",
+      "us": "Frantic Rapid Attacks"
+    },
+    "Ballistics": {
+      "slug": "Ballistics",
+      "cn": "弹道学",
+      "tw": "彈道學",
+      "us": "Ballistics"
+    },
+    "Zarokh,_the_Temporal": {
+      "slug": "Zarokh,_the_Temporal",
+      "cn": "扎洛卡，时空之灵",
+      "tw": "時空之靈．澤洛克",
+      "us": "Zarokh, the Temporal"
+    },
+    "Maztli,_Flesh-Shaper": {
+      "slug": "Maztli,_Flesh-Shaper",
+      "cn": "玛兹特里，血肉塑造者",
+      "tw": "血肉塑造者．馬茲里",
+      "us": "Maztli, Flesh-Shaper"
+    },
+    "Ytzara,_Blood_Oracle": {
+      "slug": "Ytzara,_Blood_Oracle",
+      "cn": "伊察拉，鲜血神谕者",
+      "tw": "鮮血先知．伊查拉",
+      "us": "Ytzara, Blood Oracle"
+    },
+    "Avelyne,_the_Withered_Rose": {
+      "slug": "Avelyne,_the_Withered_Rose",
+      "cn": "艾芙琳，凋零玫瑰",
+      "tw": "凋零玫瑰．艾維琳",
+      "us": "Avelyne, the Withered Rose"
+    },
+    "Varloch,_the_Ashen_Lord": {
+      "slug": "Varloch,_the_Ashen_Lord",
+      "cn": "瓦洛克，灰烬领主",
+      "tw": "灰燼領主．瓦爾洛奇",
+      "us": "Varloch, the Ashen Lord"
+    },
+    "Inexorable_Critical": {
+      "slug": "Inexorable_Critical",
+      "cn": "无情暴击",
+      "tw": "無情暴擊",
+      "us": "Inexorable Critical"
+    },
+    "Avowed_Inexorable_Critical": {
+      "slug": "Avowed_Inexorable_Critical",
+      "cn": "誓约无情暴击",
+      "tw": "宣誓無情暴擊",
+      "us": "Avowed Inexorable Critical"
+    },
+    "Ruthless": {
+      "slug": "Ruthless",
+      "cn": "无情",
+      "tw": "殘暴",
+      "us": "Ruthless"
+    },
+    "Unbreakable": {
+      "slug": "Unbreakable",
+      "cn": "不屈不破",
+      "tw": "堅不可破",
+      "us": "Unbreakable"
+    },
+    "Prolonged_Duration_III": {
+      "slug": "Prolonged_Duration_III",
+      "cn": "持续时间延长 III",
+      "tw": "延長持續時間 III",
+      "us": "Prolonged Duration III"
+    },
+    "Frozen_Vortex": {
+      "slug": "Frozen_Vortex",
+      "cn": "冰封漩涡",
+      "tw": "凍結漩渦",
+      "us": "Frozen Vortex"
+    },
+    "Enervation": {
+      "slug": "Enervation",
+      "cn": "衰退",
+      "tw": "削弱",
+      "us": "Enervation"
+    },
+    "Chance_to_Freeze": {
+      "slug": "Chance_to_Freeze",
+      "cn": "冻结几率",
+      "tw": "冰凍機率",
+      "us": "Chance to Freeze"
+    },
+    "Invocation": {
+      "slug": "Invocation",
+      "cn": "祈求",
+      "tw": "祈願",
+      "us": "Invocation"
+    },
+    "Devastate": {
+      "slug": "Devastate",
+      "cn": "摧残",
+      "tw": "蹂躪",
+      "us": "Devastate"
+    },
+    "Spreading_Frost": {
+      "slug": "Spreading_Frost",
+      "cn": "弥漫寒霜",
+      "tw": "擴散寒冰",
+      "us": "Spreading Frost"
+    },
+    "Energy_Barrier": {
+      "slug": "Energy_Barrier",
+      "cn": "能量屏障",
+      "tw": "能量屏障",
+      "us": "Energy Barrier"
+    },
+    "Wind_Wave": {
+      "slug": "Wind_Wave",
+      "cn": "劲风波",
+      "tw": "疾風之波",
+      "us": "Wind Wave"
+    },
+    "Infusion": {
+      "slug": "Infusion",
+      "cn": "灌注",
+      "tw": "注入",
+      "us": "Infusion"
+    },
+    "Mana_Burst": {
+      "slug": "Mana_Burst",
+      "cn": "魔力迸发",
+      "tw": "魔力迸發",
+      "us": "Mana Burst"
+    },
+    "Vessel_of_Kulemak": {
+      "slug": "Vessel_of_Kulemak",
+      "cn": "库勒马克之躯",
+      "tw": "骷髏馬克的容器",
+      "us": "Vessel of Kulemak"
+    },
+    "Premeditation": {
+      "slug": "Premeditation",
+      "cn": "先见之明",
+      "tw": "預謀",
+      "us": "Premeditation"
+    },
+    "The_Bodach": {
+      "slug": "The_Bodach",
+      "cn": "伯达克",
+      "tw": "博德克",
+      "us": "The Bodach"
+    },
+    "Hinder": {
+      "slug": "Hinder",
+      "cn": "缓速",
+      "tw": "阻礙",
+      "us": "Hinder"
+    },
+    "Soulbreaker": {
+      "slug": "Soulbreaker",
+      "cn": "破魂者",
+      "tw": "破魂者",
+      "us": "Soulbreaker"
+    },
+    "Armour_Break": {
+      "slug": "Armour_Break",
+      "cn": "护甲粉碎",
+      "tw": "護甲破壞",
+      "us": "Armour Break"
+    },
+    "Daze": {
+      "slug": "Daze",
+      "cn": "恍惚",
+      "tw": "目眩",
+      "us": "Daze"
+    },
+    "Dazing_Cry": {
+      "slug": "Dazing_Cry",
+      "cn": "恍神咆哮",
+      "tw": "目眩戰吼",
+      "us": "Dazing Cry"
+    },
+    "Font_of_Rage": {
+      "slug": "Font_of_Rage",
+      "cn": "怒火源泉",
+      "tw": "盛怒器皿",
+      "us": "Font of Rage"
+    },
+    "Aftershock_III": {
+      "slug": "Aftershock_III",
+      "cn": "余震 III",
+      "tw": "餘震 III",
+      "us": "Aftershock III"
+    },
+    "Manoki,_the_Chosen": {
+      "slug": "Manoki,_the_Chosen",
+      "cn": "马诺基，天命者",
+      "tw": "選召者．瑪諾奇",
+      "us": "Manoki, the Chosen"
+    },
+    "Lasting_Ground": {
+      "slug": "Lasting_Ground",
+      "cn": "持续地面",
+      "tw": "持續性地面",
+      "us": "Lasting Ground"
+    },
+    "Leverage": {
+      "slug": "Leverage",
+      "cn": "乘虚而入",
+      "tw": "槓桿",
+      "us": "Leverage"
+    },
+    "Potential": {
+      "slug": "Potential",
+      "cn": "潜能",
+      "tw": "潛力",
+      "us": "Potential"
+    },
+    "Ferocity": {
+      "slug": "Ferocity",
+      "cn": "狂暴",
+      "tw": "狂暴",
+      "us": "Ferocity"
+    },
+    "Atziris_Temple": {
+      "slug": "Atziris_Temple",
+      "cn": "阿兹里神庙",
+      "tw": "阿茲里的神廟",
+      "us": "Atziri's Temple"
+    },
+    "The_Trialmaster": {
+      "slug": "The_Trialmaster",
+      "cn": "试炼使者",
+      "tw": "試煉大師",
+      "us": "The Trialmaster"
+    },
+    "Flow": {
+      "slug": "Flow",
+      "cn": "波流",
+      "tw": "流動",
+      "us": "Flow"
+    },
+    "Adhesive_Grenades_III": {
+      "slug": "Adhesive_Grenades_III",
+      "cn": "胶粘榴弹 III",
+      "tw": "黏性擲彈 III",
+      "us": "Adhesive Grenades III"
+    },
+    "Tremors": {
+      "slug": "Tremors",
+      "cn": "地震",
+      "tw": "威震",
+      "us": "Tremors"
+    },
+    "Nadir": {
+      "slug": "Nadir",
+      "cn": "天底",
+      "tw": "消沉",
+      "us": "Nadir"
+    },
+    "Rally": {
+      "slug": "Rally",
+      "cn": "奋威",
+      "tw": "集結",
+      "us": "Rally"
+    },
+    "Hoarfrost": {
+      "slug": "Hoarfrost",
+      "cn": "白霜",
+      "tw": "白霜",
+      "us": "Hoarfrost"
+    },
+    "Reverberate": {
+      "slug": "Reverberate",
+      "cn": "回荡",
+      "tw": "回響",
+      "us": "Reverberate"
+    },
+    "Dazzle": {
+      "slug": "Dazzle",
+      "cn": "眩目",
+      "tw": "目眩",
+      "us": "Dazzle"
+    },
+    "Unyielding": {
+      "slug": "Unyielding",
+      "cn": "不屈",
+      "tw": "屹立不搖",
+      "us": "Unyielding"
+    },
+    "Desperation": {
+      "slug": "Desperation",
+      "cn": "孤注一掷",
+      "tw": "絕望",
+      "us": "Desperation"
+    },
+    "Excoriate": {
+      "slug": "Excoriate",
+      "cn": "严厉申斥",
+      "tw": "痛斥",
+      "us": "Excoriate"
+    },
+    "Unbending": {
+      "slug": "Unbending",
+      "cn": "不屈之心",
+      "tw": "永不屈服",
+      "us": "Unbending"
+    },
+    "Magnetic_Remnants": {
+      "slug": "Magnetic_Remnants",
+      "cn": "磁化残片",
+      "tw": "磁性痕跡",
+      "us": "Magnetic Remnants"
+    },
+    "Ahuanas_Aid": {
+      "slug": "Ahuanas_Aid",
+      "cn": "阿华纳的援助",
+      "tw": "阿呼阿娜的援助",
+      "us": "Ahuana's Aid"
+    },
+    "Unsteady_Tempo": {
+      "slug": "Unsteady_Tempo",
+      "cn": "失衡节奏",
+      "tw": "不穩節奏",
+      "us": "Unsteady Tempo"
+    },
+    "Ancestral_Aid": {
+      "slug": "Ancestral_Aid",
+      "cn": "先祖之助",
+      "tw": "先祖援助",
+      "us": "Ancestral Aid"
+    },
+    "Rime": {
+      "slug": "Rime",
+      "cn": "雾凇",
+      "tw": "霧淞",
+      "us": "Rime"
+    },
+    "Arms_Length": {
+      "slug": "Arms_Length",
+      "cn": "一臂之隔",
+      "tw": "伸手可及",
+      "us": "Arms Length"
+    },
+    "Charm_Bounty": {
+      "slug": "Charm_Bounty",
+      "cn": "咒符恩典",
+      "tw": "護符恩惠",
+      "us": "Charm Bounty"
+    },
+    "Untouchable": {
+      "slug": "Untouchable",
+      "cn": "不可触及",
+      "tw": "無法觸碰",
+      "us": "Untouchable"
+    },
+    "Greatwood_II": {
+      "slug": "Greatwood_II",
+      "cn": "神木 II",
+      "tw": "大森林 II",
+      "us": "Greatwood II"
+    },
+    "Unabating": {
+      "slug": "Unabating",
+      "cn": "不倦防护",
+      "tw": "勢頭不減",
+      "us": "Unabating"
+    },
+    "First_Blood": {
+      "slug": "First_Blood",
+      "cn": "第一滴血",
+      "tw": "浴血鬥士",
+      "us": "First Blood"
+    },
+    "Hobble": {
+      "slug": "Hobble",
+      "cn": "跛行",
+      "tw": "跛行",
+      "us": "Hobble"
+    },
+    "Volatile_Power": {
+      "slug": "Volatile_Power",
+      "cn": "无常之力",
+      "tw": "不穩定的力量",
+      "us": "Volatile Power"
+    },
+    "Unerring_Power": {
+      "slug": "Unerring_Power",
+      "cn": "精准之力",
+      "tw": "精準力量",
+      "us": "Unerring Power"
+    },
+    "See_Red": {
+      "slug": "See_Red",
+      "cn": "赤红鼓动",
+      "tw": "赤紅目光",
+      "us": "See Red"
+    },
+    "Undermine": {
+      "slug": "Undermine",
+      "cn": "暗中破坏",
+      "tw": "破壞",
+      "us": "Undermine"
+    },
+    "Outmaneuver": {
+      "slug": "Outmaneuver",
+      "cn": "智取",
+      "tw": "出奇制勝",
+      "us": "Outmaneuver"
+    },
+    "Tumult": {
+      "slug": "Tumult",
+      "cn": "动乱",
+      "tw": "紛亂",
+      "us": "Tumult"
+    },
+    "Relentless_Rage": {
+      "slug": "Relentless_Rage",
+      "cn": "无尽怒火",
+      "tw": "無盡怒火",
+      "us": "Relentless Rage"
+    },
+    "Flame_Pillar": {
+      "slug": "Flame_Pillar",
+      "cn": "烈焰之柱",
+      "tw": "火炎之柱",
+      "us": "Flame Pillar"
+    },
+    "Xesht,_We_That_Are_One": {
+      "slug": "Xesht,_We_That_Are_One",
+      "cn": "薛斯，万魔一体",
+      "tw": "萬眾歸一．烈許",
+      "us": "Xesht, We That Are One"
+    },
+    "Olroth,_Origin_of_the_Fall": {
+      "slug": "Olroth,_Origin_of_the_Fall",
+      "cn": "欧罗什，堕落之源",
+      "tw": "墮落起源．奧爾羅斯",
+      "us": "Olroth, Origin of the Fall"
+    },
+    "Atziri,_the_Red_Queen": {
+      "slug": "Atziri,_the_Red_Queen",
+      "cn": "阿兹里，红女王",
+      "tw": "豔紅女王．阿茲里",
+      "us": "Atziri, the Red Queen"
+    },
+    "Zahmir,_the_Blade_Sovereign": {
+      "slug": "Zahmir,_the_Blade_Sovereign",
+      "cn": "扎米尔，刀锋之主",
+      "tw": "刀鋒之主．札米爾",
+      "us": "Zahmir, the Blade Sovereign"
+    },
+    "The_Arbiter_of_Ash": {
+      "slug": "The_Arbiter_of_Ash",
+      "cn": "灰烬仲裁官",
+      "tw": "灰燼仲裁者",
+      "us": "The Arbiter of Ash"
+    },
+    "The_Arbiter_of_Divinity": {
+      "slug": "The_Arbiter_of_Divinity",
+      "cn": "神圣仲裁官",
+      "tw": "神聖仲裁者",
+      "us": "The Arbiter of Divinity"
+    },
+    "Uhtred,_the_Stardrinker": {
+      "slug": "Uhtred,_the_Stardrinker",
+      "cn": "乌崔德，吞星者",
+      "tw": "飲星者．烏特雷",
+      "us": "Uhtred, the Stardrinker"
+    },
+    "The_Raven_Trickster": {
+      "slug": "The_Raven_Trickster",
+      "cn": "黑鸦欺诈者",
+      "tw": "渡鴉欺詐者",
+      "us": "The Raven Trickster"
+    },
+    "It_That_Was_Esh": {
+      "slug": "It_That_Was_Esh",
+      "cn": "曾为艾许之物",
+      "tw": "昔日之艾許",
+      "us": "It That Was Esh"
+    },
+    "It_That_Was_Tul": {
+      "slug": "It_That_Was_Tul",
+      "cn": "曾为托沃之物",
+      "tw": "昔日之托沃",
+      "us": "It That Was Tul"
+    },
+    "Vruun,_Marshal_of_Xesht": {
+      "slug": "Vruun,_Marshal_of_Xesht",
+      "cn": "弗伦，薛斯的元帅",
+      "tw": "烈許的統領．弗倫",
+      "us": "Vruun, Marshal of Xesht"
+    },
+    "Vorana,_Last_to_Fall": {
+      "slug": "Vorana,_Last_to_Fall",
+      "cn": "沃拉娜，死战者",
+      "tw": "最後生還．沃拉娜",
+      "us": "Vorana, Last to Fall"
+    },
+    "Medved,_the_Fallen_Seer": {
+      "slug": "Medved,_the_Fallen_Seer",
+      "cn": "梅德维德，堕落先知",
+      "tw": "墮落先知．梅德偉",
+      "us": "Medved, the Fallen Seer"
+    },
+    "Styrn,_Fallen_Knight_of_Aldur": {
+      "slug": "Styrn,_Fallen_Knight_of_Aldur",
+      "cn": "斯泰恩，堕落奥杜尔骑士",
+      "tw": "阿德爾的墮道騎士．斯塔恩",
+      "us": "Styrn, Fallen Knight of Aldur"
+    },
+    "The_Aberration": {
+      "slug": "The_Aberration",
+      "cn": "畸变者",
+      "tw": "異變體",
+      "us": "The Aberration"
+    },
+    "Laukoto,_Warlord_of_Morukoa": {
+      "slug": "Laukoto,_Warlord_of_Morukoa",
+      "cn": "劳科托，莫鲁科亚督军",
+      "tw": "莫魯克亞軍閥．勞科托",
+      "us": "Laukoto, Warlord of Morukoa"
+    },
+    "Sevira,_Sovereign_of_Silas": {
+      "slug": "Sevira,_Sovereign_of_Silas",
+      "cn": "塞维拉，希拉斯之王",
+      "tw": "塞拉斯之主．瑟薇拉",
+      "us": "Sevira, Sovereign of Silas"
+    },
+    "Eldra,_Warlord_of_Rathmire": {
+      "slug": "Eldra,_Warlord_of_Rathmire",
+      "cn": "艾德拉，拉斯迈尔督军",
+      "tw": "拉斯米爾軍閥．埃爾德拉",
+      "us": "Eldra, Warlord of Rathmire"
+    },
+    "Rithva,_Warlord_of_Lazarin": {
+      "slug": "Rithva,_Warlord_of_Lazarin",
+      "cn": "里斯瓦，拉扎林督军",
+      "tw": "拉薩林軍閥．里斯瓦",
+      "us": "Rithva, Warlord of Lazarin"
+    },
+    "Frenzied_Slicing": {
+      "slug": "Frenzied_Slicing",
+      "cn": "狂怒斩击",
+      "tw": "狂怒切割",
+      "us": "Frenzied Slicing"
+    },
+    "DNT-UNUSED_Spiral_Projectiles_I": {
+      "slug": "DNT-UNUSED_Spiral_Projectiles_I",
+      "cn": "螺旋投射物 I",
+      "tw": "迴旋投射物I",
+      "us": "[DNT-UNUSED] Spiral Projectiles I"
+    },
+    "Fusillade": {
+      "slug": "Fusillade",
+      "cn": "连环飞矢",
+      "tw": "聚靈之杖",
+      "us": "Fusillade"
+    },
+    "DNT-UNUSED_Iron_Will": {
+      "slug": "DNT-UNUSED_Iron_Will",
+      "cn": "钢铁意志",
+      "tw": "鋼鐵意志",
+      "us": "[DNT-UNUSED] Iron Will"
+    },
+    "DNT-UNUSED_Iron_Grip": {
+      "slug": "DNT-UNUSED_Iron_Grip",
+      "cn": "钢铁之握",
+      "tw": "堅鐵之力",
+      "us": "[DNT-UNUSED] Iron Grip"
+    },
+    "DNT-UNUSED_Titanic_Arrows": {
+      "slug": "DNT-UNUSED_Titanic_Arrows",
+      "cn": "[DNT-UNUSED] Titanic Arrows",
+      "tw": "[DNT-UNUSED] Titanic Arrows",
+      "us": "[DNT-UNUSED] Titanic Arrows"
+    },
+    "DNT-UNUSED_Timerot": {
+      "slug": "DNT-UNUSED_Timerot",
+      "cn": "[DNT-UNUSED] Timerot",
+      "tw": "[DNT-UNUSED] Timerot",
+      "us": "[DNT-UNUSED] Timerot"
+    },
+    "DNT-UNUSED_Spectral_Palm": {
+      "slug": "DNT-UNUSED_Spectral_Palm",
+      "cn": "[DNT-UNUSED] Spectral Palm",
+      "tw": "[DNT-UNUSED] Spectral Palm",
+      "us": "[DNT-UNUSED] Spectral Palm"
+    },
+    "DNT_Tekarus_Snare": {
+      "slug": "DNT_Tekarus_Snare",
+      "cn": "[DNT] Tekaru's Snare",
+      "tw": "[DNT] Tekaru's Snare",
+      "us": "[DNT] Tekaru's Snare"
+    },
+    "DNT-UNUSED_Stone_Slam_Aegis": {
+      "slug": "DNT-UNUSED_Stone_Slam_Aegis",
+      "cn": "敬请期待",
+      "tw": "[DNT-UNUSED] Stone Slam Aegis",
+      "us": "[DNT-UNUSED] Stone Slam Aegis"
+    },
+    "DNT-UNUSED_Totemic_Aegis": {
+      "slug": "DNT-UNUSED_Totemic_Aegis",
+      "cn": "敬请期待",
+      "tw": "[DNT-UNUSED] Totemic Aegis",
+      "us": "[DNT-UNUSED] Totemic Aegis"
+    },
+    "DNT-UNUSED_From_the_Grave": {
+      "slug": "DNT-UNUSED_From_the_Grave",
+      "cn": "敬请期待",
+      "tw": "[DNT-UNUSED] From the Grave",
+      "us": "[DNT-UNUSED] From the Grave"
+    },
+    "DNT_Tangmazu_Lineage": {
+      "slug": "DNT_Tangmazu_Lineage",
+      "cn": "[DNT] Tangmazu Lineage",
+      "tw": "[DNT] Tangmazu Lineage",
+      "us": "[DNT] Tangmazu Lineage"
+    },
+    "DNT_Arbiters_Calling": {
+      "slug": "DNT_Arbiters_Calling",
+      "cn": "[DNT] Arbiters Calling",
+      "tw": "[DNT] Arbiters Calling",
+      "us": "[DNT] Arbiters Calling"
+    },
+    "DNT-UNUSED_Wendigos_Authority": {
+      "slug": "DNT-UNUSED_Wendigos_Authority",
+      "cn": "敬请期待",
+      "tw": "[DNT-UNUSED] Wendigos Authority",
+      "us": "[DNT-UNUSED] Wendigos Authority"
+    },
+    "DNT_Wendigos_Pareidolia": {
+      "slug": "DNT_Wendigos_Pareidolia",
+      "cn": "[DNT] Wendigo's Pareidolia",
+      "tw": "[DNT] Wendigo's Pareidolia",
+      "us": "[DNT] Wendigo's Pareidolia"
+    },
+    "DNT_Voranas_Touch": {
+      "slug": "DNT_Voranas_Touch",
+      "cn": "[DNT] Vorana's Touch",
+      "tw": "[DNT] Vorana's Touch",
+      "us": "[DNT] Vorana's Touch"
+    },
+    "DNT_Mhachas_Guidance": {
+      "slug": "DNT_Mhachas_Guidance",
+      "cn": "[DNT] Mhacha's Guidance",
+      "tw": "[DNT] Mhacha's Guidance",
+      "us": "[DNT] Mhacha's Guidance"
+    },
+    "DNT_Greybeards_Fuse": {
+      "slug": "DNT_Greybeards_Fuse",
+      "cn": "[DNT] Greybeard's Fuse",
+      "tw": "[DNT] Greybeard's Fuse",
+      "us": "[DNT] Greybeard's Fuse"
+    },
+    "DNT-UNUSED_Maelstrom_Of_Blades_Support": {
+      "slug": "DNT-UNUSED_Maelstrom_Of_Blades_Support",
+      "cn": "敬请期待",
+      "tw": "[DNT-UNUSED] Maelstrom Of Blades Support",
+      "us": "[DNT-UNUSED] Maelstrom Of Blades Support"
+    },
+    "DNT_Additional_Maximum_Stage_Support": {
+      "slug": "DNT_Additional_Maximum_Stage_Support",
+      "cn": "[DNT] Additional Maximum Stage Support",
+      "tw": "[DNT] Additional Maximum Stage Support",
+      "us": "[DNT] Additional Maximum Stage Support"
+    },
+    "DNT_Empower_For_Blades_Support": {
+      "slug": "DNT_Empower_For_Blades_Support",
+      "cn": "[DNT] Empower For Blades Support",
+      "tw": "[DNT] Empower For Blades Support",
+      "us": "[DNT] Empower For Blades Support"
+    },
+    "DNT_Surprise_Attack": {
+      "slug": "DNT_Surprise_Attack",
+      "cn": "[DNT] Surprise Attack",
+      "tw": "[DNT] Surprise Attack",
+      "us": "[DNT] Surprise Attack"
+    },
+    "DNT_Viridis_Fang": {
+      "slug": "DNT_Viridis_Fang",
+      "cn": "[DNT] Viridi's Fang",
+      "tw": "[DNT] Viridi's Fang",
+      "us": "[DNT] Viridi's Fang"
+    },
+    "Crystalline_Resistance": {
+      "slug": "Crystalline_Resistance",
+      "cn": "结晶抗性",
+      "tw": "結晶抗性",
+      "us": "Crystalline Resistance"
+    },
+    "Gem_Enthusiast": {
+      "slug": "Gem_Enthusiast",
+      "cn": "宝石爱好者",
+      "tw": "寶石愛好者",
+      "us": "Gem Enthusiast"
+    },
+    "Unnatural_Resilience": {
+      "slug": "Unnatural_Resilience",
+      "cn": "超自然坚韧",
+      "tw": "超然韌性",
+      "us": "Unnatural Resilience"
+    },
+    "Conductive_Embrace": {
+      "slug": "Conductive_Embrace",
+      "cn": "电光之拥",
+      "tw": "擁抱導電",
+      "us": "Conductive Embrace"
+    },
+    "Unbothering_Cold": {
+      "slug": "Unbothering_Cold",
+      "cn": "无扰冰霜",
+      "tw": "無礙嚴寒",
+      "us": "Unbothering Cold"
+    },
+    "Integrated_Efficiency": {
+      "slug": "Integrated_Efficiency",
+      "cn": "集成效能",
+      "tw": "整合效率",
+      "us": "Integrated Efficiency"
+    },
+    "Gemling_Legionnaire": {
+      "slug": "Gemling_Legionnaire",
+      "cn": "古灵使徒斗士",
+      "tw": "古靈軍團",
+      "us": "Gemling Legionnaire"
+    },
+    "Mercenary": {
+      "slug": "Mercenary",
+      "cn": "佣兵",
+      "tw": "傭兵",
+      "us": "Mercenary"
+    },
+    "Thaumaturgical_Infusion": {
+      "slug": "Thaumaturgical_Infusion",
+      "cn": "奇术灌输",
+      "tw": "奇術注入",
+      "us": "Thaumaturgical Infusion"
+    }
+  },
+  "gems_indexed": true
+}

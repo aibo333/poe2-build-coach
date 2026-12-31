@@ -58,8 +58,13 @@ python3 /Users/freddie/projects/personal/poe2-build-coach/.agents/plugins/poe2-b
 - Inspect extracted `.jpg` frames in parallel with `read_file` (`ImageOptions: { MediaResolution: "medium" }` or `"high"` for dense tooltips).
 - **Done when**: every unfamiliar currency, omen, base item, and affix tier is visually verified from the frame (never guessed from audio homophones — e.g. Simplified CN audio "裂隙精华" / "浮夸精华" / "卡迪干的顿悟").
 
-### 4. Cross-Check `poe2db.tw/tw/` & Synthesize Structured Crafting Logic
-- Verify every extracted item, currency, omen, catalyst, and modifier pool against `https://poe2db.tw/tw/` to obtain official Traditional Chinese + English names (`中文（English）`) and exact modifier pool rules (never infer rarity/targeting restrictions solely from video clips).
+### 4. Cross-Check `poe2db.tw/cn` ⇄ `/tw` ⇄ `/us` (Zero-Guess CN→TW/EN) & Synthesize Structured Logic
+- **Mandatory CLI Lookup (Never Guess Simplified → Traditional/English)**: Bilibili videos & Opus articles use Mainland CN (`cn`) PoE2 terminology that frequently differs completely from Official Traditional Chinese (`tw`) and English (`us`) (e.g., `幽影`, `狂噬2`, `元素军械2`, `赤炼`, `开疆`). **NEVER hand-translate or guess**. Run the sibling lookup CLI:
+  ```powershell
+  python "c:\Users\User\Documents\projects\poe2-build-coach\.agents\plugins\poe2-build-coach\skills\poe2-build-coach\scripts\resolve_poe2db_terms.py" <cn_term_1> <cn_term_2> ...
+  ```
+  This maps canonical `poe2db.tw` slugs across `/cn/`, `/tw/`, and `/us/` so every skill, support, item, currency, omen, and catalyst is output as verified `官方繁中（Official English）`.
+- Also verify modifier pool rules against `https://poe2db.tw/tw/` (never infer rarity/targeting restrictions solely from video clips).
 - Output each gear slot in a uniform structured format:
   1. **底材與起始門檻（Base & Entry State）**
   2. **標準製作公式（Step-by-Step Route）**
