@@ -12,7 +12,7 @@ All build conclusions rest on Solved Exile calculations. Continuously verify sim
 
 ## 2. Data Hygiene & Live-Game 1:1 Calibration Gate
 
-- **Pre-Read / Pre-Edit Hygiene**: Before reading or modifying any Solved Exile build (XML `<SquireSlot>`, Weapon Set I/II switching, unequipped item stash), verify that both Player and Squire equipment slot IDs point to the exact intended items. Never misdiagnose empty hands, wrong weapon sets, or dangling item IDs (`0 DPS` / `1% Hit Chance`) as calculator bugs.
+- **Pre-Read / Pre-Edit Hygiene & Zero-Truncation Diff**: Before reading, modifying, or writing any upgrade/transition checklist from a Solved Exile build (XML `<SquireSlot>`, `<Skills>`, `<Items>`, `<Tree>`, Weapon Set I/II switching, unequipped item stash), **dump the COMPLETE, UNTRUNCATED raw XML** and verify every slot/skill/gem/node ID directly. Never misdiagnose empty hands, wrong weapon sets, or dangling item IDs (`0 DPS` / `1% Hit Chance`) as calculator bugs, and **NEVER tell the user to "add" or "remove" a skill/gem/item based on a truncated sidebar snippet** without first inspecting all `<Skill>` entries in the user's build XML.
 - **Hideout `Unbuffed` 1:1 Calibration**: Whenever calculated numbers diverge from live in-game feel or tooltips—or before running major upgrade sweeps on a character—calibrate 1:1 against the live character in Hideout (`Unbuffed`, no temporary buffs): compare Life/ES, Spirit, Resistances, Squire attributes/HP, Skill Crit/Hit/Radius, and base hit damage. Document the exact delta and any known blind spots before making upgrade decisions.
 
 ## 3. Alt-Tooltip Quality & Suffix-Effect Multipliers
